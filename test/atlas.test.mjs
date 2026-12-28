@@ -152,3 +152,32 @@ test('Atlas strategies persist independently in userData with validation and act
     assert.ok(fs.existsSync(path.join(dir, 'atlas-plans.json')));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('the right-hand Atlas tree column is vertically aligned with the left-hand column', () => {
+  const centres = Object.fromEntries(
+    tree.art.subtrees.map((art) => [art.name, { x: art.x + art.w / 2, y: art.y + art.h / 2 }])
+  );
+  for (const [right, left] of [
+    ['Abyss', 'Ritual'],
+    ['Expedition', 'Delirium'],
+    ['Incursion', 'Breach']
+  ]) {
+    assert.ok(Math.abs(centres[right].y - centres[left].y) < 1e-9, `${right} must line up with ${left}`);
+    assert.ok(centres[right].x > 3000, `${right} must stay in the right-hand column`);
+  }
+  assert.deepEqual(
+    tree.layout?.alignedSideTrees?.map(({ subtree, reference, dy }) => [subtree, reference, dy]),
+    [
+      ['Abyss', 'Ritual', -114],
+      ['Expedition', 'Delirium', -258.5],
+      ['Incursion', 'Breach', -131]
+    ]
+  );
+  const bounds = {
+    minX: Math.min(...graph.nodes.values().map((n) => n.x)),
+    minY: Math.min(...graph.nodes.values().map((n) => n.y)),
+    maxX: Math.max(...graph.nodes.values().map((n) => n.x)),
+    maxY: Math.max(...graph.nodes.values().map((n) => n.y))
+  };
+  assert.deepEqual(tree.bounds, bounds, 'fit bounds must follow the aligned coordinates');
+});

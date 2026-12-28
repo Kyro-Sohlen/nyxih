@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1301
+
+Released 2026-12-28.
+
+- Price Check socketed rune and soul-core rows now start **ticked**, including on rare weapons. Their modifiers are part of the printed weapon and defence values.
+- Unticking a rune immediately recalculates the affected properties as if that socket were empty and runs the refreshed search. Agnar’s Perfect Glacial Rune shows **Total DPS 60 / Ele. DPS 30** when ticked; unticked it shows **Total DPS 30 / Ele. DPS 0** and no longer sends the rune stat or its old DPS minimum.
+- The right-hand Atlas tree column (Abyss, Expedition, Incursion) is now vertically aligned with the matching left-hand row and the wheel artwork, so both side columns line up.
+
 ## Status: 1.0.1300
 
 Released 2026-12-28.

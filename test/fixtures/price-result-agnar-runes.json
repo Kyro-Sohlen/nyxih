@@ -590,7 +590,7 @@
       "fractured": false,
       "mercenary": null,
       "linkGroup": null,
-      "enabled": false,
+      "enabled": true,
       "min": 24,
       "max": null,
       "exact": false,

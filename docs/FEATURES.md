@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1300 (2026-12-28)
+**Status:** current as of 1.0.1301 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1301 highlights (2026-12-28)
+
+- **Price Check rune maths matches the checkboxes:** actual socketed rune/soul-core modifiers start ticked because they contribute to the game-printed weapon/defence values. Unticking one immediately rebuilds the affected property rows as if that socket were empty, re-runs the search, and removes the rune’s stat filter. Agnar shows **Total DPS 60 / Ele. DPS 30** with **Perfect Glacial Rune** ticked; unticking gives **Total DPS 30 / Ele. DPS 0**. A rare Dusk Horn’s **Perfect Iron Rune** (36% increased Physical Damage) stays visible and moves its **Total DPS 481.68 / Phys. DPS 346.68** to **416.68 / 281.68** when unticked; Ele. DPS stays 135.
+- **Aligned Atlas side columns:** the right-hand league wheels (Abyss, Expedition, Incursion) and their nodes are shifted up to match Ritual, Delirium and Breach wheel centres row-for-row. Topology, node choices, setup data and internal layouts are unchanged.
+- **Verification:** full suite **935/935**, overlay audit **130**, validate:data **2 valid / 31 warnings**. Source smoke with explicit `--skip-lens-focus`: actual `SMOKE_OK`, **107 captures**, **0 renderer errors**, `priceAgnarRunesOk` true (ticked 60/30 → unticked 30/0 → restored 60/30), `atlasStrategiesUiOk` and `atlasPlansRestoredOk` true.
 
 ## 1.0.1300 highlights (2026-12-28)
 

@@ -1203,7 +1203,7 @@ Agnar's runes, we will rend man's Corruption from the very earth!"
 --------
 Corrupted`;
 
-test('PoE2 unique rune rows stay visible and checkable while Total DPS keeps the rune contribution', async () => {
+test('PoE2 unique rune rows start ticked, and unticking removes their contribution from DPS and query', async () => {
   const result = await priceCheck({
     itemText: AGNAR_VAMPIRIC_LONGSWORD,
     league: 'Conquerors of Wraeclast',
@@ -1218,7 +1218,7 @@ test('PoE2 unique rune rows stay visible and checkable while Total DPS keeps the
   assert.equal(rune.label, 'rune');
   assert.equal(rune.display, 'Adds 18 to 30 Cold Damage');
   assert.equal(rune.runeName, 'Perfect Glacial Rune');
-  assert.equal(rune.enabled, false, 'rune rows remain an explicit user check');
+  assert.equal(rune.enabled, true, 'socketed rune rows start ticked because the item DPS includes them');
   assert.equal(byId['weapon.dps']?.roll, 60, 'Total DPS still includes the rune damage');
   assert.equal(byId['weapon.edps']?.roll, 30);
   assert.equal(byId['weapon.dps']?.enabled, true);
@@ -1266,6 +1266,76 @@ test('PoE2 unique rune rows stay visible and checkable while Total DPS keeps the
   assert.doesNotMatch(rendered, /no matching listings\s*—\s*not priced/i);
   assert.doesNotMatch(rendered, /No listing matched all checked modifiers/);
 
+  const enabledWithoutRune = result.filters
+    .filter((filter) => filter.enabled && filter !== rune)
+    .map((filter) => filter.key || filter.id);
+  const withoutRune = await priceCheck({
+    itemText: AGNAR_VAMPIRIC_LONGSWORD,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    enabledIds: enabledWithoutRune,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  const offById = Object.fromEntries(withoutRune.filters.map((filter) => [filter.id, filter]));
+  assert.equal(offById['rune.stat_1037193709']?.enabled, false);
+  assert.equal(offById['weapon.dps']?.roll, 30, 'unticking the rune removes its cold damage from Total DPS');
+  assert.equal(offById['weapon.edps']?.roll, 0, 'Ele. DPS is recalculated with an empty rune socket');
+  assert.equal(offById['weapon.pdps']?.roll, 30);
+  assert.equal(offById['weapon.dps']?.enabled, true);
+  const offQuery = buildQuery(
+    withoutRune.item,
+    withoutRune.filters
+      .filter((filter) => filter.enabled)
+      .map((filter) => ({ id: filter.id, key: filter.key, min: filter.min, max: filter.max })),
+    { category: withoutRune.category, exactBase: withoutRune.exactBase, game: 'poe2' }
+  );
+  const offStats = offQuery.query.stats.flatMap((group) => group.filters || []);
+  assert.equal(
+    offStats.some((filter) => filter.id === 'rune.stat_1037193709'),
+    false,
+    'the unchecked rune is not sent in the search'
+  );
+  const offDpsQuery =
+    offQuery.query.filters?.equipment_filters?.filters?.dps;
+  assert.ok(offDpsQuery, 'the recalculated Total DPS row still drives the search');
+  assert.equal(offDpsQuery.min, 30, 'the search uses the lower empty-socket DPS');
+  const offRendered = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    enabledIds: enabledWithoutRune,
+    trade: {
+      ...withoutRune,
+      previewOnly: false,
+      noComparableListings: true,
+      total: 0,
+      listings: []
+    }
+  });
+  const offRuneRow =
+    offRendered
+      .split('<div class="stat-row')
+      .find((part) => part.includes(`data-filter="${rune.key}"`)) || '';
+  assert.match(offRuneRow, /aria-pressed="false"/);
+  assert.match(offRuneRow, /stat-rune-name[^>]*>Perfect Glacial Rune</);
+  assert.match(offRendered, /Total DPS \(30\)/);
+  assert.match(offRendered, /Ele\. DPS \(0\)/);
+
+  const backOn = await priceCheck({
+    itemText: AGNAR_VAMPIRIC_LONGSWORD,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    enabledIds: [...enabledWithoutRune, rune.key],
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  const backById = Object.fromEntries(backOn.filters.map((filter) => [filter.id, filter]));
+  assert.equal(backById['rune.stat_1037193709']?.enabled, true);
+  assert.equal(backById['weapon.dps']?.roll, 60);
+  assert.equal(backById['weapon.edps']?.roll, 30);
+
   const soulCoreText = AGNAR_VAMPIRIC_LONGSWORD.replace(
     'Adds 18 to 30 Cold Damage (rune)',
     "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge (soul core)"
@@ -1283,6 +1353,7 @@ test('PoE2 unique rune rows stay visible and checkable while Total DPS keeps the
   assert.ok(soulCore, 'a socketed soul core is also exposed as a checkable rune-family row');
   assert.equal(soulCore.id, 'rune.stat_2916861134');
   assert.equal(soulCore.label, 'rune');
+  assert.equal(soulCore.enabled, true);
   const soulCoreHtml = renderPrice({
     state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
     compact: false,

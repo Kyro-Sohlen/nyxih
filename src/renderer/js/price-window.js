@@ -18,6 +18,15 @@ import { toast, esc } from './lib.js';
 import { budgetDisplay, RATE_BUDGET_TOOLTIP } from './rate-budget.js';
 import { relaxFilterValues } from './relax-stats.js';
 
+function isSocketedRuneFilter(filter) {
+  const kind = String(filter?.label || filter?.type || '').toLowerCase();
+  return (
+    Boolean(filter?.runeName) ||
+    filter?.bonded === true ||
+    /rune|bonded|soulcore|augment|perfect/.test(kind)
+  );
+}
+
 const root = document.getElementById('price-root');
 const topItemName = document.getElementById('price-item-name');
 const leagueChip = document.getElementById('league-chip');
@@ -1584,6 +1593,16 @@ function toggleFilter(id) {
   if (enabled.has(id)) enabled.delete(id);
   else enabled.add(id);
   ctx.enabledIds = [...enabled];
+  const filter = (ctx.trade?.filters || []).find(
+    (item) => (item.key || item.id) === id
+  );
+  if (isSocketedRuneFilter(filter)) {
+    // A socketed rune/soul-core feeds the printed weapon/defence properties.
+    // Re-run immediately so unchecking it refreshes those numbers as if that
+    // socket were empty, and the following search uses the recalculated rows.
+    searchNow();
+    return;
+  }
   markDirty();
 }
 

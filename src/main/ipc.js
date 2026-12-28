@@ -782,6 +782,30 @@ function registerIpc(ctx) {
         const fixtureName = marker && smokeFixtures.has(marker[1]) ? marker[1] : 'price-result.json';
         const fixturePath = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);
         const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
+        if (fixtureName === 'price-result-agnar-runes.json' && fixture.item?.raw) {
+          // Let smoke exercise the real checkbox semantics: re-derive filters
+          // from the copied item with the current enabledIds, offline.
+          const dynamic = await priceCheck({
+            itemText: fixture.item.raw,
+            league: fixture.league || payload.league || 'Conquerors of Wraeclast',
+            game: 'poe2',
+            previewOnly: true,
+            enabledIds: Array.isArray(payload.enabledIds) ? payload.enabledIds : undefined,
+            mins: payload.mins && typeof payload.mins === 'object' ? payload.mins : {},
+            maxs: payload.maxs && typeof payload.maxs === 'object' ? payload.maxs : {},
+            exactBase: payload.exactBase,
+            baseMode: payload.baseMode === true,
+            cacheDir: path.join(app.getPath('userData'), 'cache')
+          });
+          if (dynamic.ok && Array.isArray(dynamic.filters)) {
+            return {
+              ...fixture,
+              item: dynamic.item,
+              unmatched: dynamic.unmatched,
+              filters: dynamic.filters
+            };
+          }
+        }
         if (
           fixtureName === 'price-result-unidentified-diamond.json' &&
           fixture.needsUnique === true &&

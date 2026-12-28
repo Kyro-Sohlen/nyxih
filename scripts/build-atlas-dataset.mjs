@@ -92,6 +92,37 @@ const out = {
     frames: raw.frames.map((pair) => pair.map((src) => `atlas-art/${src.split('/').pop()}`))
   }
 };
+// Nyxih layout polish: align each right-hand league wheel's centre with its
+// left-hand row partner. Every node and its background receive the same delta,
+// so the original topology, internal layout and root-relative-to-wheel shape
+// stay intact. ExileDB's raw positions put the right column 16-36 px lower at
+// the default fit, making the paired vertical columns read as crooked.
+const artCentre = (name) => {
+  const art = out.art.subtrees.find((entry) => entry.name === name);
+  return art ? { x: art.x + art.w / 2, y: art.y + art.h / 2 } : null;
+};
+out.layout = { alignedSideTrees: [] };
+for (const [rightName, leftName] of [['Abyss', 'Ritual'], ['Expedition', 'Delirium'], ['Incursion', 'Breach']]) {
+  const right = artCentre(rightName), left = artCentre(leftName);
+  if (!right || !left) continue;
+  const dy = left.y - right.y;
+  if (!dy) continue;
+  for (const node of Object.values(out.nodes)) {
+    if (node.subTree !== rightName) continue;
+    node.y += dy;
+  }
+  const art = out.art.subtrees.find((entry) => entry.name === rightName);
+  art.y += dy;
+  out.layout.alignedSideTrees.push({ subtree: rightName, reference: leftName, dy });
+}
+let alignedMinX = Infinity, alignedMinY = Infinity, alignedMaxX = -Infinity, alignedMaxY = -Infinity;
+for (const n of Object.values(out.nodes)) {
+  alignedMinX = Math.min(alignedMinX, n.x);
+  alignedMinY = Math.min(alignedMinY, n.y);
+  alignedMaxX = Math.max(alignedMaxX, n.x);
+  alignedMaxY = Math.max(alignedMaxY, n.y);
+}
+out.bounds = { minX: alignedMinX, minY: alignedMinY, maxX: alignedMaxX, maxY: alignedMaxY };
 const target = path.join(root, 'data', 'poe2', 'atlas', 'tree.json');
 fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, JSON.stringify(out));
 console.log(JSON.stringify({ target, patch: out.patch, nodes: Object.keys(nodes).length, edges: edges.length, roots: roots.length, choiceNodes, optionCount, missingIcon }));

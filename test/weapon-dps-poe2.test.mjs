@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { parseItem } = require('../src/main/trade/item-parser.js');
-const { applyPoe2TradeQualityDps } = require('../src/main/trade/client.js');
+const { applyPoe2TradeQualityDps, priceCheck } = require('../src/main/trade/client.js');
 
 const DUSK_HORN = `Item Class: Bows
 Rarity: Rare
@@ -83,4 +83,37 @@ Adds 24 to 35 Fire Damage`,
   applyPoe2TradeQualityDps(parsed.item, { damage_min: 56, damage_max: 84 });
   assert.equal(parsed.item.weapon.pdps, 168.6);
   assert.equal(parsed.item.weapon.dps, 204);
+});
+
+test('unticking a rare weapon rune rebuilds physical and total DPS without its 36% increased Physical Damage', async () => {
+  const check = (enabledIds) => priceCheck({
+    itemText: DUSK_HORN,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    ...(enabledIds ? { enabledIds } : {}),
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  const result = await check();
+  const byId = (filters) => Object.fromEntries(filters.map((filter) => [filter.id, filter]));
+  const rune = result.filters.find((filter) => filter.runeName === 'Perfect Iron Rune');
+  assert.ok(rune, 'the socketed rune must stay visible beside the weapon DPS property rows');
+  assert.equal(rune.label, 'rune');
+  assert.equal(rune.display, '36% increased Physical Damage');
+  assert.equal(rune.enabled, true, 'a contributing socketed rune starts ticked');
+  const withRune = byId(result.filters);
+  assert.equal(Math.round(withRune['weapon.pdps'].roll * 100) / 100, 346.68);
+  assert.equal(Math.round(withRune['weapon.dps'].roll * 100) / 100, 481.68);
+  assert.equal(withRune['weapon.edps'].roll, 135);
+
+  const withoutRune = await check(
+    result.filters
+      .filter((filter) => filter.enabled && filter !== rune)
+      .map((filter) => filter.key || filter.id)
+  );
+  const off = byId(withoutRune.filters);
+  assert.equal(off[rune.id].enabled, false);
+  assert.equal(Math.round(off['weapon.pdps'].roll * 100) / 100, 281.68);
+  assert.equal(Math.round(off['weapon.dps'].roll * 100) / 100, 416.68);
+  assert.equal(off['weapon.edps'].roll, 135, 'the elemental part of the weapon is untouched');
 });

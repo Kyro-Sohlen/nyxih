@@ -9580,10 +9580,13 @@ let priceTrapOk = false;
     await capture(priceWin, 'price-trap-base');
 
     // Unique PoE2 socketed rune/soul-core rows: the Agnar clipboard with
-    // "Adds 18 to 30 Cold Damage (rune)" must show Perfect Glacial Rune as a
-    // checkable Rune row while Total DPS keeps its 60 DPS calculation. The
-    // fixture also carries noComparableListings=true to prove the noisy
-    // "no matching listings — not priced" header chip is gone.
+    // "Adds 18 to 30 Cold Damage (rune)" starts with Perfect Glacial Rune
+    // checked beside Total DPS (60). Unticking it must run the search with
+    // that socket treated as empty: Total DPS (30), Ele. DPS (0), and the rune
+    // stat filter absent from the generated query. Ticking it again restores
+    // the 60/30 values and its >=24 rune filter. The fixture also carries
+    // noComparableListings=true to prove the noisy "no matching listings —
+    // not priced" header chip is gone.
     closePrice();
     await wait(250);
     await openPriceCheck({ itemText: 'SMOKE_FIXTURE=price-result-agnar-runes.json' });
@@ -9604,40 +9607,66 @@ let priceTrapOk = false;
         emptyListingText: document.body.innerText.includes('No priced listings came back.')
       };
     })()`);
-    if (agnarBefore.runeRows === 1 && agnarBefore.pressed === 'false') {
-      await priceWin.webContents.executeJavaScript(`(() => {
-        const row = [...document.querySelectorAll('.stat-row')].find((item) => item.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
-        row?.querySelector('.check')?.click();
-        return Boolean(row);
-      })()`);
-      await wait(350);
-    }
-    const agnarAfter = await priceWin.webContents.executeJavaScript(`(() => {
-      const row = [...document.querySelectorAll('.stat-row')].find((item) => item.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+    const agnarRead = () => priceWin.webContents.executeJavaScript(`(() => {
+      const rows = [...document.querySelectorAll('.stat-row')];
+      const rune = rows.find((row) => row.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+      const text = (name) => rows.find((row) => (row.querySelector('.stat-text')?.textContent || '').includes(name))?.innerText || '';
       return {
-        pressed: row?.querySelector('.check')?.getAttribute('aria-pressed') || '',
-        disabled: row?.querySelector('.stat-number')?.disabled ?? null,
-        min: row?.querySelector('.stat-number')?.value || ''
+        pressed: rune?.querySelector('.check')?.getAttribute('aria-pressed') || '',
+        disabled: rune?.querySelector('.stat-number')?.disabled ?? null,
+        min: rune?.querySelector('.stat-number')?.value || '',
+        dpsText: text('Total DPS'),
+        edpsText: text('Ele. DPS')
       };
     })()`);
+    await capture(priceWin, 'price-agnar-runes');
+    await priceWin.webContents.executeJavaScript(`(() => {
+      const row = [...document.querySelectorAll('.stat-row')].find((item) => item.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+      row?.querySelector('.check')?.click();
+      return Boolean(row);
+    })()`);
+    let agnarAfter = await agnarRead();
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await wait(150);
+      agnarAfter = await agnarRead();
+      if (agnarAfter.pressed === 'false' && /\(30\)/.test(agnarAfter.dpsText) && /\(0\)/.test(agnarAfter.edpsText)) break;
+    }
+    await capture(priceWin, 'price-agnar-runes-empty');
+    await priceWin.webContents.executeJavaScript(`(() => {
+      const row = [...document.querySelectorAll('.stat-row')].find((item) => item.querySelector('.stat-rune-name')?.textContent.trim() === 'Perfect Glacial Rune');
+      row?.querySelector('.check')?.click();
+      return Boolean(row);
+    })()`);
+    let agnarRestored = await agnarRead();
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await wait(150);
+      agnarRestored = await agnarRead();
+      if (agnarRestored.pressed === 'true' && /\(60\)/.test(agnarRestored.dpsText) && /\(30\)/.test(agnarRestored.edpsText)) break;
+    }
     priceAgnarRunesOk = Boolean(
       agnarBefore.runeRows === 1 &&
         agnarBefore.runeText === 'Adds 18 to 30 Cold Damage' &&
-        agnarBefore.pressed === 'false' &&
-        agnarBefore.disabled === true &&
+        agnarBefore.pressed === 'true' &&
+        agnarBefore.disabled === false &&
+        agnarBefore.min === '24' &&
         agnarBefore.dps &&
         agnarBefore.edps &&
         !agnarBefore.noPricedChip &&
         !agnarBefore.chipTitle &&
         agnarBefore.emptyListingText &&
-        agnarAfter.pressed === 'true' &&
-        agnarAfter.disabled === false &&
-        agnarAfter.min === '24'
+        agnarAfter.pressed === 'false' &&
+        agnarAfter.disabled === true &&
+        /\(30\)/.test(agnarAfter.dpsText) &&
+        /\(0\)/.test(agnarAfter.edpsText) &&
+        agnarRestored.pressed === 'true' &&
+        agnarRestored.disabled === false &&
+        agnarRestored.min === '24' &&
+        /\(60\)/.test(agnarRestored.dpsText) &&
+        /\(30\)/.test(agnarRestored.edpsText)
     );
     if (!priceAgnarRunesOk) {
-      console.log('SMOKE_AGNAR_RUNES ' + JSON.stringify({ agnarBefore, agnarAfter }, null, 2));
+      console.log('SMOKE_AGNAR_RUNES ' + JSON.stringify({ agnarBefore, agnarAfter, agnarRestored }, null, 2));
     }
-    await capture(priceWin, 'price-agnar-runes');
 
     // Unidentified Diamond: every possible unique is an illustrated card, and
     // clicking one must immediately ask the backend for that exact unique name

@@ -244,8 +244,8 @@ test('PoE2 pseudo defaults tick Tier 5-or-better valuable rolls, including added
   for (const id of ['adds-phys', 'inc-phys', 'accuracy', 'life-hit', 'attack-speed', 'crit-bonus-t6']) {
     assert.equal(selected.has(id), false, `${id} is below the Tier 5 cutoff or not a valuable-roll family`);
   }
-  assert.equal(selected.has('rune-low'), false, 'basic rune stat');
-  // The low rune is excluded from the scored defaults too.
+  assert.equal(selected.has('rune-low'), true, 'an actual socketed rune is ticked because it feeds the item stats');
+  // The generic scored defaults still exclude low runes; only real socketed rows are ticked above.
   assert.equal(defaultEnabledIds(groups, item, 4).includes('rune-low'), false);
 });
 
@@ -560,7 +560,7 @@ test('PoE2 active pseudo preset keeps pseudo, optionized, valuable explicit and 
   assert.equal(selected.has('skill.low'), false);
 });
 
-test('PoE2 pseudo-preset defaults leave rune and soul-core rows unticked', () => {
+test('PoE2 pseudo-preset defaults tick socketed rune and soul-core rows', () => {
   const groups = [
     group('rune-low', 'Adds # to # Lightning Damage', {
       runeInfo: { name: 'Lesser Storm Rune', tier: 'lesser' },
@@ -577,10 +577,10 @@ test('PoE2 pseudo-preset defaults leave rune and soul-core rows unticked', () =>
     group('adds-phys', 'Adds # to # Physical Damage', { tier: 8, roll: 8, bounds: { min: 5.5, max: 8.5 } })
   ];
   const item = { itemClass: 'Daggers', baseType: 'Skinning Knife', rarity: 'rare' };
-  const selected = new Set(selectRareDefaultIds(groups, item));
-  assert.equal(selected.has('rune-greater'), false);
-  assert.equal(selected.has('soul-core'), false);
-  assert.equal(selected.has('rune-low'), false);
+  const selected = new Set(selectPoe2PseudoDefaultIds(groups, item));
+  assert.equal(selected.has('rune-greater'), true);
+  assert.equal(selected.has('soul-core'), true);
+  assert.equal(selected.has('rune-low'), true);
 });
 
 test('PoE2 pseudo-preset defaults leave raw local and global explicit rows unticked', () => {

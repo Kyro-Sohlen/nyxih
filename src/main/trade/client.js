@@ -837,6 +837,42 @@ function concisePropertyRoll(value) {
 }
 
 /**
+ * Rebuild a printed property total after removing unchecked socketed-rune
+ * contributions. The copied damage/defence header includes every socketed
+ * modifier, so subtracting a rune from the query must also subtract its baked-in
+ * effect from the total passed to the normal EE2 range helpers.
+ */
+function ee2Poe2ActivePropertyTotal(
+  total,
+  refs,
+  item,
+  allResolutions,
+  activeResolutions,
+  { at20 = false, inverted = false } = {}
+) {
+  if (activeResolutions === allResolutions) return total;
+  const flatRefs = refs?.flat || [];
+  const incrRefs = refs?.incr || [];
+  const allFlat = ee2Poe2PropertySums(allResolutions, flatRefs, item);
+  const allIncr = ee2Poe2PropertySums(allResolutions, incrRefs, item);
+  const activeFlat = ee2Poe2PropertySums(activeResolutions, flatRefs, item);
+  const activeIncr = ee2Poe2PropertySums(activeResolutions, incrRefs, item);
+  if (at20) {
+    const quality = Number(item.quality) || 0;
+    const base = total / (1 + allIncr.value / 100) / (1 + quality / 100) - allFlat.value;
+    // Reconstruct the same pre-quality-trade total the normal helper expects;
+    // that helper applies its own Q20 floor/corruption quality rule.
+    return (base + activeFlat.value) * (1 + activeIncr.value / 100) * (1 + quality / 100);
+  }
+  if (inverted) {
+    const base = total * (1 + allIncr.value / 100) - allFlat.value;
+    return (base + activeFlat.value) / (1 + activeIncr.value / 100);
+  }
+  const base = total / (1 + allIncr.value / 100) - allFlat.value;
+  return (base + activeFlat.value) * (1 + activeIncr.value / 100);
+}
+
+/**
  * PoE2 properties: EE2 computes quality-adjusted armour/weapon ranges from the
  * contributing local affix bounds, then converts them to trade-api bounds. It
  * only does this in the pseudo preset (identified non-unique craftable gear);
@@ -845,12 +881,16 @@ function concisePropertyRoll(value) {
 function poe2PropertyFilterRows(
   item,
   resolutions = [],
-  { enabledIds, mins = {}, maxs = {}, game = 'poe2' } = {}
+  { enabledIds, mins = {}, maxs = {}, game = 'poe2', excludedMods = null } = {}
 ) {
   const preset = ee2Poe2Preset(item);
   const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
   const weapon = item.weapon || null;
   const defences = item.defences || {};
+  const activeResolutions =
+    excludedMods && excludedMods.size
+      ? resolutions.filter((entry) => !excludedMods.has(entry.mod))
+      : resolutions;
   const rows = [];
   const affixes = item.affixes || {};
   const showOpenAffixes =
@@ -976,18 +1016,27 @@ function poe2PropertyFilterRows(
       if (hasArmourProperty) {
         for (const [key, label, total, enabledByDefault, qualityAdjusted] of fields) {
           if (!Number.isFinite(Number(total)) || Number(total) === 0) continue;
+          const refs = EE2_ARMOUR_PROPERTY_REFS[key];
+          const activeTotal = ee2Poe2ActivePropertyTotal(
+            Number(total),
+            refs,
+            item,
+            resolutions,
+            activeResolutions,
+            { at20: qualityAdjusted }
+          );
           const roll = qualityAdjusted
             ? ee2Poe2PropAt20Quality(
-                Number(total),
-                EE2_ARMOUR_PROPERTY_REFS[key],
+                activeTotal,
+                refs,
                 item,
-                resolutions
+                activeResolutions
               )
             : ee2Poe2CalcPropBounds(
-                Number(total),
-                EE2_ARMOUR_PROPERTY_REFS[key],
+                activeTotal,
+                refs,
                 item,
-                resolutions
+                activeResolutions
               );
           add(`armour.${key}`, label, roll, enabledByDefault, { step: 1 });
         }
@@ -995,11 +1044,19 @@ function poe2PropertyFilterRows(
     }
 
     if (category.startsWith('weapon.') && weapon) {
-      const aps = ee2Poe2CalcPropBounds(
+      const attackSpeedRefs = { flat: [], incr: EE2_WEAPON_PROPERTY_REFS.attackSpeed };
+      const activeApsTotal = ee2Poe2ActivePropertyTotal(
         Number(weapon.aps) || 0,
-        { flat: [], incr: EE2_WEAPON_PROPERTY_REFS.attackSpeed },
+        attackSpeedRefs,
         item,
-        resolutions
+        resolutions,
+        activeResolutions
+      );
+      const aps = ee2Poe2CalcPropBounds(
+        activeApsTotal,
+        attackSpeedRefs,
+        item,
+        activeResolutions
       );
       const physicalAverage = (weapon.physical || []).reduce(
         (sum, [low, high]) => sum + (Number(low) + Number(high)) / 2,
@@ -1009,28 +1066,45 @@ function poe2PropertyFilterRows(
         (sum, [low, high]) => sum + (Number(low) + Number(high)) / 2,
         0
       );
-      const physAt20 = ee2Poe2PropAt20Quality(
+      const physicalRefs = {
+        flat: EE2_WEAPON_PROPERTY_REFS.physFlat,
+        incr: EE2_WEAPON_PROPERTY_REFS.physIncr
+      };
+      const activePhysicalAt20Total = ee2Poe2ActivePropertyTotal(
         physicalAverage,
-        {
-          flat: EE2_WEAPON_PROPERTY_REFS.physFlat,
-          incr: EE2_WEAPON_PROPERTY_REFS.physIncr
-        },
+        physicalRefs,
         item,
-        resolutions
+        resolutions,
+        activeResolutions,
+        { at20: true }
+      );
+      const physAt20 = ee2Poe2PropAt20Quality(
+        activePhysicalAt20Total,
+        physicalRefs,
+        item,
+        activeResolutions
       );
       const pdps = ee2Poe2PropertyMultiplier(physAt20, aps);
-      const elementalHit = ee2Poe2CalcPropBounds(
+      const elementalRefs = {
+        flat: [
+          ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
+          ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
+          ...EE2_WEAPON_PROPERTY_REFS.lightningFlat
+        ],
+        incr: []
+      };
+      const activeElementalAverage = ee2Poe2ActivePropertyTotal(
         elementalAverage,
-        {
-          flat: [
-            ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
-            ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
-            ...EE2_WEAPON_PROPERTY_REFS.lightningFlat
-          ],
-          incr: []
-        },
+        elementalRefs,
         item,
-        resolutions
+        resolutions,
+        activeResolutions
+      );
+      const elementalHit = ee2Poe2CalcPropBounds(
+        activeElementalAverage,
+        elementalRefs,
+        item,
+        activeResolutions
       );
       const edps = ee2Poe2PropertyMultiplier(elementalHit, aps);
       const total = ee2Poe2PropertySumRolls(pdps, edps);
@@ -1063,14 +1137,22 @@ function poe2PropertyFilterRows(
         add('weapon.aps', 'Atk. Speed', aps, false, { step: 0.01 });
       }
       if (Number.isFinite(Number(weapon.crit)) && Number(weapon.crit) > 0) {
-        const crit = ee2Poe2CalcPropBounds(
+        const critRefs = {
+          flat: EE2_WEAPON_PROPERTY_REFS.critFlat,
+          incr: EE2_WEAPON_PROPERTY_REFS.critIncr
+        };
+        const activeCrit = ee2Poe2ActivePropertyTotal(
           Number(weapon.crit),
-          {
-            flat: EE2_WEAPON_PROPERTY_REFS.critFlat,
-            incr: EE2_WEAPON_PROPERTY_REFS.critIncr
-          },
+          critRefs,
           item,
-          resolutions
+          resolutions,
+          activeResolutions
+        );
+        const crit = ee2Poe2CalcPropBounds(
+          activeCrit,
+          critRefs,
+          item,
+          activeResolutions
         );
         add('weapon.crit', 'Crit. Chance', crit, false, {
           step: 0.1,
@@ -1085,11 +1167,19 @@ function poe2PropertyFilterRows(
         }
       }
       if (Number.isFinite(Number(weapon.reload)) && Number(weapon.reload) > 0) {
-        const reload = ee2Poe2CalcPropBounds(
+        const activeReload = ee2Poe2ActivePropertyTotal(
           Number(weapon.reload),
-          { flat: [], incr: EE2_WEAPON_PROPERTY_REFS.attackSpeed },
+          attackSpeedRefs,
           item,
           resolutions,
+          activeResolutions,
+          { inverted: true }
+        );
+        const reload = ee2Poe2CalcPropBounds(
+          activeReload,
+          attackSpeedRefs,
+          item,
+          activeResolutions,
           true
         );
         add('weapon.reload_time', 'Reload Time', reload, false, {
@@ -1098,14 +1188,22 @@ function poe2PropertyFilterRows(
         });
       }
       if (Number.isFinite(Number(defences.spirit)) && Number(defences.spirit) > 0) {
-        const spirit = ee2Poe2CalcPropBounds(
+        const spiritRefs = {
+          flat: EE2_WEAPON_PROPERTY_REFS.spiritFlat,
+          incr: EE2_WEAPON_PROPERTY_REFS.spiritIncr
+        };
+        const activeSpirit = ee2Poe2ActivePropertyTotal(
           Number(defences.spirit),
-          {
-            flat: EE2_WEAPON_PROPERTY_REFS.spiritFlat,
-            incr: EE2_WEAPON_PROPERTY_REFS.spiritIncr
-          },
+          spiritRefs,
           item,
-          resolutions
+          resolutions,
+          activeResolutions
+        );
+        const spirit = ee2Poe2CalcPropBounds(
+          activeSpirit,
+          spiritRefs,
+          item,
+          activeResolutions
         );
         add('armour.spirit', 'Spirit', spirit, true, { step: 1 });
       }
@@ -1116,14 +1214,22 @@ function poe2PropertyFilterRows(
       Number.isFinite(Number(defences.spirit)) &&
       Number(defences.spirit) > 0
     ) {
-      const spirit = ee2Poe2CalcPropBounds(
+      const spiritRefs = {
+        flat: EE2_WEAPON_PROPERTY_REFS.spiritFlat,
+        incr: EE2_WEAPON_PROPERTY_REFS.spiritIncr
+      };
+      const activeSpirit = ee2Poe2ActivePropertyTotal(
         Number(defences.spirit),
-        {
-          flat: EE2_WEAPON_PROPERTY_REFS.spiritFlat,
-          incr: EE2_WEAPON_PROPERTY_REFS.spiritIncr
-        },
+        spiritRefs,
         item,
-        resolutions
+        resolutions,
+        activeResolutions
+      );
+      const spirit = ee2Poe2CalcPropBounds(
+        activeSpirit,
+        spiritRefs,
+        item,
+        activeResolutions
       );
       add('armour.spirit', 'Spirit', spirit, true, { step: 1 });
     }
@@ -1135,10 +1241,10 @@ function poe2PropertyFilterRows(
 /** Defence/weapon properties are trade filters, not stat ids. */
 function propertyFilterRows(
   item,
-  { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1', resolutions = [] } = {}
+  { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1', resolutions = [], excludedMods = null } = {}
 ) {
   if (game === 'poe2') {
-    return poe2PropertyFilterRows(item, resolutions, { enabledIds, mins, maxs, game });
+    return poe2PropertyFilterRows(item, resolutions, { enabledIds, mins, maxs, game, excludedMods });
   }
   const rows = [];
   // PoE2 Vaal corruption rerolls unique values (including defence totals), so a
@@ -3154,6 +3260,15 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
   const selected = new Set();
   for (const group of grouped) {
     const id = groupKey(group);
+    if (
+      group.rune ||
+      (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune')
+    ) {
+      // Socketed rune/soul-core rows contribute to the item's displayed
+      // properties, so the default selection must constrain them too.
+      selected.add(id);
+      continue;
+    }
     if (
       Array.isArray(EE2_POE2_STAT_METADATA.enabledJewelKeystoneOptionIds) &&
       EE2_POE2_STAT_METADATA.enabledJewelKeystoneOptionIds.includes(String(group.id))
@@ -7496,6 +7611,22 @@ async function priceCheck({
     const emptyModifier = ee2Poe2EmptyModifierGroup(item, grouped, stats);
     if (emptyModifier) grouped.push(emptyModifier);
   }
+  const excludedPropertyMods = new Set();
+  if (game === 'poe2' && baseMode !== true && Array.isArray(enabledIds)) {
+    const enabled = new Set(enabledIds);
+    for (const group of grouped) {
+      const runeGroup =
+        Boolean(group.rune) ||
+        (group.mods || []).some(
+          (mod) =>
+            mod.type === 'rune' ||
+            mod.label === 'rune' ||
+            String(mod.matrix?.domain || '') === 'rune'
+        );
+      if (!runeGroup || enabled.has(groupKey(group))) continue;
+      for (const mod of group.mods || []) excludedPropertyMods.add(mod);
+    }
+  }
   const propertyRows = propertyFilterRows(item, {
     // Base mode searches the fractured identity, never toggled property rows
     // inherited from the stats-mode selection.
@@ -7504,7 +7635,8 @@ async function priceCheck({
     maxs,
     ocr: fromOcr,
     game,
-    resolutions: propertyResolutions
+    resolutions: propertyResolutions,
+    excludedMods: excludedPropertyMods
   });
   // Identified uniques now gain property rows too, but their existing visible
   // modifiers must stay available; do not consume those raw rows for uniques.
@@ -7551,6 +7683,20 @@ async function priceCheck({
     }
     if (consumed.size) {
       const usesConsumedStats = (group) => {
+        // Real socketed rune/soul-core rows drive these properties too, so
+        // keep them visible and individually toggleable for rare/magic items.
+        // The property rows then subtract an unticked rune's contribution.
+        if (
+          group.rune ||
+          (group.mods || []).some(
+            (mod) =>
+              mod.type === 'rune' ||
+              mod.label === 'rune' ||
+              String(mod.matrix?.domain || '') === 'rune'
+          )
+        ) {
+          return false;
+        }
         // A hybrid affix's increased-defence line is only one half of the
         // modifier (for example Maestro's: Evasion/Energy Shield + maximum
         // Life). Keep it as an explicit stat row; hiding it because its

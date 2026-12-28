@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1300",
+  "latestAppVersion": "1.0.1301",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-28",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1300 — Atlas strategies use a saved-strategy dropdown with editable name/New/Save; Tablet mods and action buttons are styled clearly; Price Check shows socketed runes and soul cores as checkable filters.",
+  "notes": "Nyxih 1.0.1301 — Socketed runes and soul cores start ticked; unticking one immediately removes its contribution from DPS and reruns the search. The right-hand Atlas tree column is aligned with the left.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1300-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1300-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1301-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1301-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
