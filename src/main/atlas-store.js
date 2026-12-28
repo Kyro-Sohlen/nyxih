@@ -27,7 +27,7 @@ function normalizePlan(raw, existing = null) {
     description: String(raw.description || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 400),
     farming: String(raw.farming || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40),
     nodes, choices, setup: raw.setup && typeof raw.setup === 'object' ? raw.setup : {},
-    ...(raw.share && typeof raw.share === 'object' && typeof raw.share.url === 'string' ? { share: { url: raw.share.url.slice(0, 500), editToken: /^[a-f0-9]{64}$/.test(String(raw.share.editToken || '')) ? raw.share.editToken : '', updatedAt: String(raw.share.updatedAt || '').slice(0, 40) } } : {}),
+    ...(raw.share && typeof raw.share === 'object' && typeof raw.share.url === 'string' ? { share: { url: raw.share.url.slice(0, 500), editToken: /^[a-f0-9]{64}$/.test(String(raw.share.editToken || '')) ? raw.share.editToken : '', updatedAt: String(raw.share.updatedAt || '').slice(0, 40), ...(raw.share.publicAt ? { publicAt: String(raw.share.publicAt).slice(0, 40) } : {}), ...(raw.share.authorName ? { authorName: String(raw.share.authorName).slice(0, 80) } : {}) } } : {}),
     createdAt: existing?.createdAt || (typeof raw.createdAt === 'string' ? raw.createdAt : now), updatedAt: now
   };
 }

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, pathTo, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, SUBTREES } from '../src/renderer/js/atlas-core.js';
+import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from '../src/renderer/js/atlas-public-core.js';
 
 const require = createRequire(import.meta.url);
 const tree = JSON.parse(fs.readFileSync(new URL('../data/poe2/atlas/tree.json', import.meta.url), 'utf8'));
@@ -192,9 +193,78 @@ test('Atlas deletion adopts the returned strategy without saving the deleted pla
   assert.match(block, /atlasDeletePlan\(current\.id\)/);
   assert.match(block, /adoptPlan\(next\)/);
   assert.match(block, /atlasSetActive\(current\.id\)/);
+  assert.match(block, /atlasPublicPlanUnpublish/);
   assert.doesNotMatch(
     block,
     /await\s+selectPlan\(/,
     'selectPlan saves the old current plan first, which resurrected the deleted plan'
   );
+});
+
+test('Farming Plans is the window name and exposes the public browser and public share controls', () => {
+  const html = fs.readFileSync(new URL('../src/renderer/atlas.html', import.meta.url), 'utf8');
+  const js = fs.readFileSync(new URL('../src/renderer/js/atlas.js', import.meta.url), 'utf8');
+  const windowSource = fs.readFileSync(new URL('../src/main/window.js', import.meta.url), 'utf8');
+  assert.match(html, /<title>Nyxih — Farming Plans<\/title>/);
+  assert.match(html, /<h1 id="atlas-heading">Farming Plans<\/h1>/);
+  assert.match(html, /<strong id="atlas-tree-title">FARMING PLAN<\/strong>/);
+  assert.match(html, /id="atlas-public-open"[^>]*>Public Plans<\/button>/);
+  assert.match(html, /id="atlas-code-public"[^>]*>Share publicly<\/button>/);
+  assert.match(html, /id="atlas-code-public-off"[^>]*>Remove from Public Plans<\/button>/);
+  assert.match(html, /data-atlas-public-sort="new"[^>]*>New Plans<\/button>/);
+  assert.match(html, /data-atlas-public-sort="top"[^>]*>Top Plans<\/button>/);
+  assert.match(html, /data-atlas-public-sort="voted"[^>]*>Most Voted<\/button>/);
+  assert.match(html, /id="atlas-public-search"[^>]*placeholder="Search plans or creators…"/);
+  assert.match(html, /id="atlas-public-more"[^>]*>Load more plans<\/button>/);
+  assert.match(js, /window\.nyxih\.atlasPublicPlans\(/);
+  assert.match(js, /window\.nyxih\.atlasPublicPlanVote\(/);
+  assert.match(js, /window\.nyxih\.atlasPublicPlanPublish\(/);
+  assert.match(js, /window\.nyxih\.atlasPublicPlanUnpublish\(/);
+  assert.match(js, /publicPlanNodeGroups\(plan, graph\)/);
+  assert.match(js, /private link only/i);
+  assert.match(windowSource, /title: viewer \? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans'/);
+  assert.doesNotMatch(html, /Atlas Tree/);
+  assert.doesNotMatch(js, /Nyxih — Atlas|Atlas Quick Viewer|'ATLAS TREE'/);
+});
+
+test('public Farming Plan helpers sort, expose every farming detail and resolve allocated nodes', () => {
+  const items = [
+    { id: 'a', publishedAt: '2026-12-27T18:30:00.000Z', votes: { up: 2, down: 0, score: 2, total: 2 } },
+    { id: 'b', publishedAt: '2026-12-27T18:31:00.000Z', votes: { up: 2, down: 1, score: 1, total: 3 } },
+    { id: 'c', publishedAt: '2026-12-27T18:32:00.000Z', votes: { up: 1, down: 0, score: 1, total: 1 } }
+  ];
+  assert.deepEqual(sortPublicPlans(items, 'new').map((x) => x.id), ['c', 'b', 'a']);
+  assert.deepEqual(sortPublicPlans(items, 'top').map((x) => x.id), ['a', 'b', 'c']);
+  assert.deepEqual(sortPublicPlans(items, 'voted').map((x) => x.id), ['b', 'a', 'c']);
+  assert.notEqual(sortPublicPlans(items, 'new'), items, 'sorting never mutates the loaded list');
+
+  const facts = publicPlanFacts({ setup: { master: 'Jado', masterPassives: ['A', 'B'], waystoneTier: 15, waystoneCorrupted: true, waystoneMinMods: 3, waystoneRolls: ['Roll one', 'Roll two'], tabletType: 'Precursor Tablet', tabletCount: 3, tabletMust: ['Must one'], tabletOptional: ['Luxury one'] } });
+  assert.deepEqual(facts.map((x) => x.label), ['Atlas Master', 'Master passives', 'Waystone tier', 'Minimum modifiers', 'Waystone modifiers', 'Tablet type', 'Tablet count', 'Mandatory tablet modifiers', 'Optional / luxury tablet modifiers']);
+  assert.equal(facts.find((x) => x.label === 'Waystone tier').value, 'Tier 15 · Corrupted');
+  assert.equal(facts.find((x) => x.label === 'Waystone modifiers').value, 'Roll one\nRoll two');
+  assert.equal(facts.find((x) => x.label === 'Mandatory tablet modifiers').wide, true);
+  assert.deepEqual(publicPlanFacts({ setup: {} }), []);
+
+  const normal = [...graph.nodes.values()].find((node) => !node.atlasRoot && !node.choices?.length);
+  const choiceNode = [...graph.nodes.values()].find((node) => !node.atlasRoot && node.choices?.length);
+  const groups = publicPlanNodeGroups({ nodes: [normal.hash, choiceNode.hash], choices: { [choiceNode.hash]: 1 } }, graph);
+  const flat = groups.flatMap((group) => group.nodes);
+  assert.equal(flat.length, 2);
+  assert.equal(flat.find((node) => node.name === normal.name).choice, '');
+  assert.equal(flat.find((node) => node.name === choiceNode.name).choice, choiceNode.choices[1].name);
+});
+
+test('publication state persists beside the creator edit key without changing private sharing', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-atlas-public-'));
+  try {
+    const state = store.read(dir);
+    const saved = store.save(dir, {
+      ...state.plans[0],
+      share: { url: 'https://services.nyxih.com/s/ts_000000000000000000000001', editToken: 'a'.repeat(64), updatedAt: '2026-12-28T12:00:00.000Z', publicAt: '2026-12-28T12:05:00.000Z', authorName: 'Alice' }
+    });
+    assert.equal(saved.ok, true);
+    assert.equal(saved.plan.share.publicAt, '2026-12-28T12:05:00.000Z');
+    assert.equal(saved.plan.share.authorName, 'Alice');
+    assert.equal(store.read(dir).plans.find((plan) => plan.id === saved.plan.id).share.editToken, 'a'.repeat(64));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

@@ -734,15 +734,21 @@ function createLiveBridge(options = {}) {
 
   /* ---------------- HTTP wrapper ---------------- */
 
-  async function callApi(method, path, { body, auth = true, query, timeoutMs, token } = {}) {
-    const activeToken = auth ? (token !== undefined ? token : tokenOrEmpty()) : '';
+  async function callApi(method, path, { body, auth = true, query, timeoutMs, token, optionalToken = false } = {}) {
+    const activeToken = auth
+      ? token !== undefined
+        ? token
+        : tokenOrEmpty()
+      : optionalToken
+        ? tokenOrEmpty()
+        : '';
     if (auth && !activeToken) {
       return { ok: false, error: { ...NOT_LINKED }, message: NOT_LINKED.message };
     }
     try {
       const res = await client.request(method, path, {
         body,
-        auth,
+        auth: auth || Boolean(activeToken),
         token: activeToken,
         query,
         timeoutMs: timeoutMs || requestTimeoutMs
@@ -2448,6 +2454,43 @@ function createLiveBridge(options = {}) {
     return { ok: true };
   }
 
+  async function publicPlans(query = {}) {
+    const input = query && typeof query === 'object' ? query : {};
+    const sort = ['new', 'top', 'voted'].includes(input.sort) ? input.sort : 'new';
+    const q = String(input.q || '').trim().slice(0, 80);
+    const limit = Math.max(1, Math.min(50, Number(input.limit) || 20));
+    const offset = Math.max(0, Math.min(100000, Number(input.offset) || 0));
+    return callApi('GET', '/public/plans', {
+      query: { sort, q, limit, offset },
+      auth: false,
+      optionalToken: true
+    });
+  }
+
+  async function votePublicPlan(id, value) {
+    const vote = Number(value);
+    if (![-1, 0, 1].includes(vote)) return fail('invalid_vote', 'Vote must be up, down or cleared.');
+    const shareId = String(id || '');
+    if (!/^ts_[a-f0-9]{24}$/.test(shareId)) return fail('not_found', 'Public plan was not found.');
+    return callApi('POST', `/public/plans/${shareId}/vote`, { body: { value: vote } });
+  }
+
+  async function publishPublicPlan(id, editToken) {
+    const shareId = String(id || '');
+    if (!/^ts_[a-f0-9]{24}$/.test(shareId)) return fail('not_found', 'Shared plan was not found.');
+    return callApi('POST', `/trade-shares/${shareId}/publish`, {
+      body: { editToken: String(editToken || '') }
+    });
+  }
+
+  async function unpublishPublicPlan(id, editToken) {
+    const shareId = String(id || '');
+    if (!/^ts_[a-f0-9]{24}$/.test(shareId)) return fail('not_found', 'Shared plan was not found.');
+    return callApi('POST', `/trade-shares/${shareId}/unpublish`, {
+      body: { editToken: String(editToken || '') }
+    });
+  }
+
   return {
     // lifecycle
     start,
@@ -2491,6 +2534,11 @@ function createLiveBridge(options = {}) {
     handleGameStateChange,
     handleProfileChange,
     refreshIncoming,
+    // public Farming Plans (browsing is anonymous; voting/publishing uses the linked Services token)
+    publicPlans,
+    votePublicPlan,
+    publishPublicPlan,
+    unpublishPublicPlan,
     // introspection (tests/diagnostics, never exposes the token)
     baseUrl: currentBaseUrl,
     isLinked: linked,

@@ -15,7 +15,7 @@ Nyxih sits above the game and brings price checks, trade search, build viewing, 
 - **Price Check** (**Alt+Q**) — copy an item in game and get editable trade filters with live listings. Works for rare, magic and unique gear, gems, bulk items and corrupted uniques. On uniques every rolled stat starts checked at its exact value; unticking a socketed rune recalculates DPS as if the socket were empty. Listings expand into full item cards and open in Trade Search or your browser.
 - **Trade Search** — a full market search window with GGG-style listing cards, stat groups (AND / NOT / IF / COUNT / weighted sum), saved searches and folders, Live Search, server sorting and **Rapid Buy**. Price Check and normal listings feed it directly.
 - **Builds** (**Alt+B**) — a read-only Path of Building viewer for PoE1 and PoE2. Open local builds or shared planner links, switch presets, compare items, and browse gear, gems, notes and full passive trees.
-- **Atlas Planner** (**Alt+A**) — PoE2 Atlas passive tree with choices, Master passives, Waystone and Tablet set-up, saved strategies, share codes and a separate Quick Viewer (**Alt+Shift+A**).
+- **Farming Plans** (**Alt+A**) — PoE2 Atlas passive tree with choices, Master passives, Waystone and Tablet set-up, saved strategies, share codes, a public community plans browser with upvotes/downvotes and a separate Quick Viewer (**Alt+Shift+A**).
 - **Campaign Companion** — area-by-area checklists for both games with optional progress detection from the game's own `Client.txt`, a Stopwatch and timers (**Alt+T**), notes, regex tools and a screen-check OCR tool (**Alt+S**).
 - **War Atlas** — a community-powered map of the Conquerors of Wraeclast with castles, factions, rankings and hourly history.
 - **Services** *(optional)* — a player listing board for in-game services. Browse without an account; link only if you want to post, request or set availability.
@@ -26,8 +26,8 @@ Use **Ctrl+Shift+H** to show or hide the Companion. All shortcuts can be changed
 
 ## Install on Windows
 
-1. Download **`Nyxih-1.0.1308-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
-2. A **`Nyxih-1.0.1308-portable.exe`** is on the same release page if you prefer no installation.
+1. Download **`Nyxih-1.0.1309-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
+2. A **`Nyxih-1.0.1309-portable.exe`** is on the same release page if you prefer no installation.
 3. Installed builds check for updates automatically.
 
 Nyxih is currently **unsigned**, so Windows SmartScreen may show “Windows protected your PC”. Choose **More info → Run anyway** after verifying the download below. Code signing may be added later.
@@ -49,8 +49,8 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored and sent, and [SECURITY.
 Releases are built by **GitHub Actions** from the tagged source; current releases also carry GitHub artifact attestations (Sigstore-backed SLSA build provenance). With the [GitHub CLI](https://cli.github.com/) installed, verify a downloaded file:
 
 ```powershell
-gh attestation verify .\Nyxih-1.0.1308-setup.exe --repo Kyro-Sohlen/nyxih
-gh attestation verify .\Nyxih-1.0.1308-portable.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1309-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1309-portable.exe --repo Kyro-Sohlen/nyxih
 ```
 
 The attestations cover the installer, portable executable, installer blockmap and `latest.yml`. The installer's SHA-512 digest is also recorded in `latest.yml` on the release page.
@@ -68,6 +68,6 @@ Feedback or bugs: [GitHub Issues](https://github.com/Kyro-Sohlen/nyxih/issues) �
 
 Nyxih is free software under [GPL-3.0-only](LICENSE). It is an unofficial fan project and is **not affiliated with, endorsed by, or sponsored by Grinding Gear Games**. Path of Exile, Path of Exile 2 and their associated assets belong to GGG; third-party components and attributions are listed in [NOTICE.md](NOTICE.md). See [docs/1.0.0.md](docs/1.0.0.md) and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for notices and safety notes, [PRIVACY.md](PRIVACY.md) for data practices, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## Status: 1.0.1308
+## Status: 1.0.1309
 
-Released 2026-12-28. Services now lets you report listings, sellers, requests and reviews. Moderators can send in-app warnings or ban a Services identity, with the same normalized GGG account name automatically banned on new links. The Services identity now requires the GGG account name at link time. Moderation reports include the content as it looked when reported. See the [changelog](Development/CHANGELOG.md) for full release history.
+Released 2026-12-28. The Atlas planner window is now **Farming Plans**, matching the menu. **Share publicly** publishes a Farming Plan with its full allocation and farming set-up to a new **Public Plans** browser. Browse and search community plans, sort by New Plans, Top Plans or Most Voted, and upvote or downvote plans with your Services identity. See the [changelog](Development/CHANGELOG.md) for full release history.

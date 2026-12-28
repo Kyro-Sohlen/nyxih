@@ -1929,6 +1929,60 @@ test('moderation warnings from /me reach status and acknowledge through the brid
   }
 });
 
+test('public Farming Plans bridge sends the optional viewer token for browsing and requires auth for votes and publishing', async () => {
+  const shareId = 'ts_0123456789abcdef01234567';
+  const h = createHarness({
+    fetchImpl: async () => fakeResponse(200, { ok: true, plans: [], total: 0, limit: 20, offset: 0, viewer: { linked: true } })
+  });
+  try {
+    const listed = await h.bridge.publicPlans({ sort: 'top', q: ' alice ', limit: 999, offset: -4 });
+    assert.equal(listed.ok, true, JSON.stringify(listed));
+    const listRequest = h.requests.at(-1);
+    assert.equal(listRequest.method, 'GET');
+    assert.equal(listRequest.path, '/public/plans');
+    assert.match(listRequest.search, /sort=top/);
+    assert.match(listRequest.search, /q=alice/);
+    assert.match(listRequest.search, /limit=50/);
+    assert.match(listRequest.search, /offset=0/);
+    assert.match(JSON.stringify(listRequest.headers), new RegExp(`Bearer ${h.transport.token}`));
+
+    const voted = await h.bridge.votePublicPlan(shareId, 1);
+    assert.equal(voted.ok, true, JSON.stringify(voted));
+    assert.equal(h.requests.at(-1).path, `/public/plans/${shareId}/vote`);
+    assert.equal(h.requests.at(-1).method, 'POST');
+    assert.deepEqual(h.requests.at(-1).body, { value: 1 });
+    assert.match(JSON.stringify(h.requests.at(-1).headers), /Bearer nxs_/);
+
+    const published = await h.bridge.publishPublicPlan(shareId, 'a'.repeat(64));
+    assert.equal(published.ok, true);
+    assert.equal(h.requests.at(-1).path, `/trade-shares/${shareId}/publish`);
+    assert.deepEqual(h.requests.at(-1).body, { editToken: 'a'.repeat(64) });
+    const unpublished = await h.bridge.unpublishPublicPlan(shareId, 'b'.repeat(64));
+    assert.equal(unpublished.ok, true);
+    assert.equal(h.requests.at(-1).path, `/trade-shares/${shareId}/unpublish`);
+    assert.equal((await h.bridge.votePublicPlan(shareId, 2)).error.code, 'invalid_vote');
+  } finally {
+    h.cleanup();
+  }
+
+  const guest = createHarness({
+    seedToken: false,
+    fetchImpl: async () => fakeResponse(200, { ok: true, plans: [], total: 0, viewer: { linked: false } })
+  });
+  try {
+    const listed = await guest.bridge.publicPlans({ sort: 'new' });
+    assert.equal(listed.ok, true, JSON.stringify(listed));
+    assert.doesNotMatch(JSON.stringify(guest.requests.at(-1).headers), /authorization|bearer/i, 'anonymous browsing does not send a token');
+    const before = guest.requests.length;
+    const voted = await guest.bridge.votePublicPlan(shareId, 1);
+    assert.equal(voted.ok, false);
+    assert.equal(voted.error.code, 'not_linked');
+    assert.equal(guest.requests.length, before, 'a guest vote does not make a network request');
+  } finally {
+    guest.cleanup();
+  }
+});
+
 /* ======================= incoming popup + polling ======================= */
 
 test('incoming: bootstrap pops the newest pending request once; whisper matching marks seen and pops once', async () => {

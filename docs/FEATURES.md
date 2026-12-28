@@ -1,10 +1,19 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1308 (2026-12-28)
+**Status:** current as of 1.0.1309 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1309 highlights (2026-12-28)
+
+- **Farming Plans naming:** the Atlas planner window, document title, default headings and Quick Viewer title now say **Farming Plans** to match the Companion menu. The planner's existing saved strategies, Atlas passives, Waystone/Tablet/Master set-up, codes and private Cloudflare share links still work.
+- **Public Plans browser:** a new **Public Plans** button opens a full-sized dialog over the planner. It lists public Farming Plans with creator, points spent, farming category and separate ▲ upvote / ▼ downvote buttons. Tabs sort by **New Plans**, **Top Plans** (net score) or **Most Voted** (total votes); one search box matches plan name or creator; Refresh and Load more use the 20-per-page public feed.
+- **View and reuse details:** selecting a plan shows its description, creator, publish date, patch, points spent, node count, upvotes/downvotes, the complete Atlas Master/Waystone/Tablet set-up (including modifier lists) and every allocated passive grouped by subtree with chosen bonus names. **Use plan as copy** validates the patch and imports it as an editable local Farming Plan without changing the original or voting.
+- **Public sharing:** the existing Share dialog now shows whether the plan is a private link only or publicly listed. **Share publicly** explicitly publishes that plan (and the creator's Services display name) to Public Plans; **Remove from Public Plans** hides it again. Editing a public plan and clicking Share updates the public snapshot; deleting a local public plan removes its public listing first. The public snapshot uses the same validated `nyxih.atlas.plan` payload as a private share; local `publicAt`/`authorName` state sits beside the existing edit key, which is still stored only locally (server stores only its SHA-256 hash).
+- **Voting and anti-abuse:** public browsing/search is anonymous. Upvotes/downvotes require a linked Services identity; one vote per identity per plan, click the active arrow again to clear it, switching an opposite vote is supported, and a creator cannot vote on their own plan. Vote changes update counts immediately and Top/Most Voted reorder. Backend enforces rate limits and linked/unbanned identity.
+- **Backend Worker 0.5.0 + migration `0005_public_plans.sql`:** adds author/publish/hidden columns on `trade_shares` and `plan_votes(share_id,user_id,value,created_at,updated_at)` with composite PK. New `POST /trade-shares/:id/publish` (linked Services token + creator edit key), `POST /trade-shares/:id/unpublish`, `GET /public/plans?sort=new|top|voted&q=&limit=&offset=` (optional bearer adds `viewerVote`/`isOwn`), `POST /public/plans/:id/vote {value:1|-1|0}`. Creator names follow the current Services display name; banned/deleted authors' plans disappear. Unpublishing clears votes; deleting an identity hides all its public plans and clears its votes. Existing private share links remain anonymous, unlisted and readable; only Atlas Farming Plans can be published.
 
 ## 1.0.1308 highlights (2026-12-28)
 

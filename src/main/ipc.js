@@ -446,6 +446,10 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:atlas:share-create', (_event, payload) => ctx.atlasShareCreate?.(payload) || { ok: false });
   ipcMain.handle('nyxih:atlas:share-fetch', (_event, link) => ctx.atlasShareFetch?.(String(link || '')) || { ok: false });
   ipcMain.handle('nyxih:atlas:share-update', (_event, payload) => ctx.atlasShareUpdate?.(payload) || { ok: false });
+  ipcMain.handle('nyxih:atlas:public-plans', (_event, query) => ctx.atlasPublicPlans?.(query || {}) || { ok: false });
+  ipcMain.handle('nyxih:atlas:public-vote', (_event, id, value) => ctx.atlasPublicPlanVote?.(id, value) || { ok: false });
+  ipcMain.handle('nyxih:atlas:public-publish', (_event, payload) => ctx.atlasPublicPlanPublish?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:atlas:public-unpublish', (_event, payload) => ctx.atlasPublicPlanUnpublish?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:war-atlas:leagues', () => callServices(ctx.warAtlasLeagues));
   ipcMain.handle('nyxih:war-atlas:view', (_event, payload) =>
     callServices(ctx.warAtlasView, payload && typeof payload === 'object' ? payload : {})

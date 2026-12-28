@@ -3,6 +3,7 @@ import { enhanceSelects } from './select-menu.js';
 import { TABLET_TYPES } from './regex-core.js';
 import POE2_AFFIXES from './regex-affixes-poe2.js';
 import { MODIFIER_TRADE_STATS } from './atlas-modifier-trade.js';
+import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from './atlas-public-core.js';
 
 const $ = (id) => document.getElementById(id);
 const isViewer = new URLSearchParams(location.search).get('viewer') === '1';
@@ -35,6 +36,7 @@ let mastersCatalog = null, pickerKind = '';
 let view = { x: 0, y: 0, zoom: 1 }, selected = null, hover = null, undo = [], redo = [], dirtyTimer = null, toastTimer = null;
 let drag = null;
 let searchMatchSet = new Set();
+const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const kindOf = (n) => n.keystone ? 'Keystone' : n.notable ? 'Notable' : n.atlasRoot ? 'Tree start' : n.free ? 'Free passive' : 'Passive';
@@ -97,7 +99,7 @@ function syncMeta() {
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
   $('atlas-tablet-type').textContent = s.tabletType || 'Choose tablet…'; $('atlas-tablet-count').value = s.tabletCount || '';
   renderSetupLists();
-  renderPoints(); renderPlanSelect(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase();
+  renderPoints(); renderPlanSelect(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'FARMING PLAN').toUpperCase();
 }
 function saveSetup(patch) {
   current.setup = { ...setupOf(), ...patch }; current.updatedAt = new Date().toISOString();
@@ -263,9 +265,14 @@ let deletingPlan = false;
 async function deletePlan() {
   if (isViewer || deletingPlan) return;
   if (serverState.plans.length <= 1) { toast('Keep at least one Atlas strategy.'); return; }
-  if (!window.confirm(`Delete “${current.name || 'Untitled strategy'}”?`)) return;
+  const publicShare = current.share?.publicAt && current.share?.url && current.share?.editToken ? current.share : null;
+  if (!window.confirm(publicShare ? `Delete “${current.name || 'Untitled strategy'}”? This will also remove it from Public Plans.` : `Delete “${current.name || 'Untitled strategy'}”?`)) return;
   deletingPlan = true;
   try {
+    if (publicShare) {
+      const removed = await window.nyxih.atlasPublicPlanUnpublish({ link: publicShare.url, editToken: publicShare.editToken });
+      if (!removed?.ok && removed?.error?.code !== 'not_public') { toast(removed?.error?.message || 'Could not remove this plan from Public Plans. The local plan was not deleted.'); return; }
+    }
     // Drop any pending debounce before deleting. selectPlan() saves the
     // current plan first, so it must never be used to adopt a just-deleted
     // plan: that save put the deleted strategy straight back into the store.
@@ -490,11 +497,11 @@ function bindCanvas() {
 function bindChrome() {
   if (isViewer) {
     document.body.classList.add('is-viewer'); $('atlas-editor-actions').hidden = true; $('atlas-side').hidden = true; $('atlas-viewer-actions').hidden = false;
-    $('atlas-heading').textContent = 'Atlas Quick Viewer'; $('atlas-viewer-plan').addEventListener('change', async (e) => {
+    $('atlas-heading').textContent = 'Farming Plans Quick Viewer'; $('atlas-viewer-plan').addEventListener('change', async (e) => {
       await window.nyxih.atlasSetActive(e.target.value); const found = serverState.plans.find((p) => p.id === e.target.value); if (found) { current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; renderPoints(); scheduleDraw(); }
     });
     $('atlas-viewer-close').addEventListener('click', () => window.nyxih.atlasViewerClose?.());
-    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Atlas Quick Viewer'; renderPoints(); if(changed) scheduleDraw(); });
+    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderPoints(); if(changed) scheduleDraw(); });
     return;
   }
   $('atlas-close').addEventListener('click', () => window.nyxih.atlasClose?.()); $('atlas-open-viewer').addEventListener('click', () => window.nyxih.atlasViewerOpen?.());
@@ -521,6 +528,27 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') { $('atlas-results').querySelector('button')?.click(); e.preventDefault(); } });
   $('atlas-export').addEventListener('click', () => openCode('export')); $('atlas-import').addEventListener('click', () => openCode('import'));
   $('atlas-share').addEventListener('click', () => void sharePlan());
+  $('atlas-public-open').addEventListener('click', openPublicPlans);
+  $('atlas-public-close').addEventListener('click', closePublicPlans);
+  $('atlas-public-backdrop').addEventListener('mousedown', (event) => { if (event.target === $('atlas-public-backdrop')) closePublicPlans(); });
+  $('atlas-public-sort').addEventListener('click', (event) => choosePublicSort(event.target.closest('[data-atlas-public-sort]')?.dataset.atlasPublicSort));
+  $('atlas-public-search').addEventListener('input', (event) => {
+    clearTimeout(publicState.searchTimer);
+    const value = event.target.value;
+    publicState.searchTimer = setTimeout(() => {
+      const nextQuery = value.trim();
+      if (nextQuery === publicState.query) return;
+      publicState.query = nextQuery;
+      publicState.selectedId = '';
+      void loadPublicPlans();
+    }, 260);
+  });
+  $('atlas-public-refresh').addEventListener('click', () => void loadPublicPlans());
+  $('atlas-public-more').addEventListener('click', () => void loadPublicPlans({ append: true }));
+  $('atlas-public-list').addEventListener('click', handlePublicListClick);
+  $('atlas-public-detail').addEventListener('click', handlePublicDetailClick);
+  $('atlas-code-public').addEventListener('click', () => void publishCurrentPlan());
+  $('atlas-code-public-off').addEventListener('click', () => void unpublishCurrentPlan());
   const savedWidth = Number(localStorage.getItem('nyxih.atlas.sideWidth'));
   if (Number.isFinite(savedWidth) && savedWidth >= 250 && savedWidth <= 600) document.documentElement.style.setProperty('--atlas-side-w', `${savedWidth}px`);
   const resizer = $('atlas-side-resizer');
@@ -545,16 +573,34 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-code-cancel').addEventListener('click', () => $('atlas-code-dialog').close()); $('atlas-code-apply').addEventListener('click', () => applyCode());
   $('atlas-choice-close').addEventListener('click', closeChoiceDialog);
   $('atlas-choice-backdrop').addEventListener('mousedown', (event) => { if (event.target === $('atlas-choice-backdrop')) closeChoiceDialog(); });
-  window.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) { if (e.key === 'Escape') { if (!$('atlas-picker-backdrop').hidden) closePicker(); else if (!$('atlas-choice-backdrop').hidden) closeChoiceDialog(); else { selected = null; renderDetail(); scheduleDraw(); } } return; } if (e.key.toLowerCase() === 'z' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); if (e.shiftKey) redoOne(); else undoOne(); } else if (e.key.toLowerCase() === 'y' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); redoOne(); } });
+  window.addEventListener('keydown', (e) => { if (!(e.ctrlKey || e.metaKey)) { if (e.key === 'Escape') { if (!$('atlas-public-backdrop').hidden) closePublicPlans(); else if (!$('atlas-picker-backdrop').hidden) closePicker(); else if (!$('atlas-choice-backdrop').hidden) closeChoiceDialog(); else { selected = null; renderDetail(); scheduleDraw(); } } return; } if (e.key.toLowerCase() === 'z' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); if (e.shiftKey) redoOne(); else undoOne(); } else if (e.key.toLowerCase() === 'y' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); redoOne(); } });
 }
-function syncTitleOnly() { $('atlas-tree-title').textContent = (current.name || 'ATLAS TREE').toUpperCase(); renderPlanSelect(); }
+function syncTitleOnly() { $('atlas-tree-title').textContent = (current.name || 'FARMING PLAN').toUpperCase(); renderPlanSelect(); }
 function undoOne() { if (!undo.length || isViewer) return; redo.push(snapshot()); const p = undo.pop(); current = { ...current, ...p }; syncMeta(); renderDetail(); scheduleDraw(); void persist(); }
 function redoOne() { if (!redo.length || isViewer) return; undo.push(snapshot()); const p = redo.pop(); current = { ...current, ...p }; syncMeta(); renderDetail(); scheduleDraw(); void persist(); }
 let codeMode = 'export';
+function updateShareDialogPublic() {
+  const share = current.share && current.share.url ? current.share : null;
+  const isShare = codeMode === 'share' && Boolean(share);
+  const isPublic = Boolean(share?.publicAt);
+  const status = $('atlas-code-public-status');
+  $('atlas-code-public').hidden = !isShare || isPublic;
+  $('atlas-code-public-off').hidden = !isShare || !isPublic;
+  status.hidden = !isShare;
+  if (!isShare) return;
+  if (isPublic) {
+    status.className = 'atlas-share-status is-public';
+    status.textContent = `Public · listed in Public Plans by ${share.authorName || 'you'}. Edit the plan and click Share again to update the public copy.`;
+  } else {
+    status.className = 'atlas-share-status';
+    status.textContent = 'Private link only — not listed in Public Plans. Sharing publicly also shows your Services name as the creator.';
+  }
+  $('atlas-code-public').textContent = 'Share publicly';
+}
 function openCode(mode) {
   codeMode = mode; const d = $('atlas-code-dialog'); $('atlas-code-title').textContent = mode === 'export' ? 'Export Atlas plan code' : 'Import Atlas plan code';
   $('atlas-code-copy').textContent = mode === 'export' ? 'Copy this code to share this tree with another Nyxih user. It includes allocated nodes, selected bonuses and the farming set-up.' : 'Paste a Nyxih Atlas plan code or a Cloudflare share link. A shared link is imported as a new editable strategy after checking the Atlas patch.';
-  $('atlas-code-text').value = mode === 'export' ? shareEncode(graph, current) : ''; $('atlas-code-apply').textContent = mode === 'export' ? 'Copy code' : 'Import strategy'; d.showModal();
+  $('atlas-code-text').value = mode === 'export' ? shareEncode(graph, current) : ''; $('atlas-code-apply').textContent = mode === 'export' ? 'Copy code' : 'Import strategy'; updateShareDialogPublic(); d.showModal();
   if (mode === 'export') { $('atlas-code-text').select(); }
   else $('atlas-code-text').focus();
 }
@@ -590,9 +636,247 @@ async function sharePlan() {
     ? await window.nyxih.atlasShareUpdate({ link: previous.url, editToken: previous.editToken, payload })
     : await window.nyxih.atlasShareCreate(payload);
   if (!result?.ok) { toast(result?.error?.message || 'Could not share this Atlas strategy.'); return; }
-  current.share = { url: result.url, editToken: result.editToken || previous?.editToken || '', updatedAt: result.updatedAt || '' };
+  current.share = { url: result.url, editToken: result.editToken || previous?.editToken || '', updatedAt: result.updatedAt || '', ...(previous?.publicAt ? { publicAt: previous.publicAt } : {}), ...(previous?.authorName ? { authorName: previous.authorName } : {}) };
   await persist(true);
-  codeMode = 'share'; $('atlas-code-title').textContent = 'Shared Atlas strategy'; $('atlas-code-copy').textContent = previous?.url ? 'The existing share link was updated with this allocation and farming set-up.' : 'Anyone with this link can import this Atlas strategy.'; $('atlas-code-text').value = result.url; $('atlas-code-apply').textContent = 'Copy link'; $('atlas-code-dialog').showModal(); $('atlas-code-text').select();
+  codeMode = 'share'; $('atlas-code-title').textContent = 'Share Farming Plan'; $('atlas-code-copy').textContent = previous?.url ? 'The existing share link was updated with this allocation and farming set-up.' : 'Anyone with this link can import this Atlas strategy.'; $('atlas-code-text').value = result.url; $('atlas-code-apply').textContent = 'Copy link'; updateShareDialogPublic(); $('atlas-code-dialog').showModal(); $('atlas-code-text').select();
+}
+async function publishCurrentPlan() {
+  const share = current.share;
+  if (!share?.url || !share.editToken) { toast('Create a private share link first.'); return; }
+  const button = $('atlas-code-public');
+  button.disabled = true; button.textContent = 'Sharing publicly…';
+  const result = await window.nyxih.atlasPublicPlanPublish({ link: share.url, editToken: share.editToken });
+  button.disabled = false;
+  if (!result?.ok) { button.textContent = 'Share publicly'; toast(result?.error?.message || 'Could not share this plan publicly.'); return; }
+  share.publicAt = result.publishedAt || new Date().toISOString();
+  share.authorName = result.authorName || '';
+  await persist(true);
+  updateShareDialogPublic();
+  $('atlas-code-copy').textContent = 'This plan is now listed in Public Plans. Everyone can view its allocation, farming set-up and creator name.';
+  toast('Plan shared publicly.');
+  if (publicState.items.length) void loadPublicPlans();
+}
+async function unpublishCurrentPlan() {
+  const share = current.share;
+  if (!share?.url || !share.editToken) return;
+  const button = $('atlas-code-public-off');
+  button.disabled = true; button.textContent = 'Removing from Public Plans…';
+  const result = await window.nyxih.atlasPublicPlanUnpublish({ link: share.url, editToken: share.editToken });
+  button.disabled = false; button.textContent = 'Remove from Public Plans';
+  if (!result?.ok) { toast(result?.error?.message || 'Could not remove this plan from Public Plans.'); return; }
+  delete share.publicAt; delete share.authorName;
+  await persist(true);
+  updateShareDialogPublic();
+  $('atlas-code-copy').textContent = 'This plan is no longer listed in Public Plans. The private share link still works.';
+  toast('Removed from Public Plans.');
+}
+
+function publicDate(value) {
+  const date = new Date(value || '');
+  return Number.isFinite(date.getTime()) ? date.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+}
+
+function publicPlanPoints(plan) {
+  try { return spent(graph, { nodes: Array.isArray(plan?.nodes) ? plan.nodes : [], choices: plan?.choices && typeof plan.choices === 'object' ? plan.choices : {} }); }
+  catch { return 0; }
+}
+
+function publicVoteMarkup(item, detailed = false) {
+  const up = Math.max(0, Number(item.votes?.up) || 0), down = Math.max(0, Number(item.votes?.down) || 0);
+  const viewerVote = Number(item.viewerVote) || 0;
+  const title = item.isOwn ? 'You cannot vote on your own plan.' : `${up} upvote${up === 1 ? '' : 's'}, ${down} downvote${down === 1 ? '' : 's'}`;
+  const disabled = item.isOwn ? ' disabled' : '';
+  return `<button class="atlas-public-vote is-up${viewerVote === 1 ? ' is-active' : ''}" type="button" data-atlas-public-vote="1" data-atlas-public-id="${esc(item.id)}" aria-pressed="${viewerVote === 1}" aria-label="${detailed ? 'Upvote' : `Upvote (${up})`}" title="${esc(title)}"${disabled}>▲ ${detailed ? '<span>Upvote</span> ' : ''}<b>${up}</b></button><button class="atlas-public-vote is-down${viewerVote === -1 ? ' is-active' : ''}" type="button" data-atlas-public-vote="-1" data-atlas-public-id="${esc(item.id)}" aria-pressed="${viewerVote === -1}" aria-label="${detailed ? 'Downvote' : `Downvote (${down})`}" title="${esc(title)}"${disabled}>▼ ${detailed ? '<span>Downvote</span> ' : ''}<b>${down}</b></button>`;
+}
+
+function renderPublicList() {
+  const list = $('atlas-public-list');
+  if (!publicState.items.length) {
+    const title = publicState.loading ? 'Loading Public Plans…' : publicState.error ? 'Public Plans could not be loaded' : publicState.query ? 'No matching plans' : 'No public plans yet';
+    const body = publicState.loading ? 'Fetching plans shared by the community.' : publicState.error ? 'Check your connection and press Refresh.' : publicState.query ? 'Try a different plan name or creator, or switch back to New Plans.' : 'Share a Farming Plan publicly and it will appear here.';
+    list.innerHTML = `<div class="atlas-public-empty"><strong>${esc(title)}</strong>${esc(body)}</div>`;
+    return;
+  }
+  list.innerHTML = publicState.items.map((item) => {
+    const plan = item.plan || {}, selected = item.id === publicState.selectedId;
+    const points = publicPlanPoints(plan);
+    return `<article class="atlas-public-item${selected ? ' is-selected' : ''}" data-atlas-public-id="${esc(item.id)}">
+      <button class="atlas-public-pick" type="button" data-atlas-public-pick="${esc(item.id)}">
+        <strong class="atlas-public-name">${esc(plan.name || 'Untitled strategy')}</strong>
+        <span class="atlas-public-meta">by <b>${esc(item.authorName || 'Unknown')}</b></span>
+        <span class="atlas-public-meta"><b>${points} pt${points === 1 ? '' : 's'}</b>${plan.farming ? ` · ${esc(plan.farming)}` : ''}</span>
+      </button>
+      <div class="atlas-public-item-votes">${publicVoteMarkup(item)}</div>
+    </article>`;
+  }).join('');
+}
+
+function publicDetailMarkup(item) {
+  const plan = item.plan || {};
+  const up = Math.max(0, Number(item.votes?.up) || 0), down = Math.max(0, Number(item.votes?.down) || 0);
+  const score = Number.isFinite(Number(item.votes?.score)) ? Number(item.votes.score) : up - down;
+  const points = publicPlanPoints(plan);
+  const facts = publicPlanFacts(plan);
+  const groups = publicPlanNodeGroups(plan, graph);
+  const factHtml = facts.length
+    ? `<dl class="atlas-public-facts">${facts.map((fact) => `<div class="atlas-public-fact${fact.wide ? ' is-wide' : ''}"><dt>${esc(fact.label)}</dt><dd>${esc(fact.value)}</dd></div>`).join('')}</dl>`
+    : '<p class="atlas-public-description is-empty">No farming set-up details were added to this plan.</p>';
+  const nodeHtml = groups.length
+    ? `<div class="atlas-public-nodes">${groups.map((group) => `<div class="atlas-public-node-group"><h5>${esc(group.group)} · ${group.nodes.length}</h5><p>${group.nodes.map((node) => `<b>${esc(node.name)}</b>${node.choice ? ` — ${esc(node.choice)}` : ''}`).join('<br>')}</p></div>`).join('')}</div>`
+    : '<p class="atlas-public-description is-empty">This plan has no allocated Atlas passives.</p>';
+  const hint = item.isOwn
+    ? '<span class="atlas-public-hint">This is your public plan. You cannot vote on it.</span>'
+    : !publicState.linked
+      ? '<span class="atlas-public-hint">Link a Services identity in Nyxih Services to upvote or downvote.</span>'
+      : '';
+  return `<div class="atlas-public-detail-top">
+      <div>
+        <h3>${esc(plan.name || 'Untitled strategy')}</h3>
+        <div class="atlas-public-byline">by <b>${esc(item.authorName || 'Unknown')}</b>${item.publishedAt ? ` · published ${esc(publicDate(item.publishedAt))}` : ''}${item.updatedAt && item.updatedAt !== item.publishedAt ? ` · updated ${esc(publicDate(item.updatedAt))}` : ''}</div>
+      </div>
+      <div class="atlas-public-score">${publicVoteMarkup(item, true)}<span class="atlas-public-score-label"><strong>${score}</strong>score</span></div>
+    </div>
+    <p class="atlas-public-description${plan.description ? '' : ' is-empty'}">${esc(plan.description || 'No description was added.')}</p>
+    <div class="atlas-public-chips">
+      <span class="atlas-public-chip is-gold"><b>${points}</b> point${points === 1 ? '' : 's'} spent</span>
+      <span class="atlas-public-chip"><b>${Array.isArray(plan.nodes) ? plan.nodes.length : 0}</b> nodes</span>
+      ${plan.farming ? `<span class="atlas-public-chip">${esc(plan.farming)}</span>` : ''}
+      ${plan.patch ? `<span class="atlas-public-chip">Patch ${esc(plan.patch)}</span>` : ''}
+      <span class="atlas-public-chip"><b>${up}</b> upvote${up === 1 ? '' : 's'} · <b>${down}</b> downvote${down === 1 ? '' : 's'}</span>
+    </div>
+    <div class="atlas-public-section"><h4>Farming set-up</h4>${factHtml}</div>
+    <div class="atlas-public-section"><h4>Allocated passives</h4>${nodeHtml}</div>
+    <div class="atlas-public-detail-actions">
+      <button class="atlas-btn atlas-btn-accent" id="atlas-public-copy" type="button" data-atlas-public-copy="${esc(item.id)}">Use plan as copy</button>
+      ${hint}
+    </div>`;
+}
+
+function renderPublicDetail() {
+  const detail = $('atlas-public-detail');
+  const item = publicState.items.find((entry) => entry.id === publicState.selectedId);
+  if (!item) {
+    detail.innerHTML = '<div class="atlas-public-detail-empty"><div><strong>Select a Public Plan</strong>Pick a plan from the list to read its allocation, farming set-up and votes.</div></div>';
+    return;
+  }
+  detail.innerHTML = publicDetailMarkup(item);
+}
+
+function renderPublicPlans() {
+  for (const button of document.querySelectorAll('[data-atlas-public-sort]')) {
+    const active = button.dataset.atlasPublicSort === publicState.sort;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', String(active));
+  }
+  const status = $('atlas-public-status');
+  status.className = `atlas-public-status${publicState.error ? ' is-error' : ''}`;
+  status.textContent = publicState.error
+    ? publicState.error
+    : publicState.loading
+      ? (publicState.items.length ? 'Loading more public plans…' : 'Loading public plans…')
+      : publicState.items.length
+        ? `Showing ${publicState.items.length} of ${publicState.total} public plan${publicState.total === 1 ? '' : 's'}`
+        : '';
+  $('atlas-public-more').hidden = publicState.loading || !publicState.items.length || publicState.items.length >= publicState.total;
+  renderPublicList();
+  renderPublicDetail();
+}
+
+async function loadPublicPlans({ append = false } = {}) {
+  const sequence = ++publicState.sequence;
+  const offset = append ? publicState.items.length : 0;
+  publicState.loading = true;
+  publicState.error = '';
+  if (!append) publicState.items = [];
+  renderPublicPlans();
+  let result;
+  try {
+    result = await window.nyxih.atlasPublicPlans({ sort: publicState.sort, q: publicState.query, limit: 20, offset });
+  } catch (error) {
+    result = { ok: false, error: { message: error?.message || 'Could not load public plans.' } };
+  }
+  if (sequence !== publicState.sequence) return;
+  publicState.loading = false;
+  if (!result?.ok) {
+    publicState.error = result?.error?.message || 'Could not load public plans.';
+    renderPublicPlans();
+    return;
+  }
+  const incoming = Array.isArray(result.plans) ? result.plans : [];
+  publicState.items = append ? [...publicState.items, ...incoming] : incoming;
+  publicState.total = Math.max(0, Number(result.total) || publicState.items.length);
+  publicState.linked = Boolean(result.viewer?.linked);
+  publicState.items = sortPublicPlans(publicState.items, publicState.sort);
+  if (!publicState.items.some((entry) => entry.id === publicState.selectedId)) publicState.selectedId = publicState.items[0]?.id || '';
+  renderPublicPlans();
+}
+
+function openPublicPlans() {
+  if (isViewer) return;
+  clearTimeout(publicState.searchTimer);
+  publicState.sort = 'new'; publicState.query = ''; publicState.selectedId = ''; publicState.items = []; publicState.total = 0; publicState.error = '';
+  $('atlas-public-search').value = '';
+  $('atlas-public-backdrop').hidden = false;
+  void loadPublicPlans();
+}
+
+function closePublicPlans() {
+  clearTimeout(publicState.searchTimer);
+  publicState.sequence += 1; publicState.loading = false;
+  $('atlas-public-backdrop').hidden = true;
+}
+
+function choosePublicSort(sort) {
+  if (!['new', 'top', 'voted'].includes(sort) || sort === publicState.sort) return;
+  publicState.sort = sort;
+  publicState.selectedId = '';
+  void loadPublicPlans();
+}
+
+function handlePublicListClick(event) {
+  const vote = event.target.closest('[data-atlas-public-vote]');
+  if (vote) { void voteOnPublicPlan(vote.dataset.atlasPublicId, Number(vote.dataset.atlasPublicVote)); return; }
+  const pick = event.target.closest('[data-atlas-public-pick]');
+  if (pick) { publicState.selectedId = pick.dataset.atlasPublicPick; renderPublicPlans(); }
+}
+
+function handlePublicDetailClick(event) {
+  const vote = event.target.closest('[data-atlas-public-vote]');
+  if (vote) { void voteOnPublicPlan(vote.dataset.atlasPublicId, Number(vote.dataset.atlasPublicVote)); return; }
+  if (event.target.closest('[data-atlas-public-copy]')) void copyPublicPlan(publicState.selectedId);
+}
+
+async function voteOnPublicPlan(id, value) {
+  const item = publicState.items.find((entry) => entry.id === id);
+  if (!item || item.isOwn || publicState.votingId) return;
+  const next = Number(item.viewerVote) === value ? 0 : value;
+  publicState.votingId = id;
+  let result;
+  try { result = await window.nyxih.atlasPublicPlanVote(id, next); }
+  catch (error) { result = { ok: false, error: { message: error?.message || 'Vote failed.' } }; }
+  publicState.votingId = '';
+  if (!result?.ok) { toast(result?.error?.message || 'Could not save your vote.'); return; }
+  item.votes = result.votes || item.votes;
+  item.viewerVote = Number(result.viewerVote) || 0;
+  publicState.items = sortPublicPlans(publicState.items, publicState.sort);
+  renderPublicPlans();
+  toast(next === 0 ? 'Vote removed.' : next === 1 ? 'Upvoted.' : 'Downvoted.');
+}
+
+async function copyPublicPlan(id) {
+  const item = publicState.items.find((entry) => entry.id === id);
+  if (!item?.plan) return;
+  const source = item.plan;
+  if (source.patch !== tree.patch) { toast(`That plan is for Atlas ${source.patch || 'unknown'}; this editor has ${tree.patch}.`); return; }
+  const plan = cleanPlan(graph, { nodes: Array.isArray(source.nodes) ? source.nodes : [], choices: source.choices && typeof source.choices === 'object' ? source.choices : {}, setup: source.setup && typeof source.setup === 'object' ? source.setup : {}, patch: source.patch });
+  await persist(true);
+  const now = new Date().toISOString();
+  const copy = { ...plan, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
+  serverState.plans.push(copy);
+  await window.nyxih.atlasSavePlan(copy);
+  closePublicPlans();
+  await selectPlan(copy.id);
+  toast('Public plan imported as an editable copy.');
 }
 
 async function boot() {
@@ -611,13 +895,13 @@ async function boot() {
       }
     }
     $('atlas-patch-label').textContent = `PATCH ${tree.patch} · ${graph.nodes.size} NODES · ${tree.edges.length} CONNECTIONS`;
-    document.title = isViewer ? 'Nyxih — Atlas Quick Viewer' : 'Nyxih — Atlas Tree';
+    document.title = isViewer ? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans';
     if (isViewer) { $('atlas-viewer-plan').innerHTML = serverState.plans.map((p) => `<option value="${esc(p.id)}">${esc(p.name || 'Untitled')}</option>`).join(''); $('atlas-viewer-plan').value = serverState.activePlanId || serverState.plans[0].id; }
     enhanceSelects(document);
     bindCanvas(); bindChrome();
     const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0];
     current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
-    if (isViewer) { $('atlas-heading').textContent = current.name || 'Atlas Quick Viewer'; renderPoints(); } else { syncMeta(); }
+    if (isViewer) { $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderPoints(); } else { syncMeta(); }
     requestAnimationFrame(() => { fitTree(); scheduleDraw(); });
   } catch (error) { console.error(error); document.body.innerHTML = `<div style="padding:30px;color:#ffb8aa;font:15px Segoe UI"><h2>Atlas editor could not load</h2><p>${esc(error?.message || error)}</p></div>`; }
 }

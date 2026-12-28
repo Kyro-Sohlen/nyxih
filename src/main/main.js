@@ -173,6 +173,51 @@ const SMOKE_SKIP_LENS_CHECKS = SMOKE && process.argv.includes('--skip-lens-focus
 // records exercise create → link paste → update exactly through the renderer.
 const smokeTradeShares = new Map();
 let smokeTradeShareSequence = 0;
+const smokeAtlasPublicPlans = new Map();
+let smokeAtlasPublicSeeded = false;
+function smokeAtlasPublicApi(action, arg, value) {
+  if (!smokeAtlasPublicSeeded) {
+    smokeAtlasPublicSeeded = true;
+    const state = atlasStore.read(app.getPath('userData'));
+    const source = state.plans.find((plan) => plan.id === state.activePlanId) || state.plans[0];
+    for (const [index, name, author, up, down] of [[1, 'Community Breach Farm', 'CommunityTester', 7, 2], [2, 'Community Delirium Rush', 'AtlasNerd', 3, 0]]) {
+      const id = `ts_${String(index).padStart(24, '0')}`;
+      const stamp = `2026-12-27T18:3${index}:00.000Z`;
+      smokeAtlasPublicPlans.set(id, {
+        id, authorName: author, createdAt: stamp, updatedAt: stamp, publishedAt: stamp,
+        votes: { up, down, score: up - down, total: up + down }, viewerVote: 0, isOwn: false,
+        plan: { ...JSON.parse(JSON.stringify(source)), name, description: `${name} shared by ${author}.`, farming: 'Delirium' }
+      });
+    }
+  }
+  if (action === 'list') {
+    const input = arg && typeof arg === 'object' ? arg : {};
+    const sort = ['new', 'top', 'voted'].includes(input.sort) ? input.sort : 'new';
+    const q = String(input.q || '').trim().toLowerCase();
+    let plans = [...smokeAtlasPublicPlans.values()].filter((plan) => !q || `${plan.plan.name} ${plan.authorName}`.toLowerCase().includes(q));
+    plans.sort((a, b) => sort === 'top' ? b.votes.score - a.votes.score || b.votes.total - a.votes.total || String(b.publishedAt).localeCompare(String(a.publishedAt))
+      : sort === 'voted' ? b.votes.total - a.votes.total || b.votes.score - a.votes.score || String(b.publishedAt).localeCompare(String(a.publishedAt))
+        : String(b.publishedAt).localeCompare(String(a.publishedAt)));
+    const limit = Math.max(1, Math.min(50, Number(input.limit) || 20)), offset = Math.max(0, Number(input.offset) || 0);
+    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, viewer: { linked: true } };
+  }
+  if (action === 'vote') {
+    const item = smokeAtlasPublicPlans.get(String(arg || ''));
+    if (!item) return { ok: false, error: { code: 'not_found', message: 'Public plan was not found.' } };
+    const next = Number(value);
+    if (![-1, 0, 1].includes(next)) return { ok: false, error: { code: 'invalid_vote', message: 'Invalid vote.' } };
+    if (item.viewerVote === 1) item.votes.up -= 1;
+    if (item.viewerVote === -1) item.votes.down -= 1;
+    item.viewerVote = next;
+    if (next === 1) item.votes.up += 1;
+    if (next === -1) item.votes.down += 1;
+    item.votes.score = item.votes.up - item.votes.down;
+    item.votes.total = item.votes.up + item.votes.down;
+    return { ok: true, viewerVote: item.viewerVote, votes: JSON.parse(JSON.stringify(item.votes)) };
+  }
+  if (action === 'publish' || action === 'unpublish') return { ok: true };
+  return { ok: false, error: { message: 'Unsupported public plan action in smoke.' } };
+}
 
 // Inside a packaged app the code lives in a read-only asar, so smoke output has
 // to go somewhere writable. Keeping this working means the shipped binary can be
@@ -6293,6 +6338,32 @@ async function start() {
   atlasShareUpdate: async (payload) => {
     if (SMOKE) return { ok: false, error: { message: 'Atlas share update is unavailable in smoke.' } };
     try { return await tradeShares.updateShare(payload); } catch (error) { return { ok: false, error: { code: error?.code || 'share_update_failed', message: error?.message || 'Could not update the shared Atlas strategy.' } }; }
+  },
+  atlasPublicPlans: async (query) => {
+    if (SMOKE) return smokeAtlasPublicApi('list', query);
+    const res = await servicesBridgeCall('publicPlans', query || {});
+    return res.ok ? { ok: true, ...(res.data || {}) } : res;
+  },
+  atlasPublicPlanVote: async (id, value) => {
+    if (SMOKE) return smokeAtlasPublicApi('vote', id, value);
+    const res = await servicesBridgeCall('votePublicPlan', id, value);
+    return res.ok ? { ok: true, ...(res.data || {}) } : res;
+  },
+  atlasPublicPlanPublish: async (payload) => {
+    const input = payload && typeof payload === 'object' ? payload : {};
+    const id = tradeShares.shareIdFromLink(String(input.link || ''));
+    if (!id) return { ok: false, error: { code: 'invalid_link', message: 'The share link is not valid.' } };
+    if (SMOKE) return smokeAtlasPublicApi('publish', id);
+    const res = await servicesBridgeCall('publishPublicPlan', id, input.editToken || '');
+    return res.ok ? { ok: true, ...(res.data || {}) } : res;
+  },
+  atlasPublicPlanUnpublish: async (payload) => {
+    const input = payload && typeof payload === 'object' ? payload : {};
+    const id = tradeShares.shareIdFromLink(String(input.link || ''));
+    if (!id) return { ok: false, error: { code: 'invalid_link', message: 'The share link is not valid.' } };
+    if (SMOKE) return smokeAtlasPublicApi('unpublish', id);
+    const res = await servicesBridgeCall('unpublishPublicPlan', id, input.editToken || '');
+    return res.ok ? { ok: true, ...(res.data || {}) } : res;
   },
     closeBuilds: () => closeBuildsWindow(),
     warAtlasLeagues: () => warAtlasApi().leagues(),
@@ -12527,6 +12598,68 @@ let priceTrapOk = false;
       await wait(250);
       await capture(atlasWindow, 'atlas-setup-headings');
 
+      // Public Plans: the new window title and the browse/search/sort/vote UI.
+      const atlasPublicUi = { opened: false };
+      atlasPublicUi.heading = await atlasEval("document.getElementById('atlas-heading')?.textContent.trim() || ''");
+      atlasPublicUi.documentTitle = await atlasEval('document.title');
+      await atlasEval("document.getElementById('atlas-public-open').click(); true");
+      atlasPublicUi.opened = await smokeWaitFor(
+        () => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 2"),
+        6000
+      );
+      if (!atlasPublicUi.opened) throw new Error('Public Plans did not load the public plan list');
+      atlasPublicUi.initialFirst = await atlasEval("document.querySelector('#atlas-public-list .atlas-public-name')?.textContent || ''");
+      await atlasEval(`document.querySelector('[data-atlas-public-sort="top"]').click(); true`);
+      atlasPublicUi.topFirst = await smokeWaitFor(
+        () => atlasEval("document.querySelector('#atlas-public-list .atlas-public-name')?.textContent === 'Community Breach Farm'"),
+        3000
+      );
+      atlasPublicUi.detailHasSetup = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('farming set-up')");
+      atlasPublicUi.detailHasNodes = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('allocated passives')");
+      atlasPublicUi.upBefore = await atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up b')?.textContent || ''");
+      await atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up').click(); true");
+      atlasPublicUi.upVoted = await smokeWaitFor(
+        () => atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up.is-active b')?.textContent === '8'"),
+        3000
+      );
+      await atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up').click(); true");
+      atlasPublicUi.upRetracted = await smokeWaitFor(
+        () => atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up b')?.textContent === '7'"),
+        3000
+      );
+      await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = 'atlasnerd'; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+      atlasPublicUi.search = await smokeWaitFor(
+        () => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 1 && document.querySelector('#atlas-public-list .atlas-public-name')?.textContent === 'Community Delirium Rush'"),
+        4000
+      );
+      await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+      await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 2"), 4000);
+      await wait(350);
+      await capture(atlasWindow, 'atlas-public-plans');
+      await atlasEval("document.getElementById('atlas-public-close').click(); true");
+      atlasPublicUi.closed = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-public-backdrop').hidden"), 2000);
+      atlasUiDetails.public = atlasPublicUi;
+      const atlasPublicPlansUiOk = Boolean(
+        atlasPublicUi.heading === 'Farming Plans' &&
+          atlasPublicUi.documentTitle === 'Nyxih — Farming Plans' &&
+          atlasPublicUi.opened &&
+          atlasPublicUi.initialFirst === 'Community Delirium Rush' &&
+          atlasPublicUi.topFirst &&
+          atlasPublicUi.detailHasSetup &&
+          atlasPublicUi.detailHasNodes &&
+          atlasPublicUi.upBefore === '7' &&
+          atlasPublicUi.upVoted &&
+          atlasPublicUi.upRetracted &&
+          atlasPublicUi.search &&
+          atlasPublicUi.closed
+      );
+      console.log('SMOKE_ATLAS_PUBLIC ' + JSON.stringify(atlasPublicUi));
+      if (!atlasPublicPlansUiOk) {
+        atlasStrategiesUiOk = false;
+        throw new Error('Public Plans header, sorting, search, details or voting failed');
+      }
+      atlasStrategiesUiOk = atlasStrategiesUiOk && atlasPublicPlansUiOk;
+
       // Delete must not resurrect the active strategy. Rename B via its live
       // input (leaving a pending debounce), immediately accept the Delete
       // prompt, then verify the store, active selection and UI all forget it.
@@ -12580,6 +12713,7 @@ let priceTrapOk = false;
       if (atlasDeleteOk) await capture(atlasWindow, 'atlas-after-delete');
     } catch (error) {
       atlasUiDetails.error = error?.message || String(error);
+      atlasStrategiesUiOk = false;
     } finally {
       try { closeAtlasWindow(); } catch { /* best effort */ }
       try {

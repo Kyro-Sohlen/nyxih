@@ -1066,7 +1066,7 @@ function createAtlasWindow({ preloadPath, settings = {}, viewer = false, onBound
   const win = nativeWindow({
     ...position, width, height, frame: false, show: false, alwaysOnTop: viewer, skipTaskbar: true,
     resizable: true, maximizable: !viewer, fullscreenable: false, backgroundColor: '#0b1117',
-    title: viewer ? 'Nyxih — Atlas Quick Viewer' : 'Nyxih — Atlas Tree', webPreferences: webPreferences(preloadPath)
+    title: viewer ? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans', webPreferences: webPreferences(preloadPath)
   });
   win.loadFile(path.join(__dirname, '..', 'renderer', 'atlas.html'), viewer ? { query: { viewer: '1' } } : undefined);
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
