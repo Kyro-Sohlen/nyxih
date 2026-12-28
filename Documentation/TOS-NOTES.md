@@ -1,7 +1,7 @@
 # ToS notes
 
-Source: <https://www.pathofexile.com/developer/docs/index#policy> (read 2026-12-07;
-account, trade and War Atlas endpoint notes updated 2026-12-21).
+Source: <https://www.pathofexile.com/developer/docs/index#policy> and the API Reference /
+Changelog there (policy and endpoint notes re-read 2026-12-28).
 This page describes how Nyxih currently behaves and how that maps to GGG's
 third-party policy. It is a factual project note, not legal advice and not an
 endorsement by Grinding Gear Games.
@@ -10,7 +10,7 @@ endorsement by Grinding Gear Games.
 
 > Ordinarily we only allow the creation of applications that run completely separate from the
 > game. … Executable apps that run independently from the game: While not encouraged, these are
-> permitted.
+> permitted. They must use a public OAuth client if interacting with our APIs.
 
 > Apps that use information sourced from the screen, the clipboard, or the game's logs **must**
 > follow our overlay rules:
@@ -21,15 +21,17 @@ endorsement by Grinding Gear Games.
 > Executable apps that interact with the game or game files … is strictly against our Terms of
 > Use (sections 7b, 7c, 7i).
 
-Also mandatory: an identifiable User-Agent on API calls, a visible statement that the tool
-is not affiliated with or endorsed by Grinding Gear Games, and use of GGG's documented
-resources. New OAuth application registrations are currently closed. Nyxih has no
-registered OAuth application or client credentials. Its optional account, market and War
-Atlas data paths are described in the next section; several are outside the official API
-documentation and remain an open policy question. This file does not claim that GGG has
-approved them.
+> Introducing features against these guidelines or our Terms of Use can result in account
+> termination for you as well as your users.
 
-## Account, website and data endpoints (updated 2026-12-21)
+Also mandatory or expressly stated in the current docs: API applications must use a public OAuth
+client and an identifiable OAuth-prefixed User-Agent; only resources in the API Reference or Data
+Exports are supported; public tools should display the non-affiliation statement; and GGG
+reserves the right to remove API/service access at its discretion. New OAuth application
+registrations are currently closed, and Nyxih has no registered OAuth application or client
+credentials. Its optional account, market and War Atlas data paths are described next.
+
+## Account, website and data endpoints (re-checked 2026-12-28)
 
 - **Optional login.** Nyxih opens GGG's own `pathofexile.com` / `pathofexile2.com` login
   page in a separate window and follows that site's normal sign-in/OAuth redirect. It has
@@ -37,29 +39,38 @@ approved them.
   in Electron's local profile, are attached only to matching GGG hosts, and are never
   sent to the Nyxih Services backend. Nyxih does not ask users to paste or share a
   `POESESSID`; an old pasted-session file is removed at startup.
-- **Characters.** While logged in, optional features read the account's own character
-  list through the website endpoints: PoE 1
+- **Characters.** GGG's API Reference documents Account Characters (and Account Leagues)
+  on `api.pathofexile.com` with OAuth scopes `account:characters` / `account:leagues`.
+  Nyxih does **not** use that OAuth API: without a registered client it reads the account's
+  own list through website-session endpoints: PoE 1
   `www.pathofexile.com/character-window/get-characters`; PoE 2
-  `pathofexile2.com/internal-api/my-account/characters`. The list is held locally. Only
-  the selected character fields are sent to Services when linking or posting.
+  `pathofexile2.com/internal-api/my-account/characters`. Those website paths are not the
+  documented developer endpoints. The list is held locally. Only the selected character
+  fields are sent to Services when linking or posting.
 - **Trade and Live Search.** Price Check, Trade Search and Live Search use the trade
   endpoints behind the official trade websites (`www.pathofexile.com/api/trade/...` and
   `/api/trade2/...`, plus the PoE 2 site's live WebSocket). Live Search uses the local
   signed-in website session. Direct trade HTTP requests use the Nyxih User-Agent; the
-  embedded pages and Live Search use Electron's normal browser User-Agent.
+  embedded pages and Live Search use Electron's normal browser User-Agent. GGG's API
+  Reference does not list these trade-search, fetch or live endpoints as developer resources.
 - **War Atlas.** The desktop window reads `services.nyxih.com`. The Worker fetches the
   public `web.poecdn.com/api/endgame-castles/...` data for each league every five
   minutes, with `User-Agent: Nyxih-Services War Atlas`, and stores the public castle
   payloads and derived history. The window may show your own castles using a locally
   entered or locally detected account name; that name is not sent to the War Atlas
-  backend.
-- **API policy gap.** GGG's current developer documentation says that only its documented
-  resources and Data Exports are supported, that requests for other internal website
-  APIs will be denied, and that reverse-engineering undocumented endpoints is against the
-  Terms of Use (section 7i). The website character, trade and Conquerors paths above are
-  not listed in the current API documentation. That is a real, unresolved compliance
-  question, not something this file should hide. The project should ask GGG what is
-  acceptable before relying on these paths for public promotion.
+  backend. GGG added this [Endgame Castles endpoint](https://www.pathofexile.com/developer/docs/reference#endgamecastles)
+  to its docs on 2026-12-18; the Worker calls that documented public endpoint.
+- **Market Info.** Reads `web.poecdn.com/api/currency-exchange...`, documented under
+  Public API → [Currency Exchange](https://www.pathofexile.com/developer/docs/reference#currencyexchange).
+- **Remaining API policy gap.** GGG's docs say only API Reference resources and Data Exports
+  are supported, requests for other internal website APIs will be denied, and
+  reverse-engineering endpoints outside the docs is against the Terms of Use (section 7i).
+  As of this re-check, War Atlas and Market Info match documented public endpoints, while
+  Nyxih's account-character website paths and its trade website endpoints remain outside
+  the documented developer API. GGG currently cannot process new OAuth registrations, so
+  Nyxih cannot move to the documented account API at present. This is an unresolved
+  compliance question, not evidence of GGG approval; ask GGG before relying on those paths
+  for broad public promotion.
 
 ## How Nyxih maps to that
 
@@ -70,6 +81,7 @@ approved them.
 | Log reading | `Client.txt` is tailed passively while Nyxih runs: the campaign tracker reads area/level/system lines; the Services log bridge reads AFK/return, area/party join/leave and whisper lines for presence, open-spot sync and incoming-request matching. This is local, read-only, and disabled in the automated smoke run. Services only uploads presence while you are linked. |
 | No automated gameplay | No movement, clicks, pathing, combat or game-file edits. No scheduled input loops or auto-retries. Custom hotkeys send only user-triggered one-shot chat commands. |
 | Explicit game input | Game input happens only from actions you trigger: the price-check copy shortcut (`Alt+Q`), custom chat-command hotkeys (defaults `/hideout`, `/remaining`, `/played`), Services request/accept/invite/decline commands, Trade Search travel/whisper, and Regex Builder copy (`Ctrl+F`/`Ctrl+V` in the stash search). Each is a user-triggered one-shot action, not a repeating loop. |
+| OAuth and documented API access | No registered OAuth client. War Atlas and Market Info use documented public endpoints; account-character website paths and trade website endpoints remain outside the API Reference (see above). |
 | No game files or memory | Only the `Client.txt` log the game itself writes; no game memory, process injection, packets, or edits to game files. |
 | Identifiable User-Agent | Direct trade HTTP requests send the Nyxih User-Agent (`Nyxih/1.0.0 (Path of Exile fan tool; +https://github.com/Kyro-Sohlen/nyxih)`). Embedded website pages and Live Search use Electron's normal browser User-Agent; the War Atlas Worker sends `Nyxih-Services War Atlas`. |
 | Non-affiliation notice | Settings → About, README, `NOTICE.md` and the release page. |
@@ -159,12 +171,13 @@ include noise that must be filtered: `(null)`, `(unknown)`, `Act 1`, `Act 2`, `�
 ## Residual risk — stated honestly
 
 GGG permits independent executables but does not encourage them, and reserves the right to
-change policy. The overlay/input fit described above is about *behaviour*, which we
-control. It is not an endorsement. The largest open risk is the endpoint/account use:
-GGG's current documentation does not list the website character, trade or Conquerors
-paths in the section above, and states that requests for undocumented internal website
-APIs will be denied. The project should treat that as unresolved and ask GGG before
-relying on those paths for public promotion.
+change policy or remove access. The overlay/input fit described above is about *behaviour*,
+which we control. It is not an endorsement. The largest open risk is API/account access:
+GGG now documents Endgame Castles and Currency Exchange, but not the trade website endpoints
+or the website-session character paths Nyxih uses instead of the documented OAuth Account
+Characters API. GGG's docs say other internal website APIs are unsupported and may be denied,
+and new OAuth registrations are closed. The project should treat this as unresolved and ask
+GGG before relying on those paths for broad public promotion.
 
 Mitigations outside that open question: open source, no telemetry, explicit user-triggered
 actions, disclosed passive log reading, no automated gameplay, and a design that can be
