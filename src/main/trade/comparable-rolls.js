@@ -11,7 +11,14 @@ const MOD_TYPES = new Set(['explicit', 'desecrated', 'crafted', 'fractured']);
  */
 function compareListingRolls(listing, targetRolls = []) {
   if (!Array.isArray(targetRolls) || !targetRolls.length) return null;
-  const rows = (listing?.mods || []).filter((row) => MOD_TYPES.has(row.type) && Number.isFinite(Number(row.value)));
+  const rows = (listing?.mods || []).filter(
+    (row) =>
+      MOD_TYPES.has(row.type) &&
+      row.value !== null &&
+      row.value !== undefined &&
+      row.value !== '' &&
+      Number.isFinite(Number(row.value))
+  );
   const byText = new Map();
   for (const row of rows) {
     const key = normalizeText(row.text || '');

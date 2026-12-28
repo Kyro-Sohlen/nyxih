@@ -292,6 +292,10 @@ test('comparable listing rolls classify printed numbers without claiming desirab
   assert.equal(compareListingRolls(listing('lower', 6, 7), target).status, 'lower');
   assert.equal(compareListingRolls(listing('mixed', 8, 6), target).status, 'mixed');
   assert.equal(compareListingRolls(listing('partial', 7), target).status, 'partial');
+  const missingRoll = compareListingRolls(listing('missing-value', null, 7), target);
+  assert.equal(missingRoll.status, 'partial', 'a missing/worded value is unmatched, not zero');
+  assert.equal(missingRoll.unmatched, 1);
+  assert.equal(missingRoll.lower, 0);
   const summary = summarizeComparableRolls([
     listing('same', 7, 7), listing('higher', 8, 9), listing('lower', 6, 7), listing('mixed', 8, 6)
   ], target);

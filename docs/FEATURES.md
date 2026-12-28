@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1302 (2026-12-28)
+**Status:** current as of 1.0.1303 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1303 highlights (2026-12-28)
+
+- **Fixed Open in Trade from a Price Check listing:** GGG listing text for a rune can be worded (`Bow Attacks fire an additional Arrow`) while the trade stat is numeric (`Bow Attacks fire # additional Arrows`). The listing converter treated a missing numeric value as `0` and sent `min:0/max:0`, so the imported Trade Search returned zero listings. It now passes an unresolved value to the stat resolver and uses its inferred value (`1`), including for other worded numeric stats. Verified against the actual listing payload: the full imported query now returns **1** listing and it is the clicked listing; clearing the poisoned value also made it appear. Roll-comparison metadata no longer treats missing values as zero.
+- **Verification:** full suite **937/937**, overlay audit **130**, validate:data **2 valid / 31 warnings**. Source smoke `SMOKE_OK`, 108 captures, 0 renderer errors, `atlasDeleteOk`, `priceAgnarRunesOk`, `atlasStrategiesUiOk`, `atlasPlansRestoredOk` true. Live query confirmed the clicked `Slivertongue` listing is the single match with `rune.stat_3885405204` value `{min:1,max:1}`.
 
 ## 1.0.1302 highlights (2026-12-28)
 

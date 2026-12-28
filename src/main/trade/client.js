@@ -2470,25 +2470,37 @@ function listingQueryFilters(listing, stats, { game = 'poe1', preferLocal = fals
         ? mod.type
         : 'explicit';
     const numbers = [...String(mod.text).matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
-    const rawValue = Number(mod.value);
+    // compareMods stores null for numberless/worded descriptions such as
+    // "Bow Attacks fire an additional Arrow". Number(null) would become a
+    // misleading 0; leave it missing so resolveMod can infer the worded
+    // value (1) and expose it through probeMod.values.
+    const rawValue = mod.value === null || mod.value === undefined || mod.value === ''
+      ? NaN
+      : Number(mod.value);
     const local = typeof preferLocal === 'function' ? preferLocal(mod.text, type) : Boolean(preferLocal);
+    const probeMod = {
+      text: mod.text,
+      type,
+      values: Number.isFinite(rawValue) ? [rawValue] : []
+    };
     const resolved = resolveMod(
-      {
-        text: mod.text,
-        type,
-        values: Number.isFinite(rawValue) ? [rawValue] : numbers
-      },
+      probeMod,
       stats.index,
       type,
       { preferLocal: local, game }
     );
     if (!resolved) continue;
     const rolls = tradeStatRolls(mod.text, resolved.text);
+    const resolvedValues = (Array.isArray(probeMod.values) ? probeMod.values : [])
+      .map(Number)
+      .filter(Number.isFinite);
     const value = rolls.length
       ? averageValue(rolls)
       : Number.isFinite(rawValue)
         ? rawValue
-        : averageValue(numbers);
+        : resolvedValues.length
+          ? averageValue(resolvedValues)
+          : averageValue(numbers);
     let id = resolved.id;
     let filterValue = {};
     if (String(id).includes('|')) {

@@ -349,6 +349,39 @@ test('the worded rune "additional Arrow" modifier resolves to the numeric trade 
   assert.deepEqual(mod.values, [1]);
 });
 
+test('Open in trade uses the inferred 1 for the worded additional Arrow instead of sending 0/0', () => {
+  const index = buildIndex([
+    {
+      id: 'rune',
+      entries: [
+        { id: 'rune.stat_3885405204', text: 'Bow Attacks fire # additional Arrows' }
+      ]
+    },
+    {
+      id: 'explicit',
+      entries: [
+        { id: 'explicit.stat_3885405204', text: 'Bow Attacks fire # additional Arrows' }
+      ]
+    }
+  ]).byText;
+  const filters = listingQueryFilters(
+    {
+      mods: [
+        { type: 'rune', text: 'Bow Attacks fire an additional Arrow', value: null }
+      ]
+    },
+    { index },
+    { game: 'poe2', preferLocal: true }
+  );
+  assert.equal(filters.length, 1);
+  assert.equal(filters[0].id, 'rune.stat_3885405204');
+  assert.deepEqual(
+    filters[0].value,
+    { min: 1, max: 1 },
+    'the resolved worded value must not fall back to Number(null) === 0'
+  );
+});
+
 test('tradeStatRolls extracts only placeholder rolls, not literal constants', () => {
   assert.deepEqual(
     tradeStatRolls(

@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1303
+
+Released 2026-12-28.
+
+- **Open in Trade from a found listing fixed:** worded numeric modifiers such as **“Bow Attacks fire an additional Arrow”** now use their real resolved value **1** instead of a missing value being converted to **0**. The imported Trade Search query therefore includes the clicked listing again instead of returning zero results.
+- Trade Search roll comparisons also ignore missing numeric values rather than treating them as zero.
+- All **1.0.1302** improvements remain: Atlas Delete stays deleted, and every rolled stat on a PoE2 unique starts ticked at its exact value.
+
 ## Status: 1.0.1302
 
 Released 2026-12-28.
