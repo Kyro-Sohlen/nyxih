@@ -113,7 +113,9 @@ function joinSequence(mods, family) {
     display: mods
       .map((mod) => mod.display || mod.text || '')
       .filter(Boolean)
-      .join(' '),
+      .join(' ')
+      // Empty option placeholders are not part of the official stat text.
+      .replace(/\(\s*\)/g, ''),
     type: family.type,
     annotated: family.annotated,
     // Carry the annotated family on the joined row (the suffix may have been

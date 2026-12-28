@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { createRequire } from 'node:module';
 import { render as renderPrice } from '../src/renderer/js/views/price.js';
 
@@ -16,6 +17,7 @@ const { getEngine } = require('../src/main/data/matrix/engine.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { norm } = require('../src/main/ocr/item-text.js');
 const { buildItemText } = require('../src/main/ocr/item-text.js');
+const { normalizeText } = require('../src/main/trade/stats.js');
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -310,4 +312,80 @@ test('PoE2 corrupted gem includes +1 level from corruption in its total gemLevel
   assert.match(clientSource, /gemQualityEnabled && Number\.isFinite\(effectiveQuality\)/);
   assert.match(clientSource, /gemSocketsEnabled\) \{/);
   assert.match(clientSource, /potentialLevel: gemPotentialLevel/);
+});
+
+test('From Nothing matches the official rolled passive-name stat with or without empty game parentheses', async () => {
+  assert.equal(
+    normalizeText('Passives in Radius of Necromantic Talisman() can be Allocated without being connected to your tree'),
+    normalizeText('Passives in Radius of Necromantic Talisman can be Allocated without being connected to your tree')
+  );
+  assert.equal(normalizeText('Some stat ( ) here'), normalizeText('Some stat here'));
+
+  const cacheDir = path.join(process.cwd(), '.smoke', 'cache');
+  const cacheFile = path.join(cacheDir, 'trade-stats-poe2.json');
+  if (!fs.existsSync(cacheFile)) return;
+  const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+  const variants = [];
+  for (const group of cached.groups) {
+    if (group.id !== 'explicit') continue;
+    for (const entry of group.entries || []) {
+      if (
+        /^explicit\.stat_2422708892\|/.test(entry.id) &&
+        /^Passives in Radius of .+\nwithout being connected to your tree$/.test(entry.text)
+      ) {
+        variants.push({
+          name: entry.text.split('\n')[0].slice('Passives in Radius of '.length, -' can be Allocated'.length),
+          id: entry.id
+        });
+      }
+    }
+  }
+  assert.equal(variants.length, 38, 'the official PoE2 table should expose every rolled passive-name option');
+  const itemText = (name, parentheses, corrupted) => [
+    'Item Class: Jewels',
+    'Rarity: Unique',
+    'From Nothing',
+    'Diamond',
+    '--------',
+    'Limited to: 1',
+    'Radius: Small',
+    '--------',
+    'Item Level: 81',
+    '--------',
+    '{ Unique Modifier }',
+    `Passives in Radius of ${name}${parentheses ? '()' : ''} can be Allocated`,
+    'without being connected to your tree — Unscalable Value',
+    '--------',
+    'They clawed their way up from the agonising depths of nonexistence,',
+    'breathing deep with joy the exquisite light of meaning.',
+    '--------',
+    'Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.',
+    '--------',
+    ...(corrupted ? ['Corrupted'] : [])
+  ].join('\n');
+  for (const variant of variants) {
+    for (const parentheses of [true, false]) {
+      for (const corrupted of [false, true]) {
+        const result = await priceCheck({
+          itemText: itemText(variant.name, parentheses, corrupted),
+          league: 'Conquerors of Wraeclast',
+          game: 'poe2',
+          previewOnly: true,
+          cacheDir
+        });
+        assert.equal(result.ok, true, `${variant.name}: parse should succeed`);
+        assert.equal(result.item.name, 'From Nothing');
+        assert.equal(result.item.baseType, 'Diamond');
+        assert.equal(result.item.itemLevel, 81);
+        assert.equal(result.item.corrupted, corrupted);
+        assert.equal(result.unmatched.length, 0, `${variant.name}: modifier should match`);
+        assert.equal(result.filters.length, 1, `${variant.name}: should produce one trade filter`);
+        assert.equal(result.filters[0].id, variant.id, `${variant.name}: should select its own official option`);
+        assert.equal(result.filters[0].text, `Passives in Radius of ${variant.name} can be Allocated\nwithout being connected to your tree`);
+        assert.equal(result.filters[0].enabled, true, `${variant.name}: identity stat should be ticked by default`);
+        assert.equal(result.filters[0].presence, true, `${variant.name}: unscalable modifier is a presence filter`);
+        assert.equal(result.filters[0].display, `Passives in Radius of ${variant.name} can be Allocated without being connected to your tree`);
+      }
+    }
+  }
 });

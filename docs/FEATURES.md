@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1309 (2026-12-28)
+**Status:** current as of 1.0.1310 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1310 highlights (2026-12-28)
+
+- **Price Check — From Nothing Diamond fixed:** the game prints the rolled passive-name line as `Passives in Radius of Necromantic Talisman() can be Allocated` (empty parentheses) and wraps the sentence onto the next line (`without being connected to your tree — Unscalable Value`). Nyxih previously kept the empty placeholder in its stat lookup, so both lines became “not searched — no matching trade filter.” Stat normalization now removes empty placeholder parentheses from both official-index keys and lookup text; the multi-line stat sequence then resolves to the exact optionized official stat (e.g. `explicit.stat_2422708892|39935` for Necromantic Talisman) as a presence filter ticked by default. Display text is the canonical official wording without `()`.
+- **Coverage:** confirmed offline against the official PoE2 trade-stat cache for all **38** rolled passive-name options (including apostrophe names such as Zealot's Oath and Giant's Blood), each in corrupted/uncorrupted and with/without empty parentheses = **152** combinations, zero unmatched modifiers, correct distinct stat option id. **Seven paced live GGG searches** passed for corrupted Necromantic Talisman (with and without parentheses; 118 listings), Chaos Inoculation (286), Zealot's Oath (382), Giant's Blood (269), Avatar of Fire (314), and Primal Hunger (106); the app's persisted trade limiter was used and starts spaced ~11 seconds (HTTP requests and saved state showed no block). An uncorrupted synthetic copy mapped to the same stat but returned zero live listings, consistent with the market being corrupted-only. No backend/Worker change.
 
 ## 1.0.1309 highlights (2026-12-28)
 

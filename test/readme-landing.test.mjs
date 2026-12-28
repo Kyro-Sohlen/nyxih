@@ -14,7 +14,7 @@ test('README stays a short user-facing overview with the full feature set', () =
   for (const heading of ['What Nyxih does', 'Install on Windows', 'Privacy and safety', 'Verify your download', 'Licence, credits & safety']) {
     assert.match(readme, new RegExp(`^## ${heading}$`, 'm'), heading);
   }
-  for (const feature of ['Price Check', 'Trade Search', 'Builds', 'Atlas Planner', 'Campaign Companion', 'War Atlas', 'Services', 'Compare', 'Market Info', 'themes', 'hotkeys']) {
+  for (const feature of ['Price Check', 'Trade Search', 'Builds', 'Farming Plans', 'Campaign Companion', 'War Atlas', 'Services', 'Compare', 'Market Info', 'themes', 'hotkeys']) {
     assert.match(readme, new RegExp(feature, 'i'), feature);
   }
 });
@@ -29,7 +29,7 @@ test('README leads with privacy, safety and GitHub provenance', () => {
   assert.match(readme, /%APPDATA%\\Nyxih/);
   assert.match(readme, /Documents\\Nyxih/);
   assert.match(readme, /GitHub artifact attestations/);
-  assert.match(readme, /gh attestation verify \.\\Nyxih-1\.0\.1309-setup\.exe --repo Kyro-Sohlen\/nyxih/);
+  assert.match(readme, /gh attestation verify \.\\Nyxih-1\.0\.1310-setup\.exe --repo Kyro-Sohlen\/nyxih/);
   assert.match(readme, /unsigned/i);
 });
 

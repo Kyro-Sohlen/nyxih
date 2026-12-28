@@ -178,6 +178,11 @@ const TYPE_PREFERENCE = {
 function normalizeText(text) {
   return String(text || '')
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    // The game can print an unfilled option suffix such as
+    // "Necromantic Talisman()" on rolled unique modifiers. Official trade
+    // templates never contain empty parentheses; removing them lets the
+    // printed name match its optionized stat without changing the roll.
+    .replace(/\(\s*\)/g, '')
     .toLowerCase()
     .replace(/\d+(?:\.\d+)?/g, '#')
     // "-5% ... Resistance" and "+#% ... Resistance" are the same stat: the sign is
@@ -198,6 +203,7 @@ function normalizeText(text) {
 function normalizeLiteralText(text) {
   return String(text || '')
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\(\s*\)/g, '')
     .toLowerCase()
     .replace(/[-+](?=\d|#)/g, '')
     .replace(/\s+/g, ' ')
@@ -267,6 +273,7 @@ function maskedNumericKeys(key) {
 function literalKeyVariants(text) {
   const raw = String(text || '')
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\(\s*\)/g, '')
     .replace(/\(\s*-?\d+(?:\.\d+)?\s*-\s*-?\d+(?:\.\d+)?\s*\)/g, '#')
     .replace(/\(\s*\d+(?:\.\d+)?\s*\)/g, '');
   const key = normalizeLiteralText(raw);
