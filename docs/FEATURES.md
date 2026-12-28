@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1313 (2026-12-28)
+**Status:** current as of 1.0.1314 (2026-12-29)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1314 highlights (2026-12-29)
+
+- **Price Check — Breath of the Mountains fixed:** the unique's `11(15-10)% reduced Charges per use` roll resolved correctly to GGG's official `#% increased Charges per use` stat (`explicit.stat_388617051`), but its exact-roll threshold was already in signed trade-stat space (`max: -11`). It was then sent through the negated-wording serializer a second time, becoming `min: 11`; no charm has +11% increased Charges per use, so the default search showed no listings. `ee2Poe2ExactThresholdAt` now converts negated-wording exact thresholds back to the positive-magnitude convention used by filter rows and `buildQuery`, once. The row now starts enabled with `min: 11` / no max (the printed reduction) and the actual Trade query contains only `explicit.stat_388617051 value: { max: -11 }` with name/type and non-corrupted constraints. This covers the shared EE2 better/inverted exact-roll paths, not an item-specific exception.
+- **Live verification:** after the fix, one paced live `priceCheck` search for the supplied copy returned **7,439 listings** in 0.75s with `relaxed:false`, `widenLevel:0`, and the sent query body carried `value:{max:-11}`. Evidence: `.smoke/live-breath-of-the-mountains.json`, `.smoke/breath-repro.txt`. Added `test/price-negated-rolls.test.mjs` covering the exact default filter and serialized query. Full suite **962/962**, overlay input audit **130**, validate:data **2 valid / 31 warnings**, npm audit **0**, source smoke **SMOKE_OK / 112 captures / 0 renderer errors**. Installed-build smoke and release details are in the changelog.
 
 ## 1.0.1313 highlights (2026-12-28)
 

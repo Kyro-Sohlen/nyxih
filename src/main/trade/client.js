@@ -4505,6 +4505,18 @@ function ee2Poe2ExactThresholdAt(group, value) {
   else if (meta.better === 1) min = value;
   else { min = value; max = value; }
   if (meta.inverted) {
+    const signedMin = max == null ? null : -max;
+    const signedMax = min == null ? null : -min;
+    min = signedMin;
+    max = signedMax;
+  }
+  // A negated wording ("reduced" printed against GGG's "increased" stat) is
+  // stored internally as a positive magnitude; buildQuery performs the final
+  // negation to the API's signed value. Exact-threshold paths above work in
+  // negative trade-stat space, so convert once here. Without this a roll such
+  // as Breath of the Mountains' 11% reduced Charges per use became max:-11
+  // internally and buildQuery flipped it again into min:+11 (no listings).
+  if (group.negated) {
     return {
       min: max == null ? null : -max,
       max: min == null ? null : -min
