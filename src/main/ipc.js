@@ -522,6 +522,9 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:services:report', (_event, payload) =>
     callServices(ctx.servicesReport, payload || {})
   );
+  ipcMain.handle('nyxih:services:ack-warning', (_event, id) =>
+    callServices(ctx.servicesAckWarning, String(id || ''))
+  );
   ipcMain.handle('nyxih:services:incoming-state', () => ctx.servicesIncomingState?.() || null);
   ipcMain.handle('nyxih:services:incoming-sync', (_event, state) => {
     ctx.servicesIncomingSync?.(state || {});

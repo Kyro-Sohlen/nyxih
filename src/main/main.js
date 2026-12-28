@@ -4730,11 +4730,17 @@ function runServicesTask(task) {
 
 async function resolvePoeAccountForLink() {
   try {
-    // Only PoE 1's local trade session exposes the account name; never send a
-    // session cookie anywhere.
-    if (settingsStore.get().gameProfile !== 'poe1') return '';
-    const profile = await searchService.loginProfile();
-    return profile && profile.loggedIn && profile.account ? String(profile.account) : '';
+    const game = settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1';
+    if (game === 'poe1') {
+      const profile = await searchService.loginProfile();
+      if (profile && profile.loggedIn && profile.account) return String(profile.account);
+    }
+    // The site session exposes the signed-in account name for both games.
+    // Only the name leaves this function; cookies never leave Electron session.
+    const site = await gggSession.readGggSiteSession(game, { refresh: false });
+    if (site && site.profileName) return String(site.profileName).trim().slice(0, 40);
+    const status = await fetchGggAccountCharacters({ games: [game], refresh: false });
+    return status?.account ? String(status.account).trim().slice(0, 40) : '';
   } catch {
     return '';
   }
@@ -6345,6 +6351,7 @@ async function start() {
     servicesRequestAction: (payload) => servicesBridgeCall('requestAction', payload || {}),
     servicesReviews: (sellerId) => servicesBridgeCall('reviews', sellerId),
     servicesReport: (payload) => servicesBridgeCall('report', payload || {}),
+    servicesAckWarning: (id) => servicesBridgeCall('ackWarning', String(id || '')),
     openIncomingRequest: (payload = {}) => openIncomingRequestWindow(payload || {}),
     incomingRequestAction: (payload = {}) => handleIncomingRequestAction(payload || {}),
     incomingRequestState: () => incomingPopupData(),

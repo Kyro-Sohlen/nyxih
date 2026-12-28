@@ -1906,6 +1906,29 @@ test('reviews and report use the expected routes and unlinked reviews still work
   }
 });
 
+test('moderation warnings from /me reach status and acknowledge through the bridge', async () => {
+  const h = createHarness();
+  try {
+    const warningId = h.transport.addWarning(SMOKE_IDS.user, 'Please follow the Nyxih Services rules.');
+    h.bridge.start();
+    await h.bridge.whenIdle();
+    let status = await h.bridge.getStatus();
+    assert.equal(status.warnings.length, 1);
+    assert.equal(status.warnings[0].id, warningId);
+    assert.equal(status.warnings[0].message, 'Please follow the Nyxih Services rules.');
+    assert.equal(status.warnings[0].acknowledgedAt, null);
+    const ack = await h.bridge.ackWarning(warningId);
+    assert.equal(ack.ok, true, JSON.stringify(ack));
+    status = await h.bridge.getStatus();
+    assert.ok(status.warnings[0].acknowledgedAt);
+    const unknown = await h.bridge.ackWarning('wrn_missing');
+    assert.equal(unknown.ok, false);
+    assert.equal(unknown.error.code, 'warning_not_found');
+  } finally {
+    h.cleanup();
+  }
+});
+
 /* ======================= incoming popup + polling ======================= */
 
 test('incoming: bootstrap pops the newest pending request once; whisper matching marks seen and pops once', async () => {

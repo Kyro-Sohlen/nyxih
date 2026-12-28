@@ -55,7 +55,7 @@ const DEFAULT_REQUEST_TIMEOUT_MS = 8_000;
 const DEFAULT_HEALTH_TIMEOUT_MS = 3_000;
 const DEFAULT_IDENTITY_TIMEOUT_MS = 3_500;
 const DEFAULT_SHUTDOWN_TIMEOUT_MS = 1_500;
-const DEFAULT_POE_ACCOUNT_TIMEOUT_MS = 1_500;
+const DEFAULT_POE_ACCOUNT_TIMEOUT_MS = 5_000;
 const PRESENCE_MODES = new Set(['available', 'afk', 'offline']);
 const MAX_SHOWN_INCOMING = 500;
 const NOT_LINKED = { code: 'not_linked', message: 'Link a Services identity first.' };
@@ -165,8 +165,24 @@ function safeUser(userValue) {
     contactDiscord: source.contactDiscord ?? null,
     contactIgn: source.contactIgn ?? null,
     showLevel: Boolean(source.showLevel),
-    banned: Boolean(source.banned)
+    banned: Boolean(source.banned),
+    bannedReason: typeof source.bannedReason === 'string' ? source.bannedReason.slice(0, 300) : null
   };
+}
+
+/** Allowlist moderator warnings shown in the Services window. */
+function safeWarnings(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .slice(0, 20)
+    .map((entry) => ({
+      id: typeof entry?.id === 'string' ? entry.id : '',
+      reportId: typeof entry?.reportId === 'string' ? entry.reportId : null,
+      message: typeof entry?.message === 'string' ? entry.message.slice(0, 600) : '',
+      createdAt: entry?.createdAt ?? null,
+      acknowledgedAt: entry?.acknowledgedAt ?? null
+    }))
+    .filter((entry) => entry.id && entry.message);
 }
 
 /** Allowlist seller fields exposed on board/my-listings cards. */
@@ -370,6 +386,8 @@ function createLiveBridge(options = {}) {
   let started = false;
   let disposed = false;
   let user = null;
+  let warnings = [];
+  let lastIdentityAt = 0;
   let presenceMode = 'available';
   let logAfk = Boolean(safeLogStatus().afk);
   let logAfkSince = logAfk ? now() : 0;
@@ -804,6 +822,8 @@ function createLiveBridge(options = {}) {
       }
       if (res.data && res.data.user && typeof res.data.user === 'object') {
         user = safeUser(res.data.user);
+        warnings = safeWarnings(res.data.warnings);
+        lastIdentityAt = now();
         clearBackgroundError('identity');
       }
       return { ok: true, user };
@@ -848,6 +868,7 @@ function createLiveBridge(options = {}) {
       baseUrl,
       user: isLinked && user ? safeUser(user) : null,
       presence: isLinked ? presenceModel(safeProfile) : null,
+      warnings: isLinked ? safeWarnings(warnings) : [],
     profile: {
       game: safeProfile.game || null,
       league: safeProfile.league || null,
@@ -865,7 +886,7 @@ function createLiveBridge(options = {}) {
     const isLinked = linked();
     const jobs = [];
     if (isLinked) {
-      if (!user) jobs.push(ensureIdentity());
+      if (!user || !lastIdentityAt || now() - lastIdentityAt > 30_000) jobs.push(ensureIdentity({ force: Boolean(user) }));
       if (!lastHealthAt || now() - lastHealthAt > 45_000) jobs.push(refreshHealth());
     } else if (!lastHealthAt || now() - lastHealthAt > 45_000) {
       jobs.push(refreshHealth());
@@ -931,6 +952,8 @@ function createLiveBridge(options = {}) {
       return { ok: false, error: stored.error, message: stored.error.message };
     }
     user = res.data.user && typeof res.data.user === 'object' ? safeUser(res.data.user) : null;
+    warnings = safeWarnings(res.data.warnings);
+    lastIdentityAt = now();
     clearBackgroundError('all');
     lastHeartbeatAt = 0;
     lastHeartbeatOk = false;
@@ -1069,6 +1092,8 @@ function createLiveBridge(options = {}) {
   function resetLocalState({ emitNullIncoming = true } = {}) {
     stopTimers();
     user = null;
+    warnings = [];
+    lastIdentityAt = 0;
     lastHeartbeatAt = 0;
     lastHeartbeatOk = false;
     lastHealthAt = 0;
@@ -2214,6 +2239,24 @@ function createLiveBridge(options = {}) {
     return { ok: true };
   }
 
+  async function ackWarning(idRaw) {
+    if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
+    const id = String(idRaw || '').trim();
+    if (!id || !warnings.some((entry) => entry.id === id)) {
+      return fail('warning_not_found', 'That moderation warning is no longer available.');
+    }
+    const res = await callApi('POST', `/me/warnings/${encodeURIComponent(id)}/ack`, {
+      token: tokenOrEmpty(),
+      timeoutMs: requestTimeoutMs
+    });
+    if (!res.ok) return failFrom(res);
+    warnings = warnings.map((entry) =>
+      entry.id === id ? { ...entry, acknowledgedAt: entry.acknowledgedAt || now() } : entry
+    );
+    await emitStatus();
+    return { ok: true };
+  }
+
   /* ---------------- connection state from main ---------------- */
 
   async function handleGameStateChange(status = {}) {
@@ -2435,6 +2478,7 @@ function createLiveBridge(options = {}) {
     requestAction,
     reviews,
     report,
+    ackWarning,
     // incoming popup / log events (main + smoke/tests)
     getIncomingState,
     getPopupState,

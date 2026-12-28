@@ -1,6 +1,6 @@
 # Nyxih privacy notice
 
-**Applies to:** Nyxih 1.0.x for Windows (installed and portable builds). **Last updated:** 2026-12-21
+**Applies to:** Nyxih 1.0.x for Windows (installed and portable builds). **Last updated:** 2026-12-28
 
 Nyxih is a local-first desktop overlay for Path of Exile 1 and Path of Exile 2. This notice covers what it reads on your PC, what it sends over the network, where data is stored and how to remove it. Third-party sites you open from Nyxih (Grinding Gear Games, poe.ninja, the Path of Exile wikis, GitHub, Discord, Ko-fi) have their own policies.
 
@@ -64,10 +64,12 @@ Nyxih contacts only the services below, over HTTPS (the GGG Live Search socket i
 **Nyxih Services.**
 
 - Browsing needs no account. An unlinked installation makes no Services calls at startup; opening Services or War Atlas loads public endpoints, and seller reviews when you view them.
-- **Linking** creates a lightweight, self-asserted identity (not GGG-verified) and sends: display name (optional; defaults to your character), character, optional contact details (Discord/IGN), show-level preference and — if you have a PoE 1 trade login — the locally read PoE 1 account name. The server returns a bearer token stored encrypted on your PC.
-- **Listings, requests, reviews and reports** you create send their content and state (game, league, category, title, description, price, details such as target/open spots, and request/review/report text). Character, class and level come from your selected GGG character / saved roster (or the Client.txt/manual fallback).
+- **Linking** requires the GGG website sign-in and selected character. It creates a lightweight, self-asserted identity (not GGG-verified) and sends: display name (optional; defaults to your character), character, the GGG account name read locally from the website session, optional contact details (Discord/IGN) and show-level preference. The server normalizes the account name for ban enforcement. The server returns a bearer token stored encrypted on your PC.
+- **Listings, requests, reviews and reports** you create send their content and state (game, league, category, title, description, price, details such as target/open spots, and request/review/report text). Character, class and level come from your selected GGG character / saved roster. Reporting also sends the target type and ID, a reason and optional note; the server saves a snapshot of the reported listing/profile/request/review so moderators can review it if the original is later edited or deleted.
+- **Moderation records:** moderators can dismiss a report, remove content, send a warning, or ban the Services identity. A warning message is stored against your identity and shown in Nyxih until you acknowledge it. A ban can also store a normalized GGG account name so new Services links using the same name are rejected. Reports record the reporter's Services user ID for abuse handling; reporters are not shown to reported users. Deleting your Services identity removes your own reports and warnings, while snapshots of content you reported or that was reported about you may remain for moderation history.
 - **Presence:** while linked and in game, a heartbeat about every 60 seconds sends game, league, character, class, level, `inGame`, `afk`, `afkSince` and `accepting`; presence changes, focus/exit, listing changes and link/unlink trigger immediate updates. While linked (and while the game runs for incoming matching), the app polls about every 5 seconds for incoming requests and updates.
 - **No GGG cookies or session are sent to Services.** The backend is operated by the project (source private in `Kyro-Sohlen/nyxih-services`) and hosted on Cloudflare, which processes standard request metadata such as IP address and timestamps to run and protect the service. Contract: [docs/SERVICES-ONLINE.md](docs/SERVICES-ONLINE.md), [docs/SERVICES-ARCHITECTURE.md](docs/SERVICES-ARCHITECTURE.md).
+- **Moderation access:** the private Nyxih Moderator desktop client authenticates to the Services Worker with its own moderator token. The Worker stores only its SHA-256 hash and records the moderator ID on actions. Your normal Services token does not grant moderator access.
 - Services is a listing board only: no payments, escrow, in-app chat or account access. A user click sends at most one game action; polling and log reading send none. **Ko-fi** tips are optional, happen on Ko-fi's site, unlock nothing, and Nyxih never sees payment details.
 
 ## 4. Tokens and secrets

@@ -311,7 +311,7 @@ function loadServicesWindow(nyxih = {}) {
       rosterCharacters, rosterLabel, chooseClientLogFile, postCharacterMarkup,
       openRequestModal, sendPreparedRequest, closeModal, setPresence, publishListing,
       bumpListing, togglePauseListing, openSpotsModal, saveSpots, deleteListing,
-      openReviews, fetchReviews, openReport, submitReport, requestAction, reviewDraftFor,
+      openReviews, fetchReviews, openReport, submitReport, acknowledgeWarning, requestAction, reviewDraftFor,
       submitReview, skipReview, handleClick, handleChange, handleInput, applyPayload,
       loadSkippedReviews, updatePostPreview
     };`,
@@ -833,12 +833,16 @@ test('Backend requests map into seller/buyer desk cards with actions and review 
   assert.match(incomingCard, /data-action="decline" data-request="req_s1"/);
   assert.match(incomingCard, /data-action="invite"[^>]*disabled/);
   assert.match(incomingCard, /Copy reply/);
+  assert.match(incomingCard, /data-target-type="request" data-target-id="req_s1"/);
+  assert.match(incomingCard, /Report buyer/);
   assert.doesNotMatch(incomingCard, /data-action="mark-done"/);
   assert.match(incomingCard, /One action per click/);
 
   const outgoingCard = svc.renderOutgoingCard(buyer[0]);
   assert.match(outgoingCard, /data-action="buyer-complete" data-request="req_b1"/);
   assert.match(outgoingCard, /data-action="cancel-outgoing" data-request="req_b1"/);
+  assert.match(outgoingCard, /data-target-type="request" data-target-id="req_b1"/);
+  assert.match(outgoingCard, /Report seller/);
   assert.match(outgoingCard, /I got the service/);
   assert.match(outgoingCard, /svc-status-track/);
 
@@ -2576,6 +2580,8 @@ test('Reviews modal fetches live reviews; reports submit through IPC with server
   assert.match(html, /Clean Arbiter kill\./);
   assert.match(html, /No written review\./);
   assert.match(html, /Tane/);
+  assert.match(html, /data-target-type="review" data-target-id="rev_1"/);
+  assert.match(html, /Report review/);
   svc.closeModal();
 
   reviewsResult = { ok: false, error: { code: 'not_found', message: 'Seller not found.' } };
@@ -2616,6 +2622,88 @@ test('Reviews modal fetches live reviews; reports submit through IPC with server
   svc.openReport('lst_other');
   assert.equal(svc.state.modal.type, 'identity');
   assert.equal(calls.length, 0);
+});
+
+test('report actions cover sellers, requests and reviews; moderation warnings can be acknowledged', async () => {
+  const calls = [];
+  let status = linkedStatus({
+    warnings: [
+      {
+        id: 'wrn_1',
+        reportId: 'rpt_1',
+        message: 'Please deliver the agreed service or cancel requests.',
+        createdAt: nowSec() - 30,
+        acknowledgedAt: null
+      }
+    ]
+  });
+  const svc = loadServicesWindow({
+    servicesStatus: async () => status,
+    servicesBoard: async () => ({ ok: true, listings: [listingRaw()], total: 1, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] }),
+    servicesReport: async (payload) => {
+      calls.push(['report', plain(payload)]);
+      return { ok: true };
+    },
+    servicesAckWarning: async (id) => {
+      calls.push(['ack', id]);
+      status = linkedStatus({
+        warnings: [{ ...status.warnings[0], acknowledgedAt: nowSec() }]
+      });
+      return { ok: true };
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(status);
+  await svc.loadBoard({ silent: true });
+
+  let html = svc.renderBanners();
+  assert.match(html, /Moderation warning:/);
+  assert.match(html, /Please deliver the agreed service or cancel requests\./);
+  assert.match(html, /data-action="ack-warning" data-warning-id="wrn_1"/);
+  await svc.acknowledgeWarning('wrn_1');
+  assert.deepEqual(plain(calls.at(-1)), ['ack', 'wrn_1']);
+  assert.doesNotMatch(svc.renderBanners(), /Moderation warning:/);
+
+  const listing = svc.listingById('lst_other');
+  html = svc.renderListingCard(listing);
+  assert.match(html, /Report listing/);
+  assert.match(html, /Report seller/);
+  assert.match(html, /data-target-type="user" data-target-id="usr_other"/);
+  svc.openReport('user', 'usr_other', { label: 'VaalBossRuns', sub: 'Seller profile' });
+  assert.equal(svc.state.modal.type, 'report');
+  html = svc.renderReportModal();
+  assert.match(html, /Report seller/);
+  assert.match(html, /VaalBossRuns/);
+  svc.state.report.reason = 'scam';
+  svc.state.report.note = 'Seller did not deliver.';
+  await svc.submitReport();
+  assert.deepEqual(plain(calls.at(-1)), [
+    'report',
+    { targetType: 'user', targetId: 'usr_other', reason: 'scam', note: 'Seller did not deliver.' }
+  ]);
+
+  svc.openReport('request', 'req_s1', { label: 'AstraVale', sub: 'Request NX-AAAA2222' });
+  html = svc.renderReportModal();
+  assert.match(html, /Report request/);
+  svc.state.report.note = 'Seller did not deliver.';
+  await svc.submitReport();
+  assert.deepEqual(plain(calls.at(-1)), [
+    'report',
+    { targetType: 'request', targetId: 'req_s1', reason: 'scam', note: 'Seller did not deliver.' }
+  ]);
+
+  svc.openReport('review', 'rev_1', { label: 'Review by Astra', sub: 'Review on VaalBossRuns' });
+  html = svc.renderReportModal();
+  assert.match(html, /Report review/);
+  svc.state.report.note = 'Seller did not deliver.';
+  await svc.submitReport();
+  assert.deepEqual(plain(calls.at(-1)), [
+    'report',
+    { targetType: 'review', targetId: 'rev_1', reason: 'scam', note: 'Seller did not deliver.' }
+  ]);
 });
 
 /* ---------- incoming popup renderer ---------- */

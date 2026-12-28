@@ -539,6 +539,7 @@ function createSeed(nowMs) {
     requests,
     reviews,
     reports: [],
+    warnings: [],
     counters: { listing: 0, request: 0, review: 0, report: 0, user: 0, linkToken: 0 }
   };
 }
@@ -1141,12 +1142,30 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     if (auth.error) return auth.error;
     const user = auth.user;
 
+    let warningMatch = /^\/me\/warnings\/([^/]+)\/ack$/.exec(path);
+    if (method === 'POST' && warningMatch) {
+      const warning = db.warnings.find((entry) => entry.id === warningMatch[1] && entry.userId === user.id);
+      if (!warning) return fail(404, 'not_found', 'Warning not found.');
+      if (warning.acknowledgedAt == null) warning.acknowledgedAt = ts;
+      return ok({ ok: true });
+    }
+
     if (path === '/me') {
       if (method === 'GET') {
         const row = presenceOf(user.id);
         return ok({
           ok: true,
           user: publicUser(user, { self: true }),
+          warnings: db.warnings
+            .filter((entry) => entry.userId === user.id)
+            .sort((a, b) => b.createdAt - a.createdAt)
+            .map((entry) => ({
+              id: entry.id,
+              reportId: entry.reportId || null,
+              message: entry.message,
+              createdAt: entry.createdAt,
+              acknowledgedAt: entry.acknowledgedAt || null
+            })),
           presence: row
             ? {
                 game: row.game,
@@ -1520,6 +1539,20 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     return { type: 'area', action, player: name, at: now() };
   }
 
+  function addWarning(userId, message, reportId = null) {
+    const id = `wrn_smoke_${db.warnings.length + 1}`;
+    db.warnings.push({
+      id,
+      userId,
+      reportId,
+      moderatorId: 'mod_smoke',
+      message: String(message || 'Smoke moderation warning.'),
+      createdAt: nowSec(),
+      acknowledgedAt: null
+    });
+    return id;
+  }
+
   transport = {
     token: SMOKE_TOKEN,
     tokens: SEED_TOKENS,
@@ -1545,7 +1578,8 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     requestFor,
     requestIncomingWhisper,
     requestReplyWhisper,
-    areaEvent
+    areaEvent,
+    addWarning
   };
   return transport;
 }

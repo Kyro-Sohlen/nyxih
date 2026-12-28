@@ -36,9 +36,10 @@ War Atlas: [WAR-ATLAS.md](WAR-ATLAS.md); preview history: [SERVICES-UI.md](SERVI
   linking with a clear error instead of writing plaintext.
 - For tests only (never persisted): `NYXIH_SERVICES_TOKEN` may supply a
   bearer token; the bridge must not write it to disk.
-- No PoE cookies/POESESSID are sent anywhere. PoE 1 account name may be read
-  locally from `searchService.loginProfile()` and included as `poeAccount` in
-  the link request; it is optional.
+- No PoE cookies/POESESSID are sent anywhere. The GGG account display name is
+  read locally from the website session for both games and sent as
+  `poeAccount`; it is required by the 0.4 backend for new links so account-level
+  bans can be enforced.
 
 ## Main ↔ renderer IPC contract
 
@@ -196,7 +197,12 @@ canMarkDone,canComplete,canCancel,canReview,canEditReview}}`.
   - Return the refreshed request; main also updates incoming/popup state.
 - `servicesReviews(sellerId)` → `{ok, seller, reviews}` (`GET
   /sellers/:id/reviews`).
-- `servicesReport({targetType,targetId,reason,note?})` → `{ok}`.
+- `servicesReport({targetType,targetId,reason,note?})` → `{ok}`. Target types are
+  `listing`, `user`, `review` and `request`; the Worker stores a snapshot for
+  the private moderation console.
+- `servicesAckWarning(id)` → `{ok}`. Status includes `warnings` (id, reportId,
+  message, createdAt, acknowledgedAt); the Services window shows the first
+  unacknowledged warning banner and acknowledges it explicitly.
 
 ### Incoming popup (main-owned, works with Services closed)
 

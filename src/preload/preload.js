@@ -203,6 +203,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   servicesRequestAction: (payload) => ipcRenderer.invoke('nyxih:services:request-action', payload || {}),
   servicesReviews: (sellerId) => ipcRenderer.invoke('nyxih:services:reviews', String(sellerId || '')),
   servicesReport: (payload) => ipcRenderer.invoke('nyxih:services:report', payload || {}),
+  servicesAckWarning: (id) => ipcRenderer.invoke('nyxih:services:ack-warning', String(id || '')),
   servicesCopy: (text) => ipcRenderer.invoke('nyxih:services:copy', String(text || '')),
   servicesIncomingState: () => ipcRenderer.invoke('nyxih:services:incoming-state'),
   servicesIncomingSync: (state) => ipcRenderer.invoke('nyxih:services:incoming-sync', state || {}),

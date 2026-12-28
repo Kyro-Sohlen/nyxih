@@ -450,7 +450,8 @@ const state = {
   spotsDraft: { listingId: null, value: '2' },
   spotsError: '',
   spotsBusy: false,
-  report: { listingId: null, reason: 'scam', note: '', busy: false, error: '' },
+  report: emptyReportState(),
+  warningBusy: '',
 
   // Misc
   deleteConfirm: '',
@@ -1253,7 +1254,8 @@ function renderListingCard(listing, { preview = false } = {}) {
     ${preview ? '' : `<div class="svc-card-actions">
       ${requestButton}
       ${own && incomingCount ? `<button class="svc-btn svc-btn-sm svc-btn-ghost" type="button" data-action="open-incoming">Incoming · ${incomingCount}</button>` : ''}
-      ${own ? '' : `<button class="svc-btn svc-btn-ghost svc-btn-sm svc-report-btn" type="button" data-action="report" data-listing="${esc(listing.id)}" title="Report this listing" aria-label="Report this listing">${icon('i-alert')}</button>`}
+      ${own ? '' : `<button class="svc-btn svc-btn-ghost svc-btn-sm svc-report-btn" type="button" data-action="report" data-listing="${esc(listing.id)}" data-target-type="listing" data-target-id="${esc(listing.id)}" title="Report this listing" aria-label="Report this listing">${icon('i-alert')} Report listing</button>`}
+      ${own || !seller.id ? '' : `<button class="svc-btn svc-btn-ghost svc-btn-sm svc-report-user-btn" type="button" data-action="report" data-target-type="user" data-target-id="${esc(seller.id)}" data-target-label="${esc(seller.account)}" data-target-sub="Seller profile · reports go to moderation." title="Report this seller" aria-label="Report this seller">${icon('i-alert')} Report seller</button>`}
     </div>`}
   </article>`;
 }
@@ -1387,6 +1389,12 @@ function renderBanners() {
   }
   if (state.statusLoaded && state.online && !state.linked) {
     banners.push(`<div class="svc-banner is-info">${icon('i-info')}<span>Browsing without a linked identity — link a profile to post, request or set presence.</span><button class="svc-btn svc-btn-sm" type="button" data-action="open-identity">${icon('i-shield')} Link identity</button></div>`);
+  }
+  const warning = state.linked
+    ? (state.status?.warnings || []).find((entry) => entry && !entry.acknowledgedAt)
+    : null;
+  if (warning) {
+    banners.push(`<div class="svc-banner is-warn svc-mod-warning" role="alert">${icon('i-alert')}<span><strong>Moderation warning:</strong> ${esc(warning.message)}</span><button class="svc-btn svc-btn-sm" type="button" data-action="ack-warning" data-warning-id="${esc(warning.id)}">I understand</button></div>`);
   }
   return banners.length ? `<div class="services-banners">${banners.join('')}</div>` : '';
 }
@@ -1997,6 +2005,7 @@ function renderIncomingCard(request) {
       <button class="svc-btn svc-btn-danger svc-btn-sm" type="button" data-action="decline" data-request="${esc(request.id)}" ${declineDisabled ? 'disabled' : ''}>${icon('i-close')} Decline</button>
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="copy-reply" data-request="${esc(request.id)}">${icon('i-copy')} Copy reply</button>
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="copy-invite" data-request="${esc(request.id)}" ${['accepted', 'invited'].includes(status) ? '' : 'disabled'}>${icon('i-copy')} Copy /invite</button>
+      <button class="svc-btn svc-btn-ghost svc-btn-sm svc-report-user-btn" type="button" data-action="report" data-target-type="request" data-target-id="${esc(request.id)}" data-target-label="${esc(request.buyerAccount || request.buyerCharacter || 'Buyer')}" data-target-sub="${esc(`Request ${request.code || ''} · reporting the buyer`)}">${icon('i-alert')} Report buyer</button>
         ${markDoneVisible ? `<button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="mark-done" data-request="${esc(request.id)}" ${actions.canMarkDone ? '' : 'disabled'}>${request.sellerDone ? 'Done — waiting' : 'Mark done'}</button>` : ''}
       ${['pending', 'seen'].includes(status) ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-incoming">Open popup</button>` : ''}
     </div>
@@ -2065,6 +2074,7 @@ function renderOutgoingCard(request) {
         ${actions.canComplete ? `<button class="svc-btn svc-btn-positive svc-btn-sm" type="button" data-action="buyer-complete" data-request="${esc(request.id)}">${icon('i-check')} I got the service</button>` : ''}
       ${actions.canCancel ? `<button class="svc-btn svc-btn-danger svc-btn-sm" type="button" data-action="cancel-outgoing" data-request="${esc(request.id)}">${icon('i-close')} Cancel request</button>` : ''}
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="copy-request" data-request="${esc(request.id)}">${icon('i-copy')} Copy request</button>
+      <button class="svc-btn svc-btn-ghost svc-btn-sm svc-report-user-btn" type="button" data-action="report" data-target-type="request" data-target-id="${esc(request.id)}" data-target-label="${esc(request.sellerAccount || 'Seller')}" data-target-sub="${esc(`Request ${request.code || ''} · reporting the seller`)}">${icon('i-alert')} Report seller</button>
       ${['completed', 'cancelled', 'declined', 'expired'].includes(status) ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="tab" data-tab="board">Find more services</button>` : ''}
     </div>
     ${ACTIVE_REQUEST_STATUSES.includes(status) || status === 'completed' ? `<p class="svc-req-note"><strong>Buyer-confirmed completion.</strong> Click “I got the service” only after you actually received it. Unconfirmed requests auto-close; reviews are tied to this completed request.</p>` : ''}
@@ -2407,15 +2417,16 @@ function renderHelpModal() {
 
 function renderReportModal() {
   if (!state.modal || state.modal.type !== 'report') return '';
-  const listing = listingById(state.report.listingId || state.modal.listingId);
-  if (!listing) return '';
+  const report = state.report || {};
+  const kind = { listing: 'listing', user: 'seller', review: 'review', request: 'request' }[report.targetType] || 'report';
+  const aria = `Report ${kind}`;
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
-    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Report listing">
+    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="${aria}">
       <div class="svc-modal-head">
         <div>
-          <span class="svc-modal-kicker">${icon('i-alert')} Report listing</span>
-          <h2 class="svc-modal-title">${esc(listing.title)}</h2>
-          <p class="svc-modal-sub">${esc(sellerOf(listing).account)} · reports go to moderation; no game input is sent.</p>
+          <span class="svc-modal-kicker">${icon('i-alert')} Report ${esc(kind)}</span>
+          <h2 class="svc-modal-title">${esc(report.targetLabel || 'Report')}</h2>
+          <p class="svc-modal-sub">${esc(report.targetSub || 'Reports go to moderation; no game input is sent.')}</p>
         </div>
         <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close">×</button>
       </div>
@@ -2428,14 +2439,14 @@ function renderReportModal() {
         </label>
         <label class="svc-field">
           <span class="svc-field-label">Short note <em>optional</em></span>
-          <textarea class="svc-textarea" id="report-note" data-report-field="note" maxlength="300" placeholder="What happened? Plain text only.">${esc(state.report.note)}</textarea>
+          <textarea class="svc-textarea" id="report-note" data-report-field="note" maxlength="500" placeholder="What happened? Plain text only.">${esc(report.note || '')}</textarea>
         </label>
         <div class="svc-modal-info">${icon('i-shield')}<div>Reports go to moderation. Repeated fake reports are rate-limited. Banned services include account sharing, piloting, RMT, botting and automation.</div></div>
-        ${state.report.error ? `<div class="svc-form-error" role="alert">${esc(state.report.error)}</div>` : ''}
+        ${report.error ? `<div class="svc-form-error" role="alert">${esc(report.error)}</div>` : ''}
       </div>
       <div class="svc-modal-actions">
-        <button class="svc-btn svc-btn-primary" type="button" data-action="submit-report" ${state.report.busy ? 'disabled' : ''}>${icon('i-alert')} ${state.report.busy ? 'Submitting…' : 'Submit report'}</button>
-        <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${state.report.busy ? 'disabled' : ''}>Cancel</button>
+        <button class="svc-btn svc-btn-primary" type="button" data-action="submit-report" ${report.busy ? 'disabled' : ''}>${icon('i-alert')} ${report.busy ? 'Submitting…' : 'Submit report'}</button>
+        <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${report.busy ? 'disabled' : ''}>Cancel</button>
       </div>
     </div>
   </div>`;
@@ -2468,6 +2479,7 @@ function renderReviewsModal() {
         <b>${esc(review.buyer)}</b>${review.ago ? ` · ${esc(review.ago)}` : ''}
       </div>
       <p>${esc(review.body || 'No written review.')}</p>
+      <button class="svc-btn svc-btn-ghost svc-btn-sm svc-report-user-btn" type="button" data-action="report" data-target-type="review" data-target-id="${esc(review.id)}" data-target-label="${esc(`Review by ${review.buyer}`)}" data-target-sub="${esc(`Review on ${seller.account || 'this seller'} · reports go to moderation`)}">${icon('i-alert')} Report review</button>
     </div>`).join('')}</div>`;
   } else {
     body = `<div class="svc-form-note">${icon('i-info')}<div>No reviews yet. Reviews unlock only after a buyer confirms a completed request.</div></div>`;
@@ -2793,6 +2805,7 @@ function applyStatusPayload(payload) {
     linked: st.linked,
     online: st.online,
     user: st.user || null,
+    warnings: st.warnings || [],
     presence: st.presence || null,
     profile: st.profile || null,
     characters: st.characters || null,
@@ -3768,7 +3781,10 @@ async function runIntent(intent) {
     return;
   }
   if (intent.type === 'report') {
-    openReport(intent.listingId);
+    openReport(intent.targetType || 'listing', intent.targetId || intent.listingId, {
+      label: intent.label,
+      sub: intent.sub
+    });
     return;
   }
   if (intent.type === 'reviews') {
@@ -4094,37 +4110,57 @@ function skipReview(requestId) {
 
 /* ---------- report modal ---------- */
 
-function openReport(listingId) {
-  const listing = listingById(String(listingId || ''));
-  if (!listing) {
-    notify('That listing is no longer on the board.', 'warn');
+function emptyReportState() {
+  return { targetType: 'listing', targetId: null, targetLabel: '', targetSub: '', reason: 'scam', note: '', busy: false, error: '' };
+}
+
+function openReport(targetTypeOrId = 'listing', targetIdArg = '', context = {}) {
+  const types = ['listing', 'user', 'review', 'request'];
+  const asType = types.includes(targetTypeOrId);
+  const targetType = asType ? targetTypeOrId : 'listing';
+  const targetId = String((asType ? targetIdArg : targetTypeOrId) || '');
+  if (!targetId) return;
+  let targetLabel = String(context.label || '');
+  let targetSub = String(context.sub || '');
+  if (targetType === 'listing') {
+    const listing = listingById(targetId);
+    if (!listing) {
+      notify('That listing is no longer on the board.', 'warn');
+      return;
+    }
+    if (isOwnListing(listing)) {
+      notify('You cannot report your own listing.', 'info');
+      return;
+    }
+    targetLabel = listing.title;
+    targetSub = `${sellerOf(listing).account} · reports go to moderation; no game input is sent.`;
+  } else if (targetType === 'user' && targetId === ownUser()?.id) {
+    notify('You cannot report your own profile.', 'info');
     return;
   }
-  if (isOwnListing(listing)) {
-    notify('You cannot report your own listing.', 'info');
-    return;
-  }
+  targetLabel = targetLabel || (targetType === 'user' ? 'Report seller' : targetType === 'review' ? 'Report review' : 'Report request');
+  targetSub = targetSub || 'Reports go to moderation; no game input is sent.';
   if (!state.linked) {
-    openIdentityModal({ intent: { type: 'report', listingId: listing.id } });
+    openIdentityModal({ intent: { type: 'report', targetType, targetId, label: targetLabel, sub: targetSub } });
     return;
   }
-  state.report = { listingId: listing.id, reason: 'scam', note: '', busy: false, error: '' };
-  state.modal = { type: 'report', listingId: listing.id };
+  state.report = { ...emptyReportState(), targetType, targetId, targetLabel, targetSub };
+  state.modal = { type: 'report' };
   render({ keepScroll: true });
 }
 
 async function submitReport() {
   if (!state.report || state.report.busy) return;
-  const listingId = state.report.listingId;
-  if (!listingId) return;
+  const { targetType, targetId } = state.report;
+  if (!targetId) return;
   state.report.busy = true;
   state.report.error = '';
   render({ keepScroll: true });
   let res;
   try {
     res = await window.nyxih?.servicesReport?.({
-      targetType: 'listing',
-      targetId: listingId,
+      targetType,
+      targetId,
       reason: state.report.reason,
       note: String(state.report.note || '').trim()
     });
@@ -4138,8 +4174,27 @@ async function submitReport() {
     return;
   }
   state.modal = null;
-  state.report = { listingId: null, reason: 'scam', note: '', busy: false, error: '' };
+  state.report = emptyReportState();
   notify('Report submitted to moderation.', 'ok');
+}
+
+async function acknowledgeWarning(id) {
+  if (!id || state.warningBusy) return;
+  state.warningBusy = id;
+  let res;
+  try {
+    res = await window.nyxih?.servicesAckWarning?.(id);
+  } catch (error) {
+    res = { ok: false, error: { code: 'bridge_error', message: String(error?.message || error) } };
+  }
+  state.warningBusy = '';
+  if (!res || res.ok === false) {
+    notify(errorMessage(res, 'Could not acknowledge the warning.'), 'error');
+    return;
+  }
+  notify('Warning acknowledged.', 'ok');
+  await loadStatus({ silent: true });
+  render({ keepScroll: true });
 }
 
 /* ---------- reviews modal ---------- */
@@ -4442,7 +4497,7 @@ function closeModal() {
   }
   if (modal.type === 'report') {
     if (state.report?.busy) return;
-    state.report = { listingId: null, reason: 'scam', note: '', busy: false, error: '' };
+    state.report = emptyReportState();
   }
   state.modal = null;
   render({ keepScroll: true });
@@ -4582,7 +4637,14 @@ async function handleClick(event) {
     return;
   }
   if (action === 'report') {
-    openReport(listingId);
+    openReport(target.dataset.targetType || 'listing', target.dataset.targetId || listingId, {
+      label: target.dataset.targetLabel || '',
+      sub: target.dataset.targetSub || ''
+    });
+    return;
+  }
+  if (action === 'ack-warning') {
+    await acknowledgeWarning(target.dataset.warningId || '');
     return;
   }
   if (action === 'seller-reviews' || action === 'open-reviews') {

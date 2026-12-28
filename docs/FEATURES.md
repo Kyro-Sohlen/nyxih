@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1307 (2026-12-28)
+**Status:** current as of 1.0.1308 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1308 highlights (2026-12-28)
+
+- **Reports now cover every Services surface:** listing cards have separate Report listing and Report seller actions; incoming and outgoing request cards can report the other party; seller reviews can be reported individually. The shared report modal accepts a short description (up to 500 characters), requires a linked Services identity and rejects self-reports. The 0.4.0 Worker records a structured content snapshot (title, body and metadata) plus the accused Services user, so moderators can still review the report after a listing or review is edited/removed. Report reasons include scam/non-delivery, RMT/account sharing/piloting/botting, abuse, spam and fake listings.
+- **Moderation actions and warnings:** a private moderator desktop app (separate repository, not bundled with Nyxih) lists open or all reports, renders the saved snapshot, and offers dismiss / remove content / warn user / ban user. A warning is stored server-side and shown as a Services banner until the user clicks **I understand** (acknowledged through `POST /me/warnings/:id/ack`). Every action records the named moderator ID in `mod_actions`. [PRIVACY.md](../PRIVACY.md) now discloses reports, snapshots, warnings and account-ban records.
+- **Account-name ban propagation:** new Services links require `poeAccount`; the main process reads the account name from the GGG website session for both PoE 1 and PoE 2. The Worker normalizes it, stores active `account_bans`, and a ban applies to every current Services identity with that account name, hides listings, cancels active requests and rejects future `/auth/link` attempts using it with 403 `banned`. Unbanning the last linked identity lifts the account-name ban while retaining history. This is a best-effort name-based enforcement, not a GGG account UUID; OAuth account verification is unavailable. A modified client could spoof the self-reported name, and GGG account renames are not solved.
+- **Backend/auth:** Worker 0.4.0 / migration `0004_moderation.sql` adds moderator accounts (per-person tokens stored only as SHA-256 hashes, role owner/moderator, revoke and audit), report target snapshots, user warnings and account bans. The owner bootstraps named accounts using the existing admin secret. Moderator routes under `/admin` accept named credentials; the old shared admin token remains an owner credential. The private `nyxih-moderation` desktop app keeps the moderator token in the main process with Windows DPAPI and talks only through the Worker API.
 
 ## 1.0.1307 highlights (2026-12-28)
 
