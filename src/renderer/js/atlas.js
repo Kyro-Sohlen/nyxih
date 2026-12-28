@@ -231,13 +231,16 @@ function commit(next, { history = true, message = '' } = {}) {
   syncMeta(); scheduleDraw(); void persist(); if (message) toast(message);
 }
 
+function adoptPlan(found) {
+  current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
+  serverState.activePlanId = current.id; selected = null; undo = []; redo = []; $('atlas-detail').hidden = true;
+  syncMeta(); scheduleDraw(); fitTree();
+}
 async function selectPlan(id) {
   await persist(true);
   const found = serverState.plans.find((p) => p.id === id); if (!found) return;
-  current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
-  serverState.activePlanId = current.id; selected = null; undo = []; redo = []; $('atlas-detail').hidden = true;
+  adoptPlan(found);
   await window.nyxih.atlasSetActive(current.id);
-  syncMeta(); scheduleDraw(); fitTree();
 }
 async function createPlan(copyFrom = null) {
   if (isViewer) return; await persist(true);
@@ -256,13 +259,28 @@ async function saveStrategy() {
   await persist(true);
   toast('Strategy saved with allocation, bonuses and farming set-up.');
 }
+let deletingPlan = false;
 async function deletePlan() {
-  if (isViewer) return;
+  if (isViewer || deletingPlan) return;
   if (serverState.plans.length <= 1) { toast('Keep at least one Atlas strategy.'); return; }
   if (!window.confirm(`Delete “${current.name || 'Untitled strategy'}”?`)) return;
-  const result = await window.nyxih.atlasDeletePlan(current.id);
-  if (result?.ok === false) { toast(result.reason || 'Could not delete strategy.'); return; }
-  serverState = result; await selectPlan(serverState.plans[0].id); toast('Strategy deleted.');
+  deletingPlan = true;
+  try {
+    // Drop any pending debounce before deleting. selectPlan() saves the
+    // current plan first, so it must never be used to adopt a just-deleted
+    // plan: that save put the deleted strategy straight back into the store.
+    clearTimeout(dirtyTimer); dirtyTimer = null;
+    const result = await window.nyxih.atlasDeletePlan(current.id);
+    if (result?.ok === false) { toast(result.reason || 'Could not delete strategy.'); return; }
+    serverState = result;
+    const next = serverState.plans.find((p) => p.id === result.activePlanId) || serverState.plans[0];
+    if (!next) { toast('Could not find the next Atlas strategy.'); return; }
+    adoptPlan(next);
+    await window.nyxih.atlasSetActive(current.id);
+    toast('Strategy deleted.');
+  } finally {
+    deletingPlan = false;
+  }
 }
 function fitTree() {
   const r = canvas.getBoundingClientRect();

@@ -181,3 +181,20 @@ test('the right-hand Atlas tree column is vertically aligned with the left-hand 
   };
   assert.deepEqual(tree.bounds, bounds, 'fit bounds must follow the aligned coordinates');
 });
+
+test('Atlas deletion adopts the returned strategy without saving the deleted plan back', () => {
+  const js = fs.readFileSync(new URL('../src/renderer/js/atlas.js', import.meta.url), 'utf8');
+  const start = js.indexOf('async function deletePlan()');
+  const end = js.indexOf('function fitTree()', start);
+  const block = js.slice(start, end);
+  assert.ok(start >= 0 && end > start);
+  assert.match(block, /clearTimeout\(dirtyTimer\);\s*dirtyTimer = null;/);
+  assert.match(block, /atlasDeletePlan\(current\.id\)/);
+  assert.match(block, /adoptPlan\(next\)/);
+  assert.match(block, /atlasSetActive\(current\.id\)/);
+  assert.doesNotMatch(
+    block,
+    /await\s+selectPlan\(/,
+    'selectPlan saves the old current plan first, which resurrected the deleted plan'
+  );
+});

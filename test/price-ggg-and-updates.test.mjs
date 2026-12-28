@@ -1105,7 +1105,7 @@ test('the updater accepts the controlled return from 1.1.x to the 1.0.x patch li
   assert.match(updaterSrc, /Versioning returns to the 1\.0\.x patch line/);
 });
 
-test('Silver Tongue-style unique bow shows normal base-stat rows while keeping its modifiers visible', async () => {
+test('Silvertongue-style unique bow defaults every rolled row enabled at its exact value', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Bows
 Rarity: Unique
@@ -1147,16 +1147,22 @@ Arrows Pierce all Targets after Forking`,
     assert.equal(byId[id]?.property, true, `${id} is a normal base-stat property row on a unique`);
   }
   assert.equal(Number(byId['weapon.pdps'].roll.toFixed(1)), 255.6);
-  assert.equal(byId['weapon.pdps'].min, 234);
-  assert.equal(byId['weapon.pdps'].enabled, true, 'the physical bow baseline ticks Phys. DPS');
+  assert.equal(byId['weapon.pdps'].min, 255.6);
+  assert.equal(byId['weapon.pdps'].enabled, true);
+  assert.equal(byId['weapon.pdps'].uniqueExact, true);
   assert.equal(byId['weapon.aps'].roll, 1.2);
-  assert.equal(byId['weapon.aps'].min, 1);
-  assert.equal(byId['weapon.aps'].enabled, false);
+  assert.equal(byId['weapon.aps'].min, 1.2);
+  assert.equal(byId['weapon.aps'].enabled, true, 'unique attack speed starts enabled at its exact roll');
   assert.equal(byId['weapon.crit'].roll, 15.55);
-  assert.equal(byId['weapon.crit'].min, 15.3);
-  assert.equal(byId['weapon.crit'].enabled, false);
-  // Existing unique modifiers are not consumed now that the summaries exist.
+  assert.equal(byId['weapon.crit'].min, 15.55);
+  assert.equal(byId['weapon.crit'].enabled, true);
+  // Existing unique modifiers stay visible and all numeric rows start checked
+  // at the precise printed value (not the old rounded high-roll selection).
   assert.equal(byId['enchant.stat_1509134228']?.enabled, true);
+  assert.equal(byId['enchant.stat_1509134228'].min, 21);
+  assert.equal(byId['implicit.stat_55876295']?.enabled, true);
+  assert.equal(byId['implicit.stat_55876295'].min, 5.06);
+  assert.equal(result.filters.every((filter) => filter.enabled), true);
 });
 
 const AGNAR_VAMPIRIC_LONGSWORD = `Item Class: Two Hand Swords
@@ -1222,6 +1228,22 @@ test('PoE2 unique rune rows start ticked, and unticking removes their contributi
   assert.equal(byId['weapon.dps']?.roll, 60, 'Total DPS still includes the rune damage');
   assert.equal(byId['weapon.edps']?.roll, 30);
   assert.equal(byId['weapon.dps']?.enabled, true);
+  assert.equal(result.filters.every((filter) => filter.enabled), true,
+    'every numeric row on this unique starts enabled');
+  for (const [id, min] of [
+    ['weapon.pdps', 30],
+    ['weapon.aps', 1.25],
+    ['weapon.crit', 13.33],
+    ['rune.stat_1037193709', 24],
+    ['implicit.stat_55876295', 9.23],
+    ['explicit.stat_1893592604', 3.5],
+    ['explicit.stat_518292764', 8.33],
+    ['explicit.stat_2694482655', 19],
+    ['explicit.stat_4154621190', 60],
+    ['explicit.stat_330530785', 73]
+  ]) {
+    assert.equal(byId[id]?.min, min, `${id} starts at its exact roll`);
+  }
 
   const baseSpecs = result.filters
     .filter((filter) => filter.enabled)

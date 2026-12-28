@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1301",
+  "latestAppVersion": "1.0.1302",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-28",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1301 — Socketed runes and soul cores start ticked; unticking one immediately removes its contribution from DPS and reruns the search. The right-hand Atlas tree column is aligned with the left.",
+  "notes": "Nyxih 1.0.1302 — Deleting an Atlas strategy now removes it properly. On uniques every rolled stat starts ticked at its exact value, including socketed runes, attack speed and crit chance.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1301-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1301-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1302-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1302-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -74,16 +74,17 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   for (const id of ['explicit.stat_3321629045', 'explicit.stat_3981240776', 'explicit.stat_2901986750']) {
     assert.equal(byId[id].corrupted, true, `${id} is marked corrupted`);
   }
-  // Identified uniques get the same normal base-stat rows as other items:
-  // Armour/EV/ES summaries stay visible and use the ordinary property range.
+  // Identified uniques get base-stat rows too, but start at the exact printed
+  // values rather than the normal rare/magic headroom.
   assert.equal(result.item.defences.armour, 52);
   assert.equal(result.item.defences.energyShield, 34);
   assert.equal(byId['armour.ar'].roll, 52);
-  assert.equal(byId['armour.ar'].min, 46);
+  assert.equal(byId['armour.ar'].min, 52);
   assert.equal(byId['armour.ar'].max, null);
   assert.equal(byId['armour.ar'].enabled, true);
+  assert.equal(byId['armour.ar'].uniqueExact, true);
   assert.equal(byId['armour.es'].roll, 34);
-  assert.equal(byId['armour.es'].min, 30);
+  assert.equal(byId['armour.es'].min, 34);
   assert.equal(byId['armour.es'].max, null);
   assert.equal(byId['armour.es'].enabled, true);
   assert.equal(byId['socket.count'].min, 2);
@@ -119,8 +120,8 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   );
   assert.deepEqual(body.query.filters.equipment_filters, {
     filters: {
-      ar: { min: 46 },
-      es: { min: 30 },
+      ar: { min: 52 },
+      es: { min: 34 },
       rune_sockets: { min: 2 }
     }
   });
@@ -392,7 +393,7 @@ test('expanded listing renders CORRUPTED in red like the in-game tooltip', () =>
   assert.match(READ('src/renderer/js/search.js'), /class="ggg-corrupt"/);
 });
 
-test('Surrounded fewer-enemies wording keeps its negative roll with EE2 lower-is-better max and clearing max sticks', async () => {
+test('Surrounded fewer-enemies wording pins its exact negative roll as an EE2 lower-is-better max and clearing max sticks', async () => {
   const raw = `Item Class: Helmets
 Rarity: Unique
 You cannot use this item. Its stats will be ignored
@@ -420,7 +421,8 @@ Corrupted`;
   assert.equal(filter.id, 'explicit.stat_2267564181');
   assert.equal(filter.roll, -3);
   assert.equal(filter.min, null);
-  assert.equal(filter.max, -2);
+  assert.equal(filter.max, -3);
+  assert.equal(filter.uniqueExact, true);
   assert.deepEqual(filter.bounds, { roll: -3, min: -4, max: -2 });
   assert.equal(filter.negated, false);
   const query = buildQuery(result.item, [filter], {
@@ -430,7 +432,7 @@ Corrupted`;
   const serialized = query.stats.flatMap((group) => group.filters || []).find(
     (entry) => entry.id === filter.id
   );
-  assert.deepEqual(serialized.value, { max: -2 });
+  assert.deepEqual(serialized.value, { max: -3 });
 
   const capped = {
     id: 'explicit.stat_1',

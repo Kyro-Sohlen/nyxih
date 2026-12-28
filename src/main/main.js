@@ -6985,6 +6985,7 @@ let warAtlasOk = false;
     let buildsSmokeOk = false;
     let atlasStrategiesUiOk = false;
     let atlasPlansRestoredOk = false;
+    let atlasDeleteOk = false;
     let buildsTreeReopenOk = false;
     let buildsTreeReleaseOk = false;
     let buildsHotkeyOpened = false;
@@ -12507,6 +12508,58 @@ let priceTrapOk = false;
       await atlasEval("document.querySelector('.atlas-section-break')?.scrollIntoView({ block: 'center' }); true");
       await wait(250);
       await capture(atlasWindow, 'atlas-setup-headings');
+
+      // Delete must not resurrect the active strategy. Rename B via its live
+      // input (leaving a pending debounce), immediately accept the Delete
+      // prompt, then verify the store, active selection and UI all forget it.
+      const beforeDeleteState = atlasStore.read(app.getPath('userData'));
+      const confirmCalls = await atlasEval(`(() => {
+        const input = document.getElementById('atlas-name');
+        input.value = 'Smoke Atlas Pending Delete';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        const oldConfirm = window.confirm;
+        let calls = 0;
+        window.confirm = () => { calls += 1; return true; };
+        try { document.getElementById('atlas-delete').click(); }
+        finally { window.confirm = oldConfirm; }
+        return calls;
+      })()`);
+      const deleteRemoved = await smokeWaitFor(() => {
+        const stored = atlasStore.read(app.getPath('userData'));
+        return stored.plans.length === beforeDeleteState.plans.length - 1 &&
+          !stored.plans.some((plan) => plan.id === planB.id) &&
+          stored.activePlanId !== planB.id;
+      }, 5000);
+      await wait(500);
+      const afterDeleteState = atlasStore.read(app.getPath('userData'));
+      const afterDeleteActive = afterDeleteState.plans.find(
+        (plan) => plan.id === afterDeleteState.activePlanId
+      );
+      const afterDeleteUi = await atlasEval(`({
+        name: document.getElementById('atlas-name')?.value || '',
+        heading: document.getElementById('atlas-tree-title')?.textContent || ''
+      })`);
+      atlasDeleteOk = Boolean(
+        confirmCalls === 1 &&
+          deleteRemoved &&
+          afterDeleteState.plans.length === beforeDeleteState.plans.length - 1 &&
+          !afterDeleteState.plans.some((plan) => plan.id === planB.id || plan.name === 'Smoke Atlas Pending Delete') &&
+          afterDeleteActive &&
+          afterDeleteUi.name === afterDeleteActive.name &&
+          afterDeleteUi.heading === afterDeleteActive.name.toUpperCase()
+      );
+      atlasUiDetails.delete = {
+        confirmCalls,
+        deleteRemoved,
+        beforeCount: beforeDeleteState.plans.length,
+        afterCount: afterDeleteState.plans.length,
+        activeId: afterDeleteState.activePlanId,
+        activeName: afterDeleteActive?.name || '',
+        uiName: afterDeleteUi.name,
+        uiHeading: afterDeleteUi.heading
+      };
+      atlasStrategiesUiOk = atlasStrategiesUiOk && atlasDeleteOk;
+      if (atlasDeleteOk) await capture(atlasWindow, 'atlas-after-delete');
     } catch (error) {
       atlasUiDetails.error = error?.message || String(error);
     } finally {
@@ -14598,6 +14651,7 @@ let priceTrapOk = false;
       warAtlasOk,
       atlasStrategiesUiOk,
       atlasPlansRestoredOk,
+      atlasDeleteOk,
       buildsSmokeOk,
       buildsTreeReopenOk,
       buildsTreeReleaseOk,
@@ -14688,7 +14742,7 @@ let priceTrapOk = false;
     if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
     if (!searchBuildsGameImportOk) throw new Error('Builds import did not switch the already-open Trade Search to the imported game');
     if (!warAtlasOk) throw new Error('War Atlas window did not render its map and ranking');
-    if (!atlasStrategiesUiOk) throw new Error('Atlas strategy selector, name/Save workflow or farming set-up styling failed');
+    if (!atlasStrategiesUiOk) throw new Error('Atlas strategy selector, Delete cleanup, name/Save workflow or farming set-up styling failed');
     if (!atlasPlansRestoredOk) throw new Error('smoke did not restore the saved Atlas strategies');
     if (!buildsSmokeOk) throw new Error('Builds window did not import a PoB2 build and render its presets, gear, gems, tree summary or notes');
     if (!rapidBuySmokeOk) throw new Error('Rapid Buy window did not render its live status strip, Home button, icon-only list, highlight regex or disabled travel row');

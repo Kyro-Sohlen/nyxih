@@ -98,18 +98,31 @@ test('APT PoE1 lower-tier defaults use 10% of the roll and 10% of unique range w
   assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 81);
 });
 
-test('PoE2 non-corrupted uniques use exact high-roll defaults at the top of the band and EE2 10% range-width defaults below it', () => {
+test('PoE2 uniques use the exact printed roll for every numeric stat, including below-max rolls', () => {
   const unique = { rarity: 'unique', game: 'poe2' };
   const band = group({ roll: 74, bounds: { min: 50, max: 75 }, tier: null });
   assert.equal(highRollExactRoll(band, unique), null);
-  assert.equal(groupMin(band, unique, {}, 0.95, false), 74, '74 is within 10% of the maximum 75, so it is exact');
+  assert.equal(groupMin(band, unique, {}, 0.95, false), 74);
   assert.equal(
     groupMin(group({ roll: 60, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
-    57
+    60,
+    'below the old high-roll cutoff still starts at the item roll, not 57'
   );
   assert.equal(
     groupMin(group({ roll: 75, bounds: { min: 50, max: 75 }, tier: null }), unique, {}, 0.95, false),
     75
+  );
+  const precise = group({
+    roll: 7,
+    bounds: { min: 5, max: 8 },
+    tier: null,
+    ee2RawSignedRoll: 7.23,
+    ee2SignedRoll: 7.2
+  });
+  assert.equal(
+    groupMin(precise, unique, {}, 0.95, false),
+    7.23,
+    'the exact search threshold keeps the raw printed decimals instead of display rounding'
   );
   const pseudo = group({
     pseudo: true,
@@ -246,7 +259,7 @@ test('renderer marks only high-tier high-roll rows; lower tiers, pseudo and rune
   assert.doesNotMatch(row('rune.high'), /stat-perfect/);
 });
 
-test('PoE2 uniques within 10% of their best roll auto-tick and use exact directional thresholds', () => {
+test('PoE2 uniques auto-tick every numeric roll and use exact directional thresholds at every roll', () => {
   const unique = { game: 'poe2', rarity: 'unique' };
   const positive = group({
     id: 'explicit.unique.positive',
@@ -282,12 +295,11 @@ test('PoE2 uniques within 10% of their best roll auto-tick and use exact directi
     [positive, positiveLow, reverse, reverseLow, invertedReverse],
     unique
   ));
-  assert.equal(selected.has('explicit.unique.positive'), true, 'normal 92 in 80–100 is a high roll');
-  assert.equal(selected.has('explicit.stat_2267564181'), true, 'reverse/low-is-better -14 qualifies');
-  assert.equal(selected.has('explicit.stat_644456512'), true, 'inverted reverse -14 qualifies');
+  assert.equal(selected.has('explicit.unique.positive'), true, 'the normal roll and its low roll use the same stat id');
+  assert.equal(selected.has('explicit.stat_2267564181'), true, 'the lower-is-better -14 row is ticked');
+  assert.equal(selected.has('explicit.stat_644456512'), true, 'the inverted reverse -14 row is ticked');
 
-  // Without a qualifying row, the same stat ids must not be ticked just
-  // because the large unique window is being priced.
+  // Low rolls are distinct price points on uniques, so they stay ticked.
   const fillers = [1, 2, 3].map((index) => group({
     id: `explicit.unique.filler${index}`,
     text: 'Regenerate # Life per second',
@@ -299,17 +311,24 @@ test('PoE2 uniques within 10% of their best roll auto-tick and use exact directi
     [positiveLow, reverseLow, ...fillers],
     unique
   ));
-  assert.equal(lowSelected.has('explicit.unique.positive'), false, '89 is below the 10%-from-max cutoff');
-  assert.equal(lowSelected.has('explicit.stat_2267564181'), false, 'reverse -12 is outside the high band');
+  assert.equal(lowSelected.has('explicit.unique.positive'), true, '89 is below the old high band but still auto-ticked');
+  assert.equal(lowSelected.has('explicit.stat_2267564181'), true, 'reverse -12 is outside the old band but still auto-ticked');
+  assert.equal(lowSelected.has('explicit.unique.filler1'), true);
+  assert.equal(lowSelected.has('explicit.unique.filler2'), true);
+  assert.equal(lowSelected.has('explicit.unique.filler3'), true);
 
-  // The qualifying roll is exact and directional; the non-qualifiers keep the
-  // ordinary range default, not the exact high-roll threshold.
+  // Every roll is exact and directional: higher-is-better is min-only, lower-is-
+  // better is max-only, and inverted canonical values flip side.
   assert.equal(groupMin(positive, unique, {}, 0.95, false), 92);
   assert.equal(groupMax(positive, {}, unique), null);
   assert.equal(groupMin(reverse, unique, {}, 0.95, false), null);
   assert.equal(groupMax(reverse, {}, unique), -14);
   assert.equal(groupMin(invertedReverse, unique, {}, 0.95, false), 14);
   assert.equal(groupMax(invertedReverse, {}, unique), null);
+  assert.equal(groupMin(positiveLow, unique, {}, 0.95, false), 89);
+  assert.equal(groupMax(positiveLow, {}, unique), null);
+  assert.equal(groupMin(reverseLow, unique, {}, 0.95, false), null);
+  assert.equal(groupMax(reverseLow, {}, unique), -12);
 });
 
 test('Tier 1 exact defaults respect EE2 reverse and inverted threshold direction', () => {

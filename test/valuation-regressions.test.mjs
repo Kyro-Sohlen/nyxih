@@ -64,10 +64,14 @@ test('regression lab: Heart of the Well keeps all four desecrated identities thr
   const enabled = preview.filters.filter((filter) => filter.enabled);
   assert.deepEqual(
     enabled.map((filter) => filter.id),
-    ['explicit.stat_3102607795'],
-    'only the maximum 10% Energy Shield-to-Stun-Threshold roll is a unique high-roll default'
+    preview.filters.map((filter) => filter.id),
+    'all four numeric unique rolls start enabled'
   );
-  assert.equal(enabled[0].min, 10, 'the high-roll default uses the exact printed value');
+  assert.deepEqual(
+    enabled.map((filter) => filter.min),
+    [7, 7, 10, 1],
+    'the unique defaults use the exact printed rolls, including low-band rolls'
+  );
 
   const body = buildQuery(preview.item, preview.filters.filter((filter) => filter.enabled), {
     game: 'poe2',
@@ -77,8 +81,13 @@ test('regression lab: Heart of the Well keeps all four desecrated identities thr
   const sent = body.query.stats.flatMap((group) => group.filters || []);
   assert.deepEqual(
     sent.map((entry) => ({ id: entry.id, value: entry.value })),
-    [{ id: 'explicit.stat_3102607795', value: { min: 10 } }],
-    'only the high-roll desecrated variant is sent; the other three stay unticked'
+    [
+      { id: 'explicit.stat_314741699', value: { min: 7 } },
+      { id: 'explicit.stat_3398787959', value: { min: 7 } },
+      { id: 'explicit.stat_3102607795', value: { min: 10 } },
+      { id: 'explicit.stat_2709367754', value: { min: 1 } }
+    ],
+    'every desecrated numeric variant is sent at its exact roll'
   );
 });
 
@@ -106,7 +115,12 @@ test('regression lab: a five-mod Heart of the Well maps every annotated desecrat
       'explicit.stat_2709367754'
     ]
   );
-  assert.ok(preview.filters.every((filter) => !filter.enabled && filter.label === 'desecrated'));
+  assert.ok(preview.filters.every((filter) => filter.enabled && filter.label === 'desecrated'));
+  assert.deepEqual(
+    preview.filters.map((filter) => filter.min),
+    [10, 9, 9, 2, 1],
+    'all five numeric desecrated rolls start enabled at their exact values'
+  );
   assert.deepEqual(preview.unmatched, []);
 
   const body = buildQuery(preview.item, preview.filters, {

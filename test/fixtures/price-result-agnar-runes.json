@@ -448,7 +448,8 @@
       "property": true,
       "footer": false,
       "minOnly": true,
-      "step": 1
+      "step": 1,
+      "uniqueExact": true
     },
     {
       "id": "weapon.dps",
@@ -470,7 +471,8 @@
       "property": true,
       "footer": false,
       "minOnly": true,
-      "step": 0.01
+      "step": 0.01,
+      "uniqueExact": true
     },
     {
       "id": "weapon.edps",
@@ -492,7 +494,8 @@
       "property": true,
       "footer": false,
       "minOnly": true,
-      "step": 0.01
+      "step": 0.01,
+      "uniqueExact": true
     },
     {
       "id": "weapon.pdps",
@@ -501,7 +504,7 @@
       "display": "Phys. DPS",
       "roll": 30,
       "rollText": "30",
-      "enabled": false,
+      "enabled": true,
       "min": 30,
       "max": null,
       "bounds": null,
@@ -514,7 +517,8 @@
       "property": true,
       "footer": false,
       "minOnly": true,
-      "step": 0.01
+      "step": 0.01,
+      "uniqueExact": true
     },
     {
       "id": "weapon.aps",
@@ -523,8 +527,8 @@
       "display": "Atk. Speed",
       "roll": 1.25,
       "rollText": "1.3",
-      "enabled": false,
-      "min": 1,
+      "enabled": true,
+      "min": 1.25,
       "max": null,
       "bounds": null,
       "tier": null,
@@ -536,7 +540,8 @@
       "property": true,
       "footer": false,
       "minOnly": true,
-      "step": 0.01
+      "step": 0.01,
+      "uniqueExact": true
     },
     {
       "id": "weapon.crit",
@@ -545,8 +550,8 @@
       "display": "Crit. Chance",
       "roll": 13.33,
       "rollText": "13.3%",
-      "enabled": false,
-      "min": 13,
+      "enabled": true,
+      "min": 13.33,
       "max": null,
       "bounds": null,
       "tier": null,
@@ -558,7 +563,8 @@
       "property": true,
       "footer": false,
       "minOnly": true,
-      "step": 0.1
+      "step": 0.1,
+      "uniqueExact": true
     },
     {
       "id": "rune.stat_1037193709",
@@ -595,6 +601,7 @@
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": null
     },
     {
@@ -627,11 +634,12 @@
       "fractured": false,
       "mercenary": null,
       "linkGroup": null,
-      "enabled": false,
-      "min": 8.7,
+      "enabled": true,
+      "min": 9.23,
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": {
         "roll": 9.2,
         "min": 8,
@@ -668,11 +676,12 @@
       "fractured": false,
       "mercenary": null,
       "linkGroup": null,
-      "enabled": false,
-      "min": 3,
+      "enabled": true,
+      "min": 3.5,
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": {
         "roll": 3,
         "min": 3,
@@ -714,6 +723,7 @@
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": {
         "roll": 8.33,
         "min": 5,
@@ -755,6 +765,7 @@
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": {
         "roll": 19,
         "min": 10,
@@ -796,6 +807,7 @@
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": {
         "roll": 60,
         "min": 50,
@@ -832,11 +844,12 @@
       "fractured": false,
       "mercenary": null,
       "linkGroup": null,
-      "enabled": false,
-      "min": 68,
+      "enabled": true,
+      "min": 73,
       "max": null,
       "exact": false,
       "highRoll": false,
+      "uniqueExact": true,
       "bounds": {
         "roll": 73,
         "min": 50,

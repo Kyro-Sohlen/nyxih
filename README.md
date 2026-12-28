@@ -75,6 +75,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
+## Status: 1.0.1302
+
+Released 2026-12-28.
+
+- **Atlas planner Delete fixed:** deleting the active strategy now removes it for good and loads another saved strategy. Pending edits can no longer save the deleted strategy back into the list right after it is removed.
+- **PoE2 unique defaults:** every numeric unique modifier and rolled base property now starts **ticked at the item’s exact value**—attack speed, critical chance, lower DPS rolls, implicits, socketed runes and added damage all included, because unique roll differences matter.
+- The **1.0.1301** fix remains: unticking a socketed rune immediately recalculates DPS as if that socket were empty and reruns the search.
+
 ## Status: 1.0.1301
 
 Released 2026-12-28.

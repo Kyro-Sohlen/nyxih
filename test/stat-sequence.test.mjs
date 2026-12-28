@@ -838,13 +838,33 @@ test(
       false,
       'the resolved three-line stat is hidden as a non-variable unique row'
     );
-    const highRollNonProperties = preview.filters.filter((filter) => !filter.property && filter.enabled);
+    const enabledNonProperties = preview.filters.filter((filter) => !filter.property && filter.enabled);
     assert.deepEqual(
-      highRollNonProperties.map((filter) => filter.id),
-      ['implicit.stat_2427429583'],
-      'the maximum +2 Parried Duration roll auto-ticks; the other unique stat rows stay unticked'
+      enabledNonProperties.map((filter) => filter.id),
+      [
+        'implicit.stat_2427429583',
+        'enchant.stat_1509134228',
+        'explicit.stat_1940865751',
+        'explicit.stat_210067635',
+        'explicit.stat_3261801346'
+      ],
+      'all five numeric unique rows start enabled on Greentusk'
     );
-    assert.equal(highRollNonProperties[0].min, 2, 'the unique high-roll default is exact');
+    assert.deepEqual(
+      enabledNonProperties.map((filter) => filter.min),
+      [2, 18, 12, 12, 16],
+      'each unique row starts at its exact roll'
+    );
+    assert.deepEqual(
+      preview.filters.filter((filter) => filter.property).map((filter) => [filter.id, filter.enabled, filter.min]),
+      [
+        ['socket.count', true, 1],
+        ['weapon.pdps', true, 49.41],
+        ['weapon.aps', true, 1.62],
+        ['weapon.crit', true, 5]
+      ],
+      'all rolled weapon properties also start enabled at their exact values'
+    );
     assert.equal(
       preview.filters.find((filter) => filter.id === 'socket.count')?.enabled,
       true,

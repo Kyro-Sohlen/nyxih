@@ -679,14 +679,14 @@ test('weapon summary properties start 7% below the printed roll with no automati
   assert.equal(rates['weapon.aps'].min, 1.3, '1.36 * 0.93 rounds to 1.3');
 });
 
-test('weapon and defence summary defaults apply to normal uniques too, like rares', () => {
+test('PoE1 unique weapon and defence summary rows keep the ordinary rare margins', () => {
   const weapon = { dps: 117.9, pdps: 223.04, edps: 45.5, aps: 1.36, crit: 10 };
   const defences = { armour: 112, evasion: 98, energyShield: 40, ward: 20, block: 30 };
   const rare = byPropertyId(
-    propertyFilterRows({ rarity: 'rare', itemClass: 'Body Armours', weapon, defences })
+    propertyFilterRows({ rarity: 'rare', game: 'poe1', itemClass: 'Body Armours', weapon, defences })
   );
   const unique = byPropertyId(
-    propertyFilterRows({ rarity: 'unique', itemClass: 'Body Armours', weapon, defences })
+    propertyFilterRows({ rarity: 'unique', game: 'poe1', itemClass: 'Body Armours', weapon, defences })
   );
   for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
     assert.equal(unique[id].min, rare[id].min, `${id} headroom matches the rare default`);

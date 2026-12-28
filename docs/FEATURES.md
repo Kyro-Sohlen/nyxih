@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1301 (2026-12-28)
+**Status:** current as of 1.0.1302 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1302 highlights (2026-12-28)
+
+- **Atlas Delete now deletes:** the renderer no longer calls the normal plan-selection save path after the active plan is removed. That path briefly re-saved the deleted plan into the local strategy store, so the strategy looked recreated. Delete now clears pending debounced edits, adopts the returned fallback plan without saving the old one, and sets it active. The source smoke clicks Delete after a pending rename, waits past the debounce delay, and confirms the removed strategy stays absent from both the store and the dropdown/current view.
+- **PoE2 uniques tick every numeric stat at its exact roll:** all rolled unique modifiers and rolled weapon/defence properties start checked at the printed value instead of the old high-roll-only selection and 5–10% margins. Examples verified: Agnar ticks all 13 rows and uses 9.23% leech, 3.5 added cold per level, 8.33% crit chance, 13.33% Crit Chance property, 1.25 attack speed and 73% immobilisation buildup; Silvertongue-style gear ticks Phys. DPS 255.6, Atk. Speed 1.2, Crit. Chance 15.55, plus its visible numeric modifiers. Lower-is-better and inverted stats use exact directional max/min thresholds. The existing rune untick→empty-socket DPS/query recalculation remains.
+- **Verification:** full suite **936/936**, overlay audit **130**, validate:data **2 valid / 31 warnings**. Source smoke with explicit `--skip-lens-focus`: actual `SMOKE_OK`, **108 captures**, **0 renderer errors**, `atlasStrategiesUiOk`/`atlasDeleteOk`/`atlasPlansRestoredOk`/`priceAgnarRunesOk` true. Inspected the all-ticked Agnar capture and the after-Delete Atlas capture.
 
 ## 1.0.1301 highlights (2026-12-28)
 

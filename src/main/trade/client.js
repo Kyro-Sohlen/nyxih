@@ -874,9 +874,9 @@ function ee2Poe2ActivePropertyTotal(
 
 /**
  * PoE2 properties: EE2 computes quality-adjusted armour/weapon ranges from the
- * contributing local affix bounds, then converts them to trade-api bounds. It
- * only does this in the pseudo preset (identified non-unique craftable gear);
- * exact-preset items and identified uniques do not receive these rows.
+ * contributing local affix bounds, then converts them to trade-api bounds.
+ * Identified uniques receive summary rows too; every non-zero rolled property
+ * starts enabled at its exact item value (other presets keep their old rules).
  */
 function poe2PropertyFilterRows(
   item,
@@ -927,9 +927,30 @@ function poe2PropertyFilterRows(
     { better = 1, dp = false, step = 1, format = (value) => String(value) } = {}
   ) => {
     if (!roll || !Number.isFinite(roll.value)) return;
-    const enabled =
-      enabledIds === undefined ? enabledByDefault : enabledIds.includes(id);
     const range = ee2Poe2PropertyRange(roll, { better, dp, percent: 10 });
+    const uniqueExactProperty =
+      game === 'poe2' &&
+      String(item?.rarity || '').toLowerCase() === 'unique' &&
+      Number(roll.value) !== 0;
+    if (uniqueExactProperty) {
+      // Every rolled property on a unique matters to its price: start at the
+      // item's actual value instead of the normal 10% range / 7% headroom.
+      const exact = Number(Number(roll.value).toFixed(6));
+      if (better < 0) {
+        range.min = null;
+        range.max = exact;
+      } else if (better === 0) {
+        range.min = exact;
+        range.max = exact;
+      } else {
+        range.min = exact;
+        range.max = null;
+      }
+    }
+    const enabled =
+      enabledIds === undefined
+        ? uniqueExactProperty || enabledByDefault
+        : enabledIds.includes(id);
     rows.push({
       id,
       key: id,
@@ -950,7 +971,8 @@ function poe2PropertyFilterRows(
       property: true,
       footer: false,
       minOnly: better > 0,
-      step
+      step,
+      uniqueExact: uniqueExactProperty
     });
   };
 
@@ -1160,7 +1182,7 @@ function poe2PropertyFilterRows(
           format: (value) => `${value}%`
         });
         const critRow = rows[rows.length - 1];
-        if (critRow) {
+        if (critRow && !critRow.uniqueExact) {
           // A minimum below the printed roll should not show hundredths the UI
           // cannot step: 19.81 becomes the cleaner one-decimal default 19.8.
           critRow.min = Math.floor(Number(critRow.min) * 10) / 10;
@@ -3252,14 +3274,25 @@ function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => fal
 /**
  * PoE2 pseudo-preset defaults (identified uniques and rare/magic gear).
  * Mirrors EE2 initUiModFilters for pseudo totals/options/max-level grants;
- * uniques also enable every visible row when their window has at most three
- * rows. Nyxih additionally ticks T5–T0 valuable explicit rolls and always
- * ticks exact +skill/+spell levels, per the user's default-search rules.
+ * uniques additionally enable every numeric row at its exact value. Nyxih
+ * additionally ticks T5–T0 valuable explicit rolls and always ticks exact
+ * +skill/+spell levels for non-uniques, per the user's default-search rules.
  */
 function selectPoe2PseudoDefaultIds(grouped, item = {}) {
   const selected = new Set();
   for (const group of grouped) {
     const id = groupKey(group);
+    if (
+      item.rarity === 'unique' &&
+      !group.presence &&
+      Number.isFinite(Number(group.roll)) &&
+      Number(group.roll) !== 0
+    ) {
+      // On uniques every numeric roll is its own price point. Start with all
+      // of them enabled; the exact thresholds are supplied by groupMin/Max.
+      selected.add(id);
+      continue;
+    }
     if (
       group.rune ||
       (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune')
@@ -4482,6 +4515,28 @@ function uniqueHighRollExactValue(group, item = {}) {
   return value <= cutoff + 1e-9 ? value : null;
 }
 
+/**
+ * Every numeric unique modifier is a distinct roll worth matching. Return its
+ * unrounded canonical signed value so the default search starts at the item's
+ * actual value (the raw sum keeps the printed decimals that display rounding
+ * would otherwise lose). Non-unique rows keep their previous defaults.
+ */
+function uniqueExactRollValue(group, item = {}) {
+  if (!group || group.optionOnly || group.presence) return null;
+  if (
+    item?.game !== 'poe2' ||
+    String(item?.rarity || '').toLowerCase() !== 'unique'
+  ) {
+    return null;
+  }
+  const roll = Number(group.roll);
+  if (!Number.isFinite(roll) || roll === 0) return null;
+  const raw = Number(group.ee2RawSignedRoll);
+  const signed = Number.isFinite(raw) ? raw : Number(ee2Poe2SignedGroupRoll(group)?.value);
+  if (!Number.isFinite(signed) || signed === 0) return null;
+  return Math.round(signed * 1e6) / 1e6;
+}
+
 function groupMin(group, item, mins, margin, rangeMin) {
   if (!group) return null;
   const charmSlot = charmSlotExactRoll(group);
@@ -4504,6 +4559,14 @@ function groupMin(group, item, mins, margin, rangeMin) {
   // finite user minimum (including a lower one) always wins above.
   const exact = exactLevelRoll(group);
   if (exact !== null) return exact;
+
+  // PoE2 uniques: every numeric stat is its own price bucket. Start at the
+  // item's exact roll using EE2's better/inverted direction. This replaces the
+  // old curated high-roll-only default; users can still edit or untick rows.
+  const uniqueExact = uniqueExactRollValue(group, item);
+  if (uniqueExact !== null) {
+    return ee2Poe2ExactThresholdAt(group, uniqueExact).min;
+  }
 
   // T1 (and better) rolls use the exact printed roll for the default search.
   // PoE2 first converts to its canonical signed roll and EE2 better direction,
@@ -4640,6 +4703,10 @@ function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
   if (item?.game === 'poe2') {
     const exactLevel = exactLevelRoll(group);
     if (exactLevel !== null) return null;
+    const uniqueExact = uniqueExactRollValue(group, item);
+    if (uniqueExact !== null) {
+      return ee2Poe2ExactThresholdAt(group, uniqueExact).max;
+    }
     const tierOneExact = tierOneExactRoll(group, item);
     if (tierOneExact !== null) {
       return ee2Poe2ExactThresholdAt(group, ee2Poe2SignedGroupRoll(group).value).max;
@@ -8358,6 +8425,7 @@ async function priceCheck({
             : groupMax(group, maxs, item, { rangeMin: attempt.rangeMin }),
         exact: exactPinned,
         highRoll: highRollExactRoll(group, item) !== null,
+        uniqueExact: uniqueExactRollValue(group, item) !== null,
         bounds
       };
     })
