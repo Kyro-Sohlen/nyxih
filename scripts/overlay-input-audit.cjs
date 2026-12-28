@@ -2393,8 +2393,7 @@ check(
       main.includes('searchGemCardOk') &&
       read('test/gem-detail.test.mjs').includes('Rain of Blades') &&
       read('docs/GEM-TOOLTIP.md').includes('Item Level: 0') &&
-      read('docs/FEATURES.md').includes('GEM-TOOLTIP.md') &&
-      read('README.md').includes('GEM-TOOLTIP.md')
+      read('docs/FEATURES.md').includes('GEM-TOOLTIP.md')
     );
   })(),
   'Gem tooltips must show two sockets, keyword tags, skill description, Level/Cost/Cooldown/Requires and no Item Level 0; both listing views must render them'
@@ -2669,7 +2668,6 @@ check(
       tests.includes('a rate-limited result renders the parsed item and refusal message instead of a spinner') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('405 Not Allowed') &&
       read('docs/FEATURES.md').includes('PRICE-CHECK-REFUSALS.md') &&
-      read('README.md').includes('docs/PRICE-CHECK-REFUSALS.md') &&
       read('docs/FEATURES.md').includes('5/10 s, 15/60 s, 30/300 s, 600/6 h')
     );
   })(),
@@ -2739,8 +2737,7 @@ check(
       tests.includes('the budget warning is wired through GGG limits, IPC and a hidden-by-default text line under Search') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('Quiet budget warning') &&
       read('docs/PRICE-CHECK-REFUSALS.md').includes('search budget is actually full or paused') &&
-      read('docs/FEATURES.md').includes('request-budget warning') &&
-      read('README.md').includes('request-budget warning')
+      read('docs/FEATURES.md').includes('request-budget warning')
     );
   })(),
   'The warning must be absent while searches can still run; only a full/paused search budget may show it (never background fetch/exchange near-states), as small centered text under Search with no bar and no numeric values, verified by smoke'

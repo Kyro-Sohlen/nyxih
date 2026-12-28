@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1304 (2026-12-28)
+**Status:** current as of 1.0.1305 (2026-12-28)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1305 highlights (2026-12-28)
+
+- **README rewritten as a concise GitHub landing page:** reduced from **198,866 bytes / 2,722 lines** with a 150+ release status archive to **6,620 bytes / 73 lines**. The new page leads with the product promise, install links, a complete at-a-glance feature list (Price Check, Trade Search, Builds, Atlas Planner, Campaign Companion, War Atlas, optional Services, Compare & Market Info, quality of life), a dedicated Privacy & safety section, download-attestation verification, documentation links, credits/licence, and one current status entry. History now lives only in [Development/CHANGELOG.md](../Development/CHANGELOG.md) and Git history.
+- **Tests/docs:** replaced the old all-versions README assertions in `licensing.test.mjs` with a concise current-release/legal-link contract; added `test/readme-landing.test.mjs` enforcing the short length budget, feature coverage, privacy/no-telemetry/security wording, attestation command, one status section, and existence of every relative link/image. No application code changed.
 
 ## 1.0.1304 highlights (2026-12-28)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1305 — Short GitHub landing-page README
+
+- **README rewrite:** replaced the 198,866-byte / 2,722-line release-history dump with a 6,620-byte / 73-line user-facing overview. It now opens with what Nyxih is and a direct download link, then covers every major feature as a scannable list: Price Check (exact unique rolls and rune untick), Trade Search / Live Search / Rapid Buy, Builds, Atlas Planner and Quick Viewer, Campaign Companion / timers / notes / regex / screen check, War Atlas, optional Services, Compare & Market Info, themes and hotkeys. Installation, default hotkeys, privacy and safety, GitHub attestation verification, documentation links and licence/credits each get a short dedicated section. Full release history remains in this changelog and Git history. No application code changed.
+- **Privacy emphasis:** README now states local-first/no telemetry/no account, no game-memory reading or injection, read-only Client.txt, on-demand clipboard/screen OCR, optional GGG login, the exact third-party destinations of network requests, Services isolation and local data folders. Links to PRIVACY.md, SECURITY.md, NOTICE.md, docs/1.0.0.md and TOS notes remain.
+- **Tests/docs:** `test/licensing.test.mjs` now asserts only the current README status heading and legal links instead of the removed all-version status archive. New `test/readme-landing.test.mjs` guards concise length (≤140 lines / <12 KB), one status heading, required feature coverage, privacy/security/attestation wording, and existence of every relative link/image. Three overlay-audit assertions that required old README-only wording/docs links now rely on their existing docs/FEATURES.md checks instead. Features/changelog/version files bumped to 1.0.1305.
+- **Verification:** pending CI/release publication.
+- **Release record:** pending publication.
+
 ## Release 1.0.1304 — GitHub build-provenance attestations
 
 - **Workflow:** `.github/workflows/release.yml` now grants `id-token: write` and `attestations: write` alongside `contents: write`. After building and verifying updater metadata, and before attaching the GitHub Release, it runs the current GitHub-recommended `actions/attest@v4` with subject paths for `dist/Nyxih-*-portable.exe`, `dist/Nyxih-*-setup.exe`, `dist/Nyxih-*-setup.exe.blockmap`, and `dist/latest.yml`. This creates Sigstore-backed SLSA build-provenance attestations for the GitHub-built artifacts. Code signing/certificate was intentionally deferred per user.
