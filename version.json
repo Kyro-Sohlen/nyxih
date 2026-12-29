@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1316",
+  "latestAppVersion": "1.0.1317",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-29",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1316 — Farming Plans tidies Tt and Waystone/Tablet controls, adds reporting for public plans with GGG-linked public sharing, and gives Services listings category lifetimes: Carries 1h with manual Refresh, Bulk and Crafting 24h.",
+  "notes": "Nyxih 1.0.1317 — fixes public sharing and reports saying you are not logged in when your Services account predates stored GGG account names; automatically links the signed-in GGG account. Farming Plans Trade buttons now open Trade Search in front.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1316-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1316-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1317-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1317-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

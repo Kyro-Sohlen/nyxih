@@ -492,6 +492,9 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(ipc, /nyxih:trade-search:run-imported/);
   assert.match(main, /tradeSearchOpenImported/);
   assert.match(main, /tradeSearchRunImported/);
+  assert.match(main, /const blockers = \[buildsWindow, atlasWindow\]\.filter/);
+  assert.match(main, /raiseTradeAboveNyxihPanels\(\)/);
+  assert.doesNotMatch(main, /raiseTradeAboveBuilds/);
   assert.match(clientSrc, /async function listingSearchQuery/);
   assert.match(clientSrc, /queryBody: search\.__body \|\| lastBody/);
   assert.match(source, /runImportedQuery/);

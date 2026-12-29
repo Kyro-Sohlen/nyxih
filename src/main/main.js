@@ -3863,13 +3863,15 @@ async function openSearchWindow(payload = null) {
   sendWhenReady(searchWindow, 'nyxih:trade-search:open', payload);
 }
 
-function raiseTradeAboveBuilds() {
+function raiseTradeAboveNyxihPanels() {
   if (!searchWindow || searchWindow.isDestroyed()) return;
-  if (!buildsWindow || buildsWindow.isDestroyed() || !buildsWindow.isVisible()) return;
+  const blockers = [buildsWindow, atlasWindow].filter((win) => win && !win.isDestroyed() && win.isVisible());
+  if (!blockers.length) return;
   try {
-    // Builds is a native-game-owned panel; a plain showInactive Trade Search
-    // can be created behind it. Raise Trade explicitly above the Builds window
-    // and focus it, then release topmost so it still behaves as an in-game panel.
+    // Builds and Farming Plans are native-game-owned panels; a plain
+    // showInactive Trade Search can be created behind either one. Raise Trade
+    // explicitly above the visible panel and focus it, then release topmost so
+    // it still behaves as an in-game panel.
     searchWindow.setAlwaysOnTop(true, 'screen-saver');
     searchWindow.show();
     searchWindow.focus();
@@ -6570,7 +6572,7 @@ async function start() {
     },
     tradeSearchOpenImported: async (payload = {}) => {
       await openSearchWindow(payload);
-      raiseTradeAboveBuilds();
+      raiseTradeAboveNyxihPanels();
       return { ok: true };
     },
   tradeSearchSaved: () => searchService.listSaved(app.getPath('userData')),

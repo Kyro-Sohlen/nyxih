@@ -706,6 +706,34 @@ test('updateProfile patches /me with auto character/level and keeps the token un
   }
 });
 
+test('legacy linked identities backfill a missing GGG account from the current login and do not overwrite it', async () => {
+  let accountLookups = 0;
+  const h = createHarness({
+    getPoeAccount: async () => {
+      accountLookups += 1;
+      return 'NyxihAccount#1234';
+    }
+  });
+  try {
+    assert.equal(h.transport.clearPoeAccountForTest(SMOKE_IDS.user), true);
+    assert.equal(h.transport.snapshot().users[SMOKE_IDS.user].poeAccount, null);
+    h.requests.length = 0;
+    h.bridge.start();
+    await h.bridge.whenIdle();
+    assert.equal(h.transport.snapshot().users[SMOKE_IDS.user].poeAccount, 'NyxihAccount#1234');
+    const patches = () => h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me' && entry.body && 'poeAccount' in entry.body);
+    assert.equal(patches().length, 1);
+    assert.equal(patches()[0].body.poeAccount, 'NyxihAccount#1234');
+    const status = await h.bridge.getStatus();
+    assert.equal(status.user.poeAccount, 'NyxihAccount#1234');
+    await h.bridge.publicPlans();
+    assert.equal(patches().length, 1, 'the linked account is not overwritten or patched on every public request');
+    assert.equal(accountLookups, 1);
+  } finally {
+    h.cleanup();
+  }
+});
+
 test('updateProfile auto-fills character/level, resets blank display names and keeps existing-character fallbacks', async () => {
   let clientProfile = { ...SMOKE_PROFILE, character: 'AutoChar', level: 90 };
   const h = createHarness({

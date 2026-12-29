@@ -565,6 +565,13 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     return clone(db);
   }
 
+  function clearPoeAccountForTest(userId = SMOKE_IDS.user) {
+    const row = db.users[String(userId || '')];
+    if (!row) return false;
+    row.poeAccount = null;
+    return true;
+  }
+
   function authUser(init) {
     const headers = (init && init.headers) || {};
     let header = '';
@@ -1186,7 +1193,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
         });
       }
       if (method === 'PATCH') {
-        for (const key of ['displayName', 'poeCharacter', 'contactDiscord', 'contactIgn', 'region']) {
+        for (const key of ['displayName', 'poeCharacter', 'poeAccount', 'contactDiscord', 'contactIgn', 'region']) {
           if (key in body) {
             const value = body[key];
             user[key] = value == null || value === '' ? (key === 'displayName' ? user[key] : null) : String(value).trim();
@@ -1577,6 +1584,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     fetchImpl,
     reset,
     snapshot,
+    clearPoeAccountForTest,
     requestFor,
     requestIncomingWhisper,
     requestReplyWhisper,

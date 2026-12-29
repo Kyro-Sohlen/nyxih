@@ -399,6 +399,7 @@ function createLiveBridge(options = {}) {
   let lastHealthAt = 0;
   let healthInFlight = null;
   let identityInFlight = null;
+  let gggAccountInFlight = null;
   let bootstrapPromise = null;
   let lastError = null;
   let lastErrorSource = '';
@@ -831,6 +832,13 @@ function createLiveBridge(options = {}) {
         warnings = safeWarnings(res.data.warnings);
         lastIdentityAt = now();
         clearBackgroundError('identity');
+        if (!String(user.poeAccount || '').trim()) {
+          try {
+            await syncGggAccount();
+          } catch {
+            /* best effort: the account name is rechecked on later status refreshes */
+          }
+        }
       }
       return { ok: true, user };
     })();
@@ -917,6 +925,41 @@ function createLiveBridge(options = {}) {
       return '';
     } finally {
       if (timer) clearTimeout(timer);
+    }
+  }
+
+  /**
+   * Older Services identities predate the required poe_account column and
+   * have only the GGG-derived character stored. Once the local GGG session
+   * exposes the signed-in account name, attach it once so public-plan
+   * moderation can use the same account-name ban propagation as new links.
+   */
+  async function syncGggAccount() {
+    if (!linked() || !user || String(user.poeAccount || '').trim()) return false;
+    if (gggAccountInFlight) return gggAccountInFlight;
+    const expectedUserId = user.id;
+    const run = (async () => {
+      const account = await resolvePoeAccount();
+      if (!account || !linked() || !user || user.id !== expectedUserId || String(user.poeAccount || '').trim()) {
+        return false;
+      }
+      const res = await callApi('PATCH', '/me', {
+        body: { poeAccount: account },
+        timeoutMs: requestTimeoutMs
+      });
+      if (res.ok && res.data && res.data.user && user && user.id === expectedUserId) {
+        user = safeUser(res.data.user);
+        return Boolean(String(user.poeAccount || '').trim());
+      }
+      return false;
+    })();
+    gggAccountInFlight = run;
+    try {
+      return await run;
+    } catch {
+      return false;
+    } finally {
+      if (gggAccountInFlight === run) gggAccountInFlight = null;
     }
   }
 
@@ -1120,6 +1163,7 @@ function createLiveBridge(options = {}) {
     lastDeskState = null;
     shownIncoming = new Set();
     preparedRequests.clear();
+    gggAccountInFlight = null;
     buyerRequests = [];
     partyMembers.clear();
     const hadState = lastEmittedIncomingSig !== 'null';
@@ -2318,6 +2362,7 @@ function createLiveBridge(options = {}) {
     if (linked() && !shuttingDown) {
       try {
         await syncProfileCharacter(profile);
+        await syncGggAccount();
       } catch {
         /* best effort: presence still uses the fresh profile */
       }
@@ -2455,6 +2500,10 @@ function createLiveBridge(options = {}) {
   }
 
   async function publicPlans(query = {}) {
+    if (linked()) {
+      if (!user) await ensureIdentity();
+      else if (!String(user.poeAccount || '').trim()) await syncGggAccount();
+    }
     const input = query && typeof query === 'object' ? query : {};
     const sort = ['new', 'top', 'voted'].includes(input.sort) ? input.sort : 'new';
     const q = String(input.q || '').trim().slice(0, 80);
