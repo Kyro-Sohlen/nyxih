@@ -272,7 +272,14 @@ test('Tablet recipes expose grouped subcategories and mark the loaded recipe', (
   state.presetGroup = 'missing';
   assert.equal((presetsHtml(active, state, escapeHtml, (preset) => presetHtml(preset, state, escapeHtml)).match(/data-preset="/g) || []).length, 4, 'unknown tab falls back to all');
   assert.match(js, /main\.querySelectorAll\('\[data-preset-group\]'\)/);
+  assert.match(js, /id="rb-template-toggle"/);
+  assert.match(js, /aria-expanded="\$\{state\.showPresets\}"/);
+  assert.match(js, /state\.showPresets \? presetsHtml\(active\) : ''/, 'template cards stay behind a closed picker by default');
+  assert.match(js, /state\.showPresets = !state\.showPresets/);
+  assert.match(js, /state\.showPresets = false/);
+  assert.match(js, /state\.presetGroup = 'Universal'/);
   assert.match(css, /\.rb-preset-tabs\s*\{/);
+  assert.match(css, /\.rb-template-toggle\s*\{/);
   assert.match(ruleBody('.rb-preset.is-active'), /--brass-soft/);
   assert.match(ruleBody('.rb-rule-group'), /font:\s*600 13px/);
   assert.match(css, /\.rb-group-mode-note\s*\{/);

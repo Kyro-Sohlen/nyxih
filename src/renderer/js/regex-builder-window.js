@@ -55,7 +55,8 @@ const state = {
   sockets: { links: 0, r: 0, g: 0, b: 0 },
   affixSearch: '',
   mode: 'any',
-  presetGroup: 'all',
+  presetGroup: 'Universal',
+  showPresets: false,
   groupTarget: '',
   anyGroupIndex: -1,
   templateLocked: false,
@@ -174,7 +175,8 @@ function renderNav() {
     state.affixSearch = '';
     if (!state.editingId) state.name = '';
     state.preset = '';
-    state.presetGroup = 'all';
+    state.presetGroup = 'Universal';
+    state.showPresets = false;
     state.templateLocked = false;
     state.copySource = '';
     renderAll();
@@ -299,7 +301,7 @@ function renderMain() {
     .filter((group) => group.tokens.length);
   main.innerHTML = `
     <div class="rb-main-head">
-      <div class="rb-title-row"><div><h2>${esc(active.label)}</h2><p>${esc(active.description)}</p></div><button class="rb-help" id="rb-help" type="button" title="How this works">?</button></div>
+      <div class="rb-title-row"><div><h2>${esc(active.label)}</h2><p>${esc(active.description)}</p></div>${active.presets.length ? `<button class="rb-preset-tab rb-template-toggle${state.showPresets ? ' is-active' : ''}" id="rb-template-toggle" type="button" aria-expanded="${state.showPresets}">Templates <b>${active.presets.length}</b></button>` : ''}<button class="rb-help" id="rb-help" type="button" title="How this works">?</button></div>
       ${
         state.editingId
           ? `<div class="rb-editing-bar" role="status">
@@ -311,7 +313,7 @@ function renderMain() {
       ${state.templateLocked ? '<div class="rb-editing-bar rb-template-lock-bar" role="status"><span><strong>Built-in template · read-only.</strong> Use <em>Save copy</em> to keep it in your library, or <em>Edit a copy</em> to customize a new version. The original never changes.</span></div>' : ''}
       ${state.copySource ? `<div class="rb-editing-bar rb-copy-bar" role="status"><span>Editing a new copy of <strong>${esc(state.copySource)}</strong> — the built-in template is unchanged. Save to keep your editable copy.</span></div>` : ''}
       ${state.parseNotice ? `<div class="rb-notice" role="status">${esc(state.parseNotice)}</div>` : ''}
-      ${presetsHtml(active)}
+      ${state.showPresets ? presetsHtml(active) : ''}
       <div class="rb-options">
         <label class="rb-check"><input type="checkbox" data-core="baseToggle" ${state.core.baseToggle !== false ? 'checked' : ''} /> Require base</label>
         <input class="rb-input rb-base" id="rb-base" value="${esc(state.core.base ?? active.base)}" placeholder="Base type contains…" />
@@ -741,6 +743,7 @@ function bindMain() {
     const preset = category().presets.find((entry) => entry.id === button.dataset.preset);
     if (!preset) return;
     const builtIn = templatePreset(preset);
+    state.showPresets = false;
     state.preset = preset.id;
     state.templateLocked = builtIn;
     state.copySource = '';
@@ -791,6 +794,10 @@ function bindMain() {
     state.presetGroup = button.dataset.presetGroup;
     renderMain();
   }));
+  main.querySelector('#rb-template-toggle')?.addEventListener('click', () => {
+    state.showPresets = !state.showPresets;
+    renderMain();
+  });
   main.querySelector('#rb-help')?.addEventListener('click', () => {
     const box = main.querySelector('#rb-help-box');
     if (box) box.hidden = !box.hidden;
@@ -914,7 +921,8 @@ function startNewRegex() {
   state.custom = '';
   state.extraRaw = [];
   state.preset = '';
-  state.presetGroup = 'all';
+  state.presetGroup = 'Universal';
+  state.showPresets = false;
   state.templateLocked = false;
   state.copySource = '';
   state.editingId = '';
@@ -956,7 +964,8 @@ function applyLoadedRegex(payload) {
   state.custom = String(parsed.state.custom || '');
   state.extraRaw = Array.isArray(parsed.state.extraRaw) ? parsed.state.extraRaw.slice() : [];
   state.preset = '';
-  state.presetGroup = 'all';
+  state.presetGroup = 'Universal';
+  state.showPresets = false;
   state.templateLocked = false;
   state.copySource = '';
   state.regexCategory = String(payload && payload.category ? payload.category : '');
@@ -1002,7 +1011,8 @@ function applyGame(game) {
   state.affixSearch = '';
   state.name = '';
   state.preset = '';
-  state.presetGroup = 'all';
+  state.presetGroup = 'Universal';
+  state.showPresets = false;
   state.templateLocked = false;
   state.copySource = '';
   state.mode = 'any';

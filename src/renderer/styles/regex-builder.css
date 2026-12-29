@@ -145,6 +145,8 @@ button, input { font-family: var(--font); }
 
 .rb-title-row { display: flex; align-items: flex-start; gap: 10px; }
 .rb-title-row > div { flex: 1; }
+.rb-template-toggle { flex: none; white-space: nowrap; }
+.rb-template-toggle b { margin-left: 4px; color: inherit; font-weight: 600; }
 .rb-help { width: 26px; height: 26px; border: 1px solid var(--stroke); border-radius: 50%; background: transparent; color: var(--faint); font: 600 13px var(--font); cursor: pointer; }
 .rb-help:hover { color: var(--brass-bright); border-color: var(--brass-line); }
 .rb-presets { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1322 — clean blank category default with compact Templates picker
+
+- **User feedback:** after immutable templates, the initial page showing all19 cards was overwhelming; every category should start as an empty new regex. Approved release/install.
+- **Default hidden:** `state.showPresets` defaults false and resets false with `presetGroup:'Universal'` on category switch/start-new/load saved regex/profile switches. `renderMain` inserts `presetsHtml(active)` only when `showPresets` true. All existing preset cards (including legacy other-category presets) are now behind the picker; categories without presets show no toggle. No category keeps previous selections—they already initialize blank, and this preserves that.
+- **Compact toggle/open behavior:** right-aligned title-row pill `Templates <count>` (`#rb-template-toggle`, aria-expanded) beside help. Toggle flips state and renders. On opening, Tablet picker defaults to the first named group Universal (2 cards) instead of the previously all19 view. Existing tabs remain: All recipes intentionally shows19, then Universal/Ritual/Delirium/Breach/Temple/Abyss/Expedition. Clicking a preset now sets `showPresets=false`, so the template fills the page and picker closes. Picker state persists across tab clicks; chosen template remains read-only with Edit a copy/Save copy. Theme-token `.rb-template-toggle` style and count accent.
+- **Tests/verification:** public **975/975**; UI test assertions for toggle markup/aria-expanded, conditional preset rendering, toggle handler and Universal default. Source smoke **SMOKE_OK**, **121 captures**, **0 renderer errors**, `regexRecipeOk:true`: Tablets default after category click has0 cards/tabs, no lock banner, Save regex,97 Want +97 Avoid rows, enabled controls, exact `"Tablet"`8/250. Toggle exists as Templates19 with aria-expanded false. Open→Universal active2 cards; All→19; Ritual→4 read-only cards; selecting Jackpot+support closes panel aria-expanded false/cards0. Existing locked/template Edit copy/manual OR+Required Add/Save copy tests remain green. New `.smoke/nyxih-regex-builder-category-default.png` inspected. No backend change (Services0.6.2). Installed/release record appended after CI.
+
 ## Release 1.0.1321 — immutable built-in Tablet recipes with Save copy / Edit a copy
 
 - **User request:** built-in premade recipes should never be editable by mistake; they should stay fixed and only be saved, while clicking Edit should create a separate editable copy that can be changed and saved. Approved release/install.

@@ -1,10 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1321 (2026-12-29)
+**Status:** current as of 1.0.1322 (2026-12-29)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1322 highlights (2026-12-29)
+
+- **Empty clean default per category:** user reported the19 read-only Tablet recipe cards made the first view overwhelming. Added `state.showPresets` defaulting to `false`; all categories now render their normal new-regex fields without any preset card grid. `renderMain` shows `presetsHtml(active)` only when `state.showPresets` is true. Category switches, Start new, loading saved regex and profile switches reset `showPresets:false` plus `presetGroup:'Universal'`. Existing blank state behavior stays: first selected category starts with no modifiers, valid default base and normal Want/Avoid available. State was already reset per category rather than preserved.
+- **Compact Templates picker:** title row gets a small right-aligned pill button `Templates <count of presets>` (`#rb-template-toggle`, aria-expanded) only when category has presets; help stays beside it. Closed by default. Toggle opens the existing subcategory tabs/cards; first open/start defaults to the first named Tablet group **Universal** (2 cards) rather than All recipes (19). Users can still click All recipes or any of Universal/Ritual/Delirium/Breach/Temple/Abyss/Expedition. Selecting a preset sets `showPresets=false` again so the chosen read-only recipe fills the clean page without the card wall. `presetGroup` persists while toggling but resets on category/new/load/game. Existing editable legacy presets in non-Tablet categories are likewise behind the compact button when they exist; categories without presets show no button.
+- **Styling/tests:** `.rb-template-toggle` theme-token pill and count weight. UI static tests assert toggle markup, aria-expanded state, conditional presetsHtml, toggle handler and Universal default. Source smoke **SMOKE_OK**, **121 captures**, **0 renderer errors**, `regexRecipeOk:true`: after selecting Tablets the blank page has0 preset cards/tabs, no lock banner, Save regex,97 Want and97 Avoid choices, enabled fields and `"Tablet"`8/250. Clicking Templates opens with Universal active and2 cards; choose All→19 cards, Ritual→4 read-only cards; choosing Jackpot+support closes picker (`aria-expanded:false`,0 cards). All locked/read-only, Edit a copy, manual OR/Required Add, Save copy checks remain green. New `.smoke/nyxih-regex-builder-category-default.png` inspected: minimal title-row Templates19 button, blank active Any builder, empty Added list. No backend change.
 
 ## 1.0.1321 highlights (2026-12-29)
 
