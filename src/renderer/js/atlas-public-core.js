@@ -66,7 +66,7 @@ export function publicPlanFacts(plan) {
     const multi = tablets.length > 1;
     add(multi ? `Tablet ${index + 1} type` : 'Tablet type', tablet.type);
     if (tablet.must.length) add(multi ? `Tablet ${index + 1} mandatory modifiers` : 'Mandatory tablet modifiers', tablet.must.join('\n'), true);
-    if (tablet.optional.length) add(multi ? `Tablet ${index + 1} optional / luxury modifiers` : 'Optional / luxury tablet modifiers', tablet.optional.join('\n'), true);
+    if (tablet.optional.length) add(multi ? `Tablet ${index + 1} optional / extra modifiers` : 'Optional / extra tablet modifiers', tablet.optional.join('\n'), true);
   });
   return facts;
 }

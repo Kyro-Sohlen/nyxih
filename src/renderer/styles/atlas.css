@@ -216,6 +216,27 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-pick-field:hover { border-color: var(--brass-line); color: var(--brass-bright); }
 .atlas-chip-list { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; }
 .atlas-empty-mods { color: var(--faint); font-size: 13px; }
+.atlas-affix-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font: 700 13px/1 var(--font-ui, sans-serif);
+  vertical-align: 1px;
+}
+.atlas-affix-badge.is-prefix { color: var(--poe-mod-prefix); }
+.atlas-affix-badge.is-suffix { color: var(--poe-mod-suffix); }
+.atlas-affix-counts { display: inline-flex; align-items: center; gap: 10px; margin-left: 9px; font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.atlas-affix-count { display: inline-flex; align-items: center; white-space: nowrap; }
+.atlas-affix-count .atlas-affix-badge { width: 20px; height: 20px; margin-right: 4px; }
+.atlas-mod-chip.is-no-slot { opacity: .62; border-style: dashed; }
+.atlas-mod-chip.is-no-slot .atlas-mod { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--danger) 65%, transparent); }
+.atlas-mod-no-slot { color: var(--danger); white-space: nowrap; }
 .atlas-mod-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 4px 5px 4px 8px; border: 1px solid var(--atlas-line-soft); border-radius: 7px; background: var(--atlas-field); font-size: 13px; box-shadow: var(--inset-hi); }
 .atlas-mod-chip > span { overflow-wrap: anywhere; }
 .atlas-mod-chip button { flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--muted); font-size: 15px; cursor: pointer; }

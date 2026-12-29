@@ -2,6 +2,15 @@ import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, tog
 import { enhanceSelects } from './select-menu.js';
 import { TABLET_TYPES } from './regex-core.js';
 import POE2_AFFIXES from './regex-affixes-poe2.js';
+import {
+  buildTabletFarmingRegex,
+  tabletAffixCanBeAdded,
+  tabletAffixLabel,
+  tabletAffixOf,
+  tabletAffixSlots,
+  tabletAvailableAffixes,
+  tabletEligibleOptional
+} from './atlas-farming-core.js';
 import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from './atlas-public-core.js';
 import { normalizeSetup, normalizeTablets, emptyTablet, tabletIsConfigured, MAX_TABLETS, WAYSTONE_ENDGAME_FILTERS, waystoneFilterIsActive, ANNOTATION_DEFAULT_SIZE, ANNOTATION_MIN_SIZE, ANNOTATION_MAX_SIZE } from './atlas-setup.js';
 import { atlasBuildMods as buildAtlasMods, buildAtlasGroupQuery } from './atlas-trade-core.js';
@@ -330,7 +339,15 @@ function renderTabletEditor() {
   $('atlas-tablet-type').disabled = !active;
   $('atlas-tablet-add').disabled = tablets.length >= MAX_TABLETS;
   $('atlas-tablet-remove').disabled = !active;
-  document.querySelectorAll('[data-atlas-add-mod="tabletMust"], [data-atlas-add-mod="tabletOptional"]').forEach((button) => { button.disabled = !active; });
+  const available = active ? tabletAvailableAffixes(active) : [];
+  const slots = tabletAffixSlots(active || {});
+  $('atlas-tablet-affix-counts').innerHTML = active ? `
+    <span class="atlas-affix-count is-prefix" title="${slots.prefix.used} / ${slots.prefix.max} prefix slots used"><b class="atlas-affix-badge is-prefix">P</b> ${slots.prefix.used}/${slots.prefix.max}</span>
+    <span class="atlas-affix-count is-suffix" title="${slots.suffix.used} / ${slots.suffix.max} suffix slots used"><b class="atlas-affix-badge is-suffix">S</b> ${slots.suffix.used}/${slots.suffix.max}</span>` : '';
+  document.querySelectorAll('[data-atlas-add-mod="tabletMust"], [data-atlas-add-mod="tabletOptional"]').forEach((button) => {
+    button.disabled = !active || available.length === 0;
+    button.title = active && available.length === 0 ? 'All rare tablet prefix and suffix slots are full.' : '';
+  });
 }
 function saveSetup(patch) {
   current.setup = normalizeSetup({ ...setupOf(), ...patch }); current.updatedAt = new Date().toISOString();
@@ -366,9 +383,15 @@ function renderSetupLists() {
     const list = field === 'waystoneRolls' || field === 'waystoneAvoid' ? (s[field] || []) : tabletModList(field, s);
     if (!list.length) { box.innerHTML = '<span class="atlas-empty-mods">None added yet</span>'; continue; }
     list.forEach((text, index) => {
-      const chip = document.createElement('span'); chip.className = 'atlas-mod-chip';
+      const affix = field.startsWith('tablet') ? tabletAffixOf(text) : '';
+      const inactiveOptional = field === 'tabletOptional' && !tabletEligibleOptional(activeTablet(s)).includes(text);
+      const chip = document.createElement('span');
+      chip.className = `atlas-mod-chip${inactiveOptional ? ' is-no-slot' : ''}`;
       const trade = field.startsWith('waystone') ? buildAtlasMods('waystone', [text])[0] : buildAtlasMods('tablet', [text])[0];
-      chip.innerHTML = `<span class="atlas-mod">${esc(text)}${trade?.statId ? '' : ' <small class="atlas-mod-unmatched">not on GGG trade</small>'}</span><button type="button" title="Remove modifier" aria-label="Remove modifier">×</button>`;
+      const badge = affix
+        ? `<b class="atlas-affix-badge is-${affix}" title="${affix === 'prefix' ? 'Prefix' : 'Suffix'}" aria-label="${affix === 'prefix' ? 'Prefix' : 'Suffix'}">${tabletAffixLabel(text)}</b>`
+        : '';
+      chip.innerHTML = `${badge}<span class="atlas-mod">${esc(text)}${trade?.statId ? '' : ' <small class="atlas-mod-unmatched">not on GGG trade</small>'}${inactiveOptional ? ' <small class="atlas-mod-no-slot">no free slot — not searched</small>' : ''}</span><button type="button" title="Remove modifier" aria-label="Remove modifier">×</button>`;
       chip.querySelector('button').addEventListener('click', () => {
         const next = list.filter((_, i) => i !== index);
         if (field === 'waystoneRolls' || field === 'waystoneAvoid') saveSetup({ [field]: next });
@@ -388,34 +411,52 @@ function atlasBuildMods(kind) {
   const s = setupOf();
   const texts = kind === 'waystone'
     ? [...(s.waystoneRolls || []), ...(s.waystoneAvoid || [])]
-    : (() => { const tablet = activeTablet(s); return [...(tablet?.must || []), ...(tablet?.optional || [])]; })();
+    : (() => {
+        const tablet = activeTablet(s);
+        return [...(tablet?.must || []), ...tabletEligibleOptional(tablet || {})];
+      })();
   return buildAtlasMods(kind, texts);
+}
+function atlasTabletTradeGroups(s = setupOf()) {
+  const tablet = activeTablet(s) || {};
+  return {
+    required: buildAtlasMods('tablet', tablet.must || []),
+    optional: buildAtlasMods('tablet', tabletEligibleOptional(tablet))
+  };
 }
 async function openAtlasGroupTrade(kind) {
   const s = setupOf();
-  const positive = kind === 'waystone' ? buildAtlasMods('waystone', s.waystoneRolls || []) : atlasBuildMods(kind);
+  const tabletGroups = kind === 'tablet' ? atlasTabletTradeGroups(s) : null;
+  const positive = kind === 'waystone' ? buildAtlasMods('waystone', s.waystoneRolls || []) : tabletGroups.required;
+  const optional = tabletGroups ? tabletGroups.optional : [];
   const avoid = kind === 'waystone' ? buildAtlasMods('waystone', s.waystoneAvoid || []) : [];
-  const mods = [...positive, ...avoid], mapped = mods.filter((m) => m.statId), skipped = mods.length - mapped.length;
+  const mods = [...positive, ...optional, ...avoid], mapped = mods.filter((m) => m.statId), skipped = mods.length - mapped.length;
   const activeFilters = kind === 'waystone' ? s.waystoneFilters.filter(waystoneFilterIsActive).length : 0;
   if (!mapped.length && !activeFilters) { toast('No selected modifier has a matching GGG trade stat.'); return; }
   const query = buildAtlasGroupQuery(kind, positive, {
     waystoneTier: s.waystoneTier,
     waystoneFilters: s.waystoneFilters,
     avoidMods: avoid,
-    waystoneCorrupted: Boolean(s.waystoneCorrupted)
+    waystoneCorrupted: Boolean(s.waystoneCorrupted),
+    optionalMods: optional
   });
   if (!query) { toast('No selected modifier has a matching GGG trade stat.'); return; }
   const active = kind === 'tablet' ? activeTablet() : null;
   const statLabels = Object.fromEntries(mapped.filter((m) => m.statId).map((m) => [m.statId, m.text]));
   const label = kind === 'waystone' ? 'Waystone' : `Tablet ${activeTabletIndex + 1}${active?.type ? ` · ${active.type}` : ''}`;
   const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${label} · ${current.name || 'Atlas strategy'}`, statLabels });
-  const included = [mapped.length ? `${mapped.length} ${kind} modifier${mapped.length === 1 ? '' : 's'}` : '', activeFilters ? `${activeFilters} endgame filter${activeFilters === 1 ? '' : 's'}` : ''].filter(Boolean).join(' + ');
+  const included = [
+    kind === 'tablet' ? `${positive.filter((m) => m.statId).length} mandatory` : '',
+    optional.length ? `${optional.filter((m) => m.statId).length} optional alternative${optional.length === 1 ? '' : 's'}` : '',
+    kind === 'waystone' && mapped.length ? `${mapped.length} ${kind} modifier${mapped.length === 1 ? '' : 's'}` : '',
+    activeFilters ? `${activeFilters} endgame filter${activeFilters === 1 ? '' : 's'}` : ''
+  ].filter(Boolean).join(' + ');
   toast(result?.ok ? `Trade Search opened with ${included}${skipped ? ` (${skipped} without a GGG stat skipped)` : ''}.` : (result?.message || 'Could not open Trade Search.'));
 }
 async function saveAtlasGroupRegex(kind) {
   const mods = atlasBuildMods(kind), fragments = [...new Set(mods.map((m) => m.token?.regex).filter(Boolean))];
-  if (!fragments.length) { toast('Pick catalog modifiers first to generate a regex.'); return; }
-  const body = fragments.join('|');
+  const body = kind === 'tablet' ? buildTabletFarmingRegex(activeTablet() || {}) : fragments.join('|');
+  if (!body) { toast('Pick catalog modifiers first to generate a regex.'); return; }
   const name = `Atlas ${kind}${kind === 'tablet' ? ` ${activeTabletIndex + 1}` : ''} — ${current.name || 'Strategy'}`.slice(0, 150);
   try {
     await window.nyxih.librarySave({ kind: 'regex', name, body, category: 'Atlas' });
@@ -437,7 +478,12 @@ function paintPicker(query = '') {
     if (pickerMode === 'master' && row.icon) {
       b.className = `atlas-master-tile${row.selected ? ' is-picked' : ''}`;
       b.innerHTML = `<span class="atlas-master-icon"><img src="./assets/${esc(row.selected ? row.activeIcon : row.icon)}" alt="" draggable="false" /><i>${row.selected ? '✓' : ''}</i></span><span class="atlas-master-name">${esc(row.label)}</span><span class="atlas-master-tile-tip"><strong>${esc(row.label)}</strong>${(row.effects || []).map((line) => `<b class="atlas-master-effect">${esc(line)}</b>`).join('')}${row.flavour ? `<em>${esc(row.flavour)}</em>` : ''}<small>${row.selected ? 'Selected · click to remove' : 'Click to select'}</small></span>`;
-    } else b.innerHTML = `<span class="atlas-picker-check">${row.selected ? '✓' : '+'}</span><span><strong class="atlas-mod">${esc(row.label)}</strong>${row.sub ? `<small>${esc(row.sub)}</small>` : ''}</span>`;
+    } else {
+      const badge = row.affix
+        ? `<b class="atlas-affix-badge is-${row.affix}" aria-label="${row.affix === 'prefix' ? 'Prefix' : 'Suffix'}">${row.affix === 'prefix' ? 'P' : 'S'}</b> `
+        : '';
+      b.innerHTML = `<span class="atlas-picker-check">${row.selected ? '✓' : '+'}</span><span><strong class="atlas-mod">${badge}${esc(row.label)}</strong>${row.sub ? `<small>${esc(row.sub)}</small>` : ''}</span>`;
+    }
     b.addEventListener('click', () => { row.onPick(); paintPicker($('atlas-picker-search').value); });
     box.appendChild(b);
   }
@@ -484,13 +530,42 @@ function openModifierPicker(field) {
   const isWaystone = field === 'waystoneRolls' || field === 'waystoneAvoid';
   const kind = isWaystone ? 'waystone' : 'tablet';
   const tokens = POE2_AFFIXES.find((entry) => entry.name === kind)?.tokens || [];
-  const titles = { waystoneRolls: ['Waystone modifiers — must match', 'Current Waystone explicit modifiers. These are added to the AND group.'], waystoneAvoid: ['Waystone modifiers — NOT / avoid', 'Current Waystone explicit modifiers to exclude in a NOT group.'], tabletMust: ['Mandatory tablet modifiers', `Add modifiers that Tablet ${activeTabletIndex + 1} must have.`], tabletOptional: ['Optional tablet modifiers', `Add luxury or recommended modifiers for Tablet ${activeTabletIndex + 1}.` ] };
+  const tablet = activeTablet() || {};
+  const slots = tabletAffixSlots(tablet);
+  const available = tabletAvailableAffixes(tablet);
+  const affixNames = available.map((affix) => affix === 'prefix' ? 'Prefix' : 'Suffix').join(' and ');
+  const titles = {
+    waystoneRolls: ['Waystone modifiers — must match', 'Current Waystone explicit modifiers. These are added to the AND group.'],
+    waystoneAvoid: ['Waystone modifiers — NOT / avoid', 'Current Waystone explicit modifiers to exclude in a NOT group.'],
+    tabletMust: ['Mandatory tablet modifiers', `Rare Tablet ${activeTabletIndex + 1}: prefixes ${slots.prefix.used}/${slots.prefix.max}, suffixes ${slots.suffix.used}/${slots.suffix.max}. Showing ${affixNames || 'no available affix type'}.`],
+    tabletOptional: ['Optional / extra tablet modifiers', `Any one matches for an open affix slot on Tablet ${activeTabletIndex + 1}. Prefixes ${slots.prefix.used}/${slots.prefix.max}, suffixes ${slots.suffix.used}/${slots.suffix.max}; showing ${affixNames || 'no available affix type'}.`]
+  };
   const listOf = () => isWaystone ? (setupOf()[field] || []) : tabletModList(field);
   const store = (next) => { if (isWaystone) saveSetup({ [field]: next }); else saveActiveTablet(field === 'tabletMust' ? { must: next } : { optional: next }); };
-  openPicker(titles[field][0], titles[field][1], () => tokens.map((t) => ({ label: t.text, sub: field === 'waystoneAvoid' ? 'NOT · must not appear' : 'Modifier', selected: listOf().includes(t.text), onPick: () => {
-    const list = listOf(); if (!list.includes(t.text)) store([...list, t.text]); closePicker();
-  } })), true);
-  pickerCustom = (text) => { const list = listOf(); if (!list.includes(text)) store([...list, text]); closePicker(); };
+  openPicker(titles[field][0], titles[field][1], () => tokens
+    .filter((token) => isWaystone || listOf().includes(token.text) && field === 'tabletMust' ||
+      tabletAffixCanBeAdded(tablet, field, token.text))
+    .filter((token) => isWaystone || field !== 'tabletOptional' || !(tablet.must || []).includes(token.text))
+    .map((token) => ({
+      label: token.text,
+      affix: isWaystone ? '' : token.affix,
+      sub: field === 'waystoneAvoid' ? 'NOT · must not appear' : token.affix === 'prefix' ? 'Prefix' : token.affix === 'suffix' ? 'Suffix' : 'Modifier',
+      selected: listOf().includes(token.text),
+      onPick: () => {
+        if (!isWaystone && !tabletAffixCanBeAdded(tablet, field, token.text)) {
+          toast(`No free ${tabletAffixOf(token.text) || 'affix'} slot on this rare tablet.`);
+          return;
+        }
+        const list = listOf(); if (!list.includes(token.text)) store([...list, token.text]); closePicker();
+      }
+    })), true);
+  pickerCustom = (text) => {
+    if (!isWaystone && !tabletAffixCanBeAdded(tablet, field, text)) {
+      toast(`No free ${tabletAffixOf(text) || 'affix'} slot on this rare tablet.`);
+      return;
+    }
+    const list = listOf(); if (!list.includes(text)) store([...list, text]); closePicker();
+  };
   $('atlas-picker-backdrop').querySelector('.atlas-picker-dialog').classList.add('is-modifier');
 }
 async function persist(immediate = false) {

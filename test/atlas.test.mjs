@@ -9,6 +9,15 @@ import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from '../src/r
 import { normalizeSetup, normalizeTablets, normalizeWaystoneFilters, normalizeAnnotations, waystoneFilterIsActive, WAYSTONE_ENDGAME_FILTERS, MAX_TABLETS, ANNOTATION_COLORS, ANNOTATION_DEFAULT_SIZE, ANNOTATION_MIN_SIZE, ANNOTATION_MAX_SIZE } from '../src/renderer/js/atlas-setup.js';
 import { atlasBuildMods, buildAtlasGroupQuery } from '../src/renderer/js/atlas-trade-core.js';
 import { MODIFIER_TRADE_STATS } from '../src/renderer/js/atlas-modifier-trade.js';
+import POE2_AFFIXES from '../src/renderer/js/regex-affixes-poe2.js';
+import {
+  buildTabletFarmingRegex,
+  tabletAffixCanBeAdded,
+  tabletAffixOf,
+  tabletAffixSlots,
+  tabletAvailableAffixes,
+  tabletEligibleOptional
+} from '../src/renderer/js/atlas-farming-core.js';
 
 const require = createRequire(import.meta.url);
 const tree = JSON.parse(fs.readFileSync(new URL('../data/poe2/atlas/tree.json', import.meta.url), 'utf8'));
@@ -308,7 +317,7 @@ test('public Farming Plan helpers sort, expose every farming detail and resolve 
   assert.notEqual(sortPublicPlans(items, 'new'), items, 'sorting never mutates the loaded list');
 
   const facts = publicPlanFacts({ setup: { master: 'Jado', masterPassives: ['A', 'B'], waystoneTier: 15, waystoneCorrupted: true, waystoneMinMods: 3, waystoneRolls: ['Roll one', 'Roll two'], tablets: [{ type: 'Breach Tablet', must: ['Must one'], optional: ['Luxury one'] }, { type: 'Abyss Tablet', must: ['Must two'], optional: [] }] } });
-  assert.deepEqual(facts.map((x) => x.label), ['Atlas Master', 'Master passives', 'Waystone tier', 'Minimum modifiers', 'Waystone modifiers', 'Tablet 1 type', 'Tablet 1 mandatory modifiers', 'Tablet 1 optional / luxury modifiers', 'Tablet 2 type', 'Tablet 2 mandatory modifiers']);
+  assert.deepEqual(facts.map((x) => x.label), ['Atlas Master', 'Master passives', 'Waystone tier', 'Minimum modifiers', 'Waystone modifiers', 'Tablet 1 type', 'Tablet 1 mandatory modifiers', 'Tablet 1 optional / extra modifiers', 'Tablet 2 type', 'Tablet 2 mandatory modifiers']);
   assert.equal(facts.find((x) => x.label === 'Waystone tier').value, 'Tier 15 · Corrupted');
   assert.equal(facts.find((x) => x.label === 'Waystone modifiers').value, 'Roll one\nRoll two');
   assert.equal(facts.find((x) => x.label === 'Tablet 1 mandatory modifiers').wide, true);
@@ -481,4 +490,125 @@ test('Atlas search includes every multi-choice option name and stat and can surf
   const hiddenGraph = { nodes: new Map([[1, hidden]]) };
   assert.equal(searchNodes(hiddenGraph, 'Western Gateway')[0], hidden);
   assert.ok(searchNodeHits(hidden, 'Western Gateway').some((hit) => hit.kind === 'unlock' && hit.text === 'Complete the Western Gateway'));
+});
+
+test('all tablet catalog modifiers have a prefix or suffix type from live trade tiers', () => {
+  const tokens = POE2_AFFIXES.find((entry) => entry.name === 'tablet').tokens;
+  assert.equal(tokens.length, 97);
+  assert.ok(tokens.every((token) => token.affix === 'prefix' || token.affix === 'suffix'));
+  assert.equal(tokens.filter((token) => token.affix === 'prefix').length, 13);
+  assert.equal(tokens.filter((token) => token.affix === 'suffix').length, 84);
+  assert.equal(tabletAffixOf('#% increased Quantity of Waystones found in Map'), 'suffix');
+  assert.equal(tabletAffixOf('Monsters have #% increased Effectiveness'), 'prefix');
+  assert.equal(tabletAffixOf('#% increased Rarity of Items found in Map'), 'prefix');
+  assert.equal(tabletAffixOf('Map has # additional random Modifier'), 'suffix');
+  assert.equal(tabletAffixOf('Map has #% increased number of Rare Monsters'), 'prefix');
+  assert.equal(tabletAffixOf('Map has #% increased Monster Rarity'), 'prefix');
+});
+
+test('rare tablet prefix/suffix budgets gate mandatory picks and optional eligibility', () => {
+  const screenshotTablet = {
+    type: 'Irradiated Tablet',
+    must: [
+      '#% increased Quantity of Waystones found in Map',
+      'Monsters have #% increased Effectiveness',
+      '#% increased Rarity of Items found in Map'
+    ],
+    optional: [
+      'Map has # additional random Modifier',
+      'Map has #% increased number of Rare Monsters',
+      'Map has #% increased Monster Rarity'
+    ]
+  };
+  assert.deepEqual(tabletAffixSlots(screenshotTablet).prefix, { used: 2, max: 2, free: 0 });
+  assert.deepEqual(tabletAffixSlots(screenshotTablet).suffix, { used: 1, max: 2, free: 1 });
+  assert.deepEqual(tabletAvailableAffixes(screenshotTablet), ['suffix'], 'only suffix choices remain when both prefixes are filled');
+  assert.deepEqual(tabletEligibleOptional(screenshotTablet), ['Map has # additional random Modifier'], 'optional prefix entries are not searched when prefixes are full');
+  assert.equal(tabletAffixCanBeAdded(screenshotTablet, 'tabletMust', 'Map has #% increased Monster Rarity'), false);
+  assert.equal(tabletAffixCanBeAdded(screenshotTablet, 'tabletMust', 'Map has # additional random Modifier'), true);
+  assert.equal(tabletAffixCanBeAdded(screenshotTablet, 'tabletOptional', 'Map has #% increased Monster Rarity'), false);
+  assert.equal(tabletAffixCanBeAdded(screenshotTablet, 'tabletOptional', 'Custom unclassified text'), true, 'custom text checks only the total free-slot count');
+  const filled = { ...screenshotTablet, must: [...screenshotTablet.must, 'Map has # additional random Modifier'] };
+  assert.deepEqual(tabletAvailableAffixes(filled), []);
+  assert.deepEqual(tabletEligibleOptional(filled), []);
+  assert.equal(tabletAffixCanBeAdded(filled, 'tabletMust', '#% increased Experience gain in Map'), false);
+  assert.deepEqual(tabletAvailableAffixes({}), ['prefix', 'suffix']);
+});
+
+test('tablet regex requires every mandatory modifier and makes eligible optional modifiers any-one-matches', () => {
+  const mandatory = [
+    'Monsters have #% increased Effectiveness',
+    '#% increased Quantity of Waystones found in Map'
+  ];
+  const optional = [
+    'Map has # additional random Modifier',
+    'Map has #% increased Monster Rarity'
+  ];
+  const regex = buildTabletFarmingRegex({ must: mandatory, optional });
+  assert.equal(regex, '"effectiven" "nes f" "(rando|d monster r)"');
+  const terms = [...regex.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((match) => match[1]);
+  const hit = (line) => terms.every((term) => new RegExp(term, 'i').test(line));
+  assert.equal(hit('Monsters have 25% increased Effectiveness'), false, 'mandatory modifiers cannot be omitted');
+  assert.equal(hit('25% increased Quantity of Waystones found in Map'), false);
+  assert.equal(hit('Monsters have 25% increased Effectiveness\n25% increased Quantity of Waystones found in Map'), false, 'one eligible optional alternative is still required');
+  assert.equal(hit('Monsters have 25% increased Effectiveness\n25% increased Quantity of Waystones found in Map\nMap has 1 additional random Modifier'), true);
+  assert.equal(hit('Monsters have 25% increased Effectiveness\n25% increased Quantity of Waystones found in Map\nMap has 35% increased Monster Rarity'), true);
+  const invalidOptional = 'Map has #% increased number of Rare Monsters';
+  assert.equal(buildTabletFarmingRegex({ must: screenshotMandatory(), optional: [invalidOptional] }), '"nes f" "effectiven" "rity of items f"');
+});
+
+function screenshotMandatory() {
+  return [
+    '#% increased Quantity of Waystones found in Map',
+    'Monsters have #% increased Effectiveness',
+    '#% increased Rarity of Items found in Map'
+  ];
+}
+
+test('tablet Trade query ANDs mandatory modifiers and ORs eligible optional modifiers in one count group', () => {
+  const mandatory = atlasBuildMods('tablet', [
+    'Monsters have #% increased Effectiveness',
+    '#% increased Rarity of Items found in Map'
+  ]);
+  const optional = atlasBuildMods('tablet', [
+    'Map has # additional random Modifier',
+    'Map has #% increased Monster Rarity'
+  ]);
+  const query = buildAtlasGroupQuery('tablet', mandatory, { optionalMods: optional });
+  assert.equal(query.stats.length, 2);
+  assert.equal(query.stats[0].type, 'and');
+  assert.deepEqual(query.stats[0].filters.map((entry) => entry.id), ['explicit.stat_2065500219', 'explicit.stat_2306002879']);
+  assert.equal(query.stats[1].type, 'count');
+  assert.deepEqual(query.stats[1].value, { min: 1 });
+  assert.deepEqual(query.stats[1].filters.map((entry) => entry.id), ['explicit.stat_588512487', 'explicit.stat_4142653832']);
+  const requiredOnly = buildAtlasGroupQuery('tablet', mandatory);
+  assert.equal(requiredOnly.stats.length, 1);
+  assert.equal(buildAtlasGroupQuery('tablet', [], { optionalMods: optional }).stats[1].type, 'count');
+  assert.equal(buildAtlasGroupQuery('tablet', mandatory, { optionalMods: mandatory }).stats.length, 1, 'optional duplicates of mandatory rows are ignored');
+});
+
+test('Farming Plans UI names Optional / extra and renders typed badges, mandatory slot counts and budget-aware pickers', () => {
+  const html = read('src/renderer/atlas.html');
+  const js = read('src/renderer/js/atlas.js');
+  assert.match(html, /Optional \/ extra/);
+  assert.doesNotMatch(html, /luxury/i);
+  assert.match(html, /id="atlas-tablet-affix-counts"/);
+  assert.match(js, /atlas-affix-count is-prefix/);
+  assert.match(js, /atlas-affix-badge is-\$\{affix\}/);
+  assert.match(js, /row\.affix/);
+  assert.match(js, /tabletAvailableAffixes\(active\)/);
+  assert.match(js, /tabletAffixCanBeAdded\(tablet, field, token\.text\)/);
+  assert.match(js, /buildTabletFarmingRegex\(activeTablet\(\)/);
+  assert.match(js, /optionalMods: optional/);
+  assert.doesNotMatch(read('src/renderer/js/atlas-public-core.js'), /luxury/i);
+});
+
+test('Trade is raised above Farming Plans through the full initial render window', () => {
+  const main = read('src/main/main.js');
+  assert.match(main, /function raiseTradeAboveNyxihPanels\(\)/);
+  assert.match(main, /const blockers = \[buildsWindow, atlasWindow\]\.filter/);
+  assert.match(main, /raiseTradeAboveNyxihPanels\.timers = \[180, 550, 1100\]\.map/);
+  assert.match(main, /win\.setAlwaysOnTop\(true, 'screen-saver'\)/);
+  assert.match(main, /win\.moveTop\(\)/);
+  assert.match(main, /\}, 2200\)\);/);
 });

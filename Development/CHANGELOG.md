@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — farming-plan tablet affix budgets, typed pickers and grouped searches
+
+- **Typed tablet modifiers:** all 97 Tablet catalog entries now carry `affix:'prefix'` or `affix:'suffix'` from live GGG trade tier names (13 prefixes / 84 suffixes). Farming Plan modifier chips and picker rows show the same red **P** / blue **S** letters used for item mods. “Optional / luxury” is renamed **Optional / extra**.
+- **Rare-tablet budget enforcement:** mandatory picks show `P n/2` and `S n/2` counts. The picker only offers modifier types that still have free prefix/suffix slots and blocks over-budget mandatory picks. Optional / extra alternatives are eligible only for an affix type that still has a free slot after mandatory picks; stored entries that no longer fit are shown struck through as “no free slot — not searched”. Optional picks never consume an extra mandatory slot.
+- **Regex and Trade semantics:** mandatory tablet modifiers are now separate required AND terms. Eligible optional / extra modifiers become one any-one-matches alternation in regex and one GGG `count { min: 1 }` group in Trade, leaving out optional entries with no free affix slot. Waystone query and regex behavior is unchanged.
+- **Trade window stacking:** the explicit Farming Plans → Trade action now re-raises Trade during its initial load and keeps it above the Farming Plans / Companion windows for 2.2 seconds before restoring normal panel behavior, instead of releasing after 700 ms while Trade was still loading.
+- **Tests:** targeted `atlas.test.mjs` and `currency-style.test.mjs` 25/25 pass; full suite reached 983/984 with the one unrelated live Magic-hybrid test blocked by GGG's rate cooldown after the live affix probe. Overlay audit 130. Broader PoE 1 Atlas support and atlas background-art corrections remain pending.
+
 ## Release 1.0.1324 — remove roll comparison and preserve exact unique minimums
 
 - **User correction:** Price Check is for actual filters and asking prices only. The old “Roll comparison — actual / possible” block above the filter rows and the “printed rolls higher/lower/mixed” listing labels were unsolicited; removed the visible feature completely.

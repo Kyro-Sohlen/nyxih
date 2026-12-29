@@ -6,6 +6,12 @@
 
 ---
 
+## Unreleased — Farming Plans tablet affix budgets
+
+- **Prefix / suffix types and counters:** tablet modifier chips and the picker show red **P** or blue **S**; the mandatory heading shows `P used/2` and `S used/2`. Rare tablets cap at 2 prefixes and 2 suffixes. When a type is full, the mandatory and optional pickers show only modifier types that still fit.
+- **Optional / extra is any-one-matches:** mandatory picks form required AND terms. Optional / extra candidates form one any-one-matches group in regex and Trade, and only candidates whose type still has a free slot after mandatory picks are included. Existing over-budget optional chips are marked “no free slot — not searched” rather than silently deleted.
+- **Trade stacking:** Trade is kept explicitly above Farming Plans through its initial load (re-raised at 180, 550 and 1100 ms, released at 2200 ms). PoE 1 Atlas support and incorrect/repeated node background art are still pending.
+
 ## 1.0.1324 highlights (2026-12-29)
 
 - **Removed unwanted roll-comparison UI:** Price Check no longer renders the grey “Roll comparison — actual / possible” block, aggregate ratings, or the “printed rolls higher/lower” labels on listing rows. The comparison helpers, attached result fields, CSS and obsolete presentation tests are removed. Price Check shows the item’s actual filters and listing prices only.

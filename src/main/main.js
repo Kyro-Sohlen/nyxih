@@ -3876,20 +3876,32 @@ function raiseTradeAboveNyxihPanels() {
   if (!searchWindow || searchWindow.isDestroyed()) return;
   const blockers = [buildsWindow, atlasWindow].filter((win) => win && !win.isDestroyed() && win.isVisible());
   if (!blockers.length) return;
+  const win = searchWindow;
   try {
     // Builds and Farming Plans are native-game-owned panels; a plain
     // showInactive Trade Search can be created behind either one. Raise Trade
     // explicitly above the visible panel and focus it, then release topmost so
     // it still behaves as an in-game panel.
-    searchWindow.setAlwaysOnTop(true, 'screen-saver');
-    searchWindow.show();
-    searchWindow.focus();
-    searchWindow.moveTop();
-    setTimeout(() => {
-      if (searchWindow && !searchWindow.isDestroyed()) {
-        try { searchWindow.setAlwaysOnTop(false); } catch { /* closing */ }
+    for (const timer of raiseTradeAboveNyxihPanels.timers || []) clearTimeout(timer);
+    const lift = () => {
+      if (!win || win.isDestroyed()) return;
+      try {
+        win.setAlwaysOnTop(true, 'screen-saver');
+        if (!win.isVisible()) win.show();
+        win.moveTop();
+      } catch { /* closing */ }
+    };
+    // The first renderer load and native owner changes can finish after the
+    // initial raise. Keep Trade above the Farming Plans/Companion window until
+    // its content has settled, then return it to a normal in-game panel.
+    lift();
+    win.focus();
+    raiseTradeAboveNyxihPanels.timers = [180, 550, 1100].map((delay) => setTimeout(lift, delay));
+    raiseTradeAboveNyxihPanels.timers.push(setTimeout(() => {
+      if (win && !win.isDestroyed()) {
+        try { win.setAlwaysOnTop(false); } catch { /* closing */ }
       }
-    }, 700);
+    }, 2200));
   } catch {
     /* window/closing */
   }
