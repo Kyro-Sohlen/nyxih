@@ -3,7 +3,7 @@ import { enhanceSelects } from './select-menu.js';
 import { TABLET_TYPES } from './regex-core.js';
 import POE2_AFFIXES from './regex-affixes-poe2.js';
 import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from './atlas-public-core.js';
-import { normalizeSetup, normalizeTablets, emptyTablet, tabletIsConfigured, MAX_TABLETS, WAYSTONE_ENDGAME_FILTERS, waystoneFilterIsActive } from './atlas-setup.js';
+import { normalizeSetup, normalizeTablets, emptyTablet, tabletIsConfigured, MAX_TABLETS, WAYSTONE_ENDGAME_FILTERS, waystoneFilterIsActive, ANNOTATION_DEFAULT_SIZE, ANNOTATION_MIN_SIZE, ANNOTATION_MAX_SIZE } from './atlas-setup.js';
 import { atlasBuildMods as buildAtlasMods, buildAtlasGroupQuery } from './atlas-trade-core.js';
 
 const $ = (id) => document.getElementById(id);
@@ -38,6 +38,7 @@ let view = { x: 0, y: 0, zoom: 1 }, selected = null, hover = null, undo = [], re
 let drag = null;
 let searchMatchSet = new Set();
 let activeTabletIndex = 0;
+let annotationMode = false, selectedAnnotationId = '', annotationDraft = null;
 const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -112,6 +113,176 @@ async function openGuideNote() {
     focus: true
   });
 }
+function annotationViews() {
+  const stored = setupOf().annotations || [];
+  if (!annotationDraft) return stored;
+  return stored.some((entry) => entry.id === annotationDraft.id)
+    ? stored.map((entry) => entry.id === annotationDraft.id ? annotationDraft : entry)
+    : [...stored, annotationDraft];
+}
+function activeAnnotation() {
+  return annotationViews().find((entry) => entry.id === selectedAnnotationId) || null;
+}
+function newAnnotationId() {
+  return `ann-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+function positionAnnotationToolbar() {
+  const bar = $('atlas-annotation-toolbar');
+  if (!bar || bar.hidden || !current) return;
+  const active = activeAnnotation();
+  if (!active) { bar.hidden = true; return; }
+  const anchor = document.querySelector('#atlas-annotations .atlas-annotation.is-selected');
+  const p = toScreen(active.x, active.y);
+  const toolbarWidth = bar.offsetWidth || 218;
+  const toolbarHeight = bar.offsetHeight || 32;
+  const anchorLeft = anchor ? anchor.offsetLeft : p.x;
+  const anchorWidth = anchor ? anchor.offsetWidth : 0;
+  const left = Math.max(8, Math.min(stage.clientWidth - toolbarWidth - 8, anchorLeft + anchorWidth / 2 - toolbarWidth / 2));
+  let top = p.y - (anchor ? anchor.offsetHeight : 26) / 2 - toolbarHeight - 8;
+  if (top < 6) top = p.y + (anchor ? anchor.offsetHeight : 26) / 2 + 8;
+  top = Math.max(6, Math.min(stage.clientHeight - toolbarHeight - 6, top));
+  bar.style.left = `${Math.round(left)}px`;
+  bar.style.top = `${Math.round(top)}px`;
+}
+function renderAnnotationToolbar() {
+  const bar = $('atlas-annotation-toolbar');
+  if (!bar) return;
+  const active = isViewer ? null : activeAnnotation();
+  if (!active) { bar.hidden = true; return; }
+  bar.hidden = false;
+  for (const button of bar.querySelectorAll('[data-atlas-annotation-color]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.atlasAnnotationColor === active.color));
+  }
+  for (const button of bar.querySelectorAll('[data-atlas-annotation-size]')) {
+    const step = Number(button.dataset.atlasAnnotationSize);
+    button.disabled = step < 0 ? active.size <= ANNOTATION_MIN_SIZE : active.size >= ANNOTATION_MAX_SIZE;
+  }
+}
+function positionAnnotations() {
+  if (!current) return;
+  const box = $('atlas-annotations');
+  if (!box) return;
+  const byId = new Map(annotationViews().map((entry) => [entry.id, entry]));
+  for (const element of box.querySelectorAll('[data-atlas-annotation]')) {
+    const annotation = byId.get(element.dataset.atlasAnnotation);
+    if (!annotation) continue;
+    const p = toScreen(annotation.x, annotation.y);
+    element.style.left = `${Math.round(p.x)}px`;
+    element.style.top = `${Math.round(p.y)}px`;
+  }
+  positionAnnotationToolbar();
+}
+function renderAnnotations() {
+  const box = $('atlas-annotations');
+  if (!box) return;
+  if (isViewer) { annotationDraft = null; selectedAnnotationId = ''; }
+  const items = annotationViews();
+  box.innerHTML = items.map((annotation) => {
+    const editing = annotationDraft?.id === annotation.id;
+    const size = Math.max(ANNOTATION_MIN_SIZE, Math.min(ANNOTATION_MAX_SIZE, Number(annotation.size) || ANNOTATION_DEFAULT_SIZE));
+    const inputWidth = editing ? `${Math.round(Math.max(120, Math.min(320, 50 + String(annotationDraft.text || '').length * size * .62)))}px` : '';
+    const content = editing
+      ? `<input class="atlas-annotation-input" type="text" maxlength="160" placeholder="Write text…" aria-label="Annotation text" value="${esc(annotationDraft.text)}" style="width:${inputWidth}" />`
+      : `<span class="atlas-annotation-text">${esc(annotation.text)}</span>`;
+    return `<div class="atlas-annotation atlas-annotation-${esc(annotation.color)}${annotation.id === selectedAnnotationId ? ' is-selected' : ''}${editing ? ' is-editing' : ''}" data-atlas-annotation="${esc(annotation.id)}" role="button" tabindex="0" aria-label="${esc(editing ? 'Edit annotation' : `Text annotation: ${annotation.text}`)}" style="font-size:${size}px">${content}</div>`;
+  }).join('');
+  renderAnnotationToolbar();
+  positionAnnotations();
+  if (annotationDraft) {
+    const input = box.querySelector('.atlas-annotation-input');
+    if (input) { input.focus({ preventScroll: true }); if (input.value) input.select(); }
+  }
+}
+function updateSelectedAnnotation(patch) {
+  if (isViewer || !activeAnnotation()) return;
+  if (annotationDraft?.id === selectedAnnotationId) {
+    annotationDraft = { ...annotationDraft, ...patch };
+    renderAnnotations();
+    return;
+  }
+  saveSetup({
+    annotations: (setupOf().annotations || []).map((entry) =>
+      entry.id === selectedAnnotationId ? { ...entry, ...patch } : entry
+    )
+  });
+}
+function deleteAnnotation(id = selectedAnnotationId) {
+  if (isViewer || !id) return;
+  if (annotationDraft?.id === id) annotationDraft = null;
+  if (selectedAnnotationId === id) selectedAnnotationId = '';
+  saveSetup({ annotations: (setupOf().annotations || []).filter((entry) => entry.id !== id) });
+}
+function cancelAnnotationEdit() {
+  if (!annotationDraft) return;
+  const id = annotationDraft.id;
+  annotationDraft = null;
+  if (selectedAnnotationId === id && !(setupOf().annotations || []).some((entry) => entry.id === id)) selectedAnnotationId = '';
+  renderAnnotations();
+}
+function commitAnnotationEdit() {
+  if (!annotationDraft) return;
+  const draft = annotationDraft;
+  annotationDraft = null;
+  const text = String(draft.text || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  let found = false;
+  const stored = setupOf().annotations || [];
+  const next = stored.map((entry) => {
+    if (entry.id !== draft.id) return entry;
+    found = true;
+    return text ? { ...entry, ...draft, text } : null;
+  }).filter(Boolean);
+  if (!found && text) next.push({ ...draft, text });
+  if (!text && selectedAnnotationId === draft.id) selectedAnnotationId = '';
+  saveSetup({ annotations: next });
+}
+function beginAnnotationEdit(id) {
+  if (isViewer) return;
+  const annotation = (setupOf().annotations || []).find((entry) => entry.id === id);
+  if (!annotation) return;
+  if (annotationDraft) commitAnnotationEdit();
+  annotationDraft = { ...annotation };
+  selectedAnnotationId = id;
+  renderAnnotations();
+}
+function addAnnotationAt(clientX, clientY) {
+  if (!current || isViewer) return;
+  if (annotationDraft) commitAnnotationEdit();
+  const r = canvas.getBoundingClientRect();
+  const world = toWorld(clientX - r.left, clientY - r.top);
+  annotationDraft = {
+    id: newAnnotationId(),
+    x: Math.round(world.x * 10) / 10,
+    y: Math.round(world.y * 10) / 10,
+    text: '',
+    color: 'gold',
+    size: ANNOTATION_DEFAULT_SIZE
+  };
+  selectedAnnotationId = annotationDraft.id;
+  renderAnnotations();
+}
+function setAnnotationMode(enabled) {
+  if (isViewer) return;
+  const next = Boolean(enabled);
+  if (annotationMode === next) return;
+  if (annotationDraft) commitAnnotationEdit();
+  annotationMode = next;
+  $('atlas-stage').classList.toggle('is-annotating', annotationMode);
+  const button = $('atlas-annotate');
+  if (button) { button.setAttribute('aria-pressed', String(annotationMode)); button.classList.toggle('is-active', annotationMode); }
+  if (annotationMode) {
+    selectedAnnotationId = '';
+    renderAnnotations();
+    toast('Click anywhere on the tree to add text. Press Esc to finish.');
+  } else renderAnnotations();
+}
+function resetAnnotationState() {
+  annotationMode = false;
+  selectedAnnotationId = '';
+  annotationDraft = null;
+  $('atlas-stage')?.classList.remove('is-annotating');
+  const button = $('atlas-annotate');
+  if (button) { button.setAttribute('aria-pressed', 'false'); button.classList.remove('is-active'); }
+}
 function renderPlanSelect() {
   if (isViewer) return;
   const select = $('atlas-plan-select');
@@ -134,6 +305,7 @@ function syncMeta() {
   renderMasterSelection();
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
   renderGuideButton();
+  renderAnnotations();
   renderTabletEditor();
   renderSetupLists();
   renderPoints(); renderPlanSelect(); renderResults(); refreshButtons(); $('atlas-tree-title').textContent = (current.name || 'FARMING PLAN').toUpperCase();
@@ -157,6 +329,7 @@ function saveSetup(patch) {
   current.setup = normalizeSetup({ ...setupOf(), ...patch }); current.updatedAt = new Date().toISOString();
   serverState.plans = serverState.plans.map((p) => p.id === current.id ? current : p);
   renderMasterSelection();
+  renderAnnotations();
   renderTabletEditor();
   renderSetupLists(); renderPoints(); renderPlanSelect(); void persist();
 }
@@ -333,6 +506,7 @@ function commit(next, { history = true, message = '' } = {}) {
 
 function adoptPlan(found) {
   activeTabletIndex = 0;
+  resetAnnotationState();
   current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
   serverState.activePlanId = current.id; selected = null; undo = []; redo = []; $('atlas-detail').hidden = true;
   syncMeta(); scheduleDraw(); fitTree();
@@ -506,6 +680,7 @@ function draw() {
     }
     // Names live in the tooltip and selected-node panel; no always-on label soup.
   }
+  positionAnnotations();
 }
 
 function findNodeAt(clientX, clientY) {
@@ -594,8 +769,9 @@ function bindCanvas() {
     const after = { x: (sx - r.width / 2) / next + view.x, y: (sy - r.height / 2) / next + view.y };
     view.x += before.x - after.x; view.y += before.y - after.y; view.zoom = next; scheduleDraw();
   }, { passive: false });
-  canvas.addEventListener('pointerdown', (event) => { if (event.button !== 0) return; drag = { x: event.clientX, y: event.clientY, cx: view.x, cy: view.y, moved: false }; canvas.setPointerCapture(event.pointerId); });
+  canvas.addEventListener('pointerdown', (event) => { if (event.button !== 0 || annotationMode) return; drag = { x: event.clientX, y: event.clientY, cx: view.x, cy: view.y, moved: false }; canvas.setPointerCapture(event.pointerId); });
   canvas.addEventListener('pointermove', (event) => {
+    if (annotationMode) { if (hover !== null) { hover = null; showTip(null); scheduleDraw(); } return; }
     if (drag) {
       const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; canvas.classList.add('is-dragging'); view.x = drag.cx - dx / view.zoom; view.y = drag.cy - dy / view.zoom; showTip(null); scheduleDraw(); }
@@ -607,21 +783,83 @@ function bindCanvas() {
   canvas.addEventListener('pointerup', (event) => {
     if (!drag) return; const wasClick = !drag.moved; drag = null; canvas.classList.remove('is-dragging');
     try { canvas.releasePointerCapture(event.pointerId); } catch { /* already released */ }
-    if (wasClick) { const n = findNodeAt(event.clientX, event.clientY); if (!n) { selected = null; renderDetail(); scheduleDraw(); } else if (isViewer) { showTip(n, event.clientX, event.clientY); } else { selected = n.hash; renderDetail(); scheduleDraw(); if (!graph.roots.has(n.hash) && !(event.shiftKey || event.ctrlKey)) { if (allocatedSet(graph, current).has(n.hash) && n.choices?.length) openChoiceDialog(n.hash); else toggleSelected(n.hash); } } }
+    if (wasClick) { if (!annotationMode && selectedAnnotationId) { selectedAnnotationId = ''; renderAnnotations(); } const n = findNodeAt(event.clientX, event.clientY); if (!n) { selected = null; renderDetail(); scheduleDraw(); } else if (isViewer) { showTip(n, event.clientX, event.clientY); } else { selected = n.hash; renderDetail(); scheduleDraw(); if (!graph.roots.has(n.hash) && !(event.shiftKey || event.ctrlKey)) { if (allocatedSet(graph, current).has(n.hash) && n.choices?.length) openChoiceDialog(n.hash); else toggleSelected(n.hash); } } }
   });
+  canvas.addEventListener('click', (event) => { if (!annotationMode || event.button !== 0 || isViewer) return; addAnnotationAt(event.clientX, event.clientY); });
   canvas.addEventListener('pointerleave', () => { if (!drag) { hover = null; showTip(null); scheduleDraw(); } });
   canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('is-dragging'); });
   new ResizeObserver(() => { scheduleDraw(); }).observe(stage);
+}
+
+function bindAnnotationControls() {
+  $('atlas-annotate').addEventListener('click', () => setAnnotationMode(!annotationMode));
+  const bar = $('atlas-annotation-toolbar');
+  bar.addEventListener('click', (event) => {
+    const color = event.target.closest('[data-atlas-annotation-color]');
+    if (color) { updateSelectedAnnotation({ color: color.dataset.atlasAnnotationColor }); return; }
+    const sizeButton = event.target.closest('[data-atlas-annotation-size]');
+    if (sizeButton) {
+      const active = activeAnnotation();
+      if (!active) return;
+      const size = Math.max(ANNOTATION_MIN_SIZE, Math.min(ANNOTATION_MAX_SIZE, active.size + Number(sizeButton.dataset.atlasAnnotationSize)));
+      updateSelectedAnnotation({ size });
+      return;
+    }
+    if (event.target.closest('[data-atlas-annotation-delete]')) deleteAnnotation();
+  });
+  const layer = $('atlas-annotations');
+  layer.addEventListener('click', (event) => {
+    if (event.target.closest('.atlas-annotation-input')) return;
+    const element = event.target.closest('[data-atlas-annotation]');
+    if (!element) return;
+    const id = element.dataset.atlasAnnotation;
+    if (selectedAnnotationId === id && !annotationDraft) beginAnnotationEdit(id);
+    else { selectedAnnotationId = id; renderAnnotations(); }
+  });
+  layer.addEventListener('dblclick', (event) => {
+    if (event.target.closest('.atlas-annotation-input')) return;
+    const element = event.target.closest('[data-atlas-annotation]');
+    if (element) beginAnnotationEdit(element.dataset.atlasAnnotation);
+  });
+  layer.addEventListener('input', (event) => {
+    if (!event.target.matches('.atlas-annotation-input') || !annotationDraft) return;
+    annotationDraft = { ...annotationDraft, text: event.target.value };
+    event.target.style.width = `${Math.max(120, Math.min(320, Math.round(50 + event.target.value.length * annotationDraft.size * .62)))}px`;
+  });
+  layer.addEventListener('keydown', (event) => {
+    const input = event.target.closest('.atlas-annotation-input');
+    if (input) {
+      if (event.key === 'Enter') { event.preventDefault(); input.blur(); }
+      else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); cancelAnnotationEdit(); }
+      return;
+    }
+    const element = event.target.closest('[data-atlas-annotation]');
+    if (!element) return;
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); beginAnnotationEdit(element.dataset.atlasAnnotation); }
+    else if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); deleteAnnotation(element.dataset.atlasAnnotation); }
+  });
+  layer.addEventListener('focusout', (event) => {
+    if (event.target.matches('.atlas-annotation-input')) commitAnnotationEdit();
+  });
+  layer.addEventListener('change', (event) => {
+    if (event.target.matches('.atlas-annotation-input')) commitAnnotationEdit();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (isViewer || event.key !== 'Escape' || event.defaultPrevented) return;
+    if (annotationDraft) { event.preventDefault(); cancelAnnotationEdit(); return; }
+    if (annotationMode) { event.preventDefault(); setAnnotationMode(false); return; }
+    if (selectedAnnotationId) { event.preventDefault(); selectedAnnotationId = ''; renderAnnotations(); }
+  });
 }
 
 function bindChrome() {
   if (isViewer) {
     document.body.classList.add('is-viewer'); $('atlas-editor-actions').hidden = true; $('atlas-side').hidden = true; $('atlas-viewer-actions').hidden = false;
     $('atlas-heading').textContent = 'Farming Plans Quick Viewer'; $('atlas-viewer-plan').addEventListener('change', async (e) => {
-      await window.nyxih.atlasSetActive(e.target.value); const found = serverState.plans.find((p) => p.id === e.target.value); if (found) { current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; renderPoints(); scheduleDraw(); }
+      await window.nyxih.atlasSetActive(e.target.value); const found = serverState.plans.find((p) => p.id === e.target.value); if (found) { current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; renderPoints(); renderAnnotations(); scheduleDraw(); }
     });
     $('atlas-viewer-close').addEventListener('click', () => window.nyxih.atlasViewerClose?.());
-    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderGuideButton(); renderPoints(); if(changed) scheduleDraw(); });
+    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderGuideButton(); renderPoints(); renderAnnotations(); if(changed) scheduleDraw(); });
     return;
   }
   window.nyxih.onAtlasChanged?.((next) => {
@@ -642,6 +880,7 @@ function bindChrome() {
   $('atlas-name').addEventListener('input', (e) => { current.name = e.target.value; syncTitleOnly(); void persist(); }); $('atlas-farming').addEventListener('input', (e) => { current.farming = e.target.value; void persist(); renderPlanSelect(); });
   $('atlas-description').addEventListener('input', (e) => { current.description = e.target.value; void persist(); });
   $('atlas-guide-open').addEventListener('click', () => void openGuideNote());
+  bindAnnotationControls();
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
   $('atlas-master-passives').addEventListener('click', openMasterPassivesPicker);
   $('atlas-tablet-type').addEventListener('click', openTabletTypePicker);
@@ -887,6 +1126,7 @@ function publicDetailMarkup(item) {
   const points = publicPlanPoints(plan);
   const facts = publicPlanFacts(plan);
   const groups = publicPlanNodeGroups(plan, graph);
+  const annotations = normalizeSetup({ annotations: plan.setup?.annotations }).annotations;
   const factHtml = facts.length
     ? `<dl class="atlas-public-facts">${facts.map((fact) => `<div class="atlas-public-fact${fact.wide ? ' is-wide' : ''}"><dt>${esc(fact.label)}</dt><dd>${esc(fact.value)}</dd></div>`).join('')}</dl>`
     : '<p class="atlas-public-description is-empty">No farming set-up details were added to this plan.</p>';
@@ -907,6 +1147,7 @@ function publicDetailMarkup(item) {
     </div>
     <p class="atlas-public-description${plan.description ? '' : ' is-empty'}">${esc(plan.description || 'No description was added.')}</p>
     ${String(plan.setup?.guide || '').trim() ? `<div class="atlas-public-guide"><h4>Strategy guide</h4><p>${esc(plan.setup.guide)}</p></div>` : ''}
+    ${annotations.length ? `<div class="atlas-public-guide atlas-public-annotations"><h4>Tree annotations</h4><p>${annotations.map((annotation) => esc(annotation.text)).join('<br>')}</p></div>` : ''}
     <div class="atlas-public-chips">
       <span class="atlas-public-chip is-gold"><b>${points}</b> point${points === 1 ? '' : 's'} spent</span>
       <span class="atlas-public-chip"><b>${Array.isArray(plan.nodes) ? plan.nodes.length : 0}</b> nodes</span>
@@ -1070,7 +1311,7 @@ async function boot() {
     bindCanvas(); bindChrome();
     const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0];
     current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
-    if (isViewer) { $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderPoints(); } else { syncMeta(); }
+    if (isViewer) { $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderPoints(); renderAnnotations(); } else { syncMeta(); }
     requestAnimationFrame(() => { fitTree(); scheduleDraw(); });
   } catch (error) { console.error(error); document.body.innerHTML = `<div style="padding:30px;color:#ffb8aa;font:15px Segoe UI"><h2>Atlas editor could not load</h2><p>${esc(error?.message || error)}</p></div>`; }
 }

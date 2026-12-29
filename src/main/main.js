@@ -12697,6 +12697,59 @@ let priceTrapOk = false;
         noteWindow.hide();
       }
       atlasUiDetails.guide = { atlasGuideOpened, atlasGuideSaved, atlasGuideUiOk };
+      let atlasAnnotationsOk = false;
+      let atlasAnnotationDetails = null;
+      {
+        const annotationText = 'Start here';
+        await atlasEval("document.getElementById('atlas-annotate').click(); true");
+        const annotateMode = await smokeWaitFor(
+          () => atlasEval("document.getElementById('atlas-annotate').getAttribute('aria-pressed') === 'true' && document.getElementById('atlas-stage').classList.contains('is-annotating') && getComputedStyle(document.getElementById('atlas-canvas')).cursor === 'text'"),
+          3000
+        );
+        if (annotateMode) {
+          await atlasEval("(() => { const canvas = document.getElementById('atlas-canvas'); const r = canvas.getBoundingClientRect(); canvas.dispatchEvent(new MouseEvent('click', { bubbles: true, button: 0, clientX: r.left + r.width * .68, clientY: r.top + r.height * .34 })); return true; })()");
+        }
+        const editorOpen = annotateMode && await smokeWaitFor(
+          () => atlasEval("Boolean(document.querySelector('#atlas-annotations .atlas-annotation-input')) && document.querySelectorAll('#atlas-annotation-toolbar [data-atlas-annotation-color]').length === 4 && document.getElementById('atlas-annotation-toolbar')?.hidden === false"),
+          3000
+        );
+        let annotationSaved = false;
+        let colorSaved = false;
+        let sizeSaved = false;
+        let annotationUi = null;
+        let viewerReady = false;
+        let viewerAnnotations = false;
+        if (editorOpen) {
+          await atlasEval(`(() => { const input = document.querySelector('#atlas-annotations .atlas-annotation-input'); input.value = ${JSON.stringify(annotationText)}; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); input.blur(); return true; })()`);
+          annotationSaved = await smokeWaitFor(() => {
+            const annotations = readActiveAtlas()?.setup?.annotations;
+            return Array.isArray(annotations) && annotations.length === 1 && annotations[0].text === annotationText && annotations[0].color === 'gold' && annotations[0].size === 16;
+          }, 3000);
+        }
+        if (annotationSaved) {
+          await atlasEval("document.querySelector('#atlas-annotation-toolbar [data-atlas-annotation-color=\"blue\"]').click(); true");
+          colorSaved = await smokeWaitFor(() => readActiveAtlas()?.setup?.annotations?.[0]?.color === 'blue', 3000);
+          await atlasEval("document.querySelector('#atlas-annotation-toolbar [data-atlas-annotation-size=\"2\"]').click(); true");
+          sizeSaved = await smokeWaitFor(() => readActiveAtlas()?.setup?.annotations?.[0]?.size === 18, 3000);
+          annotationUi = await atlasEval("(() => { const annotation = document.querySelector('#atlas-annotations .atlas-annotation'); const bar = document.getElementById('atlas-annotation-toolbar'); const a = annotation?.getBoundingClientRect(), b = bar?.getBoundingClientRect(); return { text: annotation?.textContent.trim() || '', fontSize: annotation ? getComputedStyle(annotation).fontSize : '', color: annotation ? getComputedStyle(annotation).color : '', barHidden: Boolean(bar?.hidden), above: Boolean(a && b && b.bottom <= a.top + 1), colors: [...(bar?.querySelectorAll('[data-atlas-annotation-color]') || [])].map((item) => item.getAttribute('aria-pressed')) }; })()");
+          await capture(atlasWindow, 'atlas-annotation-toolbar');
+          await atlasEval("window.nyxih.atlasViewerOpen?.(); true");
+          viewerReady = await smokeWaitFor(() => Boolean(atlasViewerWindow && !atlasViewerWindow.isDestroyed() && !atlasViewerWindow.webContents.isLoading()), 9000);
+          if (viewerReady) {
+            viewerAnnotations = await smokeWaitFor(
+              () => atlasViewerWindow.webContents.executeJavaScript("document.querySelectorAll('#atlas-annotations .atlas-annotation').length === 1 && document.querySelector('#atlas-annotations .atlas-annotation')?.textContent.trim() === 'Start here' && document.getElementById('atlas-annotation-toolbar')?.hidden === true"),
+              3000
+            );
+            await capture(atlasViewerWindow, 'atlas-viewer-annotation');
+          }
+          closeAtlasViewerWindow();
+          await atlasEval("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); true");
+        }
+        atlasAnnotationDetails = { annotateMode, editorOpen, annotationSaved, annotationText, colorSaved, sizeSaved, annotationUi, viewerReady, viewerAnnotations };
+        atlasAnnotationsOk = Boolean(annotateMode && editorOpen && annotationSaved && colorSaved && sizeSaved && annotationUi?.text === annotationText && annotationUi?.fontSize === '18px' && annotationUi?.above && annotationUi?.barHidden === false && annotationUi?.colors?.filter((value) => value === 'true').length === 1 && viewerAnnotations);
+      }
+      atlasUiDetails.annotations = atlasAnnotationDetails;
+      if (!atlasAnnotationsOk) console.log('SMOKE_ATLAS_ANNOTATIONS ' + JSON.stringify(atlasAnnotationDetails, null, 2));
       const buttonsShaped =
         atlasStyles.buttons.length >= 7 &&
         atlasStyles.buttons.every(
@@ -12718,6 +12771,7 @@ let priceTrapOk = false;
           atlasEndgameUiOk &&
           atlasThemeOk &&
           atlasGuideUiOk &&
+          atlasAnnotationsOk &&
           activeWaystoneActions &&
           atlasStyles.tabletText === 'Tablets' &&
           atlasStyles.wayText === 'Waystone mods' &&

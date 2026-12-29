@@ -1,10 +1,17 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1314 (2026-12-29)
+**Status:** current as of 1.0.1315 (2026-12-29)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1315 highlights (2026-12-29)
+
+- **Tt text annotations on the Farming Atlas tree:** a new **Tt** button joins the top toolbar (after Import, before Quick Viewer). Clicking it enters annotation mode, switches the tree cursor to a text caret and highlights the button. Clicking anywhere on the tree places an inline text editor at that world position; type the label and press Enter/click away to save it. Esc or Tt again leaves the mode. Labels are positioned in graph world coordinates and follow panning, zooming, window resizing, theme changes and Quick Viewer fitting without changing scale.
+- **Formatting toolbar above the selected label:** four color swatches (gold, red, blue, green, backed by the active theme's guide/status colors so they remain readable on light and dark themes), **A−** / **A+** text-size controls in 2px steps from 12–40px, and a delete button. Click a label once to select, again (or double-click/Enter) to edit its text; Delete/Backspace removes a focused label. The toolbar flips beneath the label if there is no room above and stays inside the stage. Long text truncates in the overlay while the full text is stored; empty edits/cancelled drafts are discarded.
+- **Saved with the plan and carried by shares:** annotations are stored as `setup.annotations` entries `{id,x,y,text,color,size}` and normalized in `atlas-setup.js` (trimmed single-line text max160, finite world coordinates, color whitelist with gold fallback, integer size clamped12–40, unique ids, max100 annotations, text required). Existing `setup` persistence, Duplicate, undo snapshots/import and `shareEncode/shareDecode` carry them without a new backend field; the existing private/public share payload passes setup through unchanged. Quick Viewer renders them read-only; public plan details list their text under **Tree annotations**. No backend deploy or schema change.
+- **Coverage:** `test/atlas.test.mjs` now covers annotation normalization, coordinate rounding, duplicate-id repair, size/color validation, setup persistence, Duplicate, plan-code round-trip and UI wiring. Source smoke exercised the real UI: Tt pressed → cursor `text`; synthetic click on the tree opened the inline input and four swatches; typing **Start here**, committing, selecting **blue**, pressing **A+** persisted `{text:'Start here',color:'blue',size:18}` through the debounced main-process save; verified selected text style, four swatches, toolbar above the label and captured `nyxih-atlas-annotation-toolbar.png`. It then opened Quick Viewer, confirmed the one read-only annotation rendered with the toolbar hidden, and captured `nyxih-atlas-viewer-annotation.png`. Full suite **963/963**; source smoke **SMOKE_OK**, **114 captures**, **0 renderer errors**; overlay audit **130**, validate:data **2 valid /31 warnings**, npm audit **0**. The backend `validateTradeSharePayload` was also checked directly with an annotation and preserved it unchanged inside `plan.setup`.
 
 ## 1.0.1314 highlights (2026-12-29)
 

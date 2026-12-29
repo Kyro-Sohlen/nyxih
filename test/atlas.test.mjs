@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, pathTo, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, searchNodeHits, SUBTREES } from '../src/renderer/js/atlas-core.js';
 import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from '../src/renderer/js/atlas-public-core.js';
-import { normalizeSetup, normalizeTablets, normalizeWaystoneFilters, waystoneFilterIsActive, WAYSTONE_ENDGAME_FILTERS, MAX_TABLETS } from '../src/renderer/js/atlas-setup.js';
+import { normalizeSetup, normalizeTablets, normalizeWaystoneFilters, normalizeAnnotations, waystoneFilterIsActive, WAYSTONE_ENDGAME_FILTERS, MAX_TABLETS, ANNOTATION_COLORS, ANNOTATION_DEFAULT_SIZE, ANNOTATION_MIN_SIZE, ANNOTATION_MAX_SIZE } from '../src/renderer/js/atlas-setup.js';
 import { atlasBuildMods, buildAtlasGroupQuery } from '../src/renderer/js/atlas-trade-core.js';
 import { MODIFIER_TRADE_STATS } from '../src/renderer/js/atlas-modifier-trade.js';
 
@@ -294,6 +294,51 @@ test('tablet setup supports up to four separate tablets and migrates the old cou
   assert.equal(new Set(multi.map((entry) => entry.must)).size, 4);
   assert.equal(normalizeTablets({}).length, 1);
   assert.equal(normalizeSetup({ guide: 'Line one\nLine two', tablets: [] }).guide, 'Line one\nLine two');
+});
+
+test('tree text annotations are sanitized and round-trip through setup persistence, duplication, plan codes and public details', () => {
+  const normalized = normalizeAnnotations([
+    { id: 'start', x: 123.46, y: -456.78, text: '  Start   here  ', color: 'blue', size: 23 },
+    { id: 'start', x: 10, y: 20, text: 'Second', color: 'not-a-colour', size: 999 },
+    { id: 'bad-coordinate', x: 'nope', y: 5, text: 'Dropped', color: 'red', size: 16 },
+    { id: 'empty', x: 4, y: 8, text: '   ', color: 'green', size: 16 }
+  ]);
+  assert.equal(normalized.length, 2);
+  assert.deepEqual(normalized[0], { id: 'start', x: 123.5, y: -456.8, text: 'Start here', color: 'blue', size: 23 });
+  assert.equal(normalized[1].id, 'annotation-2', 'duplicate ids are replaced with deterministic unique ids');
+  assert.equal(normalized[1].text, 'Second');
+  assert.equal(normalized[1].color, 'gold');
+  assert.equal(normalized[1].size, ANNOTATION_MAX_SIZE);
+  assert.equal(normalizeAnnotations([{ text: 'Tiny', x: 1, y: 2, size: -100 }])[0].size, ANNOTATION_MIN_SIZE);
+  assert.equal(normalizeAnnotations([{ text: 'Default', x: 1, y: 2 }])[0].size, ANNOTATION_DEFAULT_SIZE);
+  assert.deepEqual(ANNOTATION_COLORS, ['gold', 'red', 'blue', 'green']);
+  assert.deepEqual(normalizeSetup({ annotations: normalized }).annotations, normalized);
+  const sharedPlan = { ...emptyPlan(tree.patch), setup: normalizeSetup({ annotations: normalized, guide: 'Why this order' }) };
+  const encoded = shareEncode(graph, sharedPlan);
+  assert.deepEqual(shareDecode(graph, encoded).plan.setup.annotations, normalized, 'plan codes carry annotations');
+  assert.equal(shareDecode(graph, encoded).plan.setup.guide, 'Why this order');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-atlas-notes-'));
+  try {
+    const saved = store.save(dir, { ...sharedPlan, id: 'notes-plan', name: 'Annotated plan' });
+    assert.equal(saved.ok, true);
+    assert.deepEqual(store.read(dir).plans.find((plan) => plan.id === 'notes-plan').setup.annotations, normalized);
+    store.save(dir, { ...saved.plan, id: 'notes-copy', name: 'Annotated copy' });
+    assert.deepEqual(store.read(dir).plans.find((plan) => plan.id === 'notes-copy').setup.annotations, normalized, 'Duplicate keeps annotations');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  const html = read('src/renderer/atlas.html');
+  const js = read('src/renderer/js/atlas.js');
+  for (const id of ['atlas-annotate', 'atlas-annotations', 'atlas-annotation-toolbar']) assert.match(html, new RegExp(`id="${id}"`));
+  for (const color of ANNOTATION_COLORS) assert.match(html, new RegExp(`data-atlas-annotation-color="${color}"`));
+  for (const step of ['-2', '2']) assert.match(html, new RegExp(`data-atlas-annotation-size="${step}"`));
+  assert.match(html, /data-atlas-annotation-delete/);
+  assert.match(js, /function addAnnotationAt\(clientX, clientY\)/);
+  assert.match(js, /function updateSelectedAnnotation\(patch\)/);
+  assert.match(js, /setupOf\(\)\.annotations/);
+  assert.match(js, /normalizeSetup\(\{ annotations: plan\.setup\?\.annotations \}\)\.annotations/);
+  assert.match(js, /function renderAnnotations\(\)/);
+  const css = read('src/renderer/styles/atlas.css');
+  assert.match(css, /\.atlas-stage\.is-annotating #atlas-canvas \{ cursor: text; \}/);
+  assert.match(css, /\.atlas-annotation-toolbar\[hidden\] \{ display: none; \}/);
 });
 
 test('Waystone picker contains only current live modifiers with value/signed semantics; Endgame Filters and NOT are query-aware', () => {

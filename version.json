@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1314",
+  "latestAppVersion": "1.0.1315",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-29",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1314 — Price Check now searches Breath of the Mountains' reduced Charges per use with the correct signed trade threshold, so its default check returns listings again.",
+  "notes": "Nyxih 1.0.1315 — Farming Plans adds Tt text annotations: click the tree to write labels, choose four colors or adjust text size, and keep them with the plan, Quick Viewer and shared plans.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1314-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1314-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1315-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1315-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

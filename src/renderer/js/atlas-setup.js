@@ -3,6 +3,10 @@
 // each can have its own type and separate mandatory/optional modifiers.
 
 export const MAX_TABLETS = 4;
+export const ANNOTATION_COLORS = ['gold', 'red', 'blue', 'green'];
+export const ANNOTATION_DEFAULT_SIZE = 16;
+export const ANNOTATION_MIN_SIZE = 12;
+export const ANNOTATION_MAX_SIZE = 40;
 export const WAYSTONE_ENDGAME_FILTERS = [
   { key: 'map_packsize', label: 'Waystone Packsize' },
   { key: 'map_magic_monsters', label: 'Monster Effectiveness' },
@@ -74,10 +78,43 @@ export function normalizeSetup(raw) {
   return {
     ...rest,
     guide: typeof source.guide === 'string' ? source.guide.replace(/\u0000/g, '').slice(0, 20000) : '',
+    annotations: normalizeAnnotations(source.annotations),
     waystoneAvoid: listOfStrings(source.waystoneAvoid),
     waystoneFilters: normalizeWaystoneFilters(source.waystoneFilters),
     tablets: normalizeTablets(source)
   };
+}
+
+/** Free-text notes attached to points in the tree's world-coordinate space. */
+export function normalizeAnnotations(value) {
+  const seen = new Set();
+  const annotations = [];
+  for (const raw of Array.isArray(value) ? value : []) {
+    if (annotations.length >= 100) break;
+    const text = String(raw?.text || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+    if (!text) continue;
+    const x = Number(raw?.x), y = Number(raw?.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    let id = String(raw?.id || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+    if (!id || seen.has(id)) {
+      let suffix = annotations.length + 1;
+      do { id = `annotation-${suffix++}`; } while (seen.has(id));
+    }
+    seen.add(id);
+    const requestedSize = Math.round(Number(raw?.size));
+    const size = Number.isFinite(requestedSize)
+      ? Math.max(ANNOTATION_MIN_SIZE, Math.min(ANNOTATION_MAX_SIZE, requestedSize))
+      : ANNOTATION_DEFAULT_SIZE;
+    annotations.push({
+      id,
+      x: Math.round(x * 10) / 10,
+      y: Math.round(y * 10) / 10,
+      text,
+      color: ANNOTATION_COLORS.includes(raw?.color) ? raw.color : 'gold',
+      size
+    });
+  }
+  return annotations;
 }
 
 export function tabletIsConfigured(tablet) {
