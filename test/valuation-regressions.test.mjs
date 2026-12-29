@@ -9,7 +9,6 @@ const { parseItem } = require('../src/main/trade/item-parser.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { buildItemIntelligence } = require('../src/main/trade/intelligence.js');
 const { summarizeMarket } = require('../src/main/trade/market-summary.js');
-const { compareListingRolls, summarizeComparableRolls } = require('../src/main/trade/comparable-rolls.js');
 
 const raw = fs.readFileSync(
   new URL('./fixtures/items/heart-of-the-well-desecrated.txt', import.meta.url),
@@ -178,22 +177,8 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
   assert.equal(facts.uniquePool.complete, true);
   assert.equal(facts.uniquePool.mappedCount, 73);
   assert.equal(facts.uniquePool.unmappedCount, 0);
-  assert.deepEqual(facts.uniquePool.rollSummary, {
-    rated: 3,
-    maxed: 1,
-    fixed: 1,
-    complex: 0,
-    averageQuality: 0.556
-  });
-  assert.deepEqual(
-    facts.uniquePool.rolls.map((roll) => ({ actual: roll.actual, min: roll.min, max: roll.max, isMax: roll.isMax })),
-    [
-      { actual: 7, min: 5, max: 8, isMax: false },
-      { actual: 7, min: 7, max: 13, isMax: false },
-      { actual: 10, min: 4, max: 10, isMax: true },
-      { actual: 1, min: null, max: null, isMax: false }
-    ]
-  );
+  assert.equal(facts.uniquePool.rolls, undefined, 'Price Check no longer computes roll-comparison facts');
+  assert.equal(facts.uniquePool.rollSummary, undefined, 'no aggregate roll rating is exposed');
 
   const changed = structuredClone(parsed.item);
   changed.mods[0].text = '999% made up modifier text';
@@ -201,13 +186,6 @@ test('unique knowledge validation attaches pool facts and surfaces an unknown pr
   assert.equal(changedFacts.uniquePool.matchedCount, 3);
   assert.equal(changedFacts.uniquePool.unknownCount, 1);
   assert.deepEqual(changedFacts.uniquePool.unknown, ['999% made up modifier text']);
-});
-
-test('Price Check renders the compact unique roll comparison from pool facts', () => {
-  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
-  assert.ok(view.includes('Unique roll comparison'));
-  assert.ok(view.includes('result.intelligence?.uniquePool?.rolls'));
-  assert.ok(view.includes('actual / possible'));
 });
 
 test('market summary reports asking-price distribution, dominant currency and IQR outliers without inventing sales', () => {
@@ -275,45 +253,17 @@ test('market summary uses explicit cached chaos-equivalent conversion only when 
   assert.equal(raw.normalized, false);
 });
 
-test('comparable listing rolls classify printed numbers without claiming desirability', () => {
-  const target = [
-    { text: '7% increased Attack Speed while a Rare or Unique Enemy is in your Presence', actual: 7 },
-    { text: 'Gain 7% of Damage as Extra Chaos Damage', actual: 7 }
-  ];
-  const listing = (id, first, second) => ({
-    id,
-    mods: [
-      { type: 'desecrated', text: target[0].text, value: first },
-      ...(second === undefined ? [] : [{ type: 'desecrated', text: target[1].text, value: second }])
-    ]
-  });
-  assert.equal(compareListingRolls(listing('same', 7, 7), target).status, 'same');
-  assert.equal(compareListingRolls(listing('higher', 8, 9), target).status, 'higher');
-  assert.equal(compareListingRolls(listing('lower', 6, 7), target).status, 'lower');
-  assert.equal(compareListingRolls(listing('mixed', 8, 6), target).status, 'mixed');
-  assert.equal(compareListingRolls(listing('partial', 7), target).status, 'partial');
-  const missingRoll = compareListingRolls(listing('missing-value', null, 7), target);
-  assert.equal(missingRoll.status, 'partial', 'a missing/worded value is unmatched, not zero');
-  assert.equal(missingRoll.unmatched, 1);
-  assert.equal(missingRoll.lower, 0);
-  const summary = summarizeComparableRolls([
-    listing('same', 7, 7), listing('higher', 8, 9), listing('lower', 6, 7), listing('mixed', 8, 6)
-  ], target);
-  assert.deepEqual(
-    { compared: summary.compared, same: summary.same, higher: summary.higher, lower: summary.lower, mixed: summary.mixed },
-    { compared: 4, same: 1, higher: 1, lower: 1, mixed: 1 }
-  );
+test('Price Check does not render or attach the unsolicited roll-comparison feature', () => {
   const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
-  assert.ok(view.includes('listing.rollComparison?.compared'));
-  assert.ok(view.includes('printed rolls higher'));
-  assert.ok(view.includes('not a desirability or value ranking'));
-});
-
-test('multi-range unique lines are never given a misleading single first-roll rating', () => {
-  const facts = fs.readFileSync(new URL('../src/main/trade/intelligence.js', import.meta.url), 'utf8');
-  const view = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
-  assert.ok(facts.includes('rangeList.length === 1 ? rangeList[0] : null'));
-  assert.ok(facts.includes('complex: rangeList.length > 1'));
-  assert.ok(view.includes('complex line'));
-  assert.ok(view.includes('not roll-rated'));
+  const client = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
+  const intelligence = fs.readFileSync(new URL('../src/main/trade/intelligence.js', import.meta.url), 'utf8');
+  assert.equal(view.includes('Roll comparison'), false);
+  assert.equal(view.includes('unique-roll-comparison'), false);
+  assert.equal(view.includes('listing.rollComparison'), false);
+  assert.equal(view.includes('printed rolls higher'), false);
+  assert.equal(client.includes('comparable-rolls'), false);
+  assert.equal(client.includes('comparableRolls'), false);
+  assert.equal(intelligence.includes('rollSummary'), false);
+  assert.equal(intelligence.includes('const rolls = []'), false);
+  assert.equal(fs.existsSync(new URL('../src/main/trade/comparable-rolls.js', import.meta.url)), false);
 });

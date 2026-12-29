@@ -36,7 +36,6 @@ const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
 const { summarizeMarket } = require('./market-summary');
 const { getItemIntelligence } = require('./intelligence');
-const { summarizeComparableRolls } = require('./comparable-rolls');
 const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { weaponKind } = require('./weapon-types');
 const { pseudoFor, secondaryPseudoContributions, withValue } = require('./pseudo');
@@ -2194,7 +2193,12 @@ function augmentUniqueBounds(filters, entries, mins = {}, maxs = {}) {
     // defaults intact after the full search returns listing bands; otherwise
     // the visible min drops (e.g. +4 to +3) and the next explicit search sends
     // the lowered value even though the first query used the exact roll.
-    const keepRollDefault = filter.exact === true || filter.highRoll === true;
+    // Exact unique rolls are intentionally pinned after the full search too.
+    // A previously returned uniqueExact filter is the current price query, not
+    // a legacy market-band default; augmenting bounds must not replace its
+    // minimum or invent a maximum.
+    const keepRollDefault =
+      filter.exact === true || filter.highRoll === true || filter.uniqueExact === true;
     if (!Number.isFinite(mins[filter.id])) {
       if (!keepRollDefault) filter.min = uniqueDefaultMin(filter.roll, range);
     }
@@ -8971,8 +8975,7 @@ async function priceCheck({
     widenLevel: level,
     canWiden,
     statsCount: stats.count,
-    marketSummary: null,
-    comparableRolls: null
+    marketSummary: null
   };
 
   if (!ids.length) return { ...base, listings: [] };
@@ -9025,8 +9028,6 @@ async function priceCheck({
     }
   }
   const icon = await resolveResultIcon(item, presentation, { league, cacheDir, game });
-  const uniquePool = getItemIntelligence(item, { game }).uniquePool;
-  const comparableRolls = summarizeComparableRolls(listings, uniquePool?.rolls || []);
   return {
     ...base,
     cached: Boolean(search.__cached) || Boolean(fetched.cached),
@@ -9034,7 +9035,6 @@ async function priceCheck({
     priceSummary: presentation.priceSummary,
     listingOrder: ordered.ordering,
     marketSummary: summarizeMarket(listings, { convertedValues: ordered.convertedValues }),
-    comparableRolls,
     listings
   };
 }

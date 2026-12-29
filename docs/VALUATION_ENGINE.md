@@ -68,18 +68,15 @@ query construction**, not an opinionated price oracle.
      unique/rune stats and PoE1 wrapped stats assert exact ids and bound values.
 4. **Runtime unique facts**
    - `intelligence.uniquePool`: matched/unknown lines, completeness,
-     mapped/unmapped counts, roll facts (`actual`, `min`, `max`, `quality`,
-     `isMax`, `rated`, `fixed`, `complex`) and rollSummary.
-   - multi-range lines are never given a misleading single first-roll rating.
-5. **Comparable market observations**
-   - exact search listings → roll direction per listing (`same`/`higher`/`lower`/
-     `mixed`/`partial`/`unmatched`) — numeric only, not desirability;
+     mapped/unmapped counts. Roll ratings and roll-comparison data were removed
+     in 1.0.1324; Price Check shows only the actual modifiers of the item.
+5. **Market observations**
    - `marketSummary`: dominant currency or explicit cached GGG
      `chaos-equivalent` conversion, sample size, cheapest, Q1/median/Q3,
      max, IQR outlier count, confidence (`thin`/`limited`/`reasonable`).
 6. **Price Check UI**
-   - compact roll comparison with actual/possible, MAX, fixed, aggregate avg/max;
-   - per-listing printed-roll direction chip;
+   - actual item modifier rows only; no roll-comparison block or per-listing
+     printed-roll label;
    - explicit Relax −10% numeric-only control;
    - explicit separate generic name/base reference button;
    - visible unknown-mod and incomplete-pool warnings.
@@ -96,8 +93,8 @@ query construction**, not an opinionated price oracle.
 
 ## Optional / explicitly not planned as core
 
-- roll-aware comparable buckets driving deterministic price bands (current
-  direction facts are descriptive only) — not a price oracle;
+- roll-aware comparable buckets driving deterministic price bands — not
+  planned; the visible roll-comparison experiment was removed in 1.0.1324;
 - rare item valuation policy, tier awareness, crafted/socket weighting —
   would be stale without live meta awareness and is not required for an
   accurate Price Check;

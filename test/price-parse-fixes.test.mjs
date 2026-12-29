@@ -171,7 +171,7 @@ test('Base mode query locks the exact base and emits fractured-family stat ids f
   assert.equal(firstBase.filters.some((filter) => !filter.fractured && filter.enabled), false);
 });
 
-test('post-fetch unique bands do not lower exact level or high-roll defaults', () => {
+test('post-fetch unique bands do not lower exact level, high-roll or uniqueExact defaults', () => {
   const filters = [
     {
       id: 'explicit.stat_1147690586',
@@ -202,11 +202,12 @@ test('post-fetch unique bands do not lower exact level or high-roll defaults', (
       key: 'explicit.stat_1509134228#2',
       text: '#% increased Physical Damage',
       roll: 314,
-      min: 304,
+      min: 314,
       max: null,
       bounds: { roll: 314, min: 250, max: 350 },
       exact: false,
       highRoll: false,
+      uniqueExact: true,
       label: 'unique'
     }
   ];
@@ -229,9 +230,10 @@ test('post-fetch unique bands do not lower exact level or high-roll defaults', (
   assert.equal(filters[1].max, null, 'the high-roll row still has no automatic maximum');
   assert.deepEqual(filters[1].bounds, { roll: 18, min: 10, max: 20 });
 
-  // Ordinary unique rolls keep their market-band min/max behavior.
-  assert.equal(filters[2].min, 304);
-  assert.equal(filters[2].max, 350);
+  // exact unique rolls keep the printed value and no automatic maximum even
+  // after the listing bands arrive. Bounds remain for the range band display.
+  assert.equal(filters[2].min, 314);
+  assert.equal(filters[2].max, null);
   assert.deepEqual(filters[2].bounds, { roll: 314, min: 250, max: 350 });
 });
 

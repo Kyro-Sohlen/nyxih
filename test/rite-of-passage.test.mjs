@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { priceCheck } = require('../src/main/trade/client.js');
+const { priceCheck, augmentUniqueBounds } = require('../src/main/trade/client.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
 const { buildItemIntelligence } = require('../src/main/trade/intelligence.js');
 const { render: renderPrice } = await import('../src/renderer/js/views/price.js');
@@ -76,6 +76,27 @@ test('Rite of Passage shows its actual fixed implicit unticked and its selected 
   assert.equal(rolled.variable, true);
   assert.equal(rolled.uniqueExact, true);
 
+  // The fetched listing bands must not undo the exact unique default. This was
+  // the production path that showed 11 instead of 12 after the search completed.
+  const fetchedFilters = result.filters.map((filter) => ({ ...filter }));
+  augmentUniqueBounds(
+    fetchedFilters,
+    [{
+      item: {
+        explicitMods: [{
+          hash: 'stat.explicit.stat_3181677174',
+          mods: [{ magnitudes: [{ min: 10, max: 20 }] }]
+        }]
+      }
+    }],
+    {},
+    {}
+  );
+  const afterFetch = fetchedFilters[1];
+  assert.equal(afterFetch.min, 12, 'the final search keeps the exact printed unique value');
+  assert.equal(afterFetch.max, null, 'no automatic maximum is invented after listing fetch');
+  assert.deepEqual(afterFetch.bounds, { roll: 12, min: 10, max: 20 });
+
   const html = renderPrice({
     state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
     compact: false,
@@ -86,6 +107,7 @@ test('Rite of Passage shows its actual fixed implicit unticked and its selected 
   assert.doesNotMatch(html, /not in known unique pool/);
   assert.doesNotMatch(html, /unique pool incomplete/);
   assert.doesNotMatch(html, /modifiers? not searched/);
+  assert.doesNotMatch(html, /Roll comparison|unique-roll-comparison|printed rolls higher/);
   assert.match(html, /Used when you kill a Rare or Unique enemy/);
   assert.match(html, /Possessed by Spirit Of The Serpent for 12\(10-20\) seconds on use/);
 });

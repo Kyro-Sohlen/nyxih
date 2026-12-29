@@ -181,18 +181,7 @@ function listingHtml(listing, openSet, game = 'poe1') {
   const stateLabel = showState && listing.corrupted ? 'Corrupted' : '';
   const middleBits = [
     qualityLabel ? `<span class="listing-quality">${esc(qualityLabel)}</span>` : '',
-    cardLabel ? `<span class="listing-quality">${esc(cardLabel)}</span>` : '',
-    listing.rollComparison?.compared && listing.rollComparison.status !== 'same'
-      ? `<span class="listing-quality listing-roll-dir" title="Printed numeric roll direction vs your item — not a desirability or value ranking">${
-          listing.rollComparison.status === 'higher'
-            ? 'printed rolls higher'
-            : listing.rollComparison.status === 'lower'
-              ? 'printed rolls lower'
-              : listing.rollComparison.status === 'mixed'
-                ? 'printed rolls mixed'
-                : `${esc(listing.rollComparison.compared)} rolls compared`
-        }</span>`
-      : ''
+    cardLabel ? `<span class="listing-quality">${esc(cardLabel)}</span>` : ''
   ].filter(Boolean);
 
   return `
@@ -1225,26 +1214,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   ]
     .filter(Boolean)
     .join('');
-  const knownRolls = Array.isArray(result.intelligence?.uniquePool?.rolls)
-    ? result.intelligence.uniquePool.rolls.filter((roll) => roll && roll.actual !== null)
-    : [];
-  const rollsHtml = knownRolls.length
-    ? `<div class="unique-roll-comparison" aria-label="Unique roll comparison">
-         <div class="stat-section-label">Roll comparison — actual / possible${
-           result.intelligence.uniquePool.rollSummary?.rated
-             ? ` · avg ${Math.round(result.intelligence.uniquePool.rollSummary.averageQuality * 100)}% · ${result.intelligence.uniquePool.rollSummary.maxed}/${result.intelligence.uniquePool.rollSummary.rated} max`
-             : ''
-         }</div>
-         ${knownRolls.map((roll) => {
-           const values = roll.min !== null && roll.max !== null
-             ? `${esc(roll.actual)} / ${esc(roll.min)}–${esc(roll.max)}${roll.isMax ? ' · MAX' : ''}`
-             : roll.fixed
-               ? `${esc(roll.actual)} fixed`
-               : `${esc(roll.complex ? 'complex line' : 'unrated')} — not roll-rated`;
-           return `<div class="unique-roll-row"><span class="unique-roll-text">${esc(roll.text)}</span><span class="unique-roll-values">${values}</span></div>`;
-         }).join('')}
-       </div>`
-    : '';
   const genericRefHtml = result.item && result.rarity === 'unique' && !result.previewOnly && !result.currency && Number.isFinite(result.total)
     ? `<div class="generic-ref-block">
          <button class="btn btn-ghost btn-generic-ref" type="button" data-action="generic-reference" ${ctx.genericBusy ? 'disabled' : ''}
@@ -1274,7 +1243,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         </div>
       </div>
       <div class="stat-divider"></div>
-      ${rollsHtml}
       ${genericRefHtml}
       <div class="stat-list">${rows}</div>
       ${

@@ -6,8 +6,8 @@ const { normalizeText } = require('./stats');
 
 /**
  * Deterministic, side-effect-free facts about an already parsed item.
- * This layer adds explanations and comparability warnings; it never replaces
- * the trade parser, stat resolver or price calculation.
+ * This layer adds explanations and warnings; it never replaces the trade
+ * parser, stat resolver or price calculation.
  */
 
 const MAX_CACHE = 100;
@@ -51,7 +51,6 @@ function uniquePoolFacts(item, game) {
   const matched = [];
   const matchedPoolModifiers = [];
   const unknown = [];
-  const rolls = [];
   for (const modifier of item.mods || []) {
     // Base implicits (and annotated implicit lines) are part of the base item,
     // not the unique-specific roll pool. They are still shown as searchable
@@ -63,38 +62,8 @@ function uniquePoolFacts(item, game) {
     if (poolModifier) {
       matched.push(modifier.text);
       if (!matchedPoolModifiers.includes(poolModifier)) matchedPoolModifiers.push(poolModifier);
-      const rangeList = Array.isArray(poolModifier.ranges) ? poolModifier.ranges : [];
-      const range = rangeList.length === 1 ? rangeList[0] : null;
-      const actualMatch = String(modifier.text || '').match(/-?\d+(?:\.\d+)?/);
-      const actual = actualMatch ? Number(actualMatch[0]) : null;
-      const min = Number.isFinite(range?.min) ? range.min : null;
-      const max = Number.isFinite(range?.max) ? range.max : null;
-      const quality = actual !== null && min !== null && max !== null && max > min
-        ? Math.max(0, Math.min(1, (actual - min) / (max - min)))
-        : null;
-      rolls.push({
-        text: modifier.text,
-        actual,
-        min,
-        max,
-        quality: quality === null ? null : Math.round(quality * 1000) / 1000,
-        isMax: quality !== null && quality === 1,
-        rated: range !== null,
-        fixed: rangeList.length === 0,
-        complex: rangeList.length > 1
-      });
-  } else if (normalized) unknown.push(modifier.text);
+    } else if (normalized) unknown.push(modifier.text);
   }
-  const ratedRolls = rolls.filter((roll) => roll.quality !== null);
-  const rollSummary = {
-    rated: ratedRolls.length,
-    maxed: ratedRolls.filter((roll) => roll.isMax).length,
-    fixed: rolls.filter((roll) => roll.fixed && roll.actual !== null).length,
-    complex: rolls.filter((roll) => roll.complex).length,
-    averageQuality: ratedRolls.length
-      ? Math.round((ratedRolls.reduce((sum, roll) => sum + roll.quality, 0) / ratedRolls.length) * 1000) / 1000
-      : null
-  };
   return {
     source: pool.source || 'poe2db.tw',
     sourceUrl: pool.sourceUrl || null,
@@ -105,8 +74,6 @@ function uniquePoolFacts(item, game) {
     matchedCount: matched.length,
     unknownCount: unknown.length,
     unknown,
-    rolls,
-    rollSummary,
     /**
      * Completeness is about this item, not every alternate outcome the unique
      * could have rolled. Once all current non-implicit modifiers matched the
