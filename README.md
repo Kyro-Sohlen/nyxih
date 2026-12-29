@@ -26,8 +26,8 @@ Use **Ctrl+Shift+H** to show or hide the Companion. All shortcuts can be changed
 
 ## Install on Windows
 
-1. Download **`Nyxih-1.0.1323-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
-2. A **`Nyxih-1.0.1323-portable.exe`** is on the same release page if you prefer no installation.
+1. Download **`Nyxih-1.0.1324-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
+2. A **`Nyxih-1.0.1324-portable.exe`** is on the same release page if you prefer no installation.
 3. Installed builds check for updates automatically.
 
 Nyxih is currently **unsigned**, so Windows SmartScreen may show “Windows protected your PC”. Choose **More info → Run anyway** after verifying the download below. Code signing may be added later.
@@ -49,8 +49,8 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored and sent, and [SECURITY.
 Releases are built by **GitHub Actions** from the tagged source; current releases also carry GitHub artifact attestations (Sigstore-backed SLSA build provenance). With the [GitHub CLI](https://cli.github.com/) installed, verify a downloaded file:
 
 ```powershell
-gh attestation verify .\Nyxih-1.0.1323-setup.exe --repo Kyro-Sohlen/nyxih
-gh attestation verify .\Nyxih-1.0.1323-portable.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1324-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1324-portable.exe --repo Kyro-Sohlen/nyxih
 ```
 
 The attestations cover the installer, portable executable, installer blockmap and `latest.yml`. The installer's SHA-512 digest is also recorded in `latest.yml` on the release page.
@@ -68,6 +68,6 @@ Feedback or bugs: [GitHub Issues](https://github.com/Kyro-Sohlen/nyxih/issues) �
 
 Nyxih is free software under [GPL-3.0-only](LICENSE). It is an unofficial fan project and is **not affiliated with, endorsed by, or sponsored by Grinding Gear Games**. Path of Exile, Path of Exile 2 and their associated assets belong to GGG; third-party components and attributions are listed in [NOTICE.md](NOTICE.md). See [docs/1.0.0.md](docs/1.0.0.md) and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for notices and safety notes, [PRIVACY.md](PRIVACY.md) for data practices, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## Status: 1.0.1323
+## Status: 1.0.1324
 
-Released 2026-12-29. **Price Check now recognizes Rite of Passage** with a clean two-row actual-modifier list, and fixed unique modifiers remain visible and searchable while defaulting to unticked. Ordinary rare gear rolls now start **5% below their value, rounded down**, except exact T1 rolls. See the [changelog](Development/CHANGELOG.md) for full release history.
+Released 2026-12-29. **Price Check is back to filters and prices only.** The unwanted roll-comparison block and listing labels are removed, and exact unique rolls keep their printed minimum after listings load. Rite of Passage remains recognised with its exact 12-second Serpent roll. See the [changelog](Development/CHANGELOG.md) for full release history.

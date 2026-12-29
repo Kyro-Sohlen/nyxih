@@ -1,10 +1,15 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1323 (2026-12-29)
+**Status:** current as of 1.0.1324 (2026-12-29)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1324 highlights (2026-12-29)
+
+- **Removed unwanted roll-comparison UI:** Price Check no longer renders the grey “Roll comparison — actual / possible” block, aggregate ratings, or the “printed rolls higher/lower” labels on listing rows. The comparison helpers, attached result fields, CSS and obsolete presentation tests are removed. Price Check shows the item’s actual filters and listing prices only.
+- **Exact unique minimums survive the full search:** `augmentUniqueBounds()` still records listing-derived band bounds for display, but it no longer overwrites `uniqueExact` rows. Rite of Passage stays at exact minimum 12 with no automatic maximum after results load instead of reverting to 11 and max 20. Rite and post-fetch regression coverage added; full suite **978/978** passing.
 
 ## 1.0.1323 highlights (2026-12-29)
 

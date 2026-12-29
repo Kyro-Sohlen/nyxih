@@ -1,5 +1,12 @@
 # Changelog
 
+## Release 1.0.1324 — remove roll comparison and preserve exact unique minimums
+
+- **User correction:** Price Check is for actual filters and asking prices only. The old “Roll comparison — actual / possible” block above the filter rows and the “printed rolls higher/lower/mixed” listing labels were unsolicited; removed the visible feature completely.
+- **Removed:** renderer roll-summary block and per-listing labels, their CSS, `comparable-rolls.js`, `result.comparableRolls`, `listing.rollComparison`, unique-pool roll-rating arrays/summary, and tests asserting that old presentation. Regression now asserts no comparison UI or result data remains. Current `VALUATION_ENGINE.md` updated to match.
+- **Exact unique fix:** preview already pinned Rite of Passage's Serpent modifier to exact unique roll 12, but after listings loaded `augmentUniqueBounds()` overwrote it with the old band default 11 and added max 20. Its post-fetch `keepRollDefault` now includes `filter.uniqueExact === true`; bounds remain internal range facts, minimum stays 12 and max stays blank. Added direct full-result-path regression and updated the post-fetch unique test.
+- **Verification:** full **978/978**, overlay audit **130**, npm audit **0**, validate:data 2 valid/31 known warnings, notes/diff clean. Source UI smoke and installed smoke evidence to be recorded below after release.
+
 ## Release 1.0.1323 — Rite of Passage recognition and 5% rare roll defaults
 
 - **Rite of Passage recognition:** a copied Golden Charm's Serpent modifier resolves to `explicit.stat_3181677174` with roll 12 and no unmatched lines. Price Check now lists both actual modifiers: the fixed base implicit `Used when you kill a Rare or Unique enemy` is a searchable checkbox row left unticked by default, and `Possessed by Spirit Of The Serpent for 12(10-20) seconds on use` is ticked at its exact unique roll 12. Other Spirit outcomes and the unused random-Spirit template are not listed as if this item had them.
