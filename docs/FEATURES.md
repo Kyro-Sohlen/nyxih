@@ -1,10 +1,18 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1320 (2026-12-29)
+**Status:** current as of 1.0.1321 (2026-12-29)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1321 highlights (2026-12-29)
+
+- **Built-in Tablet recipes are immutable:** any preset containing `wantGroups` is now flagged by `presetHtml` as `is-template` with a `Read-only template` label and tooltip. Selecting one sets `state.templateLocked = true`, clears any previous saved-edit identity, and renders the exact built-in selection with no mutation controls. The lock banner says the original never changes; read-only cards stay selectable for viewing, copying or making a new copy. The19 presets and their source data are never written to or replaced in the user library.
+- **Controls locked:** in locked mode the Added panel omits per-row × buttons, any-one target buttons and Available Add/Want/Avoid controls; Available rows show a subtle `Locked` marker. Core checkboxes/fields, base input, name input, tablet type buttons, flat/grouped mode buttons, quick-avoid, sockets, extra text and Clear all are disabled. Search and view-only Hide T17 remain usable. Copy still copies the built-in regex. Name is also read-only so the template itself cannot even be relabelled; the generated placeholder shows its canonical auto-name. Category/save-location and template navigation remain available.
+- **`Save copy`:** locked footer shows **Save copy** and **Edit a copy**. Save copy creates a new user-owned library regex from the unchanged template with no `id` passed, then binds the current screen to that saved copy (`editingId` set), clears the template lock/preset marker and switches to normal editable saved-regex mode. Subsequent edits use Update regex on that user copy; the original built-in remains untouched. A new smoke save verified the file has the exact original59-character regex and the UI changes to Editing saved regex with Update regex.
+- **`Edit a copy`:** creates an unsaved editable copy in memory. It captures the built-in label, unlocks controls, clears the preset highlight and any old editing id, names the copy `Tablets · <recipe> (copy)`, and shows a banner that the built-in template is unchanged and Save keeps the editable copy. First Save stores it as a new user regex via the same `savingTemplateCopy` branch, binds its id and clears copy-source state; subsequent saves update that copy. It never writes to built-in data. `state.templateLocked` and `state.copySource` clear on start-new, loaded saved regex, category/game switches and normal preset selection.
+- **Tests/evidence:** public **975/975**. New UI unit test covers locked preset card class/lock label vs editable old presets, `editTemplateCopy` naming/unlocking/no second recopy, static banner/buttons/disabled selectors/save-copy binding. Source smoke **SMOKE_OK**, **120 captures**, **0 renderer errors**, `regexRecipeOk:true`: locked Ritual Jackpot+support shows read-only banner,4 filtered cards/4 read-only labels,97 Locked rows, no Add/Remove/target buttons, no enabled core/type/mode controls, canonical59-char preview. Edit a copy → banner, name `Tablets · Jackpot + support (copy)`,0 active presets,97 Add buttons enabled as applicable,5 remove targets,1 active OR target. Then manual OR/Required Add flow remains green. Reloading built-in resets lock; Save copy produced a new file with exact initial regex, UI became Editing saved regex + Update regex, active preset cleared,97 Add buttons/5 disabled. New capture `.smoke/nyxih-regex-builder-tablet-template-locked.png` plus refreshed editable-copy captures. No backend change.
 
 ## 1.0.1320 highlights (2026-12-29)
 

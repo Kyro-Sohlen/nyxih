@@ -14895,6 +14895,18 @@ let priceTrapOk = false;
         modeButtons: [...document.querySelectorAll('[data-affix-mode]')].map((button) => button.textContent.trim()),
         activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
         activeMode: document.querySelector('[data-affix-mode].is-active')?.textContent.trim() || '',
+        lockBanner: document.querySelector('.rb-template-lock-bar')?.textContent || '',
+        copyBanner: document.querySelector('.rb-copy-bar')?.textContent || '',
+        editCopyButton: Boolean(document.getElementById('rb-edit-copy')),
+        saveLabel: document.getElementById('rb-save')?.textContent.trim() || '',
+        templateCards: document.querySelectorAll('.rb-preset.is-template').length,
+        templateLockLabels: document.querySelectorAll('.rb-preset.is-template .rb-preset-lock').length,
+        lockRows: document.querySelectorAll('#rb-affix-list .rb-affix-lock').length,
+        removeButtons: document.querySelectorAll('#rb-selected-list [data-remove-affix]').length,
+        targetButtons: document.querySelectorAll('#rb-selected-list .rb-group-target').length,
+        coreEnabled: [...document.querySelectorAll('[data-core]')].filter((entry) => !entry.disabled).length,
+        typeEnabled: [...document.querySelectorAll('[data-type]')].filter((entry) => !entry.disabled).length,
+        modeEnabled: [...document.querySelectorAll('[data-affix-mode]')].filter((entry) => !entry.disabled).length,
         addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
         addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
         wantButtons: document.querySelectorAll('#rb-affix-list [data-affix]').length,
@@ -14902,6 +14914,38 @@ let priceTrapOk = false;
         note: document.querySelector('.rb-group-mode-note')?.textContent || '',
         ritualType: Boolean(document.querySelector('[data-type="ritual"]')?.classList.contains('is-active')),
         rare: Boolean(document.querySelector('[data-core="rare"]')?.checked),
+        preview: document.getElementById('rb-preview')?.textContent || '',
+        length: document.getElementById('rb-length')?.textContent || ''
+      };
+    })()`);
+    await wait(250);
+    await capture(regexBuilderWindow, 'regex-builder-tablet-template-locked');
+    const regexRecipeEditCopy = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      const button = document.getElementById('rb-edit-copy');
+      const clicked = Boolean(button);
+      button?.click();
+      const selected = [...document.querySelectorAll('#rb-selected-list [data-selected-affix]')];
+      return {
+        clicked,
+        lockBanner: Boolean(document.querySelector('.rb-template-lock-bar')),
+        copyBanner: document.querySelector('.rb-copy-bar')?.textContent || '',
+        saveLabel: document.getElementById('rb-save')?.textContent.trim() || '',
+        nameValue: document.getElementById('rb-name')?.value || '',
+        activePresetCount: document.querySelectorAll('.rb-preset.is-active').length,
+        selectedCount: selected.length,
+        wanted: selected.filter((entry) => entry.dataset.selectedKind === 'want').length,
+        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', mode: entry.querySelector('span')?.textContent || '', target: entry.querySelector('.rb-group-target')?.textContent || '', targetActive: Boolean(entry.querySelector('.rb-group-target.is-active')) })),
+        activeMode: document.querySelector('[data-affix-mode].is-active')?.textContent.trim() || '',
+        activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
+        addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+        addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
+        wantButtons: document.querySelectorAll('#rb-affix-list [data-affix]').length,
+        avoidButtons: document.querySelectorAll('#rb-affix-list [data-avoid]').length,
+        targetButtons: document.querySelectorAll('#rb-selected-list .rb-group-target').length,
+        removeButtons: document.querySelectorAll('#rb-selected-list [data-remove-affix]').length,
+        coreEnabled: [...document.querySelectorAll('[data-core]')].filter((entry) => !entry.disabled).length,
+        typeEnabled: [...document.querySelectorAll('[data-type]')].filter((entry) => !entry.disabled).length,
+        modeEnabled: [...document.querySelectorAll('[data-affix-mode]')].filter((entry) => !entry.disabled).length,
         preview: document.getElementById('rb-preview')?.textContent || '',
         length: document.getElementById('rb-length')?.textContent || ''
       };
@@ -14997,15 +15041,27 @@ let priceTrapOk = false;
         !regexRecipeState.headings[0].target &&
         regexRecipeState.headings[1].label === 'Omens / Tribute support' &&
         regexRecipeState.headings[1].mode === 'any one matches' &&
-        regexRecipeState.headings[1].target === 'Adding here' &&
-        regexRecipeState.headings[1].targetActive &&
+        !regexRecipeState.headings[1].target &&
+        !regexRecipeState.headings[1].targetActive &&
         regexRecipeState.activePreset === 'tablet-ritual-jackpot-support' &&
         regexRecipeState.activePresetCount === 1 &&
         regexRecipeState.modeButtons.join('|') === 'All|Any|Required|Any one matches' &&
         regexRecipeState.activeMode === 'Any one matches' &&
         regexRecipeState.activeModeCount === 1 &&
-        regexRecipeState.addButtons === 97 &&
-        regexRecipeState.addDisabled === 5 &&
+        regexRecipeState.lockBanner.includes('Built-in template · read-only') &&
+        !regexRecipeState.copyBanner &&
+        regexRecipeState.editCopyButton &&
+        regexRecipeState.saveLabel === 'Save copy' &&
+        regexRecipeState.templateCards === 4 &&
+        regexRecipeState.templateLockLabels === 4 &&
+        regexRecipeState.lockRows === 97 &&
+        regexRecipeState.removeButtons === 0 &&
+        regexRecipeState.targetButtons === 0 &&
+        regexRecipeState.coreEnabled === 0 &&
+        regexRecipeState.typeEnabled === 0 &&
+        regexRecipeState.modeEnabled === 0 &&
+        regexRecipeState.addButtons === 0 &&
+        regexRecipeState.addDisabled === 0 &&
         regexRecipeState.wantButtons === 0 &&
         regexRecipeState.avoidButtons === 0 &&
         regexRecipeState.note.includes('Required modifiers must all match') &&
@@ -15013,6 +15069,33 @@ let priceTrapOk = false;
         regexRecipeState.rare === false &&
         regexRecipeState.preview === recipeInitialPreview &&
         regexRecipeState.length === regexRecipeState.preview.length + '/250' &&
+        regexRecipeEditCopy.clicked &&
+        !regexRecipeEditCopy.lockBanner &&
+        regexRecipeEditCopy.copyBanner.includes('Editing a new copy of Jackpot + support') &&
+        regexRecipeEditCopy.copyBanner.includes('built-in template is unchanged') &&
+        regexRecipeEditCopy.saveLabel === 'Save regex' &&
+        regexRecipeEditCopy.nameValue === 'Tablets · Jackpot + support (copy)' &&
+        regexRecipeEditCopy.activePresetCount === 0 &&
+        regexRecipeEditCopy.selectedCount === 5 &&
+        regexRecipeEditCopy.wanted === 5 &&
+        regexRecipeEditCopy.headings.length === 2 &&
+        regexRecipeEditCopy.headings[0].label === 'Required' &&
+        regexRecipeEditCopy.headings[1].label === 'Omens / Tribute support' &&
+        regexRecipeEditCopy.headings[1].target === 'Adding here' &&
+        regexRecipeEditCopy.headings[1].targetActive &&
+        regexRecipeEditCopy.activeMode === 'Any one matches' &&
+        regexRecipeEditCopy.activeModeCount === 1 &&
+        regexRecipeEditCopy.addButtons === 97 &&
+        regexRecipeEditCopy.addDisabled === 5 &&
+        regexRecipeEditCopy.wantButtons === 0 &&
+        regexRecipeEditCopy.avoidButtons === 0 &&
+        regexRecipeEditCopy.targetButtons === 1 &&
+        regexRecipeEditCopy.removeButtons === 5 &&
+        regexRecipeEditCopy.coreEnabled > 0 &&
+        regexRecipeEditCopy.typeEnabled === 8 &&
+        regexRecipeEditCopy.modeEnabled === 4 &&
+        regexRecipeEditCopy.preview === recipeInitialPreview &&
+        regexRecipeEditCopy.length === regexRecipeEditCopy.preview.length + '/250' &&
         regexRecipeDetail.headingsVisible &&
         regexRecipeDetail.selectedRows === 5 &&
         regexRecipeDetail.leftWanted === 5 &&
@@ -15059,7 +15142,55 @@ let priceTrapOk = false;
         regexRecipeAddedRequired.preview === recipeEditedPreview &&
         regexRecipeAddedRequired.length === regexRecipeAddedRequired.preview.length + '/250'
     );
-    if (!regexRecipeOk) console.log('SMOKE_REGEX_RECIPE ' + JSON.stringify({ state: regexRecipeState, detail: regexRecipeDetail, addedAny: regexRecipeAddedAny, requiredMode: regexRecipeRequiredMode, addedRequired: regexRecipeAddedRequired }, null, 2));
+    const recipeFileIdsBeforeSave = new Set(library.list('regex').map((entry) => entry.id));
+    await regexBuilderWindow.webContents.executeJavaScript("document.querySelector('[data-preset=\"tablet-ritual-jackpot-support\"]')?.click(); true");
+    await wait(250);
+    const regexRecipeReloadedTemplate = await regexBuilderWindow.webContents.executeJavaScript(`(() => ({
+      saveLabel: document.getElementById('rb-save')?.textContent.trim() || '',
+      lockBanner: Boolean(document.querySelector('.rb-template-lock-bar')),
+      addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+      lockRows: document.querySelectorAll('#rb-affix-list .rb-affix-lock').length,
+      preview: document.getElementById('rb-preview')?.textContent || ''
+    }))()`);
+    await regexBuilderWindow.webContents.executeJavaScript("document.getElementById('rb-save')?.click(); true");
+    const regexRecipeSavedFile = await smokeWaitFor(() => library.list('regex').some((entry) => !recipeFileIdsBeforeSave.has(entry.id) && entry.body === recipeInitialPreview), 5000);
+    if (regexRecipeSavedFile) await wait(350);
+    const regexRecipeSavedState = await regexBuilderWindow.webContents.executeJavaScript(`(() => ({
+      lockBanner: Boolean(document.querySelector('.rb-template-lock-bar')),
+      copyBanner: Boolean(document.querySelector('.rb-copy-bar')),
+      editingBar: document.querySelector('.rb-editing-bar')?.textContent || '',
+      editingName: document.getElementById('rb-editing-name')?.textContent || '',
+      saveLabel: document.getElementById('rb-save')?.textContent.trim() || '',
+      nameValue: document.getElementById('rb-name')?.value || '',
+      addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+      addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
+      wantButtons: document.querySelectorAll('#rb-affix-list [data-affix]').length,
+      avoidButtons: document.querySelectorAll('#rb-affix-list [data-avoid]').length,
+      activePresetCount: document.querySelectorAll('.rb-preset.is-active').length,
+      preview: document.getElementById('rb-preview')?.textContent || ''
+    }))()`);
+    const regexRecipeSaveOk = Boolean(
+      regexRecipeReloadedTemplate.saveLabel === 'Save copy' &&
+        regexRecipeReloadedTemplate.lockBanner &&
+        regexRecipeReloadedTemplate.addButtons === 0 &&
+        regexRecipeReloadedTemplate.lockRows === 97 &&
+        regexRecipeReloadedTemplate.preview === recipeInitialPreview &&
+        regexRecipeSavedFile &&
+        !regexRecipeSavedState.lockBanner &&
+        !regexRecipeSavedState.copyBanner &&
+        regexRecipeSavedState.editingBar.includes('Editing saved regex') &&
+        regexRecipeSavedState.editingName === 'Tablets · Jackpot + support' &&
+        regexRecipeSavedState.saveLabel === 'Update regex' &&
+        regexRecipeSavedState.nameValue === 'Tablets · Jackpot + support' &&
+        regexRecipeSavedState.addButtons === 97 &&
+        regexRecipeSavedState.addDisabled === 5 &&
+        regexRecipeSavedState.wantButtons === 0 &&
+        regexRecipeSavedState.avoidButtons === 0 &&
+        regexRecipeSavedState.activePresetCount === 0 &&
+        regexRecipeSavedState.preview === recipeInitialPreview
+    );
+    regexRecipeOk = regexRecipeOk && regexRecipeSaveOk;
+    if (!regexRecipeOk) console.log('SMOKE_REGEX_RECIPE ' + JSON.stringify({ state: regexRecipeState, editCopy: regexRecipeEditCopy, detail: regexRecipeDetail, addedAny: regexRecipeAddedAny, requiredMode: regexRecipeRequiredMode, addedRequired: regexRecipeAddedRequired, reloadedTemplate: regexRecipeReloadedTemplate, savedFile: regexRecipeSavedFile, savedState: regexRecipeSavedState }, null, 2));
     closeRegexBuilderWindow();
     await wait(250);
     if (regexProfileBeforeRecipe !== 'poe2') {

@@ -159,6 +159,7 @@ button, input { font-family: var(--font); }
 }
 .rb-preset strong { font: 600 13px var(--font); }
 .rb-preset span { color: var(--faint); font-size: 13px; }
+.rb-preset-lock { color: var(--brass); font-size: 13px; font-style: normal; }
 .rb-preset:hover { border-color: var(--brass-line); background: var(--brass-soft); }
 .rb-preset.is-active { border-color: var(--brass-line); background: var(--brass-soft); }
 .rb-preset.is-active strong { color: var(--brass-bright); }
@@ -197,6 +198,7 @@ button, input { font-family: var(--font); }
 .rb-affix.is-avoid { border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: color-mix(in srgb, var(--danger) 7%, transparent); }
 .rb-affix input { accent-color: var(--brass); margin: 3px 0 0; flex: none; }
 .rb-affix-seg { grid-area: seg; display: flex; gap: 2px; flex: none; align-self: start; }
+.rb-affix-lock { align-items: center; min-width: 45px; height: 22px; color: var(--faint); font: 13px var(--font); white-space: nowrap; }
 .rb-seg-want, .rb-seg-avoid, .rb-seg-add {
   height: 22px; padding: 0 6px; border: 1px solid var(--stroke); border-radius: 4px;
   background: transparent; color: var(--faint); font: 13px var(--font); cursor: pointer;

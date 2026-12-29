@@ -146,7 +146,7 @@ test('Modifiers area splits into available and added columns', () => {
   assert.ok(js.indexOf('id="rb-hide-t17"') < splitAt);
 
   assert.match(js, /id="rb-clear-all"[^>]*title="Clear all wanted and avoided modifiers"[^>]*aria-label="Clear all wanted and avoided modifiers"[^>]*>Clear all<\/button>/);
-  assert.match(js, /selectedEntries\.length \? '' : ' disabled'/);
+  assert.match(js, /selectedEntries\.length && !state\.templateLocked \? '' : ' disabled'/);
   for (const id of ['rb-affix-list', 'rb-selected-list', 'rb-clear-all', 'rb-affix-count']) {
     assert.equal(js.split(`id="${id}"`).length - 1, 1, `#${id} should be rendered exactly once`);
   }
@@ -183,7 +183,7 @@ test('Added rows are built from both wanted and avoided maps, wanted first', () 
 
 test('Added rows show a badge, name and remove button; empty state is clear', () => {
   const htmlBody = extractFunctionBody(js, 'selectedAffixHtml');
-  const renderRow = compile(htmlBody, ['esc', '{ token, kind }'], 'selectedAffixHtml');
+  const renderRow = compile(htmlBody, ['esc', '{ token, kind, locked }'], 'selectedAffixHtml');
 
   const avoided = renderRow(escapeHtml, { token: { id: 2, name: 'of "Testing"', text: 'ignored text', regex: 'te"st' }, kind: 'avoid' });
   assert.match(avoided, /class="rb-selected is-avoid"/);
@@ -276,6 +276,50 @@ test('Tablet recipes expose grouped subcategories and mark the loaded recipe', (
   assert.match(ruleBody('.rb-preset.is-active'), /--brass-soft/);
   assert.match(ruleBody('.rb-rule-group'), /font:\s*600 13px/);
   assert.match(css, /\.rb-group-mode-note\s*\{/);
+});
+
+test('Built-in recipes are read-only until Edit a copy creates an unsaved editable copy', () => {
+  const presetHtml = compile(extractFunctionBody(js, 'presetHtml'), ['preset', 'state', 'esc'], 'presetHtml');
+  const lockedHtml = presetHtml({ id: 'built-in', label: 'Ritual Jackpot', hint: 'Read-only', wantGroups: [{ label: 'Jackpot', ids: [941099] }] }, { preset: 'built-in' }, escapeHtml);
+  assert.match(lockedHtml, /class="rb-preset is-active is-template"/);
+  assert.match(lockedHtml, /title="Built-in read-only template/);
+  assert.match(lockedHtml, /<em class="rb-preset-lock">Read-only template<\/em>/);
+  const editableHtml = presetHtml({ id: 'old', label: 'Old preset', hint: 'Editable' }, { preset: '' }, escapeHtml);
+  assert.doesNotMatch(editableHtml, /is-template|rb-preset-lock/);
+
+  const editCopy = compile(extractFunctionBody(js, 'editTemplateCopy'), ['state', 'category', 'autoName', 'renderMain', 'note'], 'editTemplateCopy');
+  const state = { templateLocked: true, preset: 'ritual-jackpot', name: '', copySource: '', editingId: 'old-id', editingName: 'Old', affixGroups: [] };
+  const notes = [];
+  let rendered = 0;
+  const result = editCopy(
+    state,
+    () => ({ presets: [{ id: 'ritual-jackpot', label: 'Ritual Jackpot' }] }),
+    () => 'Tablets · Ritual Jackpot',
+    () => { rendered += 1; },
+    (message) => notes.push(message)
+  );
+  assert.equal(result, true);
+  assert.equal(state.templateLocked, false);
+  assert.equal(state.copySource, 'Ritual Jackpot');
+  assert.equal(state.preset, '', 'the editable copy is no longer the built-in template');
+  assert.equal(state.name, 'Tablets · Ritual Jackpot (copy)');
+  assert.equal(state.editingId, '', 'the copy has not been saved yet');
+  assert.equal(rendered, 1);
+  assert.match(notes[0], /original template is unchanged/);
+  assert.equal(editCopy(state, () => ({ presets: [] }), () => '', () => { rendered += 1; }, () => {}), false, 'a second click cannot recopy an unlocked state');
+  assert.equal(rendered, 1);
+
+  assert.match(js, /Built-in template · read-only/);
+  assert.match(js, /Editing a new copy of <strong>/);
+  assert.match(js, /id="rb-edit-copy" type="button">Edit a copy<\/button>/);
+  assert.match(js, /id="rb-save" type="button">Save copy<\/button>/);
+  assert.match(js, /state\.templateLocked \? '<div class="rb-editing-bar rb-template-lock-bar"/);
+  assert.match(js, /input\[data-core\], #rb-base, #rb-name, \[data-type\], \[data-affix-mode\], \[data-quick-avoid\], \[data-socket\], #rb-custom/);
+  assert.match(js, /state\.templateLocked\s*\? '<span class="rb-affix-seg rb-affix-lock"/);
+  assert.match(js, /const savingTemplateCopy = state\.templateLocked \|\| Boolean\(state\.copySource\)/);
+  assert.match(js, /Saved an editable copy to/);
+  assert.match(css, /\.rb-preset-lock\s*\{/);
+  assert.match(css, /\.rb-affix-lock\s*\{/);
 });
 
 test('Counters, Clear all state and the added list refresh without a full render', () => {

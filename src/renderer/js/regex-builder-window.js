@@ -58,6 +58,8 @@ const state = {
   presetGroup: 'all',
   groupTarget: '',
   anyGroupIndex: -1,
+  templateLocked: false,
+  copySource: '',
   name: '',
   custom: '',
   categories: [],
@@ -173,6 +175,8 @@ function renderNav() {
     if (!state.editingId) state.name = '';
     state.preset = '';
     state.presetGroup = 'all';
+    state.templateLocked = false;
+    state.copySource = '';
     renderAll();
   }));
 }
@@ -183,7 +187,8 @@ function coreFieldHtml(field) {
 
 function presetHtml(preset) {
   const active = state.preset === preset.id;
-  return `<button class="rb-preset${active ? ' is-active' : ''}" data-preset="${esc(preset.id)}" type="button" aria-pressed="${active}"><strong>${esc(preset.label)}</strong><span>${esc(preset.hint)}</span></button>`;
+  const builtIn = Array.isArray(preset.wantGroups) && preset.wantGroups.length > 0;
+  return `<button class="rb-preset${active ? ' is-active' : ''}${builtIn ? ' is-template' : ''}" data-preset="${esc(preset.id)}" type="button" aria-pressed="${active}"${builtIn ? ' title="Built-in read-only template — select to view, or use Edit a copy to customize"' : ''}><strong>${esc(preset.label)}</strong><span>${esc(preset.hint)}</span>${builtIn ? '<em class="rb-preset-lock">Read-only template</em>' : ''}</button>`;
 }
 
 function presetsHtml(active) {
@@ -211,7 +216,7 @@ function selectedAffixEntries() {
     for (const group of groups.filter((entry) => entry.role === 'required')) {
       const token = byId.get(group.ids[0]);
       if (!token) continue;
-      entries.push({ token, kind: 'want', groupKey: 'want-required', groupLabel: 'Required', groupAny: false });
+      entries.push({ token, kind: 'want', groupKey: 'want-required', groupLabel: 'Required', groupAny: false, locked: state.templateLocked });
     }
     for (const group of groups.filter((entry) => entry.role === 'any')) {
       for (const id of group.ids) {
@@ -224,31 +229,32 @@ function selectedAffixEntries() {
           groupLabel: group.label || 'Any one matches',
           groupAny: true,
           groupIndex: group.index,
-          groupTargeted: state.groupTarget === 'anyone' && Number(state.anyGroupIndex) === group.index
+          groupTargeted: state.groupTarget === 'anyone' && Number(state.anyGroupIndex) === group.index,
+          locked: state.templateLocked
         });
       }
     }
   } else {
     for (const id of state.affixes.keys()) {
       const token = byId.get(id);
-      if (token) entries.push({ token, kind: 'want' });
+      if (token) entries.push({ token, kind: 'want', locked: state.templateLocked });
     }
   }
   for (const id of state.avoid.keys()) {
     const token = byId.get(id);
-    if (token) entries.push({ token, kind: 'avoid' });
+    if (token) entries.push({ token, kind: 'avoid', locked: state.templateLocked });
   }
   return entries;
 }
 
-function selectedAffixHtml({ token, kind }) {
+function selectedAffixHtml({ token, kind, locked }) {
   const label = token.name || token.text;
   const kindLabel = kind === 'want' ? 'Wanted' : 'Avoided';
   const removeKind = kind === 'want' ? 'wanted' : 'avoided';
   return `<div class="rb-selected ${kind === 'want' ? 'is-want' : 'is-avoid'}" data-selected-affix="${esc(token.id)}" data-selected-kind="${kind}">
     <span class="rb-selected-badge">${kindLabel}</span>
     <span class="rb-selected-copy"><strong title="${esc(label)}">${esc(label)}</strong><code title="${esc(token.regex)}">${esc(token.regex)}</code></span>
-    <button class="rb-selected-remove" data-remove-affix="${esc(token.id)}" data-remove-kind="${kind}" type="button" title="Remove ${esc(label)} from ${removeKind}" aria-label="Remove ${esc(label)} from ${removeKind}">×</button>
+    ${locked ? '' : `<button class="rb-selected-remove" data-remove-affix="${esc(token.id)}" data-remove-kind="${kind}" type="button" title="Remove ${esc(label)} from ${removeKind}" aria-label="Remove ${esc(label)} from ${removeKind}">×</button>`}
   </div>`;
 }
 
@@ -259,7 +265,7 @@ function selectedListHtml(entries) {
   for (const entry of entries) {
     const groupKey = entry.kind === 'want' ? entry.groupKey || '' : '';
     if (groupKey && groupKey !== lastGroup) {
-      html += `<div class="rb-rule-group"><strong>${esc(entry.groupLabel)}</strong><span>${entry.groupAny ? 'any one matches' : 'required'}</span>${entry.groupAny ? `<button class="rb-group-target${entry.groupTargeted ? ' is-active' : ''}" data-target-affix-group="${esc(entry.groupIndex)}" type="button" title="New modifiers added as Any one matches join this group">${entry.groupTargeted ? 'Adding here' : 'Add here'}</button>` : ''}</div>`;
+      html += `<div class="rb-rule-group"><strong>${esc(entry.groupLabel)}</strong><span>${entry.groupAny ? 'any one matches' : 'required'}</span>${entry.groupAny && !entry.locked ? `<button class="rb-group-target${entry.groupTargeted ? ' is-active' : ''}" data-target-affix-group="${esc(entry.groupIndex)}" type="button" title="New modifiers added as Any one matches join this group">${entry.groupTargeted ? 'Adding here' : 'Add here'}</button>` : ''}</div>`;
       lastGroup = groupKey;
     }
     html += selectedAffixHtml(entry);
@@ -302,6 +308,8 @@ function renderMain() {
             </div>`
           : ''
       }
+      ${state.templateLocked ? '<div class="rb-editing-bar rb-template-lock-bar" role="status"><span><strong>Built-in template · read-only.</strong> Use <em>Save copy</em> to keep it in your library, or <em>Edit a copy</em> to customize a new version. The original never changes.</span></div>' : ''}
+      ${state.copySource ? `<div class="rb-editing-bar rb-copy-bar" role="status"><span>Editing a new copy of <strong>${esc(state.copySource)}</strong> — the built-in template is unchanged. Save to keep your editable copy.</span></div>` : ''}
       ${state.parseNotice ? `<div class="rb-notice" role="status">${esc(state.parseNotice)}</div>` : ''}
       ${presetsHtml(active)}
       <div class="rb-options">
@@ -377,9 +385,11 @@ function renderMain() {
             <div class="rb-col-head"><h4>Available</h4></div>
             <div class="rb-affix-list" id="rb-affix-list" aria-label="Available modifiers">
               ${visibleAffixes.map((token) => `<div class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''} ${state.avoid.has(token.id) ? 'is-avoid' : ''}" data-affix-row="${token.id}">
-                ${groupedEditing
-                  ? `<span class="rb-affix-seg"><button type="button" class="rb-seg-add ${state.affixes.has(token.id) ? 'is-active' : ''}" data-add-affix="${token.id}" title="${state.affixes.has(token.id) ? 'Already added' : `Add to ${state.groupTarget === 'required' ? 'Required' : 'the active Any one matches group'}`}"${state.affixes.has(token.id) ? ' disabled' : ''}>${state.affixes.has(token.id) ? 'Added' : 'Add'}</button></span>`
-                  : `<span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>`}
+                ${state.templateLocked
+                  ? '<span class="rb-affix-seg rb-affix-lock" title="Built-in template — choose Edit a copy to change modifiers">Locked</span>'
+                  : groupedEditing
+                    ? `<span class="rb-affix-seg"><button type="button" class="rb-seg-add ${state.affixes.has(token.id) ? 'is-active' : ''}" data-add-affix="${token.id}" title="${state.affixes.has(token.id) ? 'Already added' : `Add to ${state.groupTarget === 'required' ? 'Required' : 'the active Any one matches group'}`}"${state.affixes.has(token.id) ? ' disabled' : ''}>${state.affixes.has(token.id) ? 'Added' : 'Add'}</button></span>`
+                    : `<span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>`}
                 <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
                 <code title="${esc(token.regex)}">${esc(token.regex)}</code>
               </div>`).join('') || `<div class="rb-empty">${search ? 'No modifiers match that search.' : 'No modifiers available.'}</div>`}
@@ -391,7 +401,7 @@ function renderMain() {
                 <h4>Added</h4>
                 <span class="rb-count" id="rb-affix-count" aria-live="polite">${selectedCount} wanted · ${hiddenCount} avoided</span>
               </div>
-              <button class="rb-clear-all" id="rb-clear-all" type="button" title="Clear all wanted and avoided modifiers" aria-label="Clear all wanted and avoided modifiers"${selectedEntries.length ? '' : ' disabled'}>Clear all</button>
+              <button class="rb-clear-all" id="rb-clear-all" type="button" title="Clear all wanted and avoided modifiers" aria-label="Clear all wanted and avoided modifiers"${selectedEntries.length && !state.templateLocked ? '' : ' disabled'}>Clear all</button>
             </div>
             <div class="rb-selected-list" id="rb-selected-list" aria-label="Added modifiers">
               ${selectedListHtml(selectedEntries)}
@@ -425,9 +435,14 @@ function renderMain() {
     <div class="rb-actions">
       <input class="rb-input rb-name" id="rb-name" value="${esc(state.name)}" placeholder="${esc(autoName())}" />
       <button class="btn" id="rb-copy" type="button">Copy</button>
-      <button class="btn btn-brass" id="rb-save" type="button">${state.editingId ? 'Update regex' : 'Save regex'}</button>
+      ${state.templateLocked
+        ? '<button class="btn btn-brass" id="rb-save" type="button">Save copy</button><button class="btn" id="rb-edit-copy" type="button">Edit a copy</button>'
+        : `<button class="btn btn-brass" id="rb-save" type="button">${state.editingId ? 'Update regex' : 'Save regex'}</button>`}
       <span class="rb-status" id="rb-status"></span>
     </div>`;
+  if (state.templateLocked) {
+    main.querySelectorAll('input[data-core], #rb-base, #rb-name, [data-type], [data-affix-mode], [data-quick-avoid], [data-socket], #rb-custom').forEach((control) => { control.disabled = true; });
+  }
   bindMain();
   enhanceSelects(main);
   refreshPreview();
@@ -517,6 +532,26 @@ function note(message, kind = '') {
     element.textContent = '';
     element.className = 'rb-status';
   }, 2600);
+}
+
+function templatePreset(preset) {
+  return Boolean(preset && Array.isArray(preset.wantGroups) && preset.wantGroups.length);
+}
+
+function editTemplateCopy() {
+  if (!state.templateLocked) return false;
+  const preset = category().presets.find((entry) => entry.id === state.preset);
+  const baseName = state.name.trim() || autoName();
+  const copyName = (baseName.endsWith(' (copy)') ? baseName : `${baseName} (copy)`).slice(0, 80);
+  state.templateLocked = false;
+  state.copySource = preset?.label || 'Tablet recipe';
+  state.preset = '';
+  state.name = copyName;
+  state.editingId = '';
+  state.editingName = '';
+  renderMain();
+  note('Created an editable copy. The original template is unchanged.');
+  return true;
 }
 
 function beginGroupEditing(target) {
@@ -705,7 +740,15 @@ function bindMain() {
   main.querySelectorAll('[data-preset]').forEach((button) => button.addEventListener('click', () => {
     const preset = category().presets.find((entry) => entry.id === button.dataset.preset);
     if (!preset) return;
+    const builtIn = templatePreset(preset);
     state.preset = preset.id;
+    state.templateLocked = builtIn;
+    state.copySource = '';
+    if (builtIn) {
+      state.editingId = '';
+      state.editingName = '';
+      state.name = '';
+    }
     state.core = blankCore(category(), preset.core || {});
     state.types = new Set(preset.types || []);
     const tokens = affixTokensFor(category());
@@ -723,6 +766,7 @@ function bindMain() {
     renderMain();
   }));
   main.querySelectorAll('[data-affix-mode]').forEach((button) => button.addEventListener('click', () => {
+    if (state.templateLocked) return;
     const mode = button.dataset.affixMode;
     if (mode === 'required' || mode === 'anyone') {
       beginGroupEditing(mode);
@@ -735,6 +779,7 @@ function bindMain() {
     renderMain();
   }));
   main.querySelectorAll('[data-add-affix]').forEach((button) => button.addEventListener('click', () => {
+    if (state.templateLocked) return;
     const id = Number(button.dataset.addAffix);
     if (!Number.isFinite(id) || !addGroupedAffix(id)) return;
     const scroll = main.querySelector('.rb-scroll')?.scrollTop || 0;
@@ -750,6 +795,7 @@ function bindMain() {
     const box = main.querySelector('#rb-help-box');
     if (box) box.hidden = !box.hidden;
   });
+  main.querySelector('#rb-edit-copy')?.addEventListener('click', () => editTemplateCopy());
   document.getElementById('rb-copy')?.addEventListener('click', async () => {
     const regex = buildRegex();
     if (!regex) return note('Nothing to copy yet.', 'bad');
@@ -767,6 +813,7 @@ function bindMain() {
       if (!category) return note('Enter a category name.', 'bad');
     }
     const editing = Boolean(state.editingId);
+    const savingTemplateCopy = state.templateLocked || Boolean(state.copySource);
     try {
       const payload = {
         kind: 'regex',
@@ -783,6 +830,17 @@ function bindMain() {
       state.regexCategory = (result && result.category) || savedCategory || category;
       state.newCategory = false;
       state.categoryInput = '';
+      if (savingTemplateCopy) {
+        state.templateLocked = false;
+        state.copySource = '';
+        state.preset = '';
+        state.editingId = (result && result.id) || state.editingId;
+        state.name = (result && result.name) || state.name;
+        state.editingName = state.name;
+        renderAll();
+        note(state.regexCategory ? `Saved an editable copy to ${state.regexCategory}.` : 'Saved an editable copy.', 'good');
+        return;
+      }
       if (editing) {
         state.editingId = (result && result.id) || state.editingId;
         state.name = (result && result.name) || state.name;
@@ -857,6 +915,8 @@ function startNewRegex() {
   state.extraRaw = [];
   state.preset = '';
   state.presetGroup = 'all';
+  state.templateLocked = false;
+  state.copySource = '';
   state.editingId = '';
   state.editingName = '';
   state.parseNotice = '';
@@ -897,6 +957,8 @@ function applyLoadedRegex(payload) {
   state.extraRaw = Array.isArray(parsed.state.extraRaw) ? parsed.state.extraRaw.slice() : [];
   state.preset = '';
   state.presetGroup = 'all';
+  state.templateLocked = false;
+  state.copySource = '';
   state.regexCategory = String(payload && payload.category ? payload.category : '');
   state.newCategory = false;
   state.categoryInput = '';
@@ -941,6 +1003,8 @@ function applyGame(game) {
   state.name = '';
   state.preset = '';
   state.presetGroup = 'all';
+  state.templateLocked = false;
+  state.copySource = '';
   state.mode = 'any';
   state.custom = '';
   state.extraRaw = [];

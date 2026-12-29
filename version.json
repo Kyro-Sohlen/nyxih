@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1320",
+  "latestAppVersion": "1.0.1321",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-29",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1320 — Regex Builder now lets you add any modifier as a separate Required rule or as an alternative under Any one matches. Tablet recipes remain grouped, with four modes: All, Any, Required and Any one matches.",
+  "notes": "Nyxih 1.0.1321 — Built-in Tablet recipes are now read-only. Save copy keeps an unchanged editable copy in your library; Edit a copy creates a separate editable version so the original template can never be changed by mistake.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1320-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1320-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1321-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1321-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
