@@ -1985,6 +1985,9 @@ test('public Farming Plans bridge sends the optional viewer token for browsing a
     assert.equal(published.ok, true);
     assert.equal(h.requests.at(-1).path, `/trade-shares/${shareId}/publish`);
     assert.deepEqual(h.requests.at(-1).body, { editToken: 'a'.repeat(64) });
+    const publishedAsGgg = await h.bridge.publishPublicPlan(shareId, 'c'.repeat(64), { useGggAccountName: true });
+    assert.equal(publishedAsGgg.ok, true);
+    assert.deepEqual(h.requests.at(-1).body, { editToken: 'c'.repeat(64), useGggAccountName: true });
     const unpublished = await h.bridge.unpublishPublicPlan(shareId, 'b'.repeat(64));
     assert.equal(unpublished.ok, true);
     assert.equal(h.requests.at(-1).path, `/trade-shares/${shareId}/unpublish`);

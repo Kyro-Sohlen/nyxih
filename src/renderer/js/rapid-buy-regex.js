@@ -62,6 +62,89 @@
     }
   }
 
+  // GGG calls these Endgame Filters. Their values are listed as tooltip
+  // properties, not trade stats, and the trade preview uses slightly shorter
+  // labels than the in-game item. Map each active filter to its real tooltip
+  // label and the matching trade-preview property names.
+  const MAP_FILTERS = {
+    map_packsize: { label: 'Monster Pack Size', properties: ['Pack Size', 'Monster Pack Size', 'Waystone Packsize'] },
+    map_magic_monsters: { label: 'Monster Effectiveness', properties: ['Monster Effectiveness'] },
+    map_iir: { label: 'Item Rarity', properties: ['Item Rarity', 'Waystone IIR'] },
+    map_rare_monsters: { label: 'Monster Rarity', properties: ['Monster Rarity'] },
+    map_revives: { label: 'Revives', properties: ['Revives Available', 'Revives'], compact: true },
+    map_bonus: { label: 'Waystone Drop Chance', properties: ['Waystone Drop Chance'] }
+  };
+
+  function plainPropertyName(value) {
+    return normalize(value).replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_match, base, alias) => alias || base);
+  }
+
+  function propertyValues(property) {
+    return normalize(
+      (Array.isArray(property?.values) ? property.values : [])
+        .map((value) => (Array.isArray(value) ? value[0] : value))
+        .filter((value) => value !== null && value !== undefined && value !== '')
+        .join(' ')
+    );
+  }
+
+  function escapePattern(value) {
+    return normalize(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function mapFilterEntries(filters) {
+    const entries = new Map();
+    if (!filters || typeof filters !== 'object' || Array.isArray(filters)) return [];
+    const nested = filters.map_filters && typeof filters.map_filters === 'object' ? filters.map_filters.filters : null;
+    if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+      for (const [key, value] of Object.entries(nested)) entries.set(key, value);
+    }
+    for (const [key, value] of Object.entries(filters)) {
+      if (key.startsWith('map_filters|')) entries.set(key.slice('map_filters|'.length), value);
+    }
+    return [...entries.entries()];
+  }
+
+  function hasFilterBound(filter) {
+    if (!filter || typeof filter !== 'object') return false;
+    return ['min', 'max'].some((key) => {
+      const value = filter[key];
+      return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+    });
+  }
+
+  function listingProperties(listing) {
+    if (Array.isArray(listing?.preview?.properties)) return listing.preview.properties;
+    return Array.isArray(listing?.properties) ? listing.properties : [];
+  }
+
+  function mapFilterTerm(key, filter, listing, haystack) {
+    if (key === 'ultimatum_hint') {
+      const option = normalize(filter?.option);
+      if (!option) return '';
+      const pattern = escapePattern(option);
+      const regex = validPattern(pattern);
+      return regex && regex.test(haystack) ? pattern : '';
+    }
+    if (key === 'map_tier') {
+      if (!hasFilterBound(filter)) return '';
+      const title = normalize(listing?.typeLine || listing?.baseType || '');
+      return /Tier\s+\d+/i.test(title) ? escapePattern(title) : '';
+    }
+    const definition = MAP_FILTERS[key];
+    if (!definition || !hasFilterBound(filter)) return '';
+    const aliases = definition.properties.map((name) => name.toLowerCase());
+    const property = listingProperties(listing).find((entry) =>
+      aliases.includes(plainPropertyName(entry?.name).toLowerCase())
+    );
+    if (!property) return '';
+    const value = propertyValues(property);
+    if (!value) return '';
+    return definition.compact
+      ? `${definition.label}.*${escapePattern(value)}`
+      : `${definition.label}: ${escapePattern(value)}`;
+  }
+
   function listingHaystack(listing) {
     const mods = Array.isArray(listing?.mods) ? listing.mods : [];
     const properties = Array.isArray(listing?.preview?.properties)
@@ -72,7 +155,7 @@
       listing?.typeLine || '',
       listing?.baseType || '',
       ...mods.map((mod) => mod?.text || ''),
-      ...properties.map((property) => `${property?.name || ''} ${(property?.values || []).join(' ')}`)
+      ...properties.map((property) => `${plainPropertyName(property?.name)} ${(property?.values || []).map((value) => Array.isArray(value) ? value[0] : value).join(' ')}`)
     ].join('\n');
   }
 
@@ -98,10 +181,10 @@
   }
 
   /**
-   * @param {{stats?:Array<{id?:string,text?:string}>, listing?:object}} input
-   * @returns {{regex:string, terms:string[], matchedStats:number}}
+   * @param {{stats?:Array<{id?:string,text?:string}>, filters?:object, listing?:object}} input
+   * @returns {{regex:string, terms:string[], matchedStats:number, matchedFilters:number}}
    */
-  function buildHighlightRegex({ stats = [], listing = {} } = {}) {
+  function buildHighlightRegex({ stats = [], filters = {}, listing = {} } = {}) {
     const usedStats = Array.isArray(stats)
       ? stats.filter((stat) => stat && (stat.id || stat.text))
       : [];
@@ -109,6 +192,7 @@
     const haystack = listingHaystack(listing);
     const terms = [];
     let matchedStats = 0;
+    let matchedFilters = 0;
     const pushTerm = (patterns) => {
       const unique = [...new Set(patterns.map((entry) => normalize(entry)).filter(Boolean))];
       if (!unique.length) return;
@@ -145,6 +229,21 @@
       }
     }
 
+    // Map searches put their numeric Endgame Filters in `filters.map_filters`
+    // (or the Trade Search UI's flat `map_filters|...` keys), not in `stats`.
+    // Include the checked filter lines with this listing's actual values so
+    // Rapid Buy's highlight regex reflects the search the buyer just ran.
+    const filterTerms = [];
+    for (const [key, filter] of mapFilterEntries(filters)) {
+      const term = mapFilterTerm(key, filter, listing, haystack);
+      if (!term) continue;
+      matchedFilters += 1;
+      if (!filterTerms.includes(term)) filterTerms.push(term);
+    }
+    for (let index = filterTerms.length - 1; index >= 0; index -= 1) {
+      if (!terms.includes(filterTerms[index])) terms.unshift(filterTerms[index]);
+    }
+
     // No search-stat terms matched this listing (pseudo stats/properties).
     // Fall back to its concrete mod lines, then to its base/name line.
     if (!terms.length) {
@@ -176,7 +275,7 @@
         seen.add(quoted);
       }
     }
-    return { regex, terms, matchedStats };
+    return { regex, terms, matchedStats, matchedFilters };
   }
 
   return { MAX_REGEX_LENGTH, patternFromText, stashTokens, buildHighlightRegex };

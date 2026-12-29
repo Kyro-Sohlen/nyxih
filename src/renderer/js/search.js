@@ -1980,6 +1980,7 @@ async function openRapidBuy() {
       return;
     }
     let source;
+    let searchFilters = {};
     if (state.importedQuery?.queryBody) {
       source = {
         type: 'imported',
@@ -1988,6 +1989,7 @@ async function openRapidBuy() {
         league: state.importedQuery.league || state.league,
         label: state.importedQuery.label || ''
       };
+      searchFilters = source.queryBody?.query?.filters || {};
     } else {
       const payload =
         state.lastSearchPayload ||
@@ -1999,12 +2001,14 @@ async function openRapidBuy() {
         type: 'filters',
         payload: JSON.parse(JSON.stringify(payload))
       };
+      searchFilters = source.payload?.filters || {};
     }
     const usedStats =
       source.type === 'filters' ? source.payload.stats || [] : state.stats || [];
     const result = await window.nyxih.rapidBuyOpen({
       listings,
       stats: JSON.parse(JSON.stringify(usedStats)),
+      filters: JSON.parse(JSON.stringify(searchFilters)),
       source,
       label: state.lastSearchLabel || queryNameEl.value.trim() || state.league,
       total: Number(state.lastResult.idsTotal ?? state.lastResult.total) || 0,

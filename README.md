@@ -26,8 +26,8 @@ Use **Ctrl+Shift+H** to show or hide the Companion. All shortcuts can be changed
 
 ## Install on Windows
 
-1. Download **`Nyxih-1.0.1317-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
-2. A **`Nyxih-1.0.1317-portable.exe`** is on the same release page if you prefer no installation.
+1. Download **`Nyxih-1.0.1318-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
+2. A **`Nyxih-1.0.1318-portable.exe`** is on the same release page if you prefer no installation.
 3. Installed builds check for updates automatically.
 
 Nyxih is currently **unsigned**, so Windows SmartScreen may show “Windows protected your PC”. Choose **More info → Run anyway** after verifying the download below. Code signing may be added later.
@@ -49,8 +49,8 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored and sent, and [SECURITY.
 Releases are built by **GitHub Actions** from the tagged source; current releases also carry GitHub artifact attestations (Sigstore-backed SLSA build provenance). With the [GitHub CLI](https://cli.github.com/) installed, verify a downloaded file:
 
 ```powershell
-gh attestation verify .\Nyxih-1.0.1317-setup.exe --repo Kyro-Sohlen/nyxih
-gh attestation verify .\Nyxih-1.0.1317-portable.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1318-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1318-portable.exe --repo Kyro-Sohlen/nyxih
 ```
 
 The attestations cover the installer, portable executable, installer blockmap and `latest.yml`. The installer's SHA-512 digest is also recorded in `latest.yml` on the release page.
@@ -68,6 +68,6 @@ Feedback or bugs: [GitHub Issues](https://github.com/Kyro-Sohlen/nyxih/issues) �
 
 Nyxih is free software under [GPL-3.0-only](LICENSE). It is an unofficial fan project and is **not affiliated with, endorsed by, or sponsored by Grinding Gear Games**. Path of Exile, Path of Exile 2 and their associated assets belong to GGG; third-party components and attributions are listed in [NOTICE.md](NOTICE.md). See [docs/1.0.0.md](docs/1.0.0.md) and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for notices and safety notes, [PRIVACY.md](PRIVACY.md) for data practices, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## Status: 1.0.1317
+## Status: 1.0.1318
 
-Released 2026-12-29. Fixed public sharing/reporting for **existing linked Services accounts** that predate stored GGG account names: they are recognized through their GGG-derived character and the app backfills the signed-in GGG account automatically. Also fixed Farming Plans **Waystone/Tablet Trade** buttons so Trade Search opens in front of the Farming Plans window. See the [changelog](Development/CHANGELOG.md) for full release history.
+Released 2026-12-29. **Share Farming Plan** now has a single-line link with inline **Copy link**, a public listing description, and a creator-name choice: your current character name by default or your GGG account name via the checkbox. **Rapid Buy** highlight regex now includes active Waystone **Endgame Filters** (from Atlas Trade or entered directly in Trade Search). See the [changelog](Development/CHANGELOG.md) for full release history.

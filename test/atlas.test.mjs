@@ -179,8 +179,10 @@ test('Atlas strategies persist independently in userData with validation and act
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-atlas-'));
   try {
     let state = store.read(dir); assert.equal(state.plans.length, 1); assert.equal(state.plans[0].name, 'My Atlas Plan');
-    const plan = { ...state.plans[0], id: 'breach-test', name: 'Breach farming', description: 'Scarab strategy', farming: 'Breach', nodes: [Object.values(tree.nodes).find((n) => !n.atlasRoot).hash, 999999999, tree.roots[0]], choices: { [Object.values(tree.nodes).find((n) => n.choices).hash]: 1 }, setup: { master: 'Jado', waystoneTier: 15, waystoneCorrupted: true, tabletCount: 3, tabletMust: ['Unique Bosses'] } };
+    const plan = { ...state.plans[0], id: 'breach-test', name: 'Breach farming', description: 'Scarab strategy', farming: 'Breach', nodes: [Object.values(tree.nodes).find((n) => !n.atlasRoot).hash, 999999999, tree.roots[0]], choices: { [Object.values(tree.nodes).find((n) => n.choices).hash]: 1 }, setup: { master: 'Jado', waystoneTier: 15, waystoneCorrupted: true, tabletCount: 3, tabletMust: ['Unique Bosses'] }, share: { url: 'https://services.nyxih.com/s/ts_0123456789abcdef01234567', editToken: 'a'.repeat(64), updatedAt: '2026-12-29T00:00:00.000Z', useGggAccountName: true } };
     let saved = store.save(dir, plan); assert.equal(saved.ok, true); assert.equal(saved.plan.name, 'Breach farming'); assert.equal(saved.plan.nodes.length, 1); assert.equal(saved.plan.setup.master, 'Jado'); assert.equal(saved.plan.setup.tabletCount, 3);
+    assert.equal(saved.plan.share.useGggAccountName, true, 'the chosen public creator name mode persists with the share');
+    assert.equal(store.read(dir).plans.find((entry) => entry.id === 'breach-test').share.useGggAccountName, true);
     assert.equal(saved.state.activePlanId, 'breach-test');
     const dup = store.save(dir, { ...plan, id: 'breach-two', name: 'Breach experimental' }); assert.equal(dup.state.plans.length, 3);
     store.setActive(dir, 'atlas-default'); assert.equal(store.read(dir).activePlanId, 'atlas-default');
@@ -239,6 +241,7 @@ test('Atlas deletion adopts the returned strategy without saving the deleted pla
 test('Farming Plans is the window name and exposes the public browser and public share controls', () => {
   const html = fs.readFileSync(new URL('../src/renderer/atlas.html', import.meta.url), 'utf8');
   const js = fs.readFileSync(new URL('../src/renderer/js/atlas.js', import.meta.url), 'utf8');
+  const css = fs.readFileSync(new URL('../src/renderer/styles/atlas.css', import.meta.url), 'utf8');
   const windowSource = fs.readFileSync(new URL('../src/main/window.js', import.meta.url), 'utf8');
   assert.match(html, /<title>Nyxih — Farming Plans<\/title>/);
   assert.match(html, /<h1 id="atlas-heading">Farming Plans<\/h1>/);
@@ -261,6 +264,10 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(html, /id="atlas-report-note"[^>]*maxlength="500"/);
   assert.match(html, /id="atlas-report-login"[^>]*>Open Services login<\/button>/);
   assert.match(html, /id="atlas-code-login"[^>]*>Open Services login<\/button>/);
+  for (const id of ['atlas-share-link-row', 'atlas-share-link', 'atlas-share-copy', 'atlas-share-description', 'atlas-share-identity', 'atlas-share-ggg-name', 'atlas-share-ggg-label']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(html, /<input id="atlas-share-link" type="text" readonly spellcheck="false" aria-label="Private share link" \/>\s*<button[^>]*id="atlas-share-copy"[^>]*>Copy link<\/button>/);
+  assert.match(html, /id="atlas-share-description"[^>]*maxlength="400"/);
+  assert.match(html, /Use my GGG account name/);
   assert.match(js, /window\.nyxih\.atlasPublicPlanReport\(\{ targetId: reportTargetId, reason, note:/);
   assert.match(js, /async function refreshShareEligibility\(\)/);
   assert.match(js, /shareEligibility\.gggLinked/);
@@ -271,6 +278,17 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(preload, /atlasPublicPlanReport: \(payload\) => ipcRenderer\.invoke\('nyxih:atlas:public-report'/);
   assert.match(ipc, /ipcMain\.handle\('nyxih:atlas:public-report'/);
   assert.match(js, /Public sharing requires logging in with your GGG account through Services/);
+  assert.match(js, /function currentSharePayload\(\)/);
+  assert.match(js, /description: String\(current\.description \|\| ''\)\.slice\(0, 400\)/);
+  assert.match(js, /async function syncSharePayloadNow\(\)/);
+  assert.match(js, /function scheduleSharePayloadSync\(\)/);
+  assert.match(js, /current character name:/);
+  assert.match(js, /GGG account name:/);
+  assert.match(js, /useGggAccountName: share\.useGggAccountName === true/);
+  assert.match(js, /\$\('atlas-share-ggg-name'\)\.addEventListener\('change'/);
+  assert.match(js, /\$\('atlas-share-description'\)\.addEventListener\('input'/);
+  assert.match(js, /await publishCurrentPlan\(\{ quiet: true \}\)/);
+  assert.match(css, /\.atlas-share-link-row \{ display: flex;/);
   assert.match(js, /publicPlanNodeGroups\(plan, graph\)/);
   assert.match(js, /private link only/i);
   assert.match(windowSource, /title: viewer \? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans'/);

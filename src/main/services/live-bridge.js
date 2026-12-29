@@ -2524,11 +2524,14 @@ function createLiveBridge(options = {}) {
     return callApi('POST', `/public/plans/${shareId}/vote`, { body: { value: vote } });
   }
 
-  async function publishPublicPlan(id, editToken) {
+  async function publishPublicPlan(id, editToken, options = {}) {
     const shareId = String(id || '');
     if (!/^ts_[a-f0-9]{24}$/.test(shareId)) return fail('not_found', 'Shared plan was not found.');
     return callApi('POST', `/trade-shares/${shareId}/publish`, {
-      body: { editToken: String(editToken || '') }
+      body: {
+        editToken: String(editToken || ''),
+        ...(options && options.useGggAccountName === true ? { useGggAccountName: true } : {})
+      }
     });
   }
 

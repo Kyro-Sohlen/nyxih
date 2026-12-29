@@ -23,6 +23,13 @@ test('Trade Search launches a compact Rapid Buy window from its listings', () =>
   assert.match(search, /window\.nyxih\.rapidBuyOpen/);
   assert.match(search, /state\.lastSearchPayload/);
   assert.match(search, /source\.type === 'filters' \? source\.payload\.stats/);
+  assert.match(search, /searchFilters = source\.payload\?\.filters/);
+  assert.match(search, /searchFilters = source\.queryBody\?\.query\?\.filters/);
+  assert.match(search, /filters: JSON\.parse\(JSON\.stringify\(searchFilters\)\)/);
+  assert.match(main, /filters: current\.filters/);
+  assert.match(main, /const filters = payload\.filters/);
+  assert.match(rapidJs, /filters: state\.filters/);
+  assert.match(rapidJs, /state\.filters = payload\?\.filters/);
   assert.match(preload, /rapidBuyOpen: \(payload\) => ipcRenderer\.invoke\('nyxih:rapid-buy:open'/);
   assert.match(preload, /onRapidBuyShow: listen\('nyxih:rapid-buy:show'\)/);
   for (const channel of ['open', 'state', 'refresh', 'close', 'open-trade', 'focus-game', 'highlight']) {
@@ -194,6 +201,7 @@ function makeElement() {
 
 function bootRapidBuy() {
   const rapidJs = read('src/renderer/js/rapid-buy.js');
+  const regexArgs = [];
   const elements = {
     '#rb-list': makeElement(),
     '#rb-count': makeElement(),
@@ -234,12 +242,13 @@ function bootRapidBuy() {
     querySelector: (selector) => elements[selector] || null,
     getElementById: (id) => byId[id] || elements[`#${id}`] || null
   };
-  const window = { nyxih, NyxihRapidBuyRegex: { buildHighlightRegex: () => ({ regex: '"Smoke"' }) } };
+  const window = { nyxih, NyxihRapidBuyRegex: { buildHighlightRegex: (args) => { regexArgs.push(args); return { regex: '"Smoke"' }; } } };
   vm.runInNewContext(rapidJs, { window, document, console }, { filename: 'rapid-buy.js' });
   return {
     elements,
     calls,
     nyxih,
+    regexArgs,
     show(payload) {
       showHandler(payload);
     },
@@ -250,6 +259,22 @@ function bootRapidBuy() {
 }
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+test('Rapid Buy passes active Endgame Filters into every highlight regex and clears them with the next payload', () => {
+  const harness = bootRapidBuy();
+  const filters = {
+    'map_filters|map_tier': { min: 15, max: 15 },
+    'map_filters|map_packsize': { min: 30 },
+    'map_filters|map_iir': { min: 20 }
+  };
+  const listing = { id: 'waystone-one', typeLine: 'Waystone (Tier 15)', mods: [] };
+  harness.show({ listings: [listing], stats: [], filters, total: 1, ignoredAccounts: [] });
+  assert.equal(harness.regexArgs.length, 1);
+  assert.equal(JSON.stringify(harness.regexArgs[0].filters), JSON.stringify(filters));
+  assert.equal(harness.regexArgs[0].listing.id, listing.id);
+  harness.show({ listings: [listing], stats: [], total: 1, ignoredAccounts: [] });
+  assert.equal(JSON.stringify(harness.regexArgs.at(-1).filters), '{}');
+});
 
 test('Rapid Buy status updates show refreshing, persist the result and surface sold warnings', async () => {
   const harness = bootRapidBuy();

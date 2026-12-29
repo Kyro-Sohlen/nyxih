@@ -105,7 +105,23 @@
       <h2 id="atlas-code-title">Atlas plan code</h2>
       <p id="atlas-code-copy">Copy this code to share this tree with another Nyxih user. Codes are tied to this Atlas patch.</p>
       <p id="atlas-code-public-status" class="atlas-share-status" hidden></p>
+      <div id="atlas-share-link-row" class="atlas-share-link-row" hidden>
+        <input id="atlas-share-link" type="text" readonly spellcheck="false" aria-label="Private share link" />
+        <button class="atlas-btn atlas-btn-accent" id="atlas-share-copy" type="button">Copy link</button>
+      </div>
       <textarea id="atlas-code-text" rows="6" spellcheck="false"></textarea>
+      <div id="atlas-share-options" class="atlas-share-options" hidden>
+        <label class="atlas-report-field atlas-share-description">
+          <span>Public listing description <small>(optional)</small></span>
+          <small>This is shown below the plan name in Public Plans.</small>
+          <textarea id="atlas-share-description" rows="3" maxlength="400" placeholder="What should players know about this plan?"></textarea>
+        </label>
+        <p id="atlas-share-identity" class="atlas-share-identity"></p>
+        <label id="atlas-share-name-choice" class="atlas-share-name-choice">
+          <input id="atlas-share-ggg-name" type="checkbox" />
+          <span id="atlas-share-ggg-label">Use my GGG account name</span>
+        </label>
+      </div>
       <div class="atlas-dialog-actions">
         <button class="atlas-btn atlas-danger" id="atlas-code-public-off" type="button" hidden>Remove from Public Plans</button>
         <button class="atlas-btn" id="atlas-code-cancel" type="button">Close</button>

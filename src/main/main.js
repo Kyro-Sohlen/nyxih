@@ -200,7 +200,7 @@ function smokeAtlasPublicApi(action, arg, value) {
       : sort === 'voted' ? b.votes.total - a.votes.total || b.votes.score - a.votes.score || String(b.publishedAt).localeCompare(String(a.publishedAt))
         : String(b.publishedAt).localeCompare(String(a.publishedAt)));
     const limit = Math.max(1, Math.min(50, Number(input.limit) || 20)), offset = Math.max(0, Number(input.offset) || 0);
-    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, viewer: { linked: true, gggLinked: true } };
+    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, viewer: { linked: true, gggLinked: true, character: 'SmokeCharacter', gggAccount: 'SmokeAccount#1234', displayName: 'SmokeDisplay' } };
   }
   if (action === 'vote') {
     const item = smokeAtlasPublicPlans.get(String(arg || ''));
@@ -216,7 +216,16 @@ function smokeAtlasPublicApi(action, arg, value) {
     item.votes.total = item.votes.up + item.votes.down;
     return { ok: true, viewerVote: item.viewerVote, votes: JSON.parse(JSON.stringify(item.votes)) };
   }
-  if (action === 'publish' || action === 'unpublish') return { ok: true };
+  if (action === 'publish') {
+    const options = value && typeof value === 'object' ? value : {};
+    return {
+      ok: true,
+      authorName: options.useGggAccountName ? 'SmokeAccount#1234' : 'SmokeCharacter',
+      authorNameMode: options.useGggAccountName ? 'ggg_account' : 'character',
+      publishedAt: new Date().toISOString()
+    };
+  }
+  if (action === 'unpublish') return { ok: true };
   if (action === 'report') {
     const input = arg && typeof arg === 'object' ? arg : {};
     const item = smokeAtlasPublicPlans.get(String(input.targetId || ''));
@@ -3897,6 +3906,7 @@ function rapidBuyRendererPayload() {
     ok: true,
     listings: Array.isArray(current.listings) ? current.listings.slice(0, 20) : [],
     stats: Array.isArray(current.stats) ? current.stats : [],
+    filters: current.filters && typeof current.filters === 'object' ? current.filters : {},
     label: String(current.label || ''),
     total: Number(current.total) || 0,
     ignoredAccounts: Array.isArray(current.ignoredAccounts) ? current.ignoredAccounts : [],
@@ -3958,10 +3968,14 @@ ipcMain.handle('nyxih:rapid-buy:home', () => goHomeFromRapidBuy());
 async function openRapidBuyWindow(payload = {}) {
   const listings = Array.isArray(payload.listings) ? payload.listings.slice(0, 20) : [];
   const stats = Array.isArray(payload.stats) ? payload.stats.slice(0, 100) : [];
+  const filters = payload.filters && typeof payload.filters === 'object' && !Array.isArray(payload.filters)
+    ? JSON.parse(JSON.stringify(payload.filters))
+    : {};
   const source = payload.source && typeof payload.source === 'object' ? payload.source : null;
   rapidBuyState = {
     listings,
     stats,
+    filters,
     label: String(payload.label || '').slice(0, 200),
     total: Number(payload.total) || 0,
     ignoredAccounts: Array.isArray(payload.ignoredAccounts)
@@ -6359,7 +6373,15 @@ async function start() {
   atlasDeletePlan: (id) => { const result = atlasStore.remove(app.getPath('userData'), String(id || '')); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.activePlanId, plans: result.plans }); return result; },
   atlasSetActive: (id) => { const next = atlasStore.setActive(app.getPath('userData'), String(id || '')); broadcastAtlasState({ ok: true, ...next }); return { ok: true }; },
   atlasShareCreate: async (payload) => {
-    if (SMOKE) return { ok: false, error: { message: 'Atlas share creation is unavailable in smoke.' } };
+    if (SMOKE) {
+      smokeTradeShareSequence += 1;
+      const id = `ts_${smokeTradeShareSequence.toString(16).padStart(24, '0')}`;
+      const editToken = (`${smokeTradeShareSequence.toString(16)}` + 'e'.repeat(64)).slice(0, 64);
+      const updatedAt = new Date().toISOString();
+      const url = `https://services.nyxih.com/s/${id}`;
+      smokeTradeShares.set(id, { payload: JSON.parse(JSON.stringify(payload)), editToken, updatedAt, url });
+      return { ok: true, id, url, editToken, updatedAt };
+    }
     try { return await tradeShares.createShare(payload, { baseUrlValue: servicesBaseUrlPreview() }); } catch (error) { return { ok: false, error: { code: error?.code || 'share_failed', message: error?.message || 'Could not create the Atlas share link.' } }; }
   },
   atlasShareFetch: async (link) => {
@@ -6367,7 +6389,18 @@ async function start() {
     try { return await tradeShares.fetchShare(link); } catch (error) { return { ok: false, error: { code: error?.code || 'share_fetch_failed', message: error?.message || 'Could not download that Atlas strategy.' } }; }
   },
   atlasShareUpdate: async (payload) => {
-    if (SMOKE) return { ok: false, error: { message: 'Atlas share update is unavailable in smoke.' } };
+    if (SMOKE) {
+      const match = /ts_[a-f0-9]{24}/.exec(String(payload?.link || ''));
+      const id = match?.[0] || '';
+      const stored = smokeTradeShares.get(id);
+      if (!stored) return { ok: false, error: { code: 'not_found', message: 'Shared plan was not found.' } };
+      if (String(payload?.editToken || '') !== stored.editToken) {
+        return { ok: false, error: { code: 'forbidden', message: 'Only the creator can update this shared plan.' } };
+      }
+      stored.payload = JSON.parse(JSON.stringify(payload.payload));
+      stored.updatedAt = new Date().toISOString();
+      return { ok: true, id, url: stored.url, updatedAt: stored.updatedAt };
+    }
     try { return await tradeShares.updateShare(payload); } catch (error) { return { ok: false, error: { code: error?.code || 'share_update_failed', message: error?.message || 'Could not update the shared Atlas strategy.' } }; }
   },
   atlasPublicPlans: async (query) => {
@@ -6384,8 +6417,10 @@ async function start() {
     const input = payload && typeof payload === 'object' ? payload : {};
     const id = tradeShares.shareIdFromLink(String(input.link || ''));
     if (!id) return { ok: false, error: { code: 'invalid_link', message: 'The share link is not valid.' } };
-    if (SMOKE) return smokeAtlasPublicApi('publish', id);
-    const res = await servicesBridgeCall('publishPublicPlan', id, input.editToken || '');
+    if (SMOKE) return smokeAtlasPublicApi('publish', id, { useGggAccountName: input.useGggAccountName === true });
+    const res = await servicesBridgeCall('publishPublicPlan', id, input.editToken || '', {
+      useGggAccountName: input.useGggAccountName === true
+    });
     return res.ok ? { ok: true, ...(res.data || {}) } : res;
   },
   atlasPublicPlanUnpublish: async (payload) => {
@@ -12795,6 +12830,56 @@ let priceTrapOk = false;
       }
       atlasUiDetails.annotations = atlasAnnotationDetails;
       if (!atlasAnnotationsOk) console.log('SMOKE_ATLAS_ANNOTATIONS ' + JSON.stringify(atlasAnnotationDetails, null, 2));
+      let atlasShareUiOk = false;
+      let atlasShareUiDetails = null;
+      {
+        const desiredDescription = 'Smoke public listing description';
+        await atlasEval("document.getElementById('atlas-share').click(); true");
+        const opened = await smokeWaitFor(
+          () => atlasEval("document.getElementById('atlas-code-dialog')?.open === true && document.getElementById('atlas-share-link-row')?.hidden === false && document.getElementById('atlas-code-text')?.hidden === true && document.getElementById('atlas-share-options')?.hidden === false && document.getElementById('atlas-share-link')?.value.startsWith('https://services.nyxih.com/s/ts_')"),
+          5000
+        );
+        const shareLink = opened ? await atlasEval("document.getElementById('atlas-share-link').value") : '';
+        const shareId = (/ts_[a-f0-9]{24}/.exec(shareLink) || [])[0] || '';
+        const identityReady = opened && await smokeWaitFor(
+          () => atlasEval("document.getElementById('atlas-share-identity')?.textContent.includes('current character name: SmokeCharacter') && document.getElementById('atlas-share-ggg-name')?.disabled === false && document.getElementById('atlas-share-ggg-label')?.textContent.includes('SmokeAccount#1234')"),
+          5000
+        );
+        const layout = identityReady ? await atlasEval("(() => { const input = document.getElementById('atlas-share-link'), copy = document.getElementById('atlas-share-copy'), ir = input.getBoundingClientRect(), cr = copy.getBoundingClientRect(); return { tag: input.tagName, readOnly: input.readOnly, sameLine: Math.abs((ir.top + ir.bottom) / 2 - (cr.top + cr.bottom) / 2) < 2, inputHeight: ir.height, copyText: copy.textContent.trim(), bottomCopyHidden: document.getElementById('atlas-code-apply').hidden, descriptionVisible: document.getElementById('atlas-share-description').offsetParent !== null, descriptionMax: document.getElementById('atlas-share-description').maxLength, checkboxText: document.getElementById('atlas-share-ggg-label').textContent.trim(), checkboxChecked: document.getElementById('atlas-share-ggg-name').checked, checkboxDisabled: document.getElementById('atlas-share-ggg-name').disabled, identity: document.getElementById('atlas-share-identity').textContent }; })()") : null;
+        let descriptionLocal = false;
+        let descriptionShared = false;
+        let switchedToGgg = false;
+        let publishedAsGgg = false;
+        let characterSwitchedBack = false;
+        let closed = false;
+        if (layout) {
+          await atlasEval(`(() => { const field = document.getElementById('atlas-share-description'); field.value = ${JSON.stringify(desiredDescription)}; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+          descriptionLocal = await smokeWaitFor(() => readActiveAtlas()?.description === desiredDescription, 3000);
+          descriptionShared = await smokeWaitFor(() => smokeTradeShares.get(shareId)?.payload?.plan?.description === desiredDescription, 3000);
+          await atlasEval("document.getElementById('atlas-share-ggg-name').click(); true");
+          switchedToGgg = await smokeWaitFor(async () => await atlasEval("document.getElementById('atlas-share-ggg-name').checked === true && document.getElementById('atlas-share-identity').textContent.includes('GGG account name: SmokeAccount#1234')") && readActiveAtlas()?.share?.useGggAccountName === true, 3000);
+          await wait(250);
+          await capture(atlasWindow, 'atlas-share-dialog');
+          await atlasEval("document.getElementById('atlas-code-public').click(); true");
+          publishedAsGgg = await smokeWaitFor(() => {
+            const share = readActiveAtlas()?.share;
+            return Boolean(share?.publicAt) && share.authorName === 'SmokeAccount#1234';
+          }, 4000);
+          if (publishedAsGgg) {
+            await atlasEval("document.getElementById('atlas-share-ggg-name').click(); true");
+            characterSwitchedBack = await smokeWaitFor(async () => {
+              const share = readActiveAtlas()?.share;
+              return share?.authorName === 'SmokeCharacter' && share.useGggAccountName !== true && await atlasEval("document.getElementById('atlas-code-public-status')?.textContent.includes('listed in Public Plans by SmokeCharacter')");
+            }, 4000);
+          }
+          await atlasEval("document.getElementById('atlas-code-cancel').click(); true");
+          closed = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-code-dialog')?.open === false"), 2000);
+        }
+        atlasShareUiDetails = { opened, shareId, identityReady, layout, descriptionLocal, descriptionShared, switchedToGgg, publishedAsGgg, characterSwitchedBack, closed };
+        atlasShareUiOk = Boolean(opened && identityReady && layout?.tag === 'INPUT' && layout.readOnly && layout.sameLine && layout.copyText === 'Copy link' && layout.bottomCopyHidden && layout.descriptionVisible && layout.descriptionMax === 400 && layout.checkboxText.includes('Use my GGG account name') && !layout.checkboxChecked && !layout.checkboxDisabled && descriptionLocal && descriptionShared && switchedToGgg && publishedAsGgg && characterSwitchedBack && closed);
+        atlasUiDetails.share = atlasShareUiDetails;
+        if (!atlasShareUiOk) console.log('SMOKE_ATLAS_SHARE ' + JSON.stringify(atlasUiDetails.share, null, 2));
+      }
       const buttonsShaped =
         atlasStyles.buttons.length >= 7 &&
         atlasStyles.buttons.every(
@@ -12819,6 +12904,7 @@ let priceTrapOk = false;
           atlasGuideUiOk &&
           atlasAnnotationsOk &&
           atlasFreshPlanEmptyOk &&
+          atlasShareUiOk &&
           activeWaystoneActions &&
           JSON.stringify(atlasStyles.waystoneHeaderActions) === JSON.stringify(['Trade', 'Regex']) &&
           JSON.stringify(atlasStyles.waystoneModActions) === JSON.stringify(['+ Add', 'Avoid']) &&

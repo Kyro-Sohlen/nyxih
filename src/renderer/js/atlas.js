@@ -40,7 +40,8 @@ let searchMatchSet = new Set();
 let activeTabletIndex = 0;
 let annotationMode = false, selectedAnnotationId = '', annotationDraft = null;
 const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, gggLinked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
-let shareEligibility = { known: false, linked: false, gggLinked: false, checking: false };
+let shareEligibility = { known: false, linked: false, gggLinked: false, checking: false, character: '', gggAccount: '', displayName: '' };
+let sharePayloadTimer = null;
 let reportTargetId = '', reportSubmitting = false;
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -973,6 +974,23 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
     $('atlas-report-submit').disabled = false; $('atlas-report-submit').textContent = 'Submit report';
   });
   $('atlas-code-login').addEventListener('click', () => window.nyxih.openServices?.({}));
+  $('atlas-share-copy').addEventListener('click', () => void copyShareLink());
+  $('atlas-share-link').addEventListener('click', (event) => event.target.select());
+  $('atlas-share-description').addEventListener('input', (event) => {
+    current.description = event.target.value;
+    $('atlas-description').value = current.description;
+    void persist();
+    scheduleSharePayloadSync();
+  });
+  $('atlas-share-description').addEventListener('change', () => void syncSharePayloadNow());
+  $('atlas-share-ggg-name').addEventListener('change', async (event) => {
+    const share = current?.share;
+    if (!share) return;
+    share.useGggAccountName = Boolean(event.target.checked);
+    await persist(true);
+    updateShareDialogPublic();
+    if (share.publicAt) await publishCurrentPlan({ quiet: true });
+  });
   $('atlas-code-public').addEventListener('click', () => void publishCurrentPlan());
   $('atlas-code-public-off').addEventListener('click', () => void unpublishCurrentPlan());
   window.addEventListener('focus', () => {
@@ -1015,20 +1033,45 @@ function updateShareDialogPublic() {
   const isShare = codeMode === 'share' && Boolean(share);
   const isPublic = Boolean(share?.publicAt);
   const status = $('atlas-code-public-status');
+  $('atlas-share-link-row').hidden = !isShare;
+  $('atlas-code-text').hidden = isShare;
+  $('atlas-share-options').hidden = !isShare;
+  $('atlas-code-apply').hidden = isShare;
   $('atlas-code-public').hidden = !isShare || isPublic;
   $('atlas-code-public-off').hidden = !isShare || !isPublic;
   $('atlas-code-login').hidden = true;
   $('atlas-code-public').disabled = false;
   status.hidden = !isShare;
   if (!isShare) return;
+  $('atlas-share-link').value = share.url || '';
+  $('atlas-share-description').value = current.description || '';
+  const eligible = shareEligibility.known && shareEligibility.gggLinked;
+  const gggAccount = String(shareEligibility.gggAccount || '');
+  const character = String(shareEligibility.character || '');
+  const useGgg = Boolean(share.useGggAccountName) && eligible && Boolean(gggAccount);
+  $('atlas-share-ggg-name').checked = useGgg;
+  $('atlas-share-ggg-name').disabled = !eligible || !gggAccount;
+  $('atlas-share-ggg-label').textContent = gggAccount ? `Use my GGG account name (${gggAccount})` : 'Use my GGG account name';
+  $('atlas-share-name-choice').title = !eligible
+    ? 'Log in with your GGG account through Services to choose a public creator name.'
+    : !gggAccount ? 'Your GGG account name is not available yet.' : '';
+  const identity = $('atlas-share-identity');
+  if (!eligible) {
+    identity.textContent = 'Log in with your GGG account through Services to share this plan publicly.';
+  } else if (useGgg) {
+    identity.textContent = `This plan will be shared using your GGG account name: ${gggAccount}.`;
+  } else {
+    identity.textContent = character
+      ? `This plan will be shared using your current character name: ${character}.`
+      : 'This plan will be shared using your current character name.';
+  }
   if (isPublic) {
     status.className = 'atlas-share-status is-public';
     status.textContent = `Public · listed in Public Plans by ${share.authorName || 'you'}. Edit the plan and click Share again to update the public copy.`;
   } else {
-    const eligible = shareEligibility.known && shareEligibility.gggLinked;
     status.className = 'atlas-share-status';
     if (eligible) {
-      status.textContent = 'Private link only — not listed in Public Plans. Sharing publicly also shows your Services name as the creator.';
+      status.textContent = 'Private link only — not listed in Public Plans. Choose the public listing description and creator name below.';
     } else if (shareEligibility.checking) {
       status.textContent = 'Private link only. Checking your GGG login for public sharing…';
     } else if (shareEligibility.known && shareEligibility.linked) {
@@ -1054,6 +1097,9 @@ async function refreshShareEligibility() {
     shareEligibility.known = true;
     shareEligibility.linked = Boolean(result.viewer?.linked);
     shareEligibility.gggLinked = Boolean(result.viewer?.gggLinked);
+    shareEligibility.character = String(result.viewer?.character || '');
+    shareEligibility.gggAccount = String(result.viewer?.gggAccount || '');
+    shareEligibility.displayName = String(result.viewer?.displayName || '');
     publicState.linked = shareEligibility.linked;
     publicState.gggLinked = shareEligibility.gggLinked;
   }
@@ -1067,9 +1113,17 @@ function openCode(mode) {
   if (mode === 'export') { $('atlas-code-text').select(); }
   else $('atlas-code-text').focus();
 }
+async function copyShareLink() {
+  const field = $('atlas-share-link');
+  const text = field.value;
+  try { await navigator.clipboard.writeText(text); }
+  catch { field.select(); document.execCommand('copy'); }
+  toast('Atlas share link copied.');
+  $('atlas-code-dialog').close();
+}
 async function applyCode() {
   const d = $('atlas-code-dialog');
-  if (codeMode === 'share') { const text = $('atlas-code-text').value; try { await navigator.clipboard.writeText(text); toast('Atlas share link copied.'); } catch { $('atlas-code-text').select(); document.execCommand('copy'); toast('Atlas share link copied.'); } d.close(); return; }
+  if (codeMode === 'share') { await copyShareLink(); return; }
   if (codeMode === 'export') { const text = $('atlas-code-text').value; try { await navigator.clipboard.writeText(text); toast('Atlas plan code copied.'); } catch { $('atlas-code-text').select(); document.execCommand('copy'); toast('Atlas plan code copied.'); } d.close(); return; }
   const input = $('atlas-code-text').value.trim();
   let decoded, isSharedLink = false, sharedSource = null;
@@ -1091,40 +1145,112 @@ async function applyCode() {
   }
   pushUndo(); current = { ...current, ...decoded.plan, updatedAt: new Date().toISOString() }; selected = null; d.close(); syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Atlas plan imported.');
 }
+function currentSharePayload() {
+  return {
+    kind: 'nyxih.atlas.plan',
+    version: 1,
+    plan: {
+      patch: current.patch || tree.patch,
+      name: current.name || 'Untitled strategy',
+      description: String(current.description || '').slice(0, 400),
+      farming: current.farming || '',
+      nodes: [...current.nodes],
+      choices: { ...current.choices },
+      setup: clone(setupOf())
+    }
+  };
+}
+async function syncSharePayloadNow() {
+  clearTimeout(sharePayloadTimer);
+  sharePayloadTimer = null;
+  const share = current?.share;
+  if (!share?.url || !share.editToken) return true;
+  const result = await window.nyxih.atlasShareUpdate({ link: share.url, editToken: share.editToken, payload: currentSharePayload() });
+  if (!result?.ok) {
+    toast(result?.error?.message || 'Could not update the shared plan.');
+    return false;
+  }
+  if (current?.share?.url === share.url) {
+    share.updatedAt = result.updatedAt || share.updatedAt || '';
+    await persist(true);
+  }
+  return true;
+}
+function scheduleSharePayloadSync() {
+  clearTimeout(sharePayloadTimer);
+  const share = current?.share;
+  if (!share?.url || !share.editToken) return;
+  const link = share.url, editToken = share.editToken, payload = currentSharePayload(), planId = current.id;
+  sharePayloadTimer = setTimeout(async () => {
+    sharePayloadTimer = null;
+    const result = await window.nyxih.atlasShareUpdate({ link, editToken, payload });
+    if (!result?.ok) { toast(result?.error?.message || 'Could not update the shared plan.'); return; }
+    if (current?.id === planId && current.share?.url === link) {
+      current.share.updatedAt = result.updatedAt || current.share.updatedAt || '';
+      await persist(true);
+    }
+  }, 450);
+}
 async function sharePlan() {
-  const payload = { kind: 'nyxih.atlas.plan', version: 1, plan: { patch: current.patch || tree.patch, name: current.name || 'Untitled strategy', description: current.description || '', farming: current.farming || '', nodes: [...current.nodes], choices: { ...current.choices }, setup: clone(setupOf()) } };
+  const payload = currentSharePayload();
   const previous = current.share;
+  clearTimeout(sharePayloadTimer);
+  sharePayloadTimer = null;
   toast(previous?.url ? 'Updating shared Atlas strategy…' : 'Creating share link…');
   const result = previous?.url && previous?.editToken
     ? await window.nyxih.atlasShareUpdate({ link: previous.url, editToken: previous.editToken, payload })
     : await window.nyxih.atlasShareCreate(payload);
   if (!result?.ok) { toast(result?.error?.message || 'Could not share this Atlas strategy.'); return; }
-  current.share = { url: result.url, editToken: result.editToken || previous?.editToken || '', updatedAt: result.updatedAt || '', ...(previous?.publicAt ? { publicAt: previous.publicAt } : {}), ...(previous?.authorName ? { authorName: previous.authorName } : {}) };
+  current.share = {
+    url: result.url,
+    editToken: result.editToken || previous?.editToken || '',
+    updatedAt: result.updatedAt || '',
+    ...(previous?.publicAt ? { publicAt: previous.publicAt } : {}),
+    ...(previous?.authorName ? { authorName: previous.authorName } : {}),
+    ...(previous?.useGggAccountName ? { useGggAccountName: true } : {})
+  };
   await persist(true);
-  codeMode = 'share'; $('atlas-code-title').textContent = 'Share Farming Plan'; $('atlas-code-copy').textContent = previous?.url ? 'The existing share link was updated with this allocation and farming set-up.' : 'Anyone with this link can import this Atlas strategy.'; $('atlas-code-text').value = result.url; $('atlas-code-apply').textContent = 'Copy link'; updateShareDialogPublic(); $('atlas-code-dialog').showModal(); $('atlas-code-text').select();
-  shareEligibility = { known: false, linked: false, gggLinked: false, checking: false };
+  codeMode = 'share'; $('atlas-code-title').textContent = 'Share Farming Plan'; $('atlas-code-copy').textContent = previous?.url ? 'The existing share link was updated with this allocation and farming set-up.' : 'Anyone with this link can import this Atlas strategy.';
+  shareEligibility = { known: false, linked: false, gggLinked: false, checking: false, character: '', gggAccount: '', displayName: '' };
   updateShareDialogPublic();
+  $('atlas-code-dialog').showModal();
+  $('atlas-share-link').focus();
+  $('atlas-share-link').select();
   void refreshShareEligibility();
 }
-async function publishCurrentPlan() {
+async function publishCurrentPlan({ quiet = false } = {}) {
   const share = current.share;
   if (!share?.url || !share.editToken) { toast('Create a private share link first.'); return; }
   const button = $('atlas-code-public');
-  button.disabled = true; button.textContent = 'Sharing publicly…';
-  const result = await window.nyxih.atlasPublicPlanPublish({ link: share.url, editToken: share.editToken });
-  button.disabled = false;
+  if (!quiet) { button.disabled = true; button.textContent = 'Sharing publicly…'; }
+  if (!(await syncSharePayloadNow())) {
+    if (!quiet) { button.disabled = false; button.textContent = 'Share publicly'; }
+    return;
+  }
+  const result = await window.nyxih.atlasPublicPlanPublish({
+    link: share.url,
+    editToken: share.editToken,
+    useGggAccountName: share.useGggAccountName === true
+  });
+  if (!quiet) button.disabled = false;
   if (!result?.ok) {
     if (result?.error?.code === 'ggg_login_required') {
       shareEligibility.known = true; shareEligibility.gggLinked = false; updateShareDialogPublic();
     }
-    button.textContent = 'Share publicly'; toast(result?.error?.message || 'Could not share this plan publicly.'); return;
+    if (!quiet) button.textContent = 'Share publicly';
+    toast(result?.error?.message || 'Could not share this plan publicly.');
+    return;
   }
-  share.publicAt = result.publishedAt || new Date().toISOString();
+  share.publicAt = result.publishedAt || share.publicAt || new Date().toISOString();
   share.authorName = result.authorName || '';
   await persist(true);
   updateShareDialogPublic();
-  $('atlas-code-copy').textContent = 'This plan is now listed in Public Plans. Everyone can view its allocation, farming set-up and creator name.';
-  toast('Plan shared publicly.');
+  if (!quiet) {
+    $('atlas-code-copy').textContent = 'This plan is now listed in Public Plans. Everyone can view its allocation, farming set-up and creator name.';
+    toast('Plan shared publicly.');
+  } else {
+    toast(`Public creator name updated to ${share.authorName}.`);
+  }
   if (publicState.items.length) void loadPublicPlans();
 }
 async function unpublishCurrentPlan() {
@@ -1282,7 +1408,15 @@ async function loadPublicPlans({ append = false } = {}) {
   publicState.total = Math.max(0, Number(result.total) || publicState.items.length);
   publicState.linked = Boolean(result.viewer?.linked);
   publicState.gggLinked = Boolean(result.viewer?.gggLinked);
-  shareEligibility = { known: true, linked: publicState.linked, gggLinked: publicState.gggLinked, checking: false };
+  shareEligibility = {
+    known: true,
+    linked: publicState.linked,
+    gggLinked: publicState.gggLinked,
+    checking: false,
+    character: String(result.viewer?.character || ''),
+    gggAccount: String(result.viewer?.gggAccount || ''),
+    displayName: String(result.viewer?.displayName || '')
+  };
   publicState.items = sortPublicPlans(publicState.items, publicState.sort);
   if (!publicState.items.some((entry) => entry.id === publicState.selectedId)) publicState.selectedId = publicState.items[0]?.id || '';
   renderPublicPlans();

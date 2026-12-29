@@ -12,6 +12,7 @@
   const state = {
     listings: [],
     stats: [],
+    filters: {},
     total: 0,
     ignoredAccounts: new Set(),
     visited: new Set(),
@@ -74,6 +75,7 @@
     try {
       return window.NyxihRapidBuyRegex.buildHighlightRegex({
         stats: state.stats,
+        filters: state.filters,
         listing
       }).regex;
     } catch {
@@ -174,6 +176,7 @@
   function applyPayload(payload, { preserveVisited = false } = {}) {
     state.listings = Array.isArray(payload?.listings) ? payload.listings.slice(0, 20) : [];
     state.stats = Array.isArray(payload?.stats) ? payload.stats : [];
+    state.filters = payload?.filters && typeof payload.filters === 'object' && !Array.isArray(payload.filters) ? payload.filters : {};
     state.total = Number(payload?.total) || 0;
     state.ignoredAccounts = new Set(
       Array.isArray(payload?.ignoredAccounts) ? payload.ignoredAccounts : []

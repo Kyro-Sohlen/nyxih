@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1317",
+  "latestAppVersion": "1.0.1318",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-29",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1317 — fixes public sharing and reports saying you are not logged in when your Services account predates stored GGG account names; automatically links the signed-in GGG account. Farming Plans Trade buttons now open Trade Search in front.",
+  "notes": "Nyxih 1.0.1318 — Share Farming Plan has a one-line link with inline Copy link, a public listing description, and a choice to show your current character name or your GGG account name. Rapid Buy highlight regex now includes active Waystone Endgame Filters.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1317-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1317-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1318-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1318-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
