@@ -166,6 +166,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   atlasPublicPlanVote: (id, value) => ipcRenderer.invoke('nyxih:atlas:public-vote', String(id || ''), value),
   atlasPublicPlanPublish: (payload) => ipcRenderer.invoke('nyxih:atlas:public-publish', payload || {}),
   atlasPublicPlanUnpublish: (payload) => ipcRenderer.invoke('nyxih:atlas:public-unpublish', payload || {}),
+  atlasPublicPlanReport: (payload) => ipcRenderer.invoke('nyxih:atlas:public-report', payload || {}),
   onAtlasChanged: listen('nyxih:atlas:changed'),
   pobDecode: (payload) => ipcRenderer.invoke('nyxih:pob:decode', payload || {}),
   pobTrade: (payload) => ipcRenderer.invoke('nyxih:pob:trade-item', payload || {}),

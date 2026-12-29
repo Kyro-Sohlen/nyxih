@@ -21,7 +21,6 @@
         <button class="atlas-btn" id="atlas-share" type="button" title="Create or update a Cloudflare share link">Share</button>
         <button class="atlas-btn" id="atlas-export" type="button">Export</button>
         <button class="atlas-btn" id="atlas-import" type="button">Import</button>
-        <button class="atlas-btn atlas-annotate-btn" id="atlas-annotate" type="button" title="Add text annotations to the tree" aria-label="Add text annotations to the tree" aria-pressed="false">Tt</button>
         <button class="atlas-btn atlas-btn-accent" id="atlas-open-viewer" type="button">Quick Viewer</button>
         <button class="atlas-btn" id="atlas-close" type="button" title="Close" aria-label="Close">✕</button>
       </div>
@@ -57,18 +56,19 @@
               <div id="atlas-master-selected" class="atlas-master-selected atlas-span"></div>
             </div>
             <div class="atlas-setup-group atlas-setup-waystone">
-              <div class="atlas-setup-group-title">Waystones</div>
+              <div class="atlas-setup-group-head"><span class="atlas-setup-group-title">Waystones</span><span class="atlas-head-actions" data-atlas-group="waystone"><button type="button" data-atlas-group-trade="waystone" title="Open Trade Search for this Waystone setup">Trade</button><button type="button" data-atlas-group-regex="waystone" title="Save regex for this Waystone setup">Regex</button></span></div>
               <label>Waystone tier<input id="atlas-waystone-tier" type="number" min="1" max="16" placeholder="15" /></label>
               <label>Minimum modifiers<input id="atlas-waystone-mods" type="number" min="0" max="6" placeholder="6" /></label>
               <label class="atlas-check"><input id="atlas-waystone-corrupted" type="checkbox" /> Corrupted waystone</label>
               <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Endgame filters</span><span class="atlas-head-actions"><button type="button" id="atlas-waystone-filter-add">+ Add</button></span></div><div id="atlas-waystone-filters" class="atlas-endgame-filters"></div></div>
-              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Waystone mods</span><span class="atlas-head-actions" data-atlas-group="waystone"><button type="button" data-atlas-add-mod="waystoneRolls">+ Add</button><button type="button" data-atlas-add-mod="waystoneAvoid" title="Add a modifier that must NOT appear on the Waystone">+ Add NOT</button><button type="button" data-atlas-group-trade="waystone" title="Open Trade Search for this Waystone setup">Trade</button><button type="button" data-atlas-group-regex="waystone" title="Save regex for this Waystone setup">Regex</button></span></div><div id="atlas-waystone-rolls" class="atlas-chip-list"></div></div>
-              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Avoid · NOT</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="waystoneAvoid">+ Add</button></span></div><div id="atlas-waystone-avoid" class="atlas-chip-list"></div></div>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-heading">Waystone mods</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="waystoneRolls">+ Add</button><button type="button" data-atlas-add-mod="waystoneAvoid" title="Add a modifier that must NOT appear on the Waystone">Avoid</button></span></div><div id="atlas-waystone-rolls" class="atlas-chip-list"></div></div>
+              <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Avoid · NOT</span></div><div id="atlas-waystone-avoid" class="atlas-chip-list"></div></div>
             </div>
             <div class="atlas-setup-group atlas-setup-tablets">
               <div class="atlas-setup-group-head"><span class="atlas-setup-group-title">Tablets</span><span class="atlas-head-actions" data-atlas-group="tablet"><button type="button" id="atlas-tablet-add">+ Add tablet</button><button type="button" data-atlas-group-trade="tablet" title="Open Trade Search for this tablet's setup">Trade</button><button type="button" data-atlas-group-regex="tablet" title="Save regex for this tablet's setup">Regex</button></span></div>
               <div class="atlas-tablet-tabs" id="atlas-tablet-tabs" role="tablist" aria-label="Placed tablets"></div>
               <small id="atlas-tablet-total" class="atlas-tablet-total"></small>
+              <div class="atlas-tablet-empty">No tablets added yet. Use <b>+ Add tablet</b> to place one.</div>
               <div class="atlas-field"><span>Tablet type</span><button id="atlas-tablet-type" class="atlas-pick-field" type="button">Choose tablet…</button></div>
               <div class="atlas-field"><span>Tablet slot</span><button id="atlas-tablet-remove" class="atlas-btn atlas-danger" type="button">Remove tablet</button></div>
               <div class="atlas-field atlas-span"><div class="atlas-mod-head"><span class="atlas-mod-subhead">Mandatory</span><span class="atlas-head-actions"><button type="button" data-atlas-add-mod="tabletMust">+ Add</button></span></div><div id="atlas-tablet-must" class="atlas-chip-list"></div></div>
@@ -92,7 +92,7 @@
           <span class="atlas-annotation-divider" aria-hidden="true"></span>
           <button type="button" class="atlas-annotation-delete" data-atlas-annotation-delete title="Delete annotation" aria-label="Delete annotation">×</button>
         </div>
-        <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button></div>
+        <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button><button id="atlas-annotate" class="atlas-guide-open atlas-annotate-btn" type="button" title="Add text annotations to the tree" aria-label="Add text annotations to the tree" aria-pressed="false">Tt</button></div>
         <div class="atlas-tree-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Search nodes…" autocomplete="off" /><small id="atlas-search-count"></small><div id="atlas-results" class="atlas-results" hidden></div></div>
         <div class="atlas-legend"><span><i class="is-gold"></i> allocated</span><span><i class="is-dim"></i> available</span><span>Scroll to zoom · drag to pan · click a node</span></div>
         <aside class="atlas-detail" id="atlas-detail" hidden></aside>
@@ -109,8 +109,38 @@
       <div class="atlas-dialog-actions">
         <button class="atlas-btn atlas-danger" id="atlas-code-public-off" type="button" hidden>Remove from Public Plans</button>
         <button class="atlas-btn" id="atlas-code-cancel" type="button">Close</button>
+        <button class="atlas-btn atlas-btn-accent" id="atlas-code-login" type="button" hidden>Open Services login</button>
         <button class="atlas-btn" id="atlas-code-public" type="button" hidden>Share publicly</button>
         <button class="atlas-btn atlas-btn-accent" id="atlas-code-apply" type="button">Copy code</button>
+      </div>
+    </dialog>
+    <dialog class="atlas-dialog atlas-report-dialog" id="atlas-report-dialog">
+      <h2 id="atlas-report-title">Report public plan</h2>
+      <p id="atlas-report-copy"></p>
+      <p id="atlas-report-gate" class="atlas-report-gate" hidden>Browsing and copying public plans is open to everyone. Reporting abuse requires logging in with your GGG account through Services and linking your identity there.</p>
+      <div id="atlas-report-fields">
+        <label class="atlas-report-field">
+          <span>Reason</span>
+          <select id="atlas-report-reason">
+            <option value="">Choose a reason…</option>
+            <option value="rmt">RMT / real-money trading or advertising</option>
+            <option value="banned_service">Botting / account sharing / other forbidden service</option>
+            <option value="scam">Scam / misleading claims</option>
+            <option value="abusive">Abusive / harassment</option>
+            <option value="spam">Spam</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="atlas-report-field">
+          <span>Details <small>(optional)</small></span>
+          <textarea id="atlas-report-note" rows="4" maxlength="500" placeholder="Tell moderators what is wrong with this plan…"></textarea>
+        </label>
+      </div>
+      <p id="atlas-report-error" class="atlas-report-error" role="alert" hidden></p>
+      <div class="atlas-dialog-actions">
+        <button class="atlas-btn" id="atlas-report-cancel" type="button">Cancel</button>
+        <button class="atlas-btn atlas-btn-accent" id="atlas-report-login" type="button" hidden>Open Services login</button>
+        <button class="atlas-btn atlas-btn-accent" id="atlas-report-submit" type="button">Submit report</button>
       </div>
     </dialog>
     <div class="atlas-public-backdrop" id="atlas-public-backdrop" hidden>

@@ -39,7 +39,9 @@ let drag = null;
 let searchMatchSet = new Set();
 let activeTabletIndex = 0;
 let annotationMode = false, selectedAnnotationId = '', annotationDraft = null;
-const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
+const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, gggLinked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
+let shareEligibility = { known: false, linked: false, gggLinked: false, checking: false };
+let reportTargetId = '', reportSubmitting = false;
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const kindOf = (n) => n.keystone ? 'Keystone' : n.notable ? 'Notable' : n.atlasRoot ? 'Tree start' : n.free ? 'Free passive' : 'Passive';
@@ -54,9 +56,10 @@ const clampTabletIndex = (tablets) => {
   activeTabletIndex = Math.max(0, Math.min(Math.max(0, tablets.length - 1), Number(activeTabletIndex) || 0));
   return activeTabletIndex;
 };
-const activeTablet = (s = setupOf()) => s.tablets[clampTabletIndex(s.tablets)];
+const activeTablet = (s = setupOf()) => s.tablets.length ? s.tablets[clampTabletIndex(s.tablets)] : null;
 const tabletModList = (field, s = setupOf()) => {
   const tablet = activeTablet(s);
+  if (!tablet) return [];
   return tablet[field === 'tabletMust' ? 'must' : 'optional'] || [];
 };
 function renderMasterSelection() {
@@ -313,7 +316,8 @@ function syncMeta() {
 function renderTabletEditor() {
   const s = setupOf(), tablets = s.tablets;
   clampTabletIndex(tablets);
-  const active = tablets[activeTabletIndex];
+  const active = tablets[activeTabletIndex] || null;
+  document.querySelector('.atlas-setup-tablets')?.classList.toggle('is-tablet-empty', !active);
   $('atlas-tablet-tabs').innerHTML = tablets.map((tablet, index) => {
     const typeLabel = String(tablet.type || '').replace(/\s+Tablet$/i, '').trim();
     const label = typeLabel || (tabletIsConfigured(tablet) ? 'Modifiers only' : 'New tablet');
@@ -321,9 +325,11 @@ function renderTabletEditor() {
     return `<button type="button" role="tab" aria-selected="${index === activeTabletIndex}" aria-label="${esc(title)}" title="${esc(title)}" class="atlas-tablet-tab${index === activeTabletIndex ? ' is-active' : ''}${tabletIsConfigured(tablet) ? '' : ' is-empty'}" data-atlas-tablet-index="${index}"><span class="atlas-tablet-tab-label">${esc(label)}</span></button>`;
   }).join('');
   $('atlas-tablet-total').textContent = `${tablets.length} / ${MAX_TABLETS} placed`;
-  $('atlas-tablet-type').textContent = active.type || 'Choose tablet…';
+  $('atlas-tablet-type').textContent = active?.type || 'Choose tablet…';
+  $('atlas-tablet-type').disabled = !active;
   $('atlas-tablet-add').disabled = tablets.length >= MAX_TABLETS;
-  $('atlas-tablet-remove').disabled = tablets.length <= 1;
+  $('atlas-tablet-remove').disabled = !active;
+  document.querySelectorAll('[data-atlas-add-mod="tabletMust"], [data-atlas-add-mod="tabletOptional"]').forEach((button) => { button.disabled = !active; });
 }
 function saveSetup(patch) {
   current.setup = normalizeSetup({ ...setupOf(), ...patch }); current.updatedAt = new Date().toISOString();
@@ -337,6 +343,7 @@ function saveActiveTablet(patch) {
   const s = setupOf();
   const tablets = s.tablets.map((tablet) => ({ ...tablet, must: [...tablet.must], optional: [...tablet.optional] }));
   clampTabletIndex(tablets);
+  if (!tablets[activeTabletIndex]) return;
   tablets[activeTabletIndex] = { ...tablets[activeTabletIndex], ...patch };
   saveSetup({ tablets });
 }
@@ -453,6 +460,7 @@ function openMasterPassivesPicker() {
   openPicker(`${master.name} passives`, `${master.name} · ${(s.masterPassives || []).length} / 4 selected. Click an icon to select up to four passives; hover for its name and description.`, rows, false, 'master');
 }
 function openTabletTypePicker() {
+  if (!activeTablet()) return;
   openPicker(`Tablet ${activeTabletIndex + 1} type`, 'Choose the Precursor Tablet placed in this slot.', () => TABLET_TYPES.map(([, label]) => {
     const value = `${label} Tablet`;
     return { label: value, selected: activeTablet().type === value, onPick: () => { saveActiveTablet({ type: value }); closePicker(); } };
@@ -892,7 +900,7 @@ function bindChrome() {
   });
   $('atlas-tablet-remove').addEventListener('click', () => {
     const tablets = setupOf().tablets;
-    if (tablets.length <= 1) { toast('At least one tablet slot is kept for editing.'); return; }
+    if (!tablets.length) return;
     const index = activeTabletIndex;
     activeTabletIndex = Math.max(0, index - 1);
     saveSetup({ tablets: tablets.filter((_, i) => i !== index) });
@@ -955,8 +963,23 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-public-more').addEventListener('click', () => void loadPublicPlans({ append: true }));
   $('atlas-public-list').addEventListener('click', handlePublicListClick);
   $('atlas-public-detail').addEventListener('click', handlePublicDetailClick);
+  $('atlas-report-cancel').addEventListener('click', closePublicReport);
+  $('atlas-report-submit').addEventListener('click', () => void submitPublicReport());
+  $('atlas-report-login').addEventListener('click', () => window.nyxih.openServices?.({}));
+  $('atlas-report-reason').addEventListener('change', () => { $('atlas-report-error').hidden = true; });
+  $('atlas-report-note').addEventListener('input', () => { $('atlas-report-error').hidden = true; });
+  $('atlas-report-dialog').addEventListener('close', () => {
+    reportSubmitting = false; reportTargetId = '';
+    $('atlas-report-submit').disabled = false; $('atlas-report-submit').textContent = 'Submit report';
+  });
+  $('atlas-code-login').addEventListener('click', () => window.nyxih.openServices?.({}));
   $('atlas-code-public').addEventListener('click', () => void publishCurrentPlan());
   $('atlas-code-public-off').addEventListener('click', () => void unpublishCurrentPlan());
+  window.addEventListener('focus', () => {
+    if (isViewer) return;
+    if (codeMode === 'share' && $('atlas-code-dialog').open) void refreshShareEligibility();
+    if (!$('atlas-public-backdrop').hidden) void loadPublicPlans();
+  });
   const savedWidth = Number(localStorage.getItem('nyxih.atlas.sideWidth'));
   if (Number.isFinite(savedWidth) && savedWidth >= 250 && savedWidth <= 600) document.documentElement.style.setProperty('--atlas-side-w', `${savedWidth}px`);
   const resizer = $('atlas-side-resizer');
@@ -994,16 +1017,48 @@ function updateShareDialogPublic() {
   const status = $('atlas-code-public-status');
   $('atlas-code-public').hidden = !isShare || isPublic;
   $('atlas-code-public-off').hidden = !isShare || !isPublic;
+  $('atlas-code-login').hidden = true;
+  $('atlas-code-public').disabled = false;
   status.hidden = !isShare;
   if (!isShare) return;
   if (isPublic) {
     status.className = 'atlas-share-status is-public';
     status.textContent = `Public · listed in Public Plans by ${share.authorName || 'you'}. Edit the plan and click Share again to update the public copy.`;
   } else {
+    const eligible = shareEligibility.known && shareEligibility.gggLinked;
     status.className = 'atlas-share-status';
-    status.textContent = 'Private link only — not listed in Public Plans. Sharing publicly also shows your Services name as the creator.';
+    if (eligible) {
+      status.textContent = 'Private link only — not listed in Public Plans. Sharing publicly also shows your Services name as the creator.';
+    } else if (shareEligibility.checking) {
+      status.textContent = 'Private link only. Checking your GGG login for public sharing…';
+    } else if (shareEligibility.known && shareEligibility.linked) {
+      status.textContent = 'Private link only. Your Services identity is not linked to a GGG account, so public sharing is unavailable. Open Services login to sign in and link your GGG identity.';
+    } else {
+      status.textContent = 'Private link only. Public sharing requires logging in with your GGG account through Services and linking your identity there. Use Open Services login, then reopen this dialog.';
+    }
+    $('atlas-code-public').hidden = !eligible;
+    $('atlas-code-login').hidden = eligible;
+    $('atlas-code-public').disabled = !eligible;
   }
   $('atlas-code-public').textContent = 'Share publicly';
+}
+async function refreshShareEligibility() {
+  if (shareEligibility.checking) return;
+  shareEligibility.checking = true;
+  updateShareDialogPublic();
+  let result;
+  try { result = await window.nyxih.atlasPublicPlans({ sort: 'new', limit: 1, offset: 0 }); }
+  catch (error) { result = { ok: false, error: { message: error?.message || 'Could not check GGG login.' } }; }
+  shareEligibility.checking = false;
+  if (result?.ok) {
+    shareEligibility.known = true;
+    shareEligibility.linked = Boolean(result.viewer?.linked);
+    shareEligibility.gggLinked = Boolean(result.viewer?.gggLinked);
+    publicState.linked = shareEligibility.linked;
+    publicState.gggLinked = shareEligibility.gggLinked;
+  }
+  if (codeMode === 'share' && $('atlas-code-dialog').open) updateShareDialogPublic();
+  syncReportEligibility();
 }
 function openCode(mode) {
   codeMode = mode; const d = $('atlas-code-dialog'); $('atlas-code-title').textContent = mode === 'export' ? 'Export Atlas plan code' : 'Import Atlas plan code';
@@ -1047,6 +1102,9 @@ async function sharePlan() {
   current.share = { url: result.url, editToken: result.editToken || previous?.editToken || '', updatedAt: result.updatedAt || '', ...(previous?.publicAt ? { publicAt: previous.publicAt } : {}), ...(previous?.authorName ? { authorName: previous.authorName } : {}) };
   await persist(true);
   codeMode = 'share'; $('atlas-code-title').textContent = 'Share Farming Plan'; $('atlas-code-copy').textContent = previous?.url ? 'The existing share link was updated with this allocation and farming set-up.' : 'Anyone with this link can import this Atlas strategy.'; $('atlas-code-text').value = result.url; $('atlas-code-apply').textContent = 'Copy link'; updateShareDialogPublic(); $('atlas-code-dialog').showModal(); $('atlas-code-text').select();
+  shareEligibility = { known: false, linked: false, gggLinked: false, checking: false };
+  updateShareDialogPublic();
+  void refreshShareEligibility();
 }
 async function publishCurrentPlan() {
   const share = current.share;
@@ -1055,7 +1113,12 @@ async function publishCurrentPlan() {
   button.disabled = true; button.textContent = 'Sharing publicly…';
   const result = await window.nyxih.atlasPublicPlanPublish({ link: share.url, editToken: share.editToken });
   button.disabled = false;
-  if (!result?.ok) { button.textContent = 'Share publicly'; toast(result?.error?.message || 'Could not share this plan publicly.'); return; }
+  if (!result?.ok) {
+    if (result?.error?.code === 'ggg_login_required') {
+      shareEligibility.known = true; shareEligibility.gggLinked = false; updateShareDialogPublic();
+    }
+    button.textContent = 'Share publicly'; toast(result?.error?.message || 'Could not share this plan publicly.'); return;
+  }
   share.publicAt = result.publishedAt || new Date().toISOString();
   share.authorName = result.authorName || '';
   await persist(true);
@@ -1135,8 +1198,8 @@ function publicDetailMarkup(item) {
     : '<p class="atlas-public-description is-empty">This plan has no allocated Atlas passives.</p>';
   const hint = item.isOwn
     ? '<span class="atlas-public-hint">This is your public plan. You cannot vote on it.</span>'
-    : !publicState.linked
-      ? '<span class="atlas-public-hint">Link a Services identity in Nyxih Services to upvote or downvote.</span>'
+    : !publicState.gggLinked
+      ? '<span class="atlas-public-hint">Log in with your GGG account through Services to vote, report or share public plans.</span>'
       : '';
   return `<div class="atlas-public-detail-top">
       <div>
@@ -1159,6 +1222,7 @@ function publicDetailMarkup(item) {
     <div class="atlas-public-section"><h4>Allocated passives</h4>${nodeHtml}</div>
     <div class="atlas-public-detail-actions">
       <button class="atlas-btn atlas-btn-accent" id="atlas-public-copy" type="button" data-atlas-public-copy="${esc(item.id)}">Use plan as copy</button>
+      ${item.isOwn ? '' : `<button class="atlas-btn atlas-public-report" type="button" data-atlas-public-report="${esc(item.id)}"${item.reported ? ' disabled' : ''}>${item.reported ? 'Reported' : 'Report'}</button>`}
       ${hint}
     </div>`;
 }
@@ -1217,15 +1281,19 @@ async function loadPublicPlans({ append = false } = {}) {
   publicState.items = append ? [...publicState.items, ...incoming] : incoming;
   publicState.total = Math.max(0, Number(result.total) || publicState.items.length);
   publicState.linked = Boolean(result.viewer?.linked);
+  publicState.gggLinked = Boolean(result.viewer?.gggLinked);
+  shareEligibility = { known: true, linked: publicState.linked, gggLinked: publicState.gggLinked, checking: false };
   publicState.items = sortPublicPlans(publicState.items, publicState.sort);
   if (!publicState.items.some((entry) => entry.id === publicState.selectedId)) publicState.selectedId = publicState.items[0]?.id || '';
   renderPublicPlans();
+  syncReportEligibility();
 }
 
 function openPublicPlans() {
   if (isViewer) return;
   clearTimeout(publicState.searchTimer);
   publicState.sort = 'new'; publicState.query = ''; publicState.selectedId = ''; publicState.items = []; publicState.total = 0; publicState.error = '';
+  publicState.linked = false; publicState.gggLinked = false;
   $('atlas-public-search').value = '';
   $('atlas-public-backdrop').hidden = false;
   void loadPublicPlans();
@@ -1254,7 +1322,81 @@ function handlePublicListClick(event) {
 function handlePublicDetailClick(event) {
   const vote = event.target.closest('[data-atlas-public-vote]');
   if (vote) { void voteOnPublicPlan(vote.dataset.atlasPublicId, Number(vote.dataset.atlasPublicVote)); return; }
+  const report = event.target.closest('[data-atlas-public-report]');
+  if (report) { openPublicReport(report.dataset.atlasPublicReport); return; }
   if (event.target.closest('[data-atlas-public-copy]')) void copyPublicPlan(publicState.selectedId);
+}
+
+function setReportFieldsHidden(hidden) {
+  $('atlas-report-fields').hidden = hidden;
+  $('atlas-report-submit').hidden = hidden;
+  $('atlas-report-gate').hidden = !hidden;
+  $('atlas-report-login').hidden = !hidden;
+}
+
+function syncReportEligibility() {
+  const dialog = $('atlas-report-dialog');
+  if (!dialog.open) return;
+  const eligible = Boolean(publicState.gggLinked);
+  setReportFieldsHidden(!eligible);
+  if (eligible) $('atlas-report-error').hidden = true;
+}
+
+function openPublicReport(id) {
+  const item = publicState.items.find((entry) => entry.id === id);
+  if (!item || item.isOwn) return;
+  reportTargetId = id;
+  $('atlas-report-copy').textContent = `Report “${item.plan?.name || 'this public plan'}” to Nyxih moderators. A snapshot of the plan text, annotations and creator identity is included with your report.`;
+  $('atlas-report-reason').value = '';
+  $('atlas-report-note').value = '';
+  $('atlas-report-error').hidden = true;
+  setReportFieldsHidden(!publicState.gggLinked);
+  $('atlas-report-dialog').showModal();
+  (publicState.gggLinked ? $('atlas-report-reason') : $('atlas-report-login')).focus();
+}
+
+function closePublicReport() {
+  if ($('atlas-report-dialog').open) $('atlas-report-dialog').close();
+  reportTargetId = '';
+  reportSubmitting = false;
+  $('atlas-report-submit').disabled = false;
+  $('atlas-report-submit').textContent = 'Submit report';
+}
+
+async function submitPublicReport() {
+  if (!reportTargetId || reportSubmitting) return;
+  const reason = $('atlas-report-reason').value;
+  const errorBox = $('atlas-report-error');
+  if (!reason) {
+    errorBox.textContent = 'Choose a report reason first.';
+    errorBox.hidden = false;
+    $('atlas-report-reason').focus();
+    return;
+  }
+  reportSubmitting = true;
+  const button = $('atlas-report-submit');
+  button.disabled = true; button.textContent = 'Submitting…';
+  let result;
+  try {
+    result = await window.nyxih.atlasPublicPlanReport({ targetId: reportTargetId, reason, note: $('atlas-report-note').value });
+  } catch (error) {
+    result = { ok: false, error: { message: error?.message || 'Could not submit the report.' } };
+  }
+  if (!result?.ok) {
+    errorBox.textContent = result?.error?.message || 'Could not submit the report.';
+    errorBox.hidden = false;
+    if (['not_linked', 'unauthorized', 'ggg_login_required'].includes(result?.error?.code)) {
+      publicState.linked = false; publicState.gggLinked = false;
+      syncReportEligibility();
+    }
+    reportSubmitting = false; button.disabled = false; button.textContent = 'Submit report';
+    return;
+  }
+  const item = publicState.items.find((entry) => entry.id === reportTargetId);
+  if (item) item.reported = true;
+  closePublicReport();
+  renderPublicDetail();
+  toast('Report submitted for moderator review.');
 }
 
 async function voteOnPublicPlan(id, value) {

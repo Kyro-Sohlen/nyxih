@@ -2403,7 +2403,7 @@ test('Post new labels, sidebar online row, empty-state plus icon and matte green
 test('My listings pause/resume, bump, spots and delete go through IPC with server errors shown', async () => {
   const calls = [];
   let myListings = [myListingRaw()];
-  let bumpResult = { ok: false, error: { code: 'bump_cooldown', message: 'You can bump a listing once per hour.' } };
+  let bumpResult = { ok: false, error: { code: 'bump_cooldown', message: 'You can refresh a carry listing every 30 minutes.' } };
   let pauseResult = null;
   let spotsResult = null;
   let deleteResult = { ok: true };
@@ -2442,7 +2442,8 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
   assert.match(html, /data-action="bump-listing"/);
   assert.match(html, /data-action="pause-listing"/);
   assert.match(html, /data-action="delete-listing"/);
-  assert.match(html, /data-action="bump-listing"[^>]*>Bump/);
+  assert.match(html, /data-action="bump-listing"[^>]*>Refresh/);
+  assert.match(html, /Carries expire after 1 hour and can be manually refreshed every 30 minutes; bulk exchange and crafting services expire after 24 hours/);
   assert.match(html, />Pause</);
   assert.match(html, /server-enforced/);
 
@@ -2450,8 +2451,8 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
   await svc.bumpListing('lst_own');
   assert.deepEqual(plain(calls.at(-1)), ['bump', 'lst_own']);
   assert.equal(svc.state.notice.kind, 'error');
-  assert.match(svc.state.notice.text, /once per hour/);
-  assert.match(svc.renderBanners(), /once per hour/);
+  assert.match(svc.state.notice.text, /30 minutes/);
+  assert.match(svc.renderBanners(), /30 minutes/);
   svc.flushTimers();
 
   // Pause → IPC(id, true), list refreshes to Paused with Resume.

@@ -226,6 +226,9 @@ function timeLeft(value) {
   if (hours < 48) return `${hours}h left`;
   return `${Math.floor(hours / 24)}d left`;
 }
+function listingLifetimeLabel(category) {
+  return category === 'carries' ? '1h left' : '24h left';
+}
 
 function afkLabelFor(afkSince) {
   const ms = toEpochMs(afkSince);
@@ -1068,7 +1071,7 @@ function postDraftListing() {
     priceCurrency: draft.priceCurrency || 'chaos',
     details,
     bumpedLabel: 'just now',
-    expiresLabel: '48h left',
+    expiresLabel: listingLifetimeLabel(draft.category),
     status: 'open',
     seller: { ...seller, rating: { up: 0, down: 0, completed: 0 } },
     raw: null
@@ -1249,7 +1252,7 @@ function renderListingCard(listing, { preview = false } = {}) {
     <p class="svc-desc">${esc(listing.description)}</p>
     <div class="svc-card-foot">
       ${preview ? `<span class="svc-foot-meta">${icon('i-users')} ${esc(seller.account)}</span>` : (ratingMarkup(seller) || `<span class="svc-foot-meta">${icon('i-users')} ${esc(seller.account)}</span>`)}
-      <span class="svc-foot-meta">${icon('i-clock')} ${esc(listing.bumpedLabel || 'just now')} · ${esc(listing.expiresLabel || '48h left')}</span>
+      <span class="svc-foot-meta">${icon('i-clock')} ${esc(listing.bumpedLabel || 'just now')} · ${esc(listing.expiresLabel || listingLifetimeLabel(listing.category))}</span>
     </div>
     ${preview ? '' : `<div class="svc-card-actions">
       ${requestButton}
@@ -1947,7 +1950,7 @@ function renderPost() {
       ${renderListingCard(preview, { preview: true })}
       <button class="svc-btn svc-btn-publish" type="button" data-action="publish-listing" ${state.publishing ? 'disabled' : ''}>${icon('i-plus')} ${state.publishing ? 'Publishing…' : 'Publish listing'}</button>
       ${state.postError ? `<div class="svc-form-error" role="alert">${esc(state.postError)}</div>` : ''}
-      <div class="svc-form-note">${icon('i-info')}<div>This is how buyers will see the listing on the live board. Publishing posts it for 48 hours; you can pause, bump, edit spots or delete it from My listings.</div></div>
+      <div class="svc-form-note">${icon('i-info')}<div>This is how buyers will see the listing on the live board. Publishing posts it for ${isCarry ? '1 hour' : '24 hours'}; you can ${isCarry ? 'refresh it, pause' : 'bump it, pause'}, edit spots or delete it from My listings.</div></div>
     </aside>
   </div>`;
 }
@@ -2286,12 +2289,12 @@ function renderMyListings() {
           <span class="svc-tag svc-tag-${group.accent}">${icon(group.icon)}${esc(group.subtypes[listing.subtype] || listing.subtype || group.label)}</span>
           <span class="svc-my-row-main">
             <strong>${esc(listing.title)}</strong>
-            <span>${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${esc(statusLabel)}${esc(spotsText)} · ${esc(listing.expiresLabel || '—')} · bumped ${esc(listing.bumpedLabel || 'just now')}</span>
+            <span>${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${esc(statusLabel)}${esc(spotsText)} · ${esc(listing.expiresLabel || '—')} · ${listing.category === 'carries' ? 'refreshed' : 'bumped'} ${esc(listing.bumpedLabel || 'just now')}</span>
           </span>
           <span class="svc-my-row-side">
             ${incomingCount ? `<span class="svc-status svc-status-pending">${incomingCount} request${incomingCount === 1 ? '' : 's'}</span>` : ''}
             ${listing.category === 'carries' && listing.status !== 'expired' ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="edit-spots" data-listing="${esc(listing.id)}">Edit spots</button>` : ''}
-            ${listing.status === 'open' ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="bump-listing" data-listing="${esc(listing.id)}">Bump</button>` : ''}
+            ${listing.status === 'open' ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="bump-listing" data-listing="${esc(listing.id)}">${listing.category === 'carries' ? 'Refresh' : 'Bump'}</button>` : ''}
             ${['open', 'paused'].includes(listing.status) ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="pause-listing" data-listing="${esc(listing.id)}">${listing.status === 'open' ? 'Pause' : 'Resume'}</button>` : ''}
             ${incomingCount ? `<button class="svc-btn svc-btn-sm" type="button" data-action="tab" data-tab="requests">Incoming</button>` : ''}
             <button class="svc-btn svc-btn-danger svc-btn-sm" type="button" data-action="delete-listing" data-listing="${esc(listing.id)}">Delete</button>
@@ -2312,7 +2315,7 @@ function renderMyListings() {
   <div class="services-my-grid">
     <section class="svc-my-list">
       ${listBody}
-      <div class="svc-form-note" style="margin-top:2px">${icon('i-info')}<div><strong>Listing limits (server-enforced):</strong> up to 5 active listings, 48 h expiry, one bump per hour. Open spots follow Client.txt join/leave lines for accepted buyers and can be edited at any time.</div></div>
+      <div class="svc-form-note" style="margin-top:2px">${icon('i-info')}<div><strong>Listing limits (server-enforced):</strong> up to 5 active listings. Carries expire after 1 hour and can be manually refreshed every 30 minutes; bulk exchange and crafting services expire after 24 hours and can be bumped once per hour. Open spots follow Client.txt join/leave lines for accepted buyers and can be edited at any time.</div></div>
     </section>
     <aside class="svc-me-panel">
       <div class="services-me-top">
@@ -4272,11 +4275,13 @@ async function bumpListing(listingId) {
   state.actionBusy = '';
   if (!res || res.ok === false) {
     await loadMyListings({ silent: true });
-    notify(actionError(res, 'Could not bump the listing.'), 'error');
+    notify(actionError(res, listing.category === 'carries' ? 'Could not refresh the listing.' : 'Could not bump the listing.'), 'error');
     return;
   }
   await Promise.all([loadMyListings({ silent: true }), loadBoard({ silent: true })]);
-  notify('Listing bumped — it moves to the top of the board.', 'ok');
+  notify(listing.category === 'carries'
+    ? 'Carry listing refreshed — it is live for another hour.'
+    : 'Listing bumped — it moves to the top of the board.', 'ok');
 }
 
 async function togglePauseListing(listingId) {
@@ -4442,7 +4447,7 @@ async function publishListing() {
   state.tab = 'my';
   state.modal = null;
   await Promise.all([loadMyListings({ silent: true }), loadBoard({ silent: true })]);
-  notify('Listing published — it is live on the board for 48 hours.', 'ok');
+  notify(`Listing published — it is live on the board for ${payload.category === 'carries' ? '1 hour' : '24 hours'}.`, 'ok');
   renderIfIdle({ force: true });
 }
 

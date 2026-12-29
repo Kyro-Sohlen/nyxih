@@ -174,6 +174,7 @@ const SMOKE_SKIP_LENS_CHECKS = SMOKE && process.argv.includes('--skip-lens-focus
 const smokeTradeShares = new Map();
 let smokeTradeShareSequence = 0;
 const smokeAtlasPublicPlans = new Map();
+const smokeAtlasPublicReports = [];
 let smokeAtlasPublicSeeded = false;
 function smokeAtlasPublicApi(action, arg, value) {
   if (!smokeAtlasPublicSeeded) {
@@ -199,7 +200,7 @@ function smokeAtlasPublicApi(action, arg, value) {
       : sort === 'voted' ? b.votes.total - a.votes.total || b.votes.score - a.votes.score || String(b.publishedAt).localeCompare(String(a.publishedAt))
         : String(b.publishedAt).localeCompare(String(a.publishedAt)));
     const limit = Math.max(1, Math.min(50, Number(input.limit) || 20)), offset = Math.max(0, Number(input.offset) || 0);
-    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, viewer: { linked: true } };
+    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, viewer: { linked: true, gggLinked: true } };
   }
   if (action === 'vote') {
     const item = smokeAtlasPublicPlans.get(String(arg || ''));
@@ -216,6 +217,17 @@ function smokeAtlasPublicApi(action, arg, value) {
     return { ok: true, viewerVote: item.viewerVote, votes: JSON.parse(JSON.stringify(item.votes)) };
   }
   if (action === 'publish' || action === 'unpublish') return { ok: true };
+  if (action === 'report') {
+    const input = arg && typeof arg === 'object' ? arg : {};
+    const item = smokeAtlasPublicPlans.get(String(input.targetId || ''));
+    if (!item) return { ok: false, error: { code: 'not_found', message: 'Public plan was not found.' } };
+    if (!['rmt', 'banned_service', 'scam', 'abusive', 'spam', 'other'].includes(input.reason)) {
+      return { ok: false, error: { code: 'validation_error', message: 'Choose a report reason first.' } };
+    }
+    const id = `rpt_smoke_${smokeAtlasPublicReports.length + 1}`;
+    smokeAtlasPublicReports.push({ id, targetType: 'public_plan', targetId: item.id, reason: input.reason, note: String(input.note || '').slice(0, 500) });
+    return { ok: true, id };
+  }
   return { ok: false, error: { message: 'Unsupported public plan action in smoke.' } };
 }
 
@@ -6382,6 +6394,19 @@ async function start() {
     const res = await servicesBridgeCall('unpublishPublicPlan', id, input.editToken || '');
     return res.ok ? { ok: true, ...(res.data || {}) } : res;
   },
+  atlasPublicPlanReport: async (payload) => {
+    const input = payload && typeof payload === 'object' ? payload : {};
+    const targetId = String(input.targetId || '');
+    if (!/^ts_[a-f0-9]{24}$/.test(targetId)) return { ok: false, error: { code: 'invalid_target', message: 'That public plan is not valid.' } };
+    if (SMOKE) return smokeAtlasPublicApi('report', { targetId, reason: String(input.reason || ''), note: String(input.note || '').slice(0, 500) });
+    const res = await servicesBridgeCall('report', {
+      targetType: 'public_plan',
+      targetId,
+      reason: String(input.reason || ''),
+      note: String(input.note || '').slice(0, 500)
+    });
+    return res.ok ? { ok: true } : res;
+  },
     closeBuilds: () => closeBuildsWindow(),
     warAtlasLeagues: () => warAtlasApi().leagues(),
     warAtlasView: (payload = {}) => warAtlasApi().view(payload.variant, payload),
@@ -12539,6 +12564,10 @@ let priceTrapOk = false;
       const planA = readActiveAtlas();
       if (!planA || planA.id === initialPlan.id) throw new Error('Atlas + New did not create a saved strategy');
       await smokeWaitFor(() => readAtlasField(planA.name), 3000);
+      const atlasFreshPlanEmptyOk = await smokeWaitFor(
+        () => atlasEval("document.querySelectorAll('#atlas-tablet-tabs [data-atlas-tablet-index]').length === 0 && document.querySelector('.atlas-setup-tablets')?.classList.contains('is-tablet-empty') && document.getElementById('atlas-tablet-add')?.disabled === false"),
+        3000
+      );
       const renamedA = await renameAtlas('Smoke Atlas Farm A');
       const savedA = renamedA && (await saveAtlas('Smoke Atlas Farm A', planA.id));
       if (!savedA) throw new Error('Atlas first strategy rename/Save did not persist');
@@ -12592,6 +12621,11 @@ let priceTrapOk = false;
       const atlasStyles = await atlasEval(`(() => {
         const way = [...document.querySelectorAll('.atlas-mod-head .atlas-mod-heading')].find((node) => node.textContent.trim() === 'Waystone mods');
         const tablet = document.querySelector('.atlas-setup-tablets .atlas-setup-group-title');
+        const waystoneGroup = document.querySelector('.atlas-setup-waystone');
+        const waystoneHead = waystoneGroup?.querySelector('.atlas-setup-group-head .atlas-head-actions');
+        const waystoneTitle = waystoneGroup?.querySelector('.atlas-setup-group-title');
+        const waystoneModHead = [...document.querySelectorAll('.atlas-mod-head')].find((node) => node.querySelector('.atlas-mod-heading')?.textContent.trim() === 'Waystone mods');
+        const wsr = waystoneTitle?.getBoundingClientRect(), whr = waystoneHead?.getBoundingClientRect();
         const ws = way ? getComputedStyle(way) : null;
         const ts = tablet ? getComputedStyle(tablet) : null;
         const lineCount = (node) => {
@@ -12614,6 +12648,10 @@ let priceTrapOk = false;
         return {
           wayText: way?.textContent.trim() || '',
           tabletText: tablet?.textContent.trim() || '',
+          waystoneHeaderActions: [...(waystoneHead?.querySelectorAll('button') || [])].map((button) => button.textContent.trim()),
+          waystoneModActions: [...(waystoneModHead?.querySelectorAll('button') || [])].map((button) => button.textContent.trim()),
+          waystoneHeaderOnTitleLine: Boolean(wsr && whr && wsr.right < whr.left && Math.abs((wsr.top + wsr.bottom) / 2 - (whr.top + whr.bottom) / 2) < 12),
+          waystoneHeaderAtRight: Boolean(whr && waystoneGroup && Math.abs(waystoneGroup.getBoundingClientRect().right - whr.right) < 30),
           wayLines: lineCount(way),
           tabletLines: lineCount(tablet),
           tabletTransform: ts?.textTransform || '',
@@ -12625,6 +12663,11 @@ let priceTrapOk = false;
         };
       })()`);
       atlasUiDetails.styles = atlasStyles;
+      await atlasEval("document.getElementById('atlas-tablet-add').click(); true");
+      const atlasTabletFirstAdded = await smokeWaitFor(
+        () => atlasEval("document.querySelectorAll('#atlas-tablet-tabs [data-atlas-tablet-index]').length === 1 && document.querySelector('#atlas-tablet-tabs .is-active')?.dataset.atlasTabletIndex === '0' && !document.querySelector('.atlas-setup-tablets')?.classList.contains('is-tablet-empty')"),
+        3000
+      );
       await atlasEval("document.getElementById('atlas-tablet-add').click(); true");
       const atlasTabletAdded = await smokeWaitFor(
         () => atlasEval("document.querySelectorAll('#atlas-tablet-tabs [data-atlas-tablet-index]').length === 2 && document.querySelector('#atlas-tablet-tabs .is-active')?.dataset.atlasTabletIndex === '1'"),
@@ -12664,8 +12707,8 @@ let priceTrapOk = false;
         const active = readActiveAtlas();
         return Boolean(active?.setup?.tablets?.length === 2 && active.setup.tablets[0].must.length === 0 && active.setup.tablets[1].must.length === 1 && active.setup.tablets[1].type === 'Expedition Tablet');
       }, 3000);
-      const atlasMultiTabletOk = Boolean(atlasTabletAdded && atlasTabletModAdded && atlasTabletOneSeparate && atlasTabletTwoSeparate && atlasTabletTypePickerOpen && atlasTabletTypeNamed && atlasTabletPersisted);
-      atlasUiDetails.multiTablet = { atlasTabletAdded, atlasTabletModAdded, atlasTabletOneSeparate, atlasTabletTwoSeparate, atlasTabletTypePickerOpen, atlasTabletTypeNamed, atlasTabletPersisted };
+      const atlasMultiTabletOk = Boolean(atlasTabletFirstAdded && atlasTabletAdded && atlasTabletModAdded && atlasTabletOneSeparate && atlasTabletTwoSeparate && atlasTabletTypePickerOpen && atlasTabletTypeNamed && atlasTabletPersisted);
+      atlasUiDetails.multiTablet = { atlasTabletFirstAdded, atlasTabletAdded, atlasTabletModAdded, atlasTabletOneSeparate, atlasTabletTwoSeparate, atlasTabletTypePickerOpen, atlasTabletTypeNamed, atlasTabletPersisted };
       await atlasEval("document.getElementById('atlas-waystone-filter-add').click(); true");
       const atlasEndgamePickerOpen = await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-picker-backdrop')?.hidden && document.querySelectorAll('#atlas-picker-options .atlas-picker-option').length === 6"), 2500);
       if (atlasEndgamePickerOpen) await atlasEval("document.querySelector('#atlas-picker-options .atlas-picker-option')?.click(); true");
@@ -12760,8 +12803,9 @@ let priceTrapOk = false;
             button.radius > 0
         );
       const activeWaystoneActions =
-        atlasStyles.buttons.length >= 3 &&
-        atlasStyles.buttons.slice(0, 3).every((button) => !button.disabled);
+        atlasStyles.buttons.length >= 7 &&
+        atlasStyles.buttons.some((button) => button.text === '+ Add' && !button.disabled) &&
+        atlasStyles.buttons.some((button) => button.text === 'Avoid' && !button.disabled);
       atlasStrategiesUiOk = Boolean(
         loadedA &&
           loadedB &&
@@ -12772,7 +12816,12 @@ let priceTrapOk = false;
           atlasThemeOk &&
           atlasGuideUiOk &&
           atlasAnnotationsOk &&
+          atlasFreshPlanEmptyOk &&
           activeWaystoneActions &&
+          JSON.stringify(atlasStyles.waystoneHeaderActions) === JSON.stringify(['Trade', 'Regex']) &&
+          JSON.stringify(atlasStyles.waystoneModActions) === JSON.stringify(['+ Add', 'Avoid']) &&
+          atlasStyles.waystoneHeaderOnTitleLine &&
+          atlasStyles.waystoneHeaderAtRight &&
           atlasStyles.tabletText === 'Tablets' &&
           atlasStyles.wayText === 'Waystone mods' &&
           atlasStyles.tabletTransform === 'uppercase' &&
@@ -12825,6 +12874,35 @@ let priceTrapOk = false;
       );
       await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
       await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 2"), 4000);
+      const atlasReportUi = { button: false, opened: false, requiresReason: false, submitted: false };
+      atlasReportUi.button = await atlasEval("Boolean(document.querySelector('#atlas-public-detail [data-atlas-public-report]:not([disabled])'))");
+      if (atlasReportUi.button) {
+        const reportTarget = await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-report]')?.dataset.atlasPublicReport || ''");
+        await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-report]').click(); true");
+        atlasReportUi.opened = await smokeWaitFor(
+          () => atlasEval("document.getElementById('atlas-report-dialog')?.open === true && document.getElementById('atlas-report-fields')?.hidden === false && document.getElementById('atlas-report-submit')?.hidden === false && document.querySelectorAll('#atlas-report-reason option').length >= 7"),
+          2500
+        );
+        if (atlasReportUi.opened) {
+          await atlasEval("document.getElementById('atlas-report-submit').click(); true");
+          atlasReportUi.requiresReason = await smokeWaitFor(
+            () => atlasEval("document.getElementById('atlas-report-error')?.hidden === false && document.getElementById('atlas-report-error')?.textContent.includes('Choose a report reason first')") && smokeAtlasPublicReports.length === 0,
+            2000
+          );
+          await atlasEval("(() => { const reason = document.getElementById('atlas-report-reason'); reason.value = 'rmt'; reason.dispatchEvent(new Event('change', { bubbles: true })); const note = document.getElementById('atlas-report-note'); note.value = 'Smoke RMT note in public annotation.'; note.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+          await wait(250);
+          await capture(atlasWindow, 'atlas-public-report');
+          await atlasEval("document.getElementById('atlas-report-submit').click(); true");
+          atlasReportUi.submitted = await smokeWaitFor(
+            () => smokeAtlasPublicReports.length === 1 && atlasEval("document.getElementById('atlas-report-dialog')?.open === false && document.querySelector('#atlas-public-detail [data-atlas-public-report]')?.disabled === true && document.querySelector('#atlas-public-detail [data-atlas-public-report]')?.textContent.trim() === 'Reported'"),
+            3000
+          );
+          const sentReport = smokeAtlasPublicReports[0] || {};
+          atlasReportUi.record = { ...sentReport };
+          atlasReportUi.targetMatches = sentReport.targetType === 'public_plan' && sentReport.targetId === reportTarget && sentReport.reason === 'rmt' && sentReport.note === 'Smoke RMT note in public annotation.';
+        }
+      }
+      atlasPublicUi.report = atlasReportUi;
       await wait(350);
       await capture(atlasWindow, 'atlas-public-plans');
       await atlasEval("document.getElementById('atlas-public-close').click(); true");
@@ -12842,6 +12920,11 @@ let priceTrapOk = false;
           atlasPublicUi.upVoted &&
           atlasPublicUi.upRetracted &&
           atlasPublicUi.search &&
+          atlasReportUi.button &&
+          atlasReportUi.opened &&
+          atlasReportUi.requiresReason &&
+          atlasReportUi.submitted &&
+          atlasReportUi.targetMatches &&
           atlasPublicUi.closed
       );
       console.log('SMOKE_ATLAS_PUBLIC ' + JSON.stringify(atlasPublicUi));
@@ -14128,8 +14211,8 @@ let priceTrapOk = false;
         ownAfterCancel &&
         ownAfterCancel.status === 'open' &&
         deleteGateClosed &&
-        (bumpState.banners.some((text) => text.includes('Listing bumped — it moves to the top of the board.')) || bumpState.toast.includes('Listing bumped')) &&
-        bumpState.row.includes('bumped just now') &&
+        (bumpState.banners.some((text) => text.includes('Carry listing refreshed — it is live for another hour.')) || bumpState.toast.includes('Carry listing refreshed')) &&
+        bumpState.row.includes('refreshed just now') &&
         boardWhilePaused.cards === 2 &&
         !boardWhilePaused.own &&
         pauseRow.label.includes('Resume') &&
@@ -14400,7 +14483,7 @@ let priceTrapOk = false;
         postPublishState.row.toLowerCase().includes('bulk exalted orbs') &&
         postPublishState.row.includes('Open') &&
         postPublishState.row.toLowerCase().includes('12 divine') &&
-        (postPublishState.banners.some((text) => text.includes('Listing published — it is live on the board for 48 hours.')) || postPublishState.toast.includes('Listing published')) &&
+        (postPublishState.banners.some((text) => text.includes('Listing published — it is live on the board for 24 hours.')) || postPublishState.toast.includes('Listing published')) &&
         /Bulk Exalted Orbs — 100 for 12 divine/.test(postPreview.text) &&
         /100 × Exalted Orb/.test(postPreview.text) &&
         postPreview.formError === '' &&

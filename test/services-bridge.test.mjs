@@ -2885,7 +2885,7 @@ test('smoke seed: own listing bumps, pause/resume updates snapshots, create hono
     const afterBump = own();
     assert.ok(afterBump.bumpedAt >= before.bumpedAt);
     assert.ok(afterBump.expiresAt >= before.expiresAt, 'bump refreshes expiry');
-    assert.equal(afterBump.expiresAt, afterBump.bumpedAt + 48 * 60 * 60, 'bump sets a fresh 48h expiry');
+    assert.equal(afterBump.expiresAt, afterBump.bumpedAt + 60 * 60, 'refreshing a carry sets a fresh one-hour expiry');
     assert.equal(bumped.listing.status, 'open');
     assert.equal(bumped.listing.bumpedAt, afterBump.bumpedAt);
 

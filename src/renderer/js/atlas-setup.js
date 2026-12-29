@@ -60,8 +60,7 @@ function cleanTablet(raw) {
 export function normalizeTablets(setup) {
   const source = setup && typeof setup === 'object' ? setup : {};
   if (Array.isArray(source.tablets)) {
-    const tablets = source.tablets.slice(0, MAX_TABLETS).map(cleanTablet);
-    return tablets.length ? tablets : [emptyTablet()];
+    return source.tablets.slice(0, MAX_TABLETS).map(cleanTablet);
   }
   const hasLegacy = Boolean(source.tabletType || source.tabletCount || source.tabletMust?.length || source.tabletOptional?.length);
   if (hasLegacy) {
@@ -69,7 +68,7 @@ export function normalizeTablets(setup) {
     const row = cleanTablet({ type: source.tabletType, must: source.tabletMust, optional: source.tabletOptional });
     return Array.from({ length: count }, () => cleanTablet(JSON.parse(JSON.stringify(row))));
   }
-  return [emptyTablet()];
+  return [];
 }
 
 export function normalizeSetup(raw) {

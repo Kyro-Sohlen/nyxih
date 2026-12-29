@@ -44,6 +44,7 @@ const CATEGORY_TREE = {
 const REPORT_REASONS = [
   'scam',
   'banned_service',
+  'rmt',
   'abusive',
   'abusive_review',
   'spam',
@@ -51,7 +52,8 @@ const REPORT_REASONS = [
   'other'
 ];
 const REVIEW_WINDOW_SEC = 24 * 60 * 60;
-const LISTING_TTL_SEC = 48 * 60 * 60;
+const LISTING_TTL_BY_CATEGORY = { carries: 60 * 60, crafting: 24 * 60 * 60, bulk: 24 * 60 * 60 };
+const listingTtlSeconds = (category) => LISTING_TTL_BY_CATEGORY[category] || 24 * 60 * 60;
 const PENDING_TTL_SEC = 5 * 60;
 const ACTIVE_TTL_SEC = 24 * 60 * 60;
 const PRESENCE_TTL_SEC = 180;
@@ -279,7 +281,7 @@ function createSeed(nowMs) {
     createdAt: now - 3600,
     updatedAt: now - 300,
     bumpedAt: now - 300,
-    expiresAt: now + LISTING_TTL_SEC,
+    expiresAt: now + listingTtlSeconds(data.category),
     ...data
   });
   const listings = [
@@ -1260,7 +1262,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
         createdAt: ts,
         updatedAt: ts,
         bumpedAt: ts,
-        expiresAt: ts + LISTING_TTL_SEC
+        expiresAt: ts + listingTtlSeconds(category)
       };
       if (row.details.spots !== undefined) row.details.spots = Math.max(0, Math.min(6, Math.trunc(Number(row.details.spots) || 0)));
       db.listings.push(row);
@@ -1303,7 +1305,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
       if (row.status !== 'open') return fail(409, 'listing_not_open', 'Listing is not open.');
       if (row.expiresAt <= ts) return fail(409, 'listing_expired', 'Listing has expired.');
       row.bumpedAt = ts;
-      row.expiresAt = ts + LISTING_TTL_SEC;
+      row.expiresAt = ts + listingTtlSeconds(row.category);
       row.updatedAt = ts;
       return ok({ ok: true, listing: serializeListing(row, ts) });
     }

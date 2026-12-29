@@ -451,6 +451,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:atlas:public-vote', (_event, id, value) => ctx.atlasPublicPlanVote?.(id, value) || { ok: false });
   ipcMain.handle('nyxih:atlas:public-publish', (_event, payload) => ctx.atlasPublicPlanPublish?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:atlas:public-unpublish', (_event, payload) => ctx.atlasPublicPlanUnpublish?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:atlas:public-report', (_event, payload) => ctx.atlasPublicPlanReport?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:war-atlas:leagues', () => callServices(ctx.warAtlasLeagues));
   ipcMain.handle('nyxih:war-atlas:view', (_event, payload) =>
     callServices(ctx.warAtlasView, payload && typeof payload === 'object' ? payload : {})
