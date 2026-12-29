@@ -6,6 +6,12 @@
 
 ---
 
+## Unreleased — Price Check recognition and rare roll defaults
+
+- **Rite of Passage / actual unique modifiers:** Price Check lists the modifiers printed on the current item. The fixed `Used when you kill a Rare or Unique enemy` implicit is a visible searchable row, unticked by default; the rolled Serpent outcome is ticked at its exact 12-second value. A guaranteed base implicit is no longer compared with the unique-specific roll pool, and unused alternate outcomes are not shown as warnings or filters. This removes both false Rite warning chips while leaving its `explicit.stat_3181677174` trade mapping intact.
+- **Fixed versus variable rows on uniques:** fixed actual implicit/explicit/presence modifiers are shown but not ticked by default. Numeric rolls, choice/optionized outcomes and Vaal-altered numeric rows stay ticked. Other pool outcomes are not listed.
+- **Rare gear defaults (PoE1 and PoE2):** each numeric stat row starts **5% lower than its roll, rounded down**: `floor(roll × 0.95)` at normal field precision (92→87, 17→16, 12→11). Applies to explicit/fractured/crafted/implicit rolls, rune/enchantment rows, pseudo totals and numeric DPS/defence property summaries on ordinary rare gear. It is relative to the roll (not the tier range width) and is not raised back up to the affix band floor. **T1 remains exact**, uniques and Magic keep their previous defaults, and maps/waystones/tablets/relics/gems are excluded.
+
 ## 1.0.1322 highlights (2026-12-29)
 
 - **Empty clean default per category:** user reported the19 read-only Tablet recipe cards made the first view overwhelming. Added `state.showPresets` defaulting to `false`; all categories now render their normal new-regex fields without any preset card grid. `renderMain` shows `presetsHtml(active)` only when `state.showPresets` is true. Category switches, Start new, loading saved regex and profile switches reset `showPresets:false` plus `presetGroup:'Universal'`. Existing blank state behavior stays: first selected category starts with no modifiers, valid default base and normal Want/Avoid available. State was already reset per category rather than preserved.

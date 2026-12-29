@@ -1364,7 +1364,7 @@ check(
   'normal rolls must search explicit; runes must search rune; source families must stay separated'
 );
 check(
-  'extra +level rows default to an exact minimum only, stay editable, and honor user min/max edits',
+  'extra +level rows stay editable/min-only, T1 and unique defaults are exact, and lower rare tiers use the 5% floor',
   read('src/main/trade/client.js').includes('function isExactLevelRollText') &&
     read('src/main/trade/client.js').includes('function exactLevelRoll') &&
     read('src/main/trade/client.js').includes('function shrinkSpecsForComplexity') &&
@@ -1372,14 +1372,14 @@ check(
     read('src/main/trade/client.js').includes('keepExact(groups)') &&
     read('src/main/trade/client.js').includes('function groupMax') &&
     read('src/main/trade/client.js').includes('function corruptedUniqueDefaultMax') &&
-    read('src/renderer/js/views/price.js').includes('Level default — starts at +') &&
+    read('src/renderer/js/views/price.js').includes('Level minimum — editable; T1 and unique rows start at the printed value') &&
     read('src/renderer/js/views/price.js').includes('readonly aria-readonly="true"') === false &&
     read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') === false &&
-    read('test/level-roll-exact.test.mjs').includes('level rolls default their minimum to the printed level, widen without changing it, and honor user edits') &&
+    read('test/level-roll-exact.test.mjs').includes('T1 and unique level rolls stay exact; non-T1 rare level rolls use the 5% floor and honor user edits') &&
     read('test/level-roll-exact.test.mjs').includes('Price Check keeps +level rows min-only, ticks raw explicit levels, and Relax leaves them exact') &&
     read('test/level-roll-exact.test.mjs').includes('PoE1 +level gem modifiers stay min-only editable rows and start ticked as a valuable roll') &&
     read('test/level-roll-exact.test.mjs').includes('Price Check renders +level rows as editable min-only inputs'),
-  'extra +level rows must default their min to the printed level with no auto max, remain editable, keep user min/max through widening/fallbacks, and never force min=max'
+  'extra +level rows must stay min-only/editable with user edits preserved; T1 and unique default exact while lower rare tiers use the 5% floor'
 );
 check(
   'Services live bridge, menu, window, IPC, preload and tray wiring are in place',

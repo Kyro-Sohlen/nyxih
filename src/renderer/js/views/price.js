@@ -861,8 +861,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       ctx.maxs && Object.prototype.hasOwnProperty.call(ctx.maxs, fid)
     );
     const pendingMax = hasPendingMax ? ctx.maxs[fid] : null;
-    // Extra skill-level rows default their minimum to the printed level, but
-    // stay fully editable and never write a max unless the user types one.
+    // Extra skill-level rows stay fully editable and never write a max. T1 and
+    // unique level rows start at the printed value; lower rare tiers use the
+    // ordinary 5% floor alike every other numeric rare row.
     const levelDefault = Boolean(filter.exact);
     const minValue = pendingMin === null ? filter.min : pendingMin;
     const maxValue = hasPendingMax
@@ -964,7 +965,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
              <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${valueText}"
                data-min="${esc(fid)}" placeholder="min" ${enabled ? '' : 'disabled'}
-               title="${levelDefault ? `Level default — starts at +${esc(String(value))}; edit it freely (lowering it widens the search)` : filter.uniqueExact ? 'Exact unique roll — starts at the item\'s printed value; edit or untick it freely to widen the search' : filter.highRoll ? 'High roll — starts at the exact printed value; edit it freely (lowering it widens the search)' : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
+               title="${levelDefault ? `Level minimum — editable; T1 and unique rows start at the printed value, lower rare tiers use the 5% floor (current minimum +${esc(String(value))}; lowering it widens the search)` : filter.uniqueExact ? 'Exact unique roll — starts at the item\'s printed value; edit or untick it freely to widen the search' : filter.highRoll ? 'High roll — starts at the exact printed value; edit it freely (lowering it widens the search)' : outsideBand ? (filter.corrupted ? 'Corrupted roll outside the normal range — the search still uses this value' : 'Outside this affix tier — the search still uses this value') : propertyRollText ? `Minimum accepted value — item value ${esc(propertyRollText)} (default is at most 5% below it)` : 'Minimum accepted value'}" />
              ${
                filter.minOnly || filter.property
                  ? ''

@@ -67,18 +67,20 @@ test('only actual +level-to-gem/skill rolls are treated as exact', () => {
   for (const text of notExact) assert.equal(isExactLevelRollText(text), false, text);
 });
 
-test('level rolls default their minimum to the printed level, widen without changing it, and honor user edits', () => {
+test('T1 and unique level rolls stay exact; non-T1 rare level rolls use the 5% floor and honor user edits', () => {
   const level = { id: 'explicit.levels', text: '# to Level of all Melee Skills', roll: 3, bounds: null, exactRoll: true };
   assert.equal(exactLevelRoll(level), 3);
-  // The default minimum is the printed level, whatever the margin or widen pass.
-  assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.9, false), 3);
-  assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.7, true), 3);
+  // A rare +level roll below T1 follows the ordinary 5% floor default.
+  // Unique level rows keep the exact printed level.
+  assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.95, false), 2);
+  assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.9, false), 2);
+  assert.equal(groupMin(level, { rarity: 'rare' }, {}, 0.7, true), null, 'later widening relaxes the non-T1 floor rather than tightening it');
   assert.equal(groupMin(level, { rarity: 'unique' }, {}, 0.7, true), 3);
   const boundedLevel = { ...level, bounds: { min: 1, max: 3 } };
   assert.equal(
     groupMin(boundedLevel, { game: 'poe2', rarity: 'rare' }, {}, 0.95, false),
-    3,
-    'the PoE2 default path keeps a bounded +level roll at its printed level, not 2 from EE2 range math'
+    2,
+    'a non-T1 rare bounded +level roll uses floor(3 × 0.95) = 2'
   );
   // No maximum is written automatically; a user-typed maximum is preserved.
   assert.equal(groupMax(level, {}), null);
@@ -99,11 +101,8 @@ test('level rolls default their minimum to the printed level, widen without chan
   for (const step of steps) {
     const kept = step.mods.find((group) => group.id === 'explicit.levels');
     assert.ok(kept, 'level roll stays in every widen step');
-    assert.equal(
-      groupMin(kept, { rarity: 'rare' }, {}, step.margin, step.rangeMin),
-      3,
-      'the default level minimum is not widened away'
-    );
+    const widened = groupMin(kept, { rarity: 'rare' }, {}, step.margin, step.rangeMin);
+    assert.ok(widened === null || widened <= 2, 'a non-T1 rare level minimum never widens to a stricter value');
     assert.equal(
       groupMin(kept, { rarity: 'rare' }, { 'explicit.levels': 2 }, step.margin, step.rangeMin),
       2,
@@ -353,7 +352,8 @@ test('Price Check renders +level rows as editable min-only inputs', () => {
   assert.doesNotMatch(row, /never lowered/);
   assert.match(row, /value="3"\s+data-min="explicit\.stat_9187492"/);
   assert.match(row, /value=""\s+data-max="explicit\.stat_9187492"/, 'the max input starts empty');
-  assert.match(row, /Level default — starts at \+3; edit it freely/);
+  assert.match(row, /Level minimum — editable; T1 and unique rows start at the printed value/);
+  assert.match(row, /lower rare tiers use the 5% floor/);
   assert.match(row, /lowering it widens the search/);
 
   const overridden = renderLevelPrice({

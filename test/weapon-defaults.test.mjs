@@ -184,7 +184,7 @@ test('attack weapons default to DPS rows plus levels and extra projectiles only'
   }
 });
 
-test('Price Check property roll labels stay concise without changing computed range values', () => {
+test('Price Check rare weapon labels stay concise while property defaults use the 5% floor', () => {
   const base = poe2.base('Warmonger Bow');
   const rows = Object.fromEntries(
     propertyFilterRows(poe2WeaponItem(base), { game: 'poe2' }).map((row) => [row.id, row])
@@ -196,7 +196,11 @@ test('Price Check property roll labels stay concise without changing computed ra
   assert.equal(rows['weapon.aps'].rollText, '1.2');
   assert.equal(rows['weapon.crit'].rollText, '5%');
   assert.equal(rows['weapon.dps'].roll, 104.39999999999999, 'precise roll stays available for search bounds');
-  assert.equal(rows['weapon.dps'].min, 104, 'rounded default min is unchanged');
+  assert.equal(rows['weapon.dps'].min, 99, '104.4 × 0.95 = 99.18, rounded down');
+  assert.equal(rows['weapon.pdps'].min, 82, '86.4 × 0.95 = 82.08, rounded down');
+  assert.equal(rows['weapon.edps'].min, 17, '18 × 0.95 = 17.1, rounded down');
+  assert.equal(rows['weapon.aps'].min, 1);
+  assert.equal(rows['weapon.crit'].min, 4.7);
 });
 
 test('PoE2 Crit Chance starts on a clean one-decimal field value', () => {
@@ -205,7 +209,7 @@ test('PoE2 Crit Chance starts on a clean one-decimal field value', () => {
   item.weapon.crit = 19.95;
   const crit = propertyFilterRows(item, { game: 'poe2' }).find((row) => row.id === 'weapon.crit');
   assert.equal(crit.step, 0.1);
-  assert.equal(crit.min, 19.9, 'the EE2 default minimum is floored to one decimal');
+  assert.equal(crit.min, 18.9, '19.95 × 0.95 = 18.9525, floored to one decimal');
   assert.equal(crit.rollText, '20%', 'roll labels also use the one-decimal display style');
   assert.equal(Math.abs(crit.min * 10 - Math.round(crit.min * 10)) < 1e-9, true);
 });

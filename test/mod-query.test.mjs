@@ -459,8 +459,8 @@ test('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat
   assert.equal(group.roll, 85);
   assert.deepEqual(group.bounds, { min: 80, max: 103 });
   assert.equal(group.display, '85(80-103)% increased Physical Damage');
-  // 5% margin under the combined roll, floored at the combined band minimum.
-  assert.equal(groupMin(group, { rarity: 'rare' }, {}, 0.95, false), 81);
+  // 5% below the combined roll, rounded down and not clamped to the tier floor.
+  assert.equal(groupMin(group, { rarity: 'rare' }, {}, 0.95, false), 80);
 
   // The query carries one summed explicit filter; GGG adds pure + hybrid rolls.
   const body = buildQuery(
@@ -472,13 +472,13 @@ test('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat
       itemClass: 'Two Hand Swords',
       mods: []
     },
-    [{ id: group.id, min: 81, max: null }],
+    [{ id: group.id, min: 80, max: null }],
     { game: 'poe2', category: 'weapon.twosword' }
   );
   const statFilters = body.query.stats.flatMap((entry) => entry.filters || []);
   assert.equal(statFilters.length, 1);
   assert.equal(statFilters[0].id, incPhys.id);
-  assert.deepEqual(statFilters[0].value, { min: 81 });
+  assert.deepEqual(statFilters[0].value, { min: 80 });
 });
 
 test('PoE2 keeps the hybrid accuracy part as its own row with its own roll', () => {
@@ -528,7 +528,7 @@ test('PoE2 keeps the hybrid accuracy part as its own row with its own roll', () 
   assert.equal(acc.pseudo, false);
   assert.equal(acc.roll, 18);
   assert.equal(acc.tier, 8);
-  assert.equal(groupMin(acc, { rarity: 'rare' }, {}, 0.95, false), 18);
+  assert.equal(groupMin(acc, { rarity: 'rare' }, {}, 0.95, false), 17);
 });
 
 test('PoE1 uses the total increased Physical Damage pseudo stat for hybrid pairs', () => {
@@ -604,8 +604,8 @@ test('duplicate rows that cannot be summed keep unique keys and independent mini
   assert.equal(groups[0].id, adds.id);
   assert.equal(groups[1].id, adds.id);
   assert.notEqual(groups[0].key, groups[1].key);
-  assert.equal(groupMin(groups[0], { rarity: 'rare' }, {}, 0.95, false), 10);
+  assert.equal(groupMin(groups[0], { rarity: 'rare' }, {}, 0.95, false), 9);
   assert.equal(groupMin(groups[0], { rarity: 'rare' }, { [groups[0].key]: 12 }, 0.95, false), 12);
-  assert.equal(groupMin(groups[1], { rarity: 'rare' }, { [groups[0].key]: 12 }, 0.95, false), 12);
+  assert.equal(groupMin(groups[1], { rarity: 'rare' }, { [groups[0].key]: 12 }, 0.95, false), 11);
   assert.equal(groupMin(groups[1], { rarity: 'rare' }, { [groups[1].key]: 20 }, 0.95, false), 20);
 });

@@ -529,7 +529,7 @@ Gain 6 Life per Enemy Killed
   assert.equal(pseudo.enabled, true, 'pseudo resist is checked by default');
   assert.equal(pseudo.roll, 22);
   assert.equal(pseudo.display, '+22% to Cold Resistance');
-  assert.equal(pseudo.min, 22, 'EE2 clamps the 10% default minimum to the parsed roll bound (22)');
+  assert.equal(pseudo.min, 20, 'rare pseudo defaults use floor(22 × 0.95) = 20, without clamping up to the tier floor');
   assert.equal(pseudo.max, null);
   assert.equal(pseudo.pseudoCount, 1);
   for (const id of [
@@ -1156,13 +1156,24 @@ Arrows Pierce all Targets after Forking`,
   assert.equal(byId['weapon.crit'].roll, 15.55);
   assert.equal(byId['weapon.crit'].min, 15.55);
   assert.equal(byId['weapon.crit'].enabled, true);
-  // Existing unique modifiers stay visible and all numeric rows start checked
-  // at the precise printed value (not the old rounded high-roll selection).
-  assert.equal(byId['enchant.stat_1509134228']?.enabled, true);
-  assert.equal(byId['enchant.stat_1509134228'].min, 21);
+  // Variable unique rolls stay visible and checked at the precise printed
+  // value. Fixed actual modifiers are shown too, but stay unticked by default.
+  const physicalDamageRows = result.filters.filter((filter) => filter.id === 'enchant.stat_1509134228');
+  assert.deepEqual(
+    physicalDamageRows.map((filter) => ({ display: filter.display, enabled: filter.enabled, min: filter.min })),
+    [
+      { display: '21(15-25)% increased Physical Damage', enabled: true, min: 21 },
+      { display: '36% increased Physical Damage', enabled: true, min: 36 }
+    ]
+  );
   assert.equal(byId['implicit.stat_55876295']?.enabled, true);
   assert.equal(byId['implicit.stat_55876295'].min, 5.06);
-  assert.equal(result.filters.every((filter) => filter.enabled), true);
+  const arrowsPierce = result.filters.find((filter) => filter.id === 'explicit.stat_2138799639');
+  assert.equal(arrowsPierce?.enabled, false, 'fixed presence modifier is visible but not ticked');
+  assert.deepEqual(
+    result.filters.filter((filter) => !filter.enabled).map((filter) => filter.display).sort(),
+    ['Arrows Pierce all Targets after Forking']
+  );
 });
 
 const AGNAR_VAMPIRIC_LONGSWORD = `Item Class: Two Hand Swords
@@ -1228,8 +1239,11 @@ test('PoE2 unique rune rows start ticked, and unticking removes their contributi
   assert.equal(byId['weapon.dps']?.roll, 60, 'Total DPS still includes the rune damage');
   assert.equal(byId['weapon.edps']?.roll, 30);
   assert.equal(byId['weapon.dps']?.enabled, true);
-  assert.equal(result.filters.every((filter) => filter.enabled), true,
-    'every numeric row on this unique starts enabled');
+  assert.deepEqual(
+    result.filters.filter((filter) => !filter.enabled).map((filter) => filter.id).sort(),
+    ['explicit.stat_2578739902'],
+    'the fixed presence line is shown but unticked; numeric rows on this corrupted unique stay enabled'
+  );
   for (const [id, min] of [
     ['weapon.pdps', 30],
     ['weapon.aps', 1.25],

@@ -1274,7 +1274,7 @@ test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twi
   assert.deepEqual(preview.unmatched, []);
 });
 
-test("The Biting Gale's negative Deflection line is fixed on normal copies, but Vaal-altered -8 and Charge 1 auto-tick as exact high rolls", async () => {
+test("The Biting Gale shows its fixed negative Deflection line unticked, while Vaal-altered -8 and Charge 1 auto-tick as exact high rolls", async () => {
   const raw = fs.readFileSync(
     path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
     'utf8'
@@ -1282,7 +1282,10 @@ test("The Biting Gale's negative Deflection line is fixed on normal copies, but 
   const preview = await previewPoe2(raw);
   assert.equal(preview.ok, true);
   const prevented = preview.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
-  assert.equal(prevented, undefined, 'EE2 hides the fixed-value unique modifier (hide_const_roll)');
+  assert.ok(prevented, 'the fixed-value unique modifier stays visible and searchable');
+  assert.equal(prevented.enabled, false, 'a fixed modifier is not ticked by default');
+  assert.equal(prevented.roll, -10);
+  assert.equal(prevented.min, -10);
   assert.deepEqual(preview.unmatched, []);
   const mod = preview.item.mods.find(
     (entry) => entry.text === '-10% to amount of Damage Prevented by Deflection'
@@ -1866,7 +1869,7 @@ test('advanced Grants Skill lines stay as skill modifiers and become filters', a
   const skill = result.filters.find((filter) => filter.id === 'skill.chaosbolt');
   assert.ok(skill, 'the granted-skill line is filterable');
   assert.equal(skill.enabled, true);
-  assert.equal(skill.min, 20);
+  assert.equal(skill.min, 19, 'a non-T1 rare skill-level value uses floor(20 × 0.95) = 19');
   const lowSkillResult = await priceCheck({
     itemText: raw.replace('Level 20 Chaos Bolt', 'Level 12 Chaos Bolt'),
     league: 'Standard',
@@ -1909,7 +1912,7 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
   const spirit = result.filters.find((filter) => filter.id === 'armour.spirit');
   assert.ok(spirit, 'printed Spirit is exposed as a property filter');
   assert.equal(spirit.enabled, true);
-  assert.equal(spirit.min, 151);
+  assert.equal(spirit.min, 144, 'a rare Spirit property defaults to floor(152 × 0.95) = 144');
   const spiritRoll = result.filters.find((filter) => filter.id === 'explicit.stat_3984865854');
   assert.ok(spiritRoll, 'the actual percentage increased Spirit roll stays visible beside the printed total');
   assert.equal(spiritRoll.display, '52(51-55)% increased Spirit');
@@ -1920,7 +1923,7 @@ test('current PoE2 property labels parse and the Spirit total becomes the defaul
     category: result.category,
     exactBase: result.exactBase
   });
-  assert.equal(query.query.filters.equipment_filters.filters.spirit.min, 151);
+  assert.equal(query.query.filters.equipment_filters.filters.spirit.min, 144);
 
   const blockRaw = [
     'Item Class: Targes',

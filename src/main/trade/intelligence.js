@@ -49,13 +49,20 @@ function uniquePoolFacts(item, game) {
     }
   }
   const matched = [];
+  const matchedPoolModifiers = [];
   const unknown = [];
   const rolls = [];
   for (const modifier of item.mods || []) {
+    // Base implicits (and annotated implicit lines) are part of the base item,
+    // not the unique-specific roll pool. They are still shown as searchable
+    // rows by Price Check, but comparing them with the unique pool would
+    // falsely report a guaranteed base modifier as an unknown unique roll.
+    if (modifier?.type === 'implicit') continue;
     const normalized = normalizeText(modifier?.text || '');
     const poolModifier = normalized ? accepted.get(normalized) : null;
     if (poolModifier) {
       matched.push(modifier.text);
+      if (!matchedPoolModifiers.includes(poolModifier)) matchedPoolModifiers.push(poolModifier);
       const rangeList = Array.isArray(poolModifier.ranges) ? poolModifier.ranges : [];
       const range = rangeList.length === 1 ? rangeList[0] : null;
       const actualMatch = String(modifier.text || '').match(/-?\d+(?:\.\d+)?/);
@@ -101,10 +108,12 @@ function uniquePoolFacts(item, game) {
     rolls,
     rollSummary,
     /**
-     * False means some official trade-mapped templates still need verification;
-     * unknown item lines are still kept in the trade search, never dropped.
+     * Completeness is about this item, not every alternate outcome the unique
+     * could have rolled. Once all current non-implicit modifiers matched the
+     * pool and each matched template has an official trade stat, this check is
+     * fully mapped. Unused alternate pool outcomes are not shown as warnings.
      */
-    complete: (pool.modifiers || []).every((modifier) => modifier.tradeStats?.length)
+    complete: unknown.length === 0 && matchedPoolModifiers.every((modifier) => modifier.tradeStats?.length)
   };
 }
 

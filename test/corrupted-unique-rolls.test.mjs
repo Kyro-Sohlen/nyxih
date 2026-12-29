@@ -92,15 +92,16 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   // The +119(100) Spirit row must be a real numeric row, not a hidden presence.
   assert.equal(byId['explicit.stat_3981240776'].roll, 119);
   assert.equal(byId['explicit.stat_3981240776'].presence, false);
-  // EE2 hides fixed-value unique modifiers (hide_const_roll): the numberless
-  // line is still parsed on the item but is not a filter row.
-  assert.equal(byId['explicit.stat_4187571952'], undefined);
+  // Fixed-value unique modifiers are real printed lines: keep them visible and
+  // searchable, but do not tick them or include them in the default query.
+  assert.equal(byId['explicit.stat_4187571952'].enabled, false);
+  assert.equal(byId['explicit.stat_4187571952'].presence, true);
   assert.ok(result.item.mods.some((mod) => mod.text === 'Gain no inherent bonus from Intelligence'));
   const spiritKey = byId['explicit.stat_3981240776'].key;
   const armourKey = byId['explicit.stat_3321629045'].key;
 
   const specs = result.filters
-    .filter((filter) => filter.enabled || filter.id.startsWith('explicit.'))
+    .filter((filter) => filter.id !== 'explicit.stat_4187571952' && (filter.enabled || filter.id.startsWith('explicit.')))
     .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max }));
   const body = buildQuery(result.item, specs, {
     game: 'poe2',
@@ -116,7 +117,7 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   assert.equal(
     body.query.stats[0].filters.find((filter) => filter.id === 'explicit.stat_4187571952'),
     undefined,
-    'the hidden numberless unique row is not sent'
+    'the fixed numberless unique row is visible but unticked and not sent by default'
   );
   assert.deepEqual(body.query.filters.equipment_filters, {
     filters: {

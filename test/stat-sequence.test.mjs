@@ -362,7 +362,7 @@ const tributeItem = (uniqueName, firstLine, conquest, extra = []) =>
   ].join('\n');
 
 test(
-  'Undying Hate: all five Abyssal tributes resolve through the official index; Historic is a hidden fixedStats constant',
+  'Undying Hate: all five Abyssal tributes resolve through the official index; Historic stays visible and unticked',
   needsPoe2,
   async () => {
     const variants = [
@@ -387,17 +387,18 @@ test(
       assert.equal(combined.roll, 9765);
       assert.deepEqual(
         preview.filters.map((filter) => filter.id),
-        [`explicit.stat_3418580811|${option}`],
-        `${name}: the variant conquest row stays visible without bounds; Historic is hidden as a fixedStats constant`
+        [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548'],
+        `${name}: the variant conquest row and the fixed Historic row are both visible`
       );
-      assert.equal(combined.enabled, true, 'the only visible variant row is enabled by the small-window rule');
+      assert.equal(combined.enabled, true, 'the variant row is enabled by the small-window rule');
+      assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, false);
       assert.deepEqual(preview.unmatched, []);
     }
   }
 );
 
 test(
-  'Heroic Tragedy: all three Kalguur lines resolve through the official index; Historic is hidden',
+  'Heroic Tragedy: all three Kalguur lines resolve through the official index; Historic stays visible and unticked',
   needsPoe2,
   async () => {
     const variants = [
@@ -419,8 +420,9 @@ test(
       assert.equal(combined.roll, 6179);
       assert.deepEqual(
         preview.filters.map((filter) => filter.id),
-        [`explicit.stat_3418580811|${option}`]
+        [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548']
       );
+      assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, false);
       assert.deepEqual(preview.unmatched, []);
       const body = buildQuery(preview.item, preview.filters, {
         game: 'poe2',
@@ -532,23 +534,23 @@ test(
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
     // The unique now exposes its Energy Shield base-stat row too. EE2 hides a
-    // constant-roll unique explicit row (no roll bounds); the three variable
-    // explicit rows remain visible and ticked in the small unique window.
+    // constant-roll unique explicit row (no roll bounds) is now visible too;
+    // the three variable explicit rows remain ticked in the small unique window.
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
       [
         'armour.es',
         'explicit.stat_4015621042',
         'explicit.stat_328541901',
-        'explicit.stat_4220027924'
+        'explicit.stat_4220027924',
+        'explicit.stat_2894895028'
       ]
     );
-    assert.ok(preview.filters.every((filter) => filter.enabled));
-    assert.equal(
-      preview.filters.some((filter) => filter.id === 'explicit.stat_2894895028'),
-      false,
-      'the resolved wrapped stat is hidden as a non-variable unique row'
-    );
+    assert.ok(preview.filters.filter((filter) => filter.id !== 'explicit.stat_2894895028').every((filter) => filter.enabled));
+    const wrapped = preview.filters.find((filter) => filter.id === 'explicit.stat_2894895028');
+    assert.ok(wrapped, 'the resolved wrapped stat is visible as a searchable fixed row');
+    assert.equal(wrapped.enabled, false, 'the fixed wrapped stat is not ticked by default');
+    assert.equal(wrapped.roll, 10);
     assert.equal(
       preview.filters.some((filter) => filter.text === 'Damage over Time bypasses your Energy Shield'),
       false,
@@ -758,9 +760,10 @@ test(
     assert.equal(preview.ok, true);
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
-      ['explicit.stat_3418580811|25'],
+      ['explicit.stat_3418580811|25', 'explicit.stat_3787436548'],
       'a partial parser/layout family guess must not block the exact three-line official variant stat'
     );
+    assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, false);
     assert.equal(preview.filters[0].roll, 23566);
     assert.equal(preview.filters[0].label, 'explicit');
     assert.deepEqual(preview.unmatched, []);
@@ -817,8 +820,8 @@ test(
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
     assert.deepEqual(preview.unmatched, []);
-    // EE2 hides a constant-roll unique explicit row: the joined Parried stat
-    // has no roll bounds, so it is resolved but not part of the visible rows.
+    // The joined Parried stat has no roll bounds: it is a fixed actual
+    // modifier, so it is visible and searchable but not ticked by default.
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
       [
@@ -830,14 +833,13 @@ test(
         'enchant.stat_1509134228',
         'explicit.stat_1940865751',
         'explicit.stat_210067635',
-        'explicit.stat_3261801346'
+        'explicit.stat_3261801346',
+        'explicit.stat_1811098987'
       ]
     );
-    assert.equal(
-      preview.filters.some((filter) => filter.id === 'explicit.stat_1811098987'),
-      false,
-      'the resolved three-line stat is hidden as a non-variable unique row'
-    );
+    const parried = preview.filters.find((filter) => filter.id === 'explicit.stat_1811098987');
+    assert.equal(parried?.enabled, false);
+    assert.equal(parried?.presence, true);
     const enabledNonProperties = preview.filters.filter((filter) => !filter.property && filter.enabled);
     assert.deepEqual(
       enabledNonProperties.map((filter) => filter.id),
@@ -878,7 +880,7 @@ test(
       assert.equal(preview.filters.some((filter) => filter.text === line), false);
     }
 
-    // The hidden row is a presence-only stat: selecting it must not invent a
+    // The fixed row is a presence-only stat: selecting it must not invent a
     // numeric threshold.
     const body = buildQuery(preview.item, [
       { id: 'explicit.stat_1811098987', min: null, max: null }

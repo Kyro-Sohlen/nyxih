@@ -361,7 +361,7 @@ Can be used in a personal Map Device to add modifiers to a Map.`;
   assert.equal(generic.min, 22);
 });
 
-test('unique tablets use the unique name, keep the uses filter, and hide fixed-roll unique modifiers', async () => {
+test('unique tablets use the unique name, keep the uses filter, and show fixed unique modifiers unticked', async () => {
   const raw = `Item Class: Tablet
 Rarity: Unique
 Clear Skies
@@ -382,9 +382,14 @@ Delirium Encounters in Map are 30% more likely to spawn Unique Bosses`;
   assert.deepEqual(result.unmatched, []);
   assert.equal(result.item.tabletUses, 10);
   assert.equal(result.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_uses_remaining')?.enabled, true);
-  // EE2 hides unique modifiers whose roll is constant; the uses property is
-  // explicitly kept visible for tablets, including unique ones.
-  assert.deepEqual(result.filters.map((filter) => filter.id), ['pseudo.pseudo_number_of_uses_remaining']);
+  // The constant unique modifier is an actual printed line: keep it visible
+  // and searchable, but do not tick it by default. The uses property is
+  // explicitly kept ticked for tablets, including unique ones.
+  assert.deepEqual(
+    result.filters.map((filter) => filter.id),
+    ['pseudo.pseudo_number_of_uses_remaining', 'explicit.stat_3962960008']
+  );
+  assert.equal(result.filters.find((filter) => filter.id === 'explicit.stat_3962960008').enabled, false);
   const body = buildQuery(result.item, [], {
     game: 'poe2',
     category: result.category,

@@ -100,7 +100,7 @@ test('a checked socket count of 2 reaches equipment_filters even when the clipbo
     { category: result.category, exactBase: result.exactBase, game: 'poe2' }
   );
   assert.deepEqual(body.query.filters.equipment_filters.filters.rune_sockets, { min: 2 });
-  assert.equal(body.query.filters.equipment_filters.filters.spirit.min, 151);
+  assert.equal(body.query.filters.equipment_filters.filters.spirit.min, 145, 'rare Spirit default is 5% below the printed total, rounded down');
   const html = render(result, {
     socketEnabled: true,
     mins: { 'socket.count': 2 },

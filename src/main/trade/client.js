@@ -268,7 +268,7 @@ function ee2Poe2ModWordingSign(mod, stat) {
  * calculatedStatToFilter -> filterFillMinMax -> getMinMax path, starting from
  * the signed (printed-wording-resolved) roll and its roll bounds.
  */
-function ee2Poe2DefaultApiRange(group, item = {}) {
+function ee2Poe2DefaultApiRange(group, item = {}, { percentOverride = null, clampBounds = true, relative = false } = {}) {
   const meta = ee2Poe2GroupMetadata(group);
   const signed = ee2Poe2SignedGroupRoll(group);
   if (group.zeroRange && signed && !signed.bounds) {
@@ -289,7 +289,8 @@ function ee2Poe2DefaultApiRange(group, item = {}) {
   const dp = meta.dp || group.dp || false;
   const rarity = String(item.rarity || '').toLowerCase();
   let percent = ee2Poe2SearchPercent(item);
-  if (group.zeroRange) percent = 0;
+  if (Number.isFinite(percentOverride)) percent = percentOverride;
+  if (group.zeroRange && !relative) percent = 0;
   const modifiable =
     !item.corrupted && !item.mirrored && !item.sanctified && !item.isUnmodifiable;
   if (rarity === 'magic' && !modifiable) percent = 0;
@@ -301,7 +302,7 @@ function ee2Poe2DefaultApiRange(group, item = {}) {
     (group.mods || []).some(
       (mod) => Number(mod.tier) === 1 && (mod.type === 'fractured' || mod.label === 'fractured')
     );
-  if (isPerfectWindowItem) {
+  if (isPerfectWindowItem && !relative) {
     const perfect =
       meta.better === -1 ? value <= bounds.min : value >= bounds.max;
     if (perfect) percent = 0;
@@ -314,15 +315,17 @@ function ee2Poe2DefaultApiRange(group, item = {}) {
   if (meta.better === 0) {
     defaultMin = ee2RoundRoll(value, dp);
     defaultMax = defaultMin;
-  } else if (rarity === 'unique' || dp === 2) {
+  } else if (!relative && (rarity === 'unique' || dp === 2)) {
     defaultMin = ee2PercentRollDelta(value, bounds.max - bounds.min, -percent, Math.floor, dp);
     defaultMax = ee2PercentRollDelta(value, bounds.max - bounds.min, +percent, Math.ceil, dp);
   } else {
     defaultMin = ee2PercentRoll(rawValue, -percent, Math.floor, dp);
     defaultMax = ee2PercentRoll(rawValue, +percent, Math.ceil, dp);
   }
-  defaultMin = Math.max(defaultMin, filterBoundMin);
-  defaultMax = Math.min(defaultMax, filterBoundMax);
+  if (clampBounds) {
+    defaultMin = Math.max(defaultMin, filterBoundMin);
+    defaultMax = Math.min(defaultMax, filterBoundMax);
+  }
 
   let thresholdMin = null;
   let thresholdMax = null;
@@ -786,7 +789,7 @@ function ee2Poe2CalcPropBounds(total, refs, item, resolutions, inverted = false)
   };
 }
 
-function ee2Poe2PropertyRange(roll, { better = 1, dp = false, percent = 10 } = {}) {
+function ee2Poe2PropertyRange(roll, { better = 1, dp = false, percent = 10, relative = false, clampBounds = true } = {}) {
   if (!roll || !Number.isFinite(roll.value)) return { min: null, max: null };
   const bounds = {
     min: Number.isFinite(roll.min) ? roll.min : roll.value,
@@ -799,15 +802,17 @@ function ee2Poe2PropertyRange(roll, { better = 1, dp = false, percent = 10 } = {
   if (better === 0) {
     dMin = ee2RoundRoll(roll.value, dp);
     dMax = dMin;
-  } else if (dp === 2) {
+  } else if (!relative && dp === 2) {
     dMin = ee2PercentRollDelta(roll.value, bounds.max - bounds.min, -percent, Math.floor, dp);
     dMax = ee2PercentRollDelta(roll.value, bounds.max - bounds.min, +percent, Math.ceil, dp);
   } else {
     dMin = ee2PercentRoll(roll.value, -percent, Math.floor, dp);
     dMax = ee2PercentRoll(roll.value, +percent, Math.ceil, dp);
   }
-  dMin = Math.max(dMin, bMin);
-  dMax = Math.min(dMax, bMax);
+  if (clampBounds) {
+    dMin = Math.max(dMin, bMin);
+    dMax = Math.min(dMax, bMax);
+  }
   return {
     min: better >= 0 ? dMin : null,
     max: better <= 0 ? dMax : null
@@ -927,7 +932,17 @@ function poe2PropertyFilterRows(
     { better = 1, dp = false, step = 1, format = (value) => String(value) } = {}
   ) => {
     if (!roll || !Number.isFinite(roll.value)) return;
-    const range = ee2Poe2PropertyRange(roll, { better, dp, percent: 10 });
+    const rarePropertyFive =
+      rareGearUsesFivePercent({ ...item, game: 'poe2' }) &&
+      id !== 'socket.count' &&
+      id !== 'pseudo.pseudo_number_of_uses_remaining';
+    const range = ee2Poe2PropertyRange(roll, {
+      better,
+      dp,
+      percent: rarePropertyFive ? 5 : 10,
+      relative: rarePropertyFive,
+      clampBounds: !rarePropertyFive
+    });
     const uniqueExactProperty =
       game === 'poe2' &&
       String(item?.rarity || '').toLowerCase() === 'unique' &&
@@ -1279,6 +1294,7 @@ function propertyFilterRows(
   const corruptedUnique = Boolean(
     item && item.rarity === 'unique' && (item.corrupted || item.twiceCorrupted)
   );
+  const rarePropertyFive = rareGearUsesFivePercent({ ...item, game: 'poe1' });
   const add = (
     id,
     text,
@@ -1305,7 +1321,9 @@ function propertyFilterRows(
         ? minValue
         : typeof defaultMin === 'function'
           ? defaultMin(value)
-          : Math.round(value * factor * 100) / 100;
+          : rarePropertyFive
+            ? Math.floor(value * factor * 100) / 100
+            : Math.round(value * factor * 100) / 100;
     const min = step === 1 ? Math.round(rawMin) : rawMin;
     rows.push({
       id,
@@ -1419,11 +1437,15 @@ function propertyFilterRows(
   const weaponDpsDefaultMin = (value) =>
     corruptedUnique
       ? Math.round(value * 100) / 100
-      : Math.round(value * PROPERTY_WEAPON_HEADROOM);
+      : rarePropertyFive
+        ? Math.floor(value * 0.95)
+        : Math.round(value * PROPERTY_WEAPON_HEADROOM);
   const weaponRateDefaultMin = (value) =>
     corruptedUnique
       ? Math.round(value * 100) / 100
-      : Math.round(value * PROPERTY_WEAPON_HEADROOM * 10) / 10;
+      : rarePropertyFive
+        ? Math.floor(value * 0.95 * 10) / 10
+        : Math.round(value * PROPERTY_WEAPON_HEADROOM * 10) / 10;
   add('weapon.dps', 'Total DPS', weapon.dps, weaponSummaryDefault, {
     factor: 1,
     step: 0.01,
@@ -3303,16 +3325,20 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
   const selected = new Set();
   for (const group of grouped) {
     const id = groupKey(group);
-    if (
-      item.rarity === 'unique' &&
-      !group.presence &&
-      Number.isFinite(Number(group.roll)) &&
-      Number(group.roll) !== 0
-    ) {
-      // On uniques every numeric roll is its own price point. Start with all
-      // of them enabled; the exact thresholds are supplied by groupMin/Max.
-      selected.add(id);
-      continue;
+    if (item.rarity === 'unique') {
+      // Fixed actual modifiers (base implicits, constant uniques) stay listed
+      // but need not be ticked by default. Variable rolls and multi-outcome
+      // modifiers must be ticked to identify the right version of the item.
+      if (uniqueGroupFixedForDefault(group, item)) continue;
+      if (
+        (!group.presence && Number.isFinite(Number(group.roll)) && Number(group.roll) !== 0) ||
+        group.variable ||
+        group.choice ||
+        exactLevelRoll(group) !== null
+      ) {
+        selected.add(id);
+        continue;
+      }
     }
     if (
       group.rune ||
@@ -3377,11 +3403,11 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       selected.add(id);
     }
   }
-  if (
-    (item.rarity === 'unique' || item.rarity === 'relic') &&
-    grouped.length <= 3
-  ) {
-    return withCharmSlotDefaults(grouped.map(groupKey), grouped);
+  if ((item.rarity === 'unique' || item.rarity === 'relic') && grouped.length <= 3) {
+    const visible = item.rarity === 'unique'
+      ? grouped.filter((group) => !uniqueGroupFixedForDefault(group, item))
+      : grouped;
+    return withCharmSlotDefaults(visible.map(groupKey), grouped);
   }
   return withCharmSlotDefaults([...selected], grouped);
 }
@@ -3472,6 +3498,12 @@ function ee2Poe2HiddenUniqueGroup(group, item = {}) {
       : mods.length && mods.every((mod) => mod.type === 'explicit')
         ? 'explicit'
         : null;
+  // Price Check lists the modifiers this item actually prints. A fixed
+  // implicit or a fixed/choice unique explicit stays visible and searchable;
+  // it is simply not ticked by default (see uniqueGroupFixedForDefault).
+  // EE2 hides these fixed reference rows, but hiding a real modifier makes a
+  // fully recognised item look incomplete.
+  if (tag === 'implicit' || tag === 'explicit') return false;
   if (tag === 'implicit' && /jewel/i.test(String(item.itemClass || ''))) return false;
   if (!tag) return false;
   const uniqueName = String(item.name || item.tradeName || '').trim();
@@ -4576,6 +4608,70 @@ function uniqueExactRollValue(group, item = {}) {
   return Math.round(signed * 1e6) / 1e6;
 }
 
+/**
+ * True for a fixed PoE2 unique modifier that is printed on the current item
+ * but is the same on every copy. It stays visible/searchable; it just does not
+ * need to be ticked by default. Choice/variable unique modifiers stay ticked.
+ */
+function uniqueGroupFixedForDefault(group, item = {}) {
+  if (!group || item?.game !== 'poe2' || String(item?.rarity || '').toLowerCase() !== 'unique') return false;
+  if (group.pseudo || group.rune) return false;
+  if (group.variable || group.choice || group.optionOnly) return false;
+  if (/\|\d+$/.test(String(group.id || ''))) return false;
+  // Vaal corruption rerolls numeric unique values even when the normal copy
+  // uses a fixed template value. Those altered numeric rows are variable
+  // outcomes on this item and must stay ticked.
+  if (
+    (item.corrupted || item.twiceCorrupted) &&
+    !group.presence &&
+    ((Number.isFinite(Number(group.roll)) && Number(group.roll) !== 0) || group.bounds)
+  ) {
+    return false;
+  }
+  if (group.alwaysFixed === true) return true;
+  if (group.presence) return true;
+  const uniqueLabeled = (group.mods || []).some((mod) => String(mod.label || mod.type || '').toLowerCase() === 'unique');
+  if (uniqueLabeled && !group.bounds) return true;
+  return false;
+}
+
+/** Ordinary rare gear in either game: every numeric stat uses a 5% roll default. */
+function rareGearUsesFivePercent(item = {}) {
+  if (String(item?.rarity || '').toLowerCase() !== 'rare') return false;
+  const game = item?.game === 'poe1' ? 'poe1' : 'poe2';
+  // Synthetic unit rows without a class still exercise the ordinary rare
+  // arithmetic. Real clipboard items use the positive equipment allow-list.
+  if (!item?.itemClass) return true;
+  if (item?.itemClass && isEndgameClass(item.itemClass, game)) return false;
+  const category = categoryFor(item.itemClass, item.visceraSlot, game) || '';
+  return (
+    /^(?:weapon\.|armour\.|accessory\.|jewel(?:\.|$)|flask(?:\.|$)|tincture(?:\.|$))/.test(category) ||
+    /^(?:charms?|jewels?|flasks?|tinctures?)$/i.test(String(item.itemClass).trim())
+  );
+}
+
+/**
+ * Default minimum for a non-T1 numeric rare roll: floor(roll * 0.95) at the
+ * stat's normal displayed precision. PoE2 uses the existing sign/better/
+ * inverted metadata so reverse rolls constrain the correct API bound; rare
+ * defaults are deliberately relative to the roll itself (not the band width)
+ * and are not clamped up to the affix tier floor.
+ */
+function rareFivePercentDefault(group, item = {}) {
+  if (item?.game === 'poe2') {
+    const range = ee2Poe2DefaultApiRange(group, item, { percentOverride: 5, clampBounds: false, relative: true });
+    const value = group.negated
+      ? range.max == null ? null : -range.max
+      : range.min == null ? null : range.min;
+    if (value != null) return Math.round(value * 1e6) / 1e6;
+  }
+  const roll = Number(group.roll);
+  if (!Number.isFinite(roll) || roll === 0) return null;
+  const dp = group.dp ?? (item?.game === 'poe2' ? ee2Poe2GroupMetadata(group).dp : false);
+  const scale = 10 ** ee2DecimalPlaces(roll, dp);
+  return Math.floor((roll * 0.95 + Number.EPSILON) * scale) / scale;
+}
+
 function groupMin(group, item, mins, margin, rangeMin) {
   if (!group) return null;
   const charmSlot = charmSlotExactRoll(group);
@@ -4593,11 +4689,30 @@ function groupMin(group, item, mins, margin, rangeMin) {
     return Math.round(override);
   }
 
-  // +Level rolls default to the printed level and keep that value through
-  // widening, unique fallbacks and Relax. Both inputs are editable, so a
-  // finite user minimum (including a lower one) always wins above.
+  // Rare gear: every numeric row starts 5% below its actual roll (rounded
+  // down), except Tier-1 rolls which still take the exact-value branch below.
+  // This is the untouched default only; user Relax/widen steps keep their old
+  // margins/direction handling. Fixed/presence rows have no numeric value.
+  if (
+    rareGearUsesFivePercent(item) &&
+    margin >= 0.95 &&
+    !rangeMin &&
+    tierOneExactRoll(group, item) === null &&
+    ((Number.isFinite(Number(group.roll)) && Number(group.roll) !== 0) || group.bounds)
+  ) {
+    const value = rareFivePercentDefault(group, item);
+    if (value !== null) return value;
+  }
+
+  // T1 and unique +Level rolls default to the printed level and keep that
+  // value through widening/fallbacks and Relax. A lower-tier rare level row
+  // takes the shared 5% default above instead. Both inputs stay editable, so
+  // a finite user minimum (including a lower one) always wins above.
   const exact = exactLevelRoll(group);
-  if (exact !== null) return exact;
+  if (
+    exact !== null &&
+    !(rareGearUsesFivePercent(item) && tierOneExactRoll(group, item) === null)
+  ) return exact;
 
   // PoE2 uniques: every numeric stat is its own price bucket. Start at the
   // item's exact roll using EE2's better/inverted direction. This replaces the

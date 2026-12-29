@@ -707,18 +707,18 @@ test('pseudo total elemental resistance is checked by default even for a single 
 
 const byPropertyId = (rows) => Object.fromEntries(rows.map((row) => [row.id, row]));
 
-test('weapon summary properties start 7% below the printed roll with no automatic max', () => {
+test('rare weapon summary properties start 5% below the printed roll, rounded down, with no automatic max', () => {
   const rows = propertyFilterRows({
     rarity: 'rare',
     itemClass: 'Wands',
     weapon: { dps: 117.9, pdps: 223.04, edps: 45.5, aps: 1.8, crit: 10 }
   });
   const byId = byPropertyId(rows);
-  assert.equal(byId['weapon.dps'].min, 110, '117.9 * 0.93 rounds to 110');
-  assert.equal(byId['weapon.pdps'].min, 207, '223.04 * 0.93 rounds to 207');
-  assert.equal(byId['weapon.edps'].min, 42, '45.5 * 0.93 rounds to 42');
-  assert.equal(byId['weapon.aps'].min, 1.7, '1.8 * 0.93 rounds to one decimal');
-  assert.equal(byId['weapon.crit'].min, 9.3, '10 * 0.93 rounds to one decimal');
+  assert.equal(byId['weapon.dps'].min, 112, '117.9 * 0.95 floors to 112');
+  assert.equal(byId['weapon.pdps'].min, 211, '223.04 * 0.95 floors to 211');
+  assert.equal(byId['weapon.edps'].min, 43, '45.5 * 0.95 floors to 43');
+  assert.equal(byId['weapon.aps'].min, 1.7, '1.8 * 0.95 floors to one decimal');
+  assert.equal(byId['weapon.crit'].min, 9.5, '10 * 0.95 floors to one decimal');
   for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
     assert.equal(byId[id].max, null, `${id} has no automatic maximum`);
     assert.equal(byId[id].step, 0.01, `${id} keeps its 0.01 step`);
@@ -727,10 +727,10 @@ test('weapon summary properties start 7% below the printed roll with no automati
   const rates = byPropertyId(
     propertyFilterRows({ rarity: 'rare', itemClass: 'Wands', weapon: { aps: 1.36 } })
   );
-  assert.equal(rates['weapon.aps'].min, 1.3, '1.36 * 0.93 rounds to 1.3');
+  assert.equal(rates['weapon.aps'].min, 1.2, '1.36 * 0.95 floors to one decimal');
 });
 
-test('PoE1 unique weapon and defence summary rows keep the ordinary rare margins', () => {
+test('PoE1 rare summary properties use 5% floor while unique weapon rows keep their existing margins', () => {
   const weapon = { dps: 117.9, pdps: 223.04, edps: 45.5, aps: 1.36, crit: 10 };
   const defences = { armour: 112, evasion: 98, energyShield: 40, ward: 20, block: 30 };
   const rare = byPropertyId(
@@ -739,8 +739,10 @@ test('PoE1 unique weapon and defence summary rows keep the ordinary rare margins
   const unique = byPropertyId(
     propertyFilterRows({ rarity: 'unique', game: 'poe1', itemClass: 'Body Armours', weapon, defences })
   );
-  for (const id of ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit']) {
-    assert.equal(unique[id].min, rare[id].min, `${id} headroom matches the rare default`);
+  const weaponIds = ['weapon.dps', 'weapon.pdps', 'weapon.edps', 'weapon.aps', 'weapon.crit'];
+  assert.deepEqual(weaponIds.map((id) => rare[id].min), [112, 211, 43, 1.2, 9.5]);
+  assert.deepEqual(weaponIds.map((id) => unique[id].min), [110, 207, 42, 1.3, 9.3]);
+  for (const id of weaponIds) {
     assert.equal(unique[id].max, null, `${id} unique max stays blank`);
   }
   for (const id of ['armour.ar', 'armour.ev', 'armour.es', 'armour.ward', 'armour.block']) {

@@ -42,7 +42,7 @@ test('Tier 1 rolls use the exact printed roll for every rarity and every positio
   // A high roll inside a lower non-unique tier keeps the normal headroom.
   const lowTier = group({ tier: 4 });
   assert.equal(highRollExactRoll(lowTier, { rarity: 'rare' }), null);
-  assert.equal(groupMin(lowTier, { rarity: 'rare' }, {}, 0.95, false), 88);
+  assert.equal(groupMin(lowTier, { rarity: 'rare' }, {}, 0.95, false), 87, '92 × 0.95 = 87.4, rounded down');
 
   // The old high-roll display marker still starts at 10% below the maximum,
   // but the default search threshold is exact for every Tier 1 roll.
@@ -62,18 +62,18 @@ test('Tier 1 rolls use the exact printed roll for every rarity and every positio
   }
 });
 
-test('APT PoE1 lower-tier defaults use 10% of the roll and 10% of unique range width', () => {
+test('Rare POE1 lower-tier defaults use 5% of the roll; unique range-width behavior stays unchanged', () => {
   const rare = { rarity: 'rare', game: 'poe1' };
   const band = group({ tier: 4, roll: 78, bounds: { min: 70, max: 79 } });
   assert.equal(highRollExactRoll(band, rare), null);
-  assert.equal(groupMin(band, rare, {}, 0.95, false), 70);
+  assert.equal(groupMin(band, rare, {}, 0.95, false), 74);
   assert.equal(
     groupMin(group({ tier: 4, roll: 75, bounds: { min: 70, max: 79 } }), rare, {}, 0.95, false),
-    70
+    71
   );
   assert.equal(
     groupMin(group({ tier: 4, roll: 60, bounds: { min: 50, max: 80 } }), rare, {}, 0.95, false),
-    54
+    57
   );
 
   const unique = { rarity: 'unique', game: 'poe1' };
@@ -95,7 +95,7 @@ test('APT PoE1 lower-tier defaults use 10% of the roll and 10% of unique range w
     roll: 90,
     bounds: null
   });
-  assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 81);
+  assert.equal(groupMin(pseudo, rare, {}, 0.95, false), 85);
 });
 
 test('PoE2 uniques use the exact printed roll for every numeric stat, including below-max rolls', () => {
@@ -147,13 +147,13 @@ test('a user minimum still wins over the high-roll default', () => {
   assert.equal(groupMin(group({ roll: -14, bounds: { min: -15, max: -10 } }), { rarity: 'rare' }, {}, 0.95, false), -14);
 });
 
-test('pseudo totals and rune rows keep their margins; Tier 1 stun rolls use the exact printed value', () => {
+test('rare pseudo totals and rune rows use the same 5% floor; Tier 1 stun rolls stay exact', () => {
   const pseudo = group({ pseudo: true, text: '+#% total Elemental Resistance' });
   const rune = group({ rune: true, label: 'rune' });
   const stun = group({ text: '#% increased Stun Buildup' });
   for (const row of [pseudo, rune]) {
     assert.equal(highRollExactRoll(row, { rarity: 'rare' }), null);
-    assert.equal(groupMin(row, { rarity: 'rare' }, {}, 0.95, false), 88);
+    assert.equal(groupMin(row, { rarity: 'rare' }, {}, 0.95, false), 87);
   }
   assert.equal(groupMin(stun, { rarity: 'rare', game: 'poe2' }, {}, 0.95, false), 92);
 });
@@ -373,7 +373,7 @@ test('a real rare preview does not flag a high roll from a lower/unknown tier', 
   const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
   assert.ok(pdps, 'the physical-DPS property row is present');
   assert.equal(pdps.enabled, true);
-  assert.equal(pdps.min, 12);
+  assert.equal(pdps.min, 13);
   assert.equal(Number(pdps.roll.toFixed(2)), 14.04);
   // This fixture has no resolved affix tier; no row may be treated as T1.
   assert.equal(result.filters.some((filter) => filter.highRoll), false);
