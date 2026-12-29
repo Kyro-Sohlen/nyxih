@@ -197,12 +197,14 @@ button, input { font-family: var(--font); }
 .rb-affix.is-avoid { border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: color-mix(in srgb, var(--danger) 7%, transparent); }
 .rb-affix input { accent-color: var(--brass); margin: 3px 0 0; flex: none; }
 .rb-affix-seg { grid-area: seg; display: flex; gap: 2px; flex: none; align-self: start; }
-.rb-seg-want, .rb-seg-avoid {
+.rb-seg-want, .rb-seg-avoid, .rb-seg-add {
   height: 22px; padding: 0 6px; border: 1px solid var(--stroke); border-radius: 4px;
   background: transparent; color: var(--faint); font: 13px var(--font); cursor: pointer;
 }
-.rb-seg-want:hover, .rb-seg-avoid:hover { color: var(--text); }
+.rb-seg-add { min-width: 45px; }
+.rb-seg-want:hover, .rb-seg-avoid:hover, .rb-seg-add:hover:not(:disabled) { color: var(--text); }
 .rb-seg-want.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
+.rb-seg-add.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); opacity: .8; cursor: default; }
 .rb-seg-avoid.is-active { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 .rb-t17-tag {
   margin-left: 4px; padding: 0 4px; border: 1px solid rgba(160,120,220,.5); border-radius: 3px;
@@ -250,9 +252,13 @@ button, input { font-family: var(--font); }
 }
 .rb-selected.is-want { border-color: var(--brass-line); background: var(--brass-soft); }
 .rb-selected.is-avoid { border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: color-mix(in srgb, var(--danger) 7%, transparent); }
-.rb-rule-group { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 7px 2px 2px; color: var(--brass-bright); font: 600 13px var(--font); line-height: 1.3; }
+.rb-rule-group { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin: 7px 2px 2px; color: var(--brass-bright); font: 600 13px var(--font); line-height: 1.3; }
 .rb-rule-group:first-child { margin-top: 2px; }
 .rb-rule-group span { flex: none; color: var(--faint); font-weight: 400; white-space: nowrap; }
+.rb-rule-group strong { min-width: 0; }
+.rb-group-target { flex: none; height: 21px; padding: 0 6px; border: 1px solid var(--stroke); border-radius: 4px; background: transparent; color: var(--faint); font: 13px var(--font); cursor: pointer; }
+.rb-group-target:hover { color: var(--text); border-color: var(--brass-line); }
+.rb-group-target.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
 .rb-selected-badge {
   flex: none; min-width: 48px; padding: 1px 5px; border: 1px solid var(--stroke); border-radius: 3px;
   font: 600 13px var(--font); line-height: 1.4; text-align: center;

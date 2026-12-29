@@ -696,7 +696,8 @@ export function wantedAffixGroups(state) {
   const covered = new Set();
   const explicit = [];
   if (Array.isArray(state.affixGroups)) {
-    for (const entry of state.affixGroups) {
+    for (let rawIndex = 0; rawIndex < state.affixGroups.length; rawIndex += 1) {
+      const entry = state.affixGroups[rawIndex];
       const rawIds = Array.isArray(entry) ? entry : entry?.ids || entry?.tokens || entry?.affixes || [];
       const ids = [];
       for (const rawId of rawIds) {
@@ -709,18 +710,20 @@ export function wantedAffixGroups(state) {
       explicit.push({
         label: String((!Array.isArray(entry) && entry?.label) || (ids.length > 1 ? 'Any of these' : 'Required modifier')),
         ids,
+        index: rawIndex,
+        role: (!Array.isArray(entry) && entry?.role === 'any') || (!entry?.role && rawIds.length > 1) ? 'any' : 'required',
         explicit: true
       });
     }
   }
   if (explicit.length) {
     for (const id of wanted) {
-      if (!covered.has(id)) explicit.push({ label: 'Also required', ids: [id], explicit: true });
+      if (!covered.has(id)) explicit.push({ label: 'Also required', ids: [id], index: -1, role: 'required', explicit: true });
     }
     return explicit;
   }
-  if (state.mode === 'all') return wanted.map((id) => ({ label: '', ids: [id], explicit: false }));
-  return [{ label: '', ids: wanted, explicit: false }];
+  if (state.mode === 'all') return wanted.map((id) => ({ label: '', ids: [id], role: 'required', explicit: false }));
+  return [{ label: '', ids: wanted, role: 'any', explicit: false }];
 }
 
 export function generateAffixRegex({ state, affixTokens = [] }) {
@@ -1251,7 +1254,7 @@ export function parseRegexForCategory({
     else if (fieldTerms + flagTerms >= 2) state.mode = 'all';
     else state.mode = 'any';
   } else if (wantedJoined) {
-    if (wantedGroups.length > 1) state.affixGroups = wantedGroups.map((group) => ({ label: '', ids: group.ids.slice() }));
+    if (wantedGroups.length > 1) state.affixGroups = wantedGroups.map((group) => ({ label: '', ids: group.ids.slice(), role: group.joined ? 'any' : 'required' }));
     state.mode = 'any';
   } else if (wantedTerms >= 2) {
     state.mode = 'all';

@@ -230,21 +230,21 @@ test('Grouped recipes keep OR alternatives together under explicit AND headings'
   };
   const entries = selectedAffixEntries(state, () => ({ id: 'tablet' }), () => tokens, wantedAffixGroups);
   assert.deepEqual(entries.map((entry) => [entry.token.id, entry.kind, entry.groupLabel || '', Boolean(entry.groupAny)]), [
-    [1, 'want', 'Jackpot', false],
+    [1, 'want', 'Required', false],
+    [2, 'want', 'Required', false],
     [3, 'want', 'Support', true],
     [4, 'want', 'Support', true],
-    [2, 'want', 'Also required', false],
     [5, 'avoid', '', false]
   ]);
+  assert.equal(entries.filter((entry) => entry.kind === 'want' && entry.groupLabel === 'Required').every((entry) => entry.groupKey === 'want-required'), true);
 
   const listBody = extractFunctionBody(js, 'selectedListHtml');
   const renderList = compile(listBody, ['selectedAffixHtml', 'esc', 'entries'], 'selectedListHtml');
   const row = (entry) => `[${entry.token.id}:${entry.kind}]`;
   const html = renderList(row, escapeHtml, entries);
-  assert.equal((html.match(/class="rb-rule-group"/g) || []).length, 3);
-  assert.match(html, /<div class="rb-rule-group"><strong>Jackpot<\/strong><span>required<\/span><\/div>\[1:want\]/);
-  assert.match(html, /<div class="rb-rule-group"><strong>Support<\/strong><span>any one matches<\/span><\/div>\[3:want\]\[4:want\]/);
-  assert.match(html, /<div class="rb-rule-group"><strong>Also required<\/strong><span>required<\/span><\/div>\[2:want\]/);
+  assert.equal((html.match(/class="rb-rule-group"/g) || []).length, 2);
+  assert.match(html, /<div class="rb-rule-group"><strong>Required<\/strong><span>required<\/span><\/div>\[1:want\]\[2:want\]/);
+  assert.match(html, /<div class="rb-rule-group"><strong>Support<\/strong><span>any one matches<\/span><button class="rb-group-target[^>]*>Add here<\/button><\/div>\[3:want\]\[4:want\]/);
   assert.ok(html.endsWith('[5:avoid]'), 'avoid entries stay after wanted groups without a rule heading');
 });
 
@@ -411,7 +411,7 @@ test('Remove removes one modifier from both maps and syncs its left row', () => 
     target: {
       closest: (selector) => {
         closest.push(selector);
-        return { dataset: { removeAffix: '2' } };
+        return selector === '[data-remove-affix]' ? { dataset: { removeAffix: '2' } } : null;
       }
     }
   };
@@ -426,7 +426,7 @@ test('Remove removes one modifier from both maps and syncs its left row', () => 
 
   assert.deepEqual([...state.affixes.keys()], [1]);
   assert.deepEqual([...state.avoid.keys()], [3]);
-  assert.deepEqual(closest, ['[data-remove-affix]']);
+  assert.deepEqual(closest, ['[data-target-affix-group]', '[data-remove-affix]']);
   assert.deepEqual(selectors, ['[data-affix-row="2"]']);
   assert.deepEqual(synced, [row2]);
   assert.deepEqual(renders, ['list', 'preview']);
@@ -543,23 +543,68 @@ test('Want/Avoid toggles update the added list and preview without re-rendering 
   assert.deepEqual(rows.map((row) => row.hidden), [false, false]);
 });
 
-test('Choosing flat Any/All after a grouped recipe clears group logic and refreshes the headings', () => {
+test('The four mode buttons switch between flat matching and grouped Add targets', () => {
   const body = extractBlockBody(js, "main.querySelectorAll('[data-affix-mode]').forEach((button) => button.addEventListener('click', () => {");
-  const runMode = new Function('state', 'main', 'button', 'renderSelectedList', 'refreshPreview', body);
-  const state = { mode: 'any', affixGroups: [{ label: 'Anchor', ids: [1] }, { label: 'Support', ids: [2, 3] }] };
-  const modes = [{ dataset: { affixMode: 'all' }, classList: { toggle() {} } }, { dataset: { affixMode: 'any' }, classList: { toggle() {} } }];
-  const calls = [];
-  const main = {
-    querySelectorAll: (selector) => { assert.equal(selector, '[data-affix-mode]'); return modes; },
-    querySelector: (selector) => {
-      assert.equal(selector, '.rb-group-mode-note');
-      return { remove: () => calls.push('remove-note') };
-    }
-  };
-  runMode(state, main, modes[0], () => calls.push('list'), () => calls.push('preview'));
+  const beginGroupEditingBody = compile(extractFunctionBody(js, 'beginGroupEditing'), ['target', 'state'], 'beginGroupEditing');
+  const runMode = new Function('state', 'button', 'beginGroupEditing', 'renderMain', body);
+  let renders = 0;
+  const state = { mode: 'any', affixes: new Map([[1, true], [2, true]]), affixGroups: [], groupTarget: '', anyGroupIndex: -1 };
+  const beginGroupEditing = (target) => beginGroupEditingBody(target, state);
+  runMode(state, { dataset: { affixMode: 'required' } }, beginGroupEditing, () => { renders += 1; });
+  assert.equal(state.mode, 'any', 'entering grouped editing keeps the existing flat semantics');
+  assert.deepEqual(state.affixGroups, [{ label: '', role: 'any', ids: [1, 2] }]);
+  assert.equal(state.groupTarget, 'required');
+  assert.equal(state.anyGroupIndex, -1, 'a Required target does not need an Any-one target yet');
+  assert.equal(renders, 1);
+  runMode(state, { dataset: { affixMode: 'anyone' } }, beginGroupEditing, () => { renders += 1; });
+  assert.equal(state.groupTarget, 'anyone');
+  assert.equal(state.anyGroupIndex, 0);
+  assert.deepEqual(state.affixGroups, [{ label: '', role: 'any', ids: [1, 2] }], 'target changes never rewrite existing rules');
+  runMode(state, { dataset: { affixMode: 'all' } }, beginGroupEditing, () => { renders += 1; });
   assert.equal(state.mode, 'all');
   assert.deepEqual(state.affixGroups, []);
-  assert.deepEqual(calls, ['remove-note', 'list', 'preview']);
+  assert.equal(state.groupTarget, '');
+  assert.equal(state.anyGroupIndex, -1);
+  assert.equal(renders, 3);
+  assert.match(js, /data-affix-mode="required"[^>]*title="New Add picks become separate required modifiers"/);
+  assert.match(js, /data-affix-mode="anyone"[^>]*title="New Add picks become alternatives/);
+  assert.match(js, /groupedEditing\s*\? `<span class="rb-affix-seg"><button type="button" class="rb-seg-add/);
+  assert.match(js, /data-add-affix="\$\{token\.id\}"/);
+});
+
+test('Add goes to the chosen Required or Any one matches destination without duplicates', () => {
+  const addGroupedAffixBody = compile(extractFunctionBody(js, 'addGroupedAffix'), ['id', 'state'], 'addGroupedAffix');
+  const add = (state, id) => addGroupedAffixBody(id, state);
+  const state = {
+    groupTarget: 'required',
+    anyGroupIndex: -1,
+    affixes: new Map([[1, true]]),
+    affixGroups: [{ label: 'Existing OR', role: 'any', ids: [1] }],
+    avoid: new Map([[8, true]])
+  };
+  assert.equal(add(state, 2), true);
+  assert.deepEqual(state.affixGroups, [{ label: 'Existing OR', role: 'any', ids: [1] }, { label: '', role: 'required', ids: [2] }], 'Required creates a separate AND requirement');
+  assert.equal(state.affixes.has(2), true);
+  assert.equal(add(state, 2), false, 'already selected is not added twice');
+
+  state.groupTarget = 'anyone';
+  state.anyGroupIndex = 0;
+  assert.equal(add(state, 3), true);
+  assert.deepEqual(state.affixGroups[0].ids, [1, 3], 'Any one matches appends an OR alternative to the active group');
+  assert.equal(state.affixGroups.length, 2);
+
+  const fresh = {
+    groupTarget: 'anyone',
+    anyGroupIndex: -1,
+    affixes: new Map([[4, true]]),
+    affixGroups: [{ label: '', role: 'required', ids: [4] }],
+    avoid: new Map([[9, true]])
+  };
+  assert.equal(add(fresh, 5), true);
+  assert.deepEqual(fresh.affixGroups, [{ label: '', role: 'required', ids: [4] }, { label: '', role: 'any', ids: [5] }], 'no existing OR group creates the first Any one matches group');
+  assert.equal(fresh.anyGroupIndex, 1);
+  assert.equal(fresh.avoid.has(9), true, 'an unrelated avoid stays untouched');
+  assert.equal(add({ ...fresh, groupTarget: '' }, 6), false, 'flat mode never uses grouped Add');
 });
 
 test('CSS splits the area into two columns with independent, matching scroll areas', () => {

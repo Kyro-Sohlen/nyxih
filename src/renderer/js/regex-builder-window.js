@@ -56,6 +56,8 @@ const state = {
   affixSearch: '',
   mode: 'any',
   presetGroup: 'all',
+  groupTarget: '',
+  anyGroupIndex: -1,
   name: '',
   custom: '',
   categories: [],
@@ -116,7 +118,8 @@ function presetTokenGroups(groups, tokens) {
   for (const group of groups || []) {
     const ids = [...presetTokenMap(group?.ids || group?.tokens || group?.affixes || [], tokens).keys()];
     if (!ids.length) continue;
-    result.push({ label: String(group?.label || 'Any of these'), ids });
+    const role = group?.role === 'any' || (!group?.role && ids.length > 1) ? 'any' : 'required';
+    result.push({ label: String(group?.label || 'Any of these'), ids, role });
   }
   return result;
 }
@@ -161,6 +164,8 @@ function renderNav() {
     state.types = new Set();
     state.affixes = new Map();
     state.affixGroups = [];
+    state.groupTarget = '';
+    state.anyGroupIndex = -1;
     state.avoid = new Map();
     state.hideT17 = false;
     state.sockets = { links: 0, r: 0, g: 0, b: 0 };
@@ -203,19 +208,26 @@ function selectedAffixEntries() {
   const entries = [];
   const groups = wantedAffixGroups(state);
   if (groups.some((group) => group.explicit)) {
-    groups.forEach((group, index) => {
+    for (const group of groups.filter((entry) => entry.role === 'required')) {
+      const token = byId.get(group.ids[0]);
+      if (!token) continue;
+      entries.push({ token, kind: 'want', groupKey: 'want-required', groupLabel: 'Required', groupAny: false });
+    }
+    for (const group of groups.filter((entry) => entry.role === 'any')) {
       for (const id of group.ids) {
         const token = byId.get(id);
         if (!token) continue;
         entries.push({
           token,
           kind: 'want',
-          groupKey: `want-${index}`,
-          groupLabel: group.label || 'Any of these',
-          groupAny: group.ids.length > 1
+          groupKey: `want-any-${group.index}`,
+          groupLabel: group.label || 'Any one matches',
+          groupAny: true,
+          groupIndex: group.index,
+          groupTargeted: state.groupTarget === 'anyone' && Number(state.anyGroupIndex) === group.index
         });
       }
-    });
+    }
   } else {
     for (const id of state.affixes.keys()) {
       const token = byId.get(id);
@@ -247,7 +259,7 @@ function selectedListHtml(entries) {
   for (const entry of entries) {
     const groupKey = entry.kind === 'want' ? entry.groupKey || '' : '';
     if (groupKey && groupKey !== lastGroup) {
-      html += `<div class="rb-rule-group"><strong>${esc(entry.groupLabel)}</strong><span>${entry.groupAny ? 'any one matches' : 'required'}</span></div>`;
+      html += `<div class="rb-rule-group"><strong>${esc(entry.groupLabel)}</strong><span>${entry.groupAny ? 'any one matches' : 'required'}</span>${entry.groupAny ? `<button class="rb-group-target${entry.groupTargeted ? ' is-active' : ''}" data-target-affix-group="${esc(entry.groupIndex)}" type="button" title="New modifiers added as Any one matches join this group">${entry.groupTargeted ? 'Adding here' : 'Add here'}</button>` : ''}</div>`;
       lastGroup = groupKey;
     }
     html += selectedAffixHtml(entry);
@@ -270,7 +282,8 @@ function renderMain() {
   const selectedEntries = selectedAffixEntries();
   const selectedCount = selectedEntries.filter((entry) => entry.kind === 'want').length;
   const hiddenCount = selectedEntries.length - selectedCount;
-  const groupedWanted = selectedEntries.some((entry) => entry.kind === 'want' && entry.groupKey);
+  const groupedEditing = state.groupTarget === 'required' || state.groupTarget === 'anyone';
+  const activeEditMode = groupedEditing ? state.groupTarget : (state.mode === 'all' ? 'all' : 'any');
   const t17Count = affixes.filter((token) => token.t17).length;
   const quickAvoid = (active.quickAvoid ? QUICK_AVOID : [])
     .map((group) => ({
@@ -348,9 +361,11 @@ function renderMain() {
       ${availableAffixes.length || selectedEntries.length ? `<section class="rb-block">
         <div class="rb-block-head"><h3>Modifiers</h3></div>
         <div class="rb-mod-mode"><span>Match wanted</span>
-          <button class="rb-mode-btn ${!groupedWanted && state.mode === 'all' ? 'is-active' : ''}" data-affix-mode="all" type="button">All</button>
-          <button class="rb-mode-btn ${!groupedWanted && state.mode === 'any' ? 'is-active' : ''}" data-affix-mode="any" type="button">Any</button>
-          ${groupedWanted ? '<em class="rb-group-mode-note">Grouped recipe: satisfy every heading; any modifier under a heading is enough. All / Any switches to flat matching.</em>' : ''}
+          <button class="rb-mode-btn ${activeEditMode === 'all' ? 'is-active' : ''}" data-affix-mode="all" type="button" title="Flat matching: every wanted modifier is required">All</button>
+          <button class="rb-mode-btn ${activeEditMode === 'any' ? 'is-active' : ''}" data-affix-mode="any" type="button" title="Flat matching: any one wanted modifier is enough">Any</button>
+          <button class="rb-mode-btn ${activeEditMode === 'required' ? 'is-active' : ''}" data-affix-mode="required" type="button" title="New Add picks become separate required modifiers">Required</button>
+          <button class="rb-mode-btn ${activeEditMode === 'anyone' ? 'is-active' : ''}" data-affix-mode="anyone" type="button" title="New Add picks become alternatives in the active Any one matches group">Any one matches</button>
+          ${groupedEditing ? '<em class="rb-group-mode-note">Required modifiers must all match. Any one modifier under an “Any one matches” heading is enough. All / Any switch to flat matching.</em>' : ''}
         </div>
         ${quickAvoid.length ? `<div class="rb-quick-avoid" role="group" aria-label="Quick avoid presets"><span>Quick avoid:</span>${quickAvoid.map((group) => `<button class="rb-quick-btn" data-quick-avoid="${esc(group.id)}" type="button" title="Hide ${group.tokens.length} matching modifier(s)">${esc(group.label)}</button>`).join('')}</div>` : ''}
         <div class="rb-list-tools">
@@ -362,7 +377,9 @@ function renderMain() {
             <div class="rb-col-head"><h4>Available</h4></div>
             <div class="rb-affix-list" id="rb-affix-list" aria-label="Available modifiers">
               ${visibleAffixes.map((token) => `<div class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''} ${state.avoid.has(token.id) ? 'is-avoid' : ''}" data-affix-row="${token.id}">
-                <span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>
+                ${groupedEditing
+                  ? `<span class="rb-affix-seg"><button type="button" class="rb-seg-add ${state.affixes.has(token.id) ? 'is-active' : ''}" data-add-affix="${token.id}" title="${state.affixes.has(token.id) ? 'Already added' : `Add to ${state.groupTarget === 'required' ? 'Required' : 'the active Any one matches group'}`}"${state.affixes.has(token.id) ? ' disabled' : ''}>${state.affixes.has(token.id) ? 'Added' : 'Add'}</button></span>`
+                  : `<span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>`}
                 <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
                 <code title="${esc(token.regex)}">${esc(token.regex)}</code>
               </div>`).join('') || `<div class="rb-empty">${search ? 'No modifiers match that search.' : 'No modifiers available.'}</div>`}
@@ -394,7 +411,7 @@ function renderMain() {
       <p class="rb-hint">Paste into the in-game stash search with Ctrl+F. Each quoted part is a required match.${
         gameProfile === 'poe1'
           ? ' Current maps print “Map (Tier N)”; Nightmare/T17 maps use the Nightmare preset (uncheck “Require base”). Want highlights matching items; Avoid hides any item carrying that modifier. Search only highlights item text — if the map tab looks stale, click into the map class sub-tab again or search a regular dump tab.'
-          : ' Waystone/tablet modifiers come from the game data; Want highlights matching items and Avoid hides any item carrying that modifier. Recipe headings are all required; under each heading any one modifier is enough. Vendor stats follow Any/All; linked sockets are always an extra term.'
+          : ' Waystone/tablet modifiers come from the game data; Want highlights matching items and Avoid hides any item carrying that modifier. Required modifiers must all match; under an “Any one matches” heading, any one listed modifier is enough. Vendor stats follow Any/All; linked sockets are always an extra term.'
       }</p>
       <div class="rb-cat-line">
         <span>Save to category</span>
@@ -502,6 +519,44 @@ function note(message, kind = '') {
   }, 2600);
 }
 
+function beginGroupEditing(target) {
+  if (target !== 'required' && target !== 'anyone') return;
+  if (!state.affixGroups.length && state.affixes.size) {
+    const ids = [...state.affixes.keys()];
+    state.affixGroups = state.mode === 'all'
+      ? ids.map((id) => ({ label: '', role: 'required', ids: [id] }))
+      : [{ label: '', role: 'any', ids }];
+  }
+  state.groupTarget = target;
+  if (target === 'anyone') {
+    const index = state.affixGroups.findIndex((group) => group.role === 'any');
+    if (!(Number.isInteger(state.anyGroupIndex) && state.affixGroups[state.anyGroupIndex]?.role === 'any')) state.anyGroupIndex = index;
+  }
+}
+
+function addGroupedAffix(id) {
+  if (state.affixes.has(id)) return false;
+  if (state.groupTarget === 'required') {
+    state.affixes.set(id, true);
+    state.avoid.delete(id);
+    state.affixGroups.push({ label: '', role: 'required', ids: [id] });
+    return true;
+  }
+  if (state.groupTarget === 'anyone') {
+    let index = Number(state.anyGroupIndex);
+    if (!Number.isInteger(index) || !state.affixGroups[index] || state.affixGroups[index].role !== 'any') {
+      state.affixGroups.push({ label: '', role: 'any', ids: [] });
+      index = state.affixGroups.length - 1;
+      state.anyGroupIndex = index;
+    }
+    state.affixes.set(id, true);
+    state.avoid.delete(id);
+    state.affixGroups[index].ids.push(id);
+    return true;
+  }
+  return false;
+}
+
 function bindMain() {
   main.querySelector('#rb-start-new')?.addEventListener('click', () => startNewRegex());
   main.querySelectorAll('[data-core]').forEach((input) => input.addEventListener('input', () => {
@@ -563,6 +618,7 @@ function bindMain() {
       state.affixes.set(id, true);
       state.avoid.delete(id);
     }
+    for (const group of state.affixGroups || []) group.ids = group.ids.filter((entry) => entry !== id);
     syncModifierRow(button.closest('.rb-affix'));
     renderSelectedList();
     refreshPreview();
@@ -574,17 +630,32 @@ function bindMain() {
       state.avoid.set(id, true);
       state.affixes.delete(id);
     }
+    for (const group of state.affixGroups || []) group.ids = group.ids.filter((entry) => entry !== id);
     syncModifierRow(button.closest('.rb-affix'));
     renderSelectedList();
     refreshPreview();
   }));
   main.querySelector('#rb-selected-list')?.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-target-affix-group]');
+    if (target) {
+      const index = Number(target.dataset.targetAffixGroup);
+      if (Number.isInteger(index) && state.affixGroups[index]?.role === 'any') {
+        const scroll = main.querySelector('.rb-scroll')?.scrollTop || 0;
+        state.groupTarget = 'anyone';
+        state.anyGroupIndex = index;
+        renderMain();
+        const next = main.querySelector('.rb-scroll');
+        if (next) next.scrollTop = scroll;
+      }
+      return;
+    }
     const button = event.target.closest('[data-remove-affix]');
     if (!button) return;
     const id = Number(button.dataset.removeAffix);
     if (!Number.isFinite(id)) return;
     state.affixes.delete(id);
     state.avoid.delete(id);
+    for (const group of state.affixGroups || []) group.ids = group.ids.filter((entry) => entry !== id);
     syncModifierRow(main.querySelector(`[data-affix-row="${id}"]`));
     renderSelectedList();
     refreshPreview();
@@ -593,6 +664,8 @@ function bindMain() {
     if (!state.affixes.size && !state.avoid.size) return;
     state.affixes.clear();
     state.affixGroups = [];
+    state.groupTarget = '';
+    state.anyGroupIndex = -1;
     state.avoid.clear();
     main.querySelectorAll('[data-affix-row]').forEach((row) => syncModifierRow(row));
     renderSelectedList();
@@ -605,6 +678,7 @@ function bindMain() {
       if (!group.frags.includes(token.regex)) continue;
       state.avoid.set(token.id, true);
       state.affixes.delete(token.id);
+      for (const group of state.affixGroups || []) group.ids = group.ids.filter((entry) => entry !== token.id);
     }
     renderMain();
   }));
@@ -639,6 +713,8 @@ function bindMain() {
     state.affixGroups = presetTokenGroups(preset.wantGroups, tokens);
     for (const group of state.affixGroups) for (const id of group.ids) affixes.set(id, true);
     state.affixes = affixes;
+    state.anyGroupIndex = state.affixGroups.findIndex((group) => group.role === 'any');
+    state.groupTarget = state.anyGroupIndex >= 0 ? 'anyone' : state.affixGroups.length ? 'required' : '';
     state.avoid = presetTokenMap([...(preset.avoid || []), ...(preset.avoidText || [])], tokens);
     state.mode = preset.mode || 'any';
     state.hideT17 = false;
@@ -647,12 +723,24 @@ function bindMain() {
     renderMain();
   }));
   main.querySelectorAll('[data-affix-mode]').forEach((button) => button.addEventListener('click', () => {
-    state.mode = button.dataset.affixMode;
-    state.affixGroups = [];
-    main.querySelectorAll('[data-affix-mode]').forEach((entry) => entry.classList.toggle('is-active', entry === button));
-    main.querySelector('.rb-group-mode-note')?.remove();
-    renderSelectedList();
-    refreshPreview();
+    const mode = button.dataset.affixMode;
+    if (mode === 'required' || mode === 'anyone') {
+      beginGroupEditing(mode);
+    } else if (mode === 'all' || mode === 'any') {
+      state.mode = mode;
+      state.affixGroups = [];
+      state.groupTarget = '';
+      state.anyGroupIndex = -1;
+    } else return;
+    renderMain();
+  }));
+  main.querySelectorAll('[data-add-affix]').forEach((button) => button.addEventListener('click', () => {
+    const id = Number(button.dataset.addAffix);
+    if (!Number.isFinite(id) || !addGroupedAffix(id)) return;
+    const scroll = main.querySelector('.rb-scroll')?.scrollTop || 0;
+    renderMain();
+    const next = main.querySelector('.rb-scroll');
+    if (next) next.scrollTop = scroll;
   }));
   main.querySelectorAll('[data-preset-group]').forEach((button) => button.addEventListener('click', () => {
     state.presetGroup = button.dataset.presetGroup;
@@ -757,6 +845,8 @@ function startNewRegex() {
   state.types = new Set();
   state.affixes = new Map();
   state.affixGroups = [];
+  state.groupTarget = '';
+  state.anyGroupIndex = -1;
   state.avoid = new Map();
   state.hideT17 = false;
   state.sockets = { links: 0, r: 0, g: 0, b: 0 };
@@ -794,7 +884,9 @@ function applyLoadedRegex(payload) {
   state.core = { ...blankCore(active), ...(parsed.state.core || {}) };
   state.types = new Set(parsed.state.types || []);
   state.affixes = new Map(parsed.state.affixes || []);
-  state.affixGroups = Array.isArray(parsed.state.affixGroups) ? parsed.state.affixGroups.map((group) => ({ label: group.label || '', ids: Array.isArray(group.ids) ? group.ids.slice() : [] })) : [];
+  state.affixGroups = Array.isArray(parsed.state.affixGroups) ? parsed.state.affixGroups.map((group) => ({ label: group.label || '', role: group.role === 'any' ? 'any' : 'required', ids: Array.isArray(group.ids) ? group.ids.slice() : [] })) : [];
+  state.anyGroupIndex = state.affixGroups.findIndex((group) => group.role === 'any');
+  state.groupTarget = state.anyGroupIndex >= 0 ? 'anyone' : state.affixGroups.length ? 'required' : '';
   state.avoid = new Map(parsed.state.avoid || []);
   state.hideT17 = false;
   state.sockets = { links: 0, r: 0, g: 0, b: 0, ...(parsed.state.sockets || {}) };
@@ -840,6 +932,8 @@ function applyGame(game) {
   state.types = new Set();
   state.affixes = new Map();
   state.affixGroups = [];
+  state.groupTarget = '';
+  state.anyGroupIndex = -1;
   state.avoid = new Map();
   state.hideT17 = false;
   state.sockets = { links: 0, r: 0, g: 0, b: 0 };

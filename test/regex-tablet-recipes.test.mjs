@@ -126,6 +126,8 @@ test('wantedAffixGroups keeps legacy Any/All and adds manually wanted modifiers 
     ['Support', [3], true],
     ['Also required', [4], true]
   ], 'duplicate ids do not satisfy two groups; uncovered manual picks become their own group');
+  assert.deepEqual(explicit.map((group) => group.role), ['any', 'any', 'required'], 'an OR group stays an OR group even when only one alternative remains');
+  assert.deepEqual(wantedAffixGroups({ affixes: new Map([[1, true]]), mode: 'any', affixGroups: [{ label: 'Support', role: 'any', ids: [1] }] }).map((group) => group.role), ['any']);
   assert.deepEqual(wantedAffixGroups({ affixes: new Map(), mode: 'any', affixGroups: [{ ids: [99] }] }), []);
 });
 

@@ -14889,10 +14889,16 @@ let priceTrapOk = false;
         selectedCount: selected.length,
         wanted: selected.filter((entry) => entry.dataset.selectedKind === 'want').length,
         wantedPreview: [...document.querySelectorAll('#rb-selected-list [data-selected-affix] strong')].slice(0, 2).map((entry) => entry.textContent),
-        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', mode: entry.querySelector('span')?.textContent || '' })),
+        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', mode: entry.querySelector('span')?.textContent || '', target: entry.querySelector('.rb-group-target')?.textContent || '', targetActive: Boolean(entry.querySelector('.rb-group-target.is-active')) })),
         activePreset: document.querySelector('.rb-preset.is-active')?.dataset.preset || '',
         activePresetCount: document.querySelectorAll('.rb-preset.is-active').length,
+        modeButtons: [...document.querySelectorAll('[data-affix-mode]')].map((button) => button.textContent.trim()),
         activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
+        activeMode: document.querySelector('[data-affix-mode].is-active')?.textContent.trim() || '',
+        addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+        addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
+        wantButtons: document.querySelectorAll('#rb-affix-list [data-affix]').length,
+        avoidButtons: document.querySelectorAll('#rb-affix-list [data-avoid]').length,
         note: document.querySelector('.rb-group-mode-note')?.textContent || '',
         ritualType: Boolean(document.querySelector('[data-type="ritual"]')?.classList.contains('is-active')),
         rare: Boolean(document.querySelector('[data-core="rare"]')?.checked),
@@ -14917,6 +14923,66 @@ let priceTrapOk = false;
       };
     })()`);
     await capture(regexBuilderWindow, 'regex-builder-tablet-recipe-groups');
+    const regexRecipeAddedAny = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      const button = document.querySelector('#rb-affix-list [data-add-affix="941003"]');
+      const clicked = Boolean(button && !button.disabled);
+      button?.click();
+      const selected = [...document.querySelectorAll('#rb-selected-list [data-selected-affix]')];
+      return {
+        clicked,
+        selectedCount: selected.length,
+        wanted: selected.filter((entry) => entry.dataset.selectedKind === 'want').length,
+        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', mode: entry.querySelector('span')?.textContent || '', target: entry.querySelector('.rb-group-target')?.textContent || '', targetActive: Boolean(entry.querySelector('.rb-group-target.is-active')) })),
+        activeMode: document.querySelector('[data-affix-mode].is-active')?.textContent.trim() || '',
+        activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
+        addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+        addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
+        wantButtons: document.querySelectorAll('#rb-affix-list [data-affix]').length,
+        avoidButtons: document.querySelectorAll('#rb-affix-list [data-avoid]').length,
+        preview: document.getElementById('rb-preview')?.textContent || '',
+        length: document.getElementById('rb-length')?.textContent || ''
+      };
+    })()`);
+    const regexRecipeRequiredMode = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      document.querySelector('[data-affix-mode="required"]')?.click();
+      return {
+        activeMode: document.querySelector('[data-affix-mode].is-active')?.textContent.trim() || '',
+        activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
+        targetActiveCount: document.querySelectorAll('.rb-group-target.is-active').length,
+        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', target: entry.querySelector('.rb-group-target')?.textContent || '' })),
+        addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+        addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
+        preview: document.getElementById('rb-preview')?.textContent || ''
+      };
+    })()`);
+    const regexRecipeAddedRequired = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      const button = document.querySelector('#rb-affix-list [data-add-affix="941115"]');
+      const clicked = Boolean(button && !button.disabled);
+      button?.click();
+      const selected = [...document.querySelectorAll('#rb-selected-list [data-selected-affix]')];
+      const names = [...document.querySelectorAll('#rb-selected-list [data-selected-kind="want"] .rb-selected-copy strong')].map((entry) => entry.textContent);
+      return {
+        clicked,
+        selectedCount: selected.length,
+        wanted: selected.filter((entry) => entry.dataset.selectedKind === 'want').length,
+        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', mode: entry.querySelector('span')?.textContent || '', target: entry.querySelector('.rb-group-target')?.textContent || '', targetActive: Boolean(entry.querySelector('.rb-group-target.is-active')) })),
+        activeMode: document.querySelector('[data-affix-mode].is-active')?.textContent.trim() || '',
+        activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
+        addButtons: document.querySelectorAll('#rb-affix-list [data-add-affix]').length,
+        addDisabled: document.querySelectorAll('#rb-affix-list [data-add-affix]:disabled').length,
+        wantButtons: document.querySelectorAll('#rb-affix-list [data-affix]').length,
+        avoidButtons: document.querySelectorAll('#rb-affix-list [data-avoid]').length,
+        firstRequiredName: names[0] || '',
+        secondRequiredName: names[1] || '',
+        preview: document.getElementById('rb-preview')?.textContent || '',
+        length: document.getElementById('rb-length')?.textContent || ''
+      };
+    })()`);
+    await wait(250);
+    await capture(regexBuilderWindow, 'regex-builder-tablet-recipe-edited');
+    const recipeInitialPreview = '"Tablet" "tual" "allow" "be om|ferri|ling favours at|sacri"';
+    const recipeAnyPreview = '"Tablet" "tual" "allow" "be om|ferri|ling favours at|sacri|to ga"';
+    const recipeEditedPreview = '"Tablet" "tual" "allow" "be om|ferri|ling favours at|sacri|to ga" "effectiven"';
     regexRecipeOk = Boolean(
       regexRecipeState.tabs.includes('All recipes') &&
         ['Universal', 'Ritual', 'Delirium', 'Breach', 'Temple', 'Abyss', 'Expedition'].every((label) => regexRecipeState.tabs.includes(label)) &&
@@ -14926,24 +14992,74 @@ let priceTrapOk = false;
         regexRecipeState.selectedCount === 5 &&
         regexRecipeState.wanted === 5 &&
         regexRecipeState.headings.length === 2 &&
-        regexRecipeState.headings[0].label === 'Ritual jackpot' &&
+        regexRecipeState.headings[0].label === 'Required' &&
         regexRecipeState.headings[0].mode === 'required' &&
+        !regexRecipeState.headings[0].target &&
         regexRecipeState.headings[1].label === 'Omens / Tribute support' &&
         regexRecipeState.headings[1].mode === 'any one matches' &&
+        regexRecipeState.headings[1].target === 'Adding here' &&
+        regexRecipeState.headings[1].targetActive &&
         regexRecipeState.activePreset === 'tablet-ritual-jackpot-support' &&
         regexRecipeState.activePresetCount === 1 &&
-        regexRecipeState.activeModeCount === 0 &&
-        regexRecipeState.note.includes('Grouped recipe: satisfy every heading') &&
+        regexRecipeState.modeButtons.join('|') === 'All|Any|Required|Any one matches' &&
+        regexRecipeState.activeMode === 'Any one matches' &&
+        regexRecipeState.activeModeCount === 1 &&
+        regexRecipeState.addButtons === 97 &&
+        regexRecipeState.addDisabled === 5 &&
+        regexRecipeState.wantButtons === 0 &&
+        regexRecipeState.avoidButtons === 0 &&
+        regexRecipeState.note.includes('Required modifiers must all match') &&
         regexRecipeState.ritualType &&
         regexRecipeState.rare === false &&
-        regexRecipeState.preview === '"Tablet" "tual" "allow" "be om|ferri|ling favours at|sacri"' &&
+        regexRecipeState.preview === recipeInitialPreview &&
         regexRecipeState.length === regexRecipeState.preview.length + '/250' &&
         regexRecipeDetail.headingsVisible &&
         regexRecipeDetail.selectedRows === 5 &&
         regexRecipeDetail.leftWanted === 5 &&
-        regexRecipeDetail.splitWidth > 0
+        regexRecipeDetail.splitWidth > 0 &&
+        regexRecipeAddedAny.clicked &&
+        regexRecipeAddedAny.selectedCount === 6 &&
+        regexRecipeAddedAny.wanted === 6 &&
+        regexRecipeAddedAny.headings.length === 2 &&
+        regexRecipeAddedAny.headings[0].label === 'Required' &&
+        regexRecipeAddedAny.headings[1].mode === 'any one matches' &&
+        regexRecipeAddedAny.headings[1].target === 'Adding here' &&
+        regexRecipeAddedAny.headings[1].targetActive &&
+        regexRecipeAddedAny.activeMode === 'Any one matches' &&
+        regexRecipeAddedAny.activeModeCount === 1 &&
+        regexRecipeAddedAny.addButtons === 97 &&
+        regexRecipeAddedAny.addDisabled === 6 &&
+        regexRecipeAddedAny.wantButtons === 0 &&
+        regexRecipeAddedAny.avoidButtons === 0 &&
+        regexRecipeAddedAny.preview === recipeAnyPreview &&
+        regexRecipeAddedAny.length === regexRecipeAddedAny.preview.length + '/250' &&
+        regexRecipeRequiredMode.activeMode === 'Required' &&
+        regexRecipeRequiredMode.activeModeCount === 1 &&
+        regexRecipeRequiredMode.targetActiveCount === 0 &&
+        regexRecipeRequiredMode.headings.length === 2 &&
+        regexRecipeRequiredMode.headings[1].target === 'Add here' &&
+        regexRecipeRequiredMode.addButtons === 97 &&
+        regexRecipeRequiredMode.addDisabled === 6 &&
+        regexRecipeRequiredMode.preview === recipeAnyPreview &&
+        regexRecipeAddedRequired.clicked &&
+        regexRecipeAddedRequired.selectedCount === 7 &&
+        regexRecipeAddedRequired.wanted === 7 &&
+        regexRecipeAddedRequired.headings.length === 2 &&
+        regexRecipeAddedRequired.headings[0].label === 'Required' &&
+        regexRecipeAddedRequired.headings[0].mode === 'required' &&
+        regexRecipeAddedRequired.headings[1].mode === 'any one matches' &&
+        regexRecipeAddedRequired.activeMode === 'Required' &&
+        regexRecipeAddedRequired.activeModeCount === 1 &&
+        regexRecipeAddedRequired.addButtons === 97 &&
+        regexRecipeAddedRequired.addDisabled === 7 &&
+        regexRecipeAddedRequired.wantButtons === 0 &&
+        regexRecipeAddedRequired.avoidButtons === 0 &&
+        regexRecipeAddedRequired.firstRequiredName.includes('allow rerolling Favours') &&
+        regexRecipeAddedRequired.secondRequiredName.includes('Effectiveness') &&
+        regexRecipeAddedRequired.preview === recipeEditedPreview &&
+        regexRecipeAddedRequired.length === regexRecipeAddedRequired.preview.length + '/250'
     );
-    if (!regexRecipeOk) console.log('SMOKE_REGEX_RECIPE ' + JSON.stringify({ state: regexRecipeState, detail: regexRecipeDetail }, null, 2));
+    if (!regexRecipeOk) console.log('SMOKE_REGEX_RECIPE ' + JSON.stringify({ state: regexRecipeState, detail: regexRecipeDetail, addedAny: regexRecipeAddedAny, requiredMode: regexRecipeRequiredMode, addedRequired: regexRecipeAddedRequired }, null, 2));
     closeRegexBuilderWindow();
     await wait(250);
     if (regexProfileBeforeRecipe !== 'poe2') {
