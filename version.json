@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1322",
+  "latestAppVersion": "1.0.1323",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-29",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1322 — Regex Builder categories now open clean as a new blank regex. Built-in recipes moved behind a compact Templates button, opening on a small recipe group and collapsing again after you choose one.",
+  "notes": "Nyxih 1.0.1323 — Price Check now recognizes Rite of Passage and lists its actual modifiers without false pool warnings. Fixed unique modifiers stay visible and searchable but unticked; rare gear rolls default to 5% below their value, rounded down, with T1 exact.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1322-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1322-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1323-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1323-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

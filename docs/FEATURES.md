@@ -1,12 +1,12 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1322 (2026-12-29)
+**Status:** current as of 1.0.1323 (2026-12-29)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
 
-## Unreleased — Price Check recognition and rare roll defaults
+## 1.0.1323 highlights (2026-12-29)
 
 - **Rite of Passage / actual unique modifiers:** Price Check lists the modifiers printed on the current item. The fixed `Used when you kill a Rare or Unique enemy` implicit is a visible searchable row, unticked by default; the rolled Serpent outcome is ticked at its exact 12-second value. A guaranteed base implicit is no longer compared with the unique-specific roll pool, and unused alternate outcomes are not shown as warnings or filters. This removes both false Rite warning chips while leaving its `explicit.stat_3181677174` trade mapping intact.
 - **Fixed versus variable rows on uniques:** fixed actual implicit/explicit/presence modifiers are shown but not ticked by default. Numeric rolls, choice/optionized outcomes and Vaal-altered numeric rows stay ticked. Other pool outcomes are not listed.

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Price Check recognition and rare roll defaults
+## Release 1.0.1323 — Rite of Passage recognition and 5% rare roll defaults
 
 - **Rite of Passage recognition:** a copied Golden Charm's Serpent modifier resolves to `explicit.stat_3181677174` with roll 12 and no unmatched lines. Price Check now lists both actual modifiers: the fixed base implicit `Used when you kill a Rare or Unique enemy` is a searchable checkbox row left unticked by default, and `Possessed by Spirit Of The Serpent for 12(10-20) seconds on use` is ticked at its exact unique roll 12. Other Spirit outcomes and the unused random-Spirit template are not listed as if this item had them.
 - **No false pool warnings:** unique-pool validation ignores guaranteed base implicits. Completeness is measured against the actual item's matched pool outcomes, not an unused alternate outcome with no official trade stat. The raw `unmappedCount` remains factual diagnostic data, but Rite no longer shows “modifier not in known unique pool” or “unique pool incomplete” warning chips.
