@@ -81,9 +81,25 @@ export const POE2_CATEGORIES = [
     quickAvoid: true,
     coreFields: [],
     presets: [
-      { id: 'breach', label: 'Breach tablets', hint: 'Rare Breach tablets', core: { rare: true }, types: ['breach'] },
-      { id: 'expedition', label: 'Expedition tablets', hint: 'Rare Expedition tablets', core: { rare: true }, types: ['expedition'] },
-      { id: 'ritual', label: 'Ritual tablets', hint: 'Rare Ritual tablets', core: { rare: true }, types: ['ritual'] }
+      { id: 'tablet-universal-any', group: 'Universal', label: 'Universal add-ons', hint: 'Extra random Modifier or an additional Rogue Exile', wantGroups: [{ label: 'Universal add-on', ids: [941081, 941093] }] },
+      { id: 'tablet-universal-both', group: 'Universal', label: 'Both universal add-ons', hint: 'Extra random Modifier + an additional Rogue Exile', wantGroups: [{ label: 'Extra random Modifier', ids: [941081] }, { label: 'Additional Rogue Exile', ids: [941093] }] },
+      { id: 'tablet-ritual-any', group: 'Ritual', label: 'Any Ritual pick', hint: 'Any listed Ritual jackpot or support modifier', types: ['ritual'], wantGroups: [{ label: 'Ritual modifier', ids: [941099, 941100, 941044, 941096, 941094] }] },
+      { id: 'tablet-ritual-jackpot', group: 'Ritual', label: 'Ritual Jackpot', hint: 'Allow rerolling Favours an additional time', types: ['ritual'], wantGroups: [{ label: 'Ritual jackpot', ids: [941099] }] },
+      { id: 'tablet-ritual-jackpot-support', group: 'Ritual', label: 'Jackpot + support', hint: 'Reroll Favours jackpot + any Omens or Tribute modifier', types: ['ritual'], wantGroups: [{ label: 'Ritual jackpot', ids: [941099] }, { label: 'Omens / Tribute support', ids: [941100, 941044, 941096, 941094] }] },
+      { id: 'tablet-ritual-omens-tribute', group: 'Ritual', label: 'Omens + Tribute', hint: 'Chance for Omens + any Tribute cost or gain modifier', types: ['ritual'], wantGroups: [{ label: 'Omens chance', ids: [941100] }, { label: 'Tribute support', ids: [941044, 941096, 941094] }] },
+      { id: 'tablet-delirium-strong', group: 'Delirium', label: 'Any strong modifier', hint: 'Any listed Delirium reward, boss, rarity or effectiveness modifier', types: ['delirium'], wantGroups: [{ label: 'Delirium modifier', ids: [941029, 941050, 941046, 941051, 941115, 941092] }] },
+      { id: 'tablet-delirium-combo', group: 'Delirium', label: 'Reward + support', hint: 'A reward modifier + boss, rarity or effectiveness', types: ['delirium'], wantGroups: [{ label: 'Delirium reward', ids: [941029, 941050, 941051] }, { label: 'Boss / rarity / effectiveness', ids: [941046, 941115, 941092] }] },
+      { id: 'tablet-breach-strong', group: 'Breach', label: 'Any strong modifier', hint: 'Any listed Breach jackpot, synergy or quantity modifier', types: ['breach'], wantGroups: [{ label: 'Breach modifier', ids: [941105, 941009, 941115, 941028, 941021, 941026] }] },
+      { id: 'tablet-breach-jackpot-support', group: 'Breach', label: 'Jackpot + support', hint: 'Unstable Breach jackpot + Rare Breach, effectiveness or rarity', types: ['breach'], wantGroups: [{ label: 'Breach jackpot', ids: [941105] }, { label: 'Breach support', ids: [941009, 941115, 941028] }] },
+      { id: 'tablet-breach-quantity-pair', group: 'Breach', label: 'Hiveblood + Wombgifts', hint: 'Both quantity modifiers on the same tablet', types: ['breach'], wantGroups: [{ label: 'Hiveblood quantity', ids: [941021] }, { label: 'Wombgifts quantity', ids: [941026] }] },
+      { id: 'tablet-temple-strong', group: 'Temple', label: 'Any strong modifier', hint: 'Any listed Temple crystal, Rare modifier or Vaal Beacon modifier', types: ['temple'], wantGroups: [{ label: 'Temple modifier', ids: [941003, 941116, 941109] }] },
+      { id: 'tablet-temple-crystal-support', group: 'Temple', label: 'Crystal + support', hint: 'Additional Crystal chance + Rare Modifier or Vaal Beacon monster', types: ['temple'], wantGroups: [{ label: 'Temple crystal', ids: [941003] }, { label: 'Temple support', ids: [941116, 941109] }] },
+      { id: 'tablet-abyss-strong', group: 'Abyss', label: 'Any strong modifier', hint: 'Any listed Abyss reward, depth, scaling or generic modifier', types: ['abyss'], wantGroups: [{ label: 'Abyss modifier', ids: [941032, 941110, 941115, 941028, 941083, 941092, 941091, 941004] }] },
+      { id: 'tablet-abyss-rare-pair', group: 'Abyss', label: 'Rare pack combo', hint: 'Rare Monsters + Monster Rarity on the same tablet', types: ['abyss'], wantGroups: [{ label: 'Increased number of Rare Monsters', ids: [941092] }, { label: 'Increased Monster Rarity', ids: [941091] }] },
+      { id: 'tablet-abyss-rare-package', group: 'Abyss', label: 'Rare pack + Abyss support', hint: 'Rare pack pair + any listed Abyss or generic support', types: ['abyss'], wantGroups: [{ label: 'Increased number of Rare Monsters', ids: [941092] }, { label: 'Increased Monster Rarity', ids: [941091] }, { label: 'Abyss / generic support', ids: [941032, 941110, 941115, 941028, 941083, 941004] }] },
+      { id: 'tablet-expedition-strong', group: 'Expedition', label: 'Any strong modifier', hint: 'Any listed Expedition Runic, boss, rarity or rare-monster modifier', types: ['expedition'], wantGroups: [{ label: 'Expedition modifier', ids: [941059, 941107, 941055, 941116, 941115, 941028, 941091, 941092] }] },
+      { id: 'tablet-expedition-runic-support', group: 'Expedition', label: 'Runic remnants + support', hint: 'Additional Runic Modifier + any listed Expedition or generic support', types: ['expedition'], wantGroups: [{ label: 'Additional Runic Modifier', ids: [941107] }, { label: 'Expedition / generic support', ids: [941059, 941055, 941116, 941115, 941028, 941091, 941092] }] },
+      { id: 'tablet-expedition-boss', group: 'Expedition', label: 'Encased Boss + Rare Modifier', hint: 'Additional encased Boss + an additional Rare Modifier', types: ['expedition'], wantGroups: [{ label: 'Additional encased Boss', ids: [941055] }, { label: 'Additional Rare Modifier', ids: [941116] }] }
     ]
   },
   {
@@ -664,11 +680,59 @@ export function generateCoreRegex({ active, core, state, gameProfile = 'poe2', t
   return parts;
 }
 
+/**
+ * Return the wanted-token groups that define the AND-of-OR match.
+ *
+ * Every group is a quoted alternation: satisfying any one of its modifiers is
+ * enough, while every group has to be satisfied. Flat Any/All usage stays the
+ * legacy one-group-or-singletons form. Templates set `state.affixGroups` to a
+ * list of {label, ids}; manually wanted tokens outside those groups are added
+ * as required singleton groups rather than being silently omitted.
+ */
+export function wantedAffixGroups(state) {
+  const wanted = [...state.affixes.keys()];
+  if (!wanted.length) return [];
+  const wantedSet = new Set(wanted);
+  const covered = new Set();
+  const explicit = [];
+  if (Array.isArray(state.affixGroups)) {
+    for (const entry of state.affixGroups) {
+      const rawIds = Array.isArray(entry) ? entry : entry?.ids || entry?.tokens || entry?.affixes || [];
+      const ids = [];
+      for (const rawId of rawIds) {
+        const id = Number(rawId);
+        if (!wantedSet.has(id) || covered.has(id) || ids.includes(id)) continue;
+        ids.push(id);
+      }
+      if (!ids.length) continue;
+      ids.forEach((id) => covered.add(id));
+      explicit.push({
+        label: String((!Array.isArray(entry) && entry?.label) || (ids.length > 1 ? 'Any of these' : 'Required modifier')),
+        ids,
+        explicit: true
+      });
+    }
+  }
+  if (explicit.length) {
+    for (const id of wanted) {
+      if (!covered.has(id)) explicit.push({ label: 'Also required', ids: [id], explicit: true });
+    }
+    return explicit;
+  }
+  if (state.mode === 'all') return wanted.map((id) => ({ label: '', ids: [id], explicit: false }));
+  return [{ label: '', ids: wanted, explicit: false }];
+}
+
 export function generateAffixRegex({ state, affixTokens = [] }) {
-  const selected = affixTokens.filter((token) => state.affixes.has(token.id));
-  if (!selected.length) return null;
-  if (state.mode === 'all') return selected.map((token) => quote(token.regex));
-  return [quote(selected.map((token) => token.regex).join('|'))];
+  const byId = new Map(affixTokens.map((token) => [token.id, token]));
+  const groups = wantedAffixGroups(state)
+    .map((group) => ({
+      ...group,
+      regexes: [...new Set(group.ids.map((id) => byId.get(id)?.regex).filter(Boolean))]
+    }))
+    .filter((group) => group.regexes.length);
+  if (!groups.length) return null;
+  return groups.map((group) => quote(group.regexes.join('|')));
 }
 
 export function generateAvoidRegex({ state, affixTokens = [] }) {
@@ -1040,7 +1104,7 @@ function parseAffixTerm(term, affixTokens, state, kind) {
       state.avoid.delete(token.id);
     }
   }
-  return { count: tokens.length, joined: tokens.length > 1 };
+  return { count: tokens.length, joined: tokens.length > 1, ids: tokens.map((token) => token.id) };
 }
 
 function knownBaseValue(value, active, profiles) {
@@ -1086,6 +1150,7 @@ export function parseRegexForCategory({
     core,
     types: new Set(),
     affixes: new Map(),
+    affixGroups: [],
     avoid: new Map(),
     hideT17: false,
     sockets: { links: 0, r: 0, g: 0, b: 0 },
@@ -1103,6 +1168,7 @@ export function parseRegexForCategory({
   let fieldTerms = 0;
   let flagTerms = 0;
   let joinedFieldTerms = false;
+  const wantedGroups = [];
   const unmatched = [];
   let quotedIndex = 0;
 
@@ -1163,6 +1229,7 @@ export function parseRegexForCategory({
         matched = true;
         wantedTerms += 1;
         if (wanted.joined) wantedJoined = true;
+        wantedGroups.push({ ids: wanted.ids, joined: wanted.joined });
       }
     }
     if (!matched && isFirstQuoted && !baseParsed && literalBaseValue(value)) {
@@ -1184,6 +1251,7 @@ export function parseRegexForCategory({
     else if (fieldTerms + flagTerms >= 2) state.mode = 'all';
     else state.mode = 'any';
   } else if (wantedJoined) {
+    if (wantedGroups.length > 1) state.affixGroups = wantedGroups.map((group) => ({ label: '', ids: group.ids.slice() }));
     state.mode = 'any';
   } else if (wantedTerms >= 2) {
     state.mode = 'all';

@@ -72,6 +72,12 @@ function presetTokenMap(entries, tokens) {
   return map;
 }
 
+function presetTokenGroups(groups, tokens) {
+  return (groups || [])
+    .map((group) => ({ label: String(group.label || ''), ids: [...presetTokenMap(group.ids || [], tokens).keys()] }))
+    .filter((group) => group.ids.length);
+}
+
 function stateFor(profile, id, overrides = {}) {
   const active = category(profile, id);
   const tokens = tokensFor(active);
@@ -155,6 +161,7 @@ test('every builder preset round-trips through recognition', () => {
           core: blankCore(active, preset.core || {}),
           types: new Set(preset.types || []),
           affixes: presetTokenMap([...(preset.affixes || []), ...(preset.want || [])], tokens),
+          affixGroups: presetTokenGroups(preset.wantGroups, tokens),
           avoid: presetTokenMap([...(preset.avoid || []), ...(preset.avoidText || [])], tokens),
           hideT17: false,
           sockets: { links: 0, r: 0, g: 0, b: 0 },
@@ -163,6 +170,7 @@ test('every builder preset round-trips through recognition', () => {
           custom: '',
           extraRaw: []
         };
+        for (const group of state.affixGroups) for (const id of group.ids) state.affixes.set(id, true);
         const { regex, parsed, rebuilt } = roundTrip(profile, active.id, state);
         assert.equal(parsed.exact, true, `${profile}/${active.id}/${preset.id} recognition`);
         assert.equal(parsed.profile, profile, `${profile}/${active.id}/${preset.id} profile`);

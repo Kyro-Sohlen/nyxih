@@ -152,7 +152,7 @@ check(
     read('src/renderer/js/regex-builder-window.js').includes('renderSelectedList();') &&
     read('src/renderer/styles/regex-builder.css').includes('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)') &&
     read('src/renderer/styles/regex-builder.css').includes('@media (max-width: 900px)') &&
-    read('test/regex-builder-ui.test.mjs').includes('Clear all clears wanted and avoided maps only, then syncs both columns') &&
+    read('test/regex-builder-ui.test.mjs').includes('Clear all clears wanted, avoided and recipe-group state, then syncs both columns') &&
     read('test/regex-builder-ui.test.mjs').includes('grid-template-columns:\\s*minmax\\(0,\\s*1fr\\)\\s+minmax\\(0,\\s*1fr\\)') &&
     main.includes('regexSplitOk') &&
     main.includes('regexClearOk') &&

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1318",
+  "latestAppVersion": "1.0.1319",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-29",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1318 — Share Farming Plan has a one-line link with inline Copy link, a public listing description, and a choice to show your current character name or your GGG account name. Rapid Buy highlight regex now includes active Waystone Endgame Filters.",
+  "notes": "Nyxih 1.0.1319 — Regex Builder now supports grouped AND-of-OR recipes and ships 19 ready-to-use Tablet recipes for Universal add-ons, Ritual, Delirium, Breach, Temple, Abyss and Expedition.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1318-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1318-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1319-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1319-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

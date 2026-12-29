@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { wantedAffixGroups } from '../src/renderer/js/regex-core.js';
 
 /**
  * Source-level checks for the Regex Builder's two-column Modifiers area.
@@ -160,7 +161,7 @@ test('Modifiers area splits into available and added columns', () => {
 test('Added rows are built from both wanted and avoided maps, wanted first', () => {
   const body = extractFunctionBody(js, 'selectedAffixEntries');
   assert.doesNotMatch(body, /affixSearch|hideT17|visibleAffixes|availableAffixes/);
-  const selectedAffixEntries = compile(body, ['state', 'category', 'affixTokensFor'], 'selectedAffixEntries');
+  const selectedAffixEntries = compile(body, ['state', 'category', 'affixTokensFor', 'wantedAffixGroups'], 'selectedAffixEntries');
   const tokens = [
     { id: 1, name: 'One', text: 'One', regex: 'one' },
     { id: 2, name: 'Two', text: 'Two', regex: 'two' },
@@ -173,7 +174,7 @@ test('Added rows are built from both wanted and avoided maps, wanted first', () 
     affixSearch: 'zzz',
     hideT17: true
   };
-  const entries = selectedAffixEntries(state, () => ({ id: 'test' }), () => tokens);
+  const entries = selectedAffixEntries(state, () => ({ id: 'test' }), () => tokens, wantedAffixGroups);
   assert.deepEqual(
     entries.map(({ token, kind }) => [token.id, kind]),
     [[4, 'want'], [1, 'want'], [2, 'avoid'], [3, 'avoid']]
@@ -207,14 +208,74 @@ test('Added rows show a badge, name and remove button; empty state is clear', ()
   assert.match(wanted, /from wanted/);
 
   const listBody = extractFunctionBody(js, 'selectedListHtml');
-  const renderList = compile(listBody, ['selectedAffixHtml', 'entries'], 'selectedListHtml');
+  const renderList = compile(listBody, ['selectedAffixHtml', 'esc', 'entries'], 'selectedListHtml');
   const rowStub = (entry) => `[${entry.token.id}:${entry.kind}]`;
-  assert.match(renderList(rowStub, []), /rb-selected-empty/);
-  assert.match(renderList(rowStub, []), /Nothing added yet/);
+  assert.match(renderList(rowStub, escapeHtml, []), /rb-selected-empty/);
+  assert.match(renderList(rowStub, escapeHtml, []), /Nothing added yet/);
   assert.equal(
-    renderList(rowStub, [{ token: { id: 1 }, kind: 'want' }, { token: { id: 2 }, kind: 'avoid' }]),
+    renderList(rowStub, escapeHtml, [{ token: { id: 1 }, kind: 'want' }, { token: { id: 2 }, kind: 'avoid' }]),
     '[1:want][2:avoid]'
   );
+});
+
+test('Grouped recipes keep OR alternatives together under explicit AND headings', () => {
+  const body = extractFunctionBody(js, 'selectedAffixEntries');
+  const selectedAffixEntries = compile(body, ['state', 'category', 'affixTokensFor', 'wantedAffixGroups'], 'selectedAffixEntries');
+  const tokens = [1, 2, 3, 4, 5].map((id) => ({ id, name: `Modifier ${id}`, regex: `rx${id}` }));
+  const state = {
+    affixes: new Map([[1, true], [2, true], [3, true], [4, true]]),
+    affixGroups: [{ label: 'Jackpot', ids: [1] }, { label: 'Support', ids: [3, 4] }],
+    avoid: new Map([[5, true]]),
+    mode: 'any'
+  };
+  const entries = selectedAffixEntries(state, () => ({ id: 'tablet' }), () => tokens, wantedAffixGroups);
+  assert.deepEqual(entries.map((entry) => [entry.token.id, entry.kind, entry.groupLabel || '', Boolean(entry.groupAny)]), [
+    [1, 'want', 'Jackpot', false],
+    [3, 'want', 'Support', true],
+    [4, 'want', 'Support', true],
+    [2, 'want', 'Also required', false],
+    [5, 'avoid', '', false]
+  ]);
+
+  const listBody = extractFunctionBody(js, 'selectedListHtml');
+  const renderList = compile(listBody, ['selectedAffixHtml', 'esc', 'entries'], 'selectedListHtml');
+  const row = (entry) => `[${entry.token.id}:${entry.kind}]`;
+  const html = renderList(row, escapeHtml, entries);
+  assert.equal((html.match(/class="rb-rule-group"/g) || []).length, 3);
+  assert.match(html, /<div class="rb-rule-group"><strong>Jackpot<\/strong><span>required<\/span><\/div>\[1:want\]/);
+  assert.match(html, /<div class="rb-rule-group"><strong>Support<\/strong><span>any one matches<\/span><\/div>\[3:want\]\[4:want\]/);
+  assert.match(html, /<div class="rb-rule-group"><strong>Also required<\/strong><span>required<\/span><\/div>\[2:want\]/);
+  assert.ok(html.endsWith('[5:avoid]'), 'avoid entries stay after wanted groups without a rule heading');
+});
+
+test('Tablet recipes expose grouped subcategories and mark the loaded recipe', () => {
+  const presetHtml = compile(extractFunctionBody(js, 'presetHtml'), ['preset', 'state', 'esc'], 'presetHtml');
+  const presetsHtml = compile(extractFunctionBody(js, 'presetsHtml'), ['active', 'state', 'esc', 'presetHtml'], 'presetsHtml');
+  const active = {
+    presets: [
+      { id: 'u', group: 'Universal', label: 'Universal', hint: 'U' },
+      { id: 'r1', group: 'Ritual', label: 'Ritual one', hint: 'R' },
+      { id: 'r2', group: 'Ritual', label: 'Ritual two', hint: 'R' },
+      { id: 'b', group: 'Breach', label: 'Breach', hint: 'B' }
+    ]
+  };
+  const state = { preset: 'r1', presetGroup: 'Ritual' };
+  const ritual = presetsHtml(active, state, escapeHtml, (preset) => presetHtml(preset, state, escapeHtml));
+  for (const group of ['all', 'Universal', 'Ritual', 'Breach']) assert.match(ritual, new RegExp(`data-preset-group="${group}"`));
+  assert.equal((ritual.match(/data-preset="r\d"/g) || []).length, 2, 'only the chosen subcategory is shown');
+  assert.equal(ritual.includes('data-preset="b"'), false);
+  assert.match(ritual, /class="rb-preset is-active" data-preset="r1"/);
+  assert.match(ritual, /data-preset-group="Ritual"[^>]*aria-pressed="true"[^>]*>Ritual</);
+  state.presetGroup = 'all';
+  const all = presetsHtml(active, state, escapeHtml, (preset) => presetHtml(preset, state, escapeHtml));
+  assert.equal((all.match(/data-preset="/g) || []).length, 4);
+  state.presetGroup = 'missing';
+  assert.equal((presetsHtml(active, state, escapeHtml, (preset) => presetHtml(preset, state, escapeHtml)).match(/data-preset="/g) || []).length, 4, 'unknown tab falls back to all');
+  assert.match(js, /main\.querySelectorAll\('\[data-preset-group\]'\)/);
+  assert.match(css, /\.rb-preset-tabs\s*\{/);
+  assert.match(ruleBody('.rb-preset.is-active'), /--brass-soft/);
+  assert.match(ruleBody('.rb-rule-group'), /font:\s*600 13px/);
+  assert.match(css, /\.rb-group-mode-note\s*\{/);
 });
 
 test('Counters, Clear all state and the added list refresh without a full render', () => {
@@ -263,7 +324,7 @@ test('Counters, Clear all state and the added list refresh without a full render
   assert.doesNotThrow(() => renderSelectedList({ getElementById: () => null }, () => 'unused', () => []));
 });
 
-test('Clear all clears wanted and avoided maps only, then syncs both columns', () => {
+test('Clear all clears wanted, avoided and recipe-group state, then syncs both columns', () => {
   const body = extractBlockBody(js, HANDLER.clearAll);
   const runClear = new Function('state', 'main', 'syncModifierRow', 'renderSelectedList', 'refreshPreview', body);
   const core = { rare: true };
@@ -271,6 +332,7 @@ test('Clear all clears wanted and avoided maps only, then syncs both columns', (
   const sockets = { links: 4 };
   const state = {
     affixes: new Map([[1, true], [3, true]]),
+    affixGroups: [{ label: 'Anchor', ids: [1, 3] }],
     avoid: new Map([[2, true]]),
     affixSearch: 'regen',
     custom: 'Breach',
@@ -301,6 +363,7 @@ test('Clear all clears wanted and avoided maps only, then syncs both columns', (
 
   assert.equal(state.affixes.size, 0, 'wanted map should be cleared');
   assert.equal(state.avoid.size, 0, 'avoided map should be cleared');
+  assert.deepEqual(state.affixGroups, [], 'recipe groups should not survive Clear all');
   assert.deepEqual(selectorCalls, ['[data-affix-row]']);
   assert.deepEqual(calls, [['sync', rows[0]], ['sync', rows[1]], ['sync', rows[2]], 'list', 'preview']);
   assert.equal(state.affixSearch, 'regen', 'search text must survive Clear all');
@@ -478,6 +541,25 @@ test('Want/Avoid toggles update the added list and preview without re-rendering 
   assert.deepEqual(rows.map((row) => row.hidden), [false, true]);
   runSearch(searchState, searchMain, { target: { value: '' } });
   assert.deepEqual(rows.map((row) => row.hidden), [false, false]);
+});
+
+test('Choosing flat Any/All after a grouped recipe clears group logic and refreshes the headings', () => {
+  const body = extractBlockBody(js, "main.querySelectorAll('[data-affix-mode]').forEach((button) => button.addEventListener('click', () => {");
+  const runMode = new Function('state', 'main', 'button', 'renderSelectedList', 'refreshPreview', body);
+  const state = { mode: 'any', affixGroups: [{ label: 'Anchor', ids: [1] }, { label: 'Support', ids: [2, 3] }] };
+  const modes = [{ dataset: { affixMode: 'all' }, classList: { toggle() {} } }, { dataset: { affixMode: 'any' }, classList: { toggle() {} } }];
+  const calls = [];
+  const main = {
+    querySelectorAll: (selector) => { assert.equal(selector, '[data-affix-mode]'); return modes; },
+    querySelector: (selector) => {
+      assert.equal(selector, '.rb-group-mode-note');
+      return { remove: () => calls.push('remove-note') };
+    }
+  };
+  runMode(state, main, modes[0], () => calls.push('list'), () => calls.push('preview'));
+  assert.equal(state.mode, 'all');
+  assert.deepEqual(state.affixGroups, []);
+  assert.deepEqual(calls, ['remove-note', 'list', 'preview']);
 });
 
 test('CSS splits the area into two columns with independent, matching scroll areas', () => {

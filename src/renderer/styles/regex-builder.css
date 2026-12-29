@@ -148,6 +148,10 @@ button, input { font-family: var(--font); }
 .rb-help { width: 26px; height: 26px; border: 1px solid var(--stroke); border-radius: 50%; background: transparent; color: var(--faint); font: 600 13px var(--font); cursor: pointer; }
 .rb-help:hover { color: var(--brass-bright); border-color: var(--brass-line); }
 .rb-presets { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.rb-preset-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
+.rb-preset-tab { height: 25px; padding: 0 9px; border: 1px solid var(--stroke); border-radius: 999px; background: transparent; color: var(--muted); font: 13px var(--font); cursor: pointer; }
+.rb-preset-tab:hover { color: var(--text); border-color: var(--brass-line); background: var(--brass-soft); }
+.rb-preset-tab.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
 .rb-preset {
   display: flex; flex-direction: column; gap: 2px; padding: 7px 9px;
   border: 1px solid var(--stroke); border-radius: 6px; background: color-mix(in srgb, var(--text) 3%, transparent);
@@ -156,6 +160,8 @@ button, input { font-family: var(--font); }
 .rb-preset strong { font: 600 13px var(--font); }
 .rb-preset span { color: var(--faint); font-size: 13px; }
 .rb-preset:hover { border-color: var(--brass-line); background: var(--brass-soft); }
+.rb-preset.is-active { border-color: var(--brass-line); background: var(--brass-soft); }
+.rb-preset.is-active strong { color: var(--brass-bright); }
 .rb-help-box { margin: 0 16px 10px; padding: 8px 9px; border: 1px solid var(--brass-line); border-radius: 6px; color: var(--muted); font-size: 13px; line-height: 1.45; background: var(--brass-soft); }
 .rb-block { margin-bottom: 14px; }
 .rb-block h3 { margin: 0 0 7px; color: var(--brass); font: 600 13px var(--font); letter-spacing: .11em; text-transform: uppercase; }
@@ -244,6 +250,9 @@ button, input { font-family: var(--font); }
 }
 .rb-selected.is-want { border-color: var(--brass-line); background: var(--brass-soft); }
 .rb-selected.is-avoid { border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: color-mix(in srgb, var(--danger) 7%, transparent); }
+.rb-rule-group { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 7px 2px 2px; color: var(--brass-bright); font: 600 13px var(--font); line-height: 1.3; }
+.rb-rule-group:first-child { margin-top: 2px; }
+.rb-rule-group span { flex: none; color: var(--faint); font-weight: 400; white-space: nowrap; }
 .rb-selected-badge {
   flex: none; min-width: 48px; padding: 1px 5px; border: 1px solid var(--stroke); border-radius: 3px;
   font: 600 13px var(--font); line-height: 1.4; text-align: center;
@@ -285,9 +294,10 @@ button, input { font-family: var(--font); }
 .rb-nav-tools { margin-top: 9px; }
 .rb-nav-action { border-color: var(--brass-line); background: var(--brass-soft); }
 
-.rb-mod-mode { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; color: var(--faint); font-size: 13px; }
+.rb-mod-mode { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; color: var(--faint); font-size: 13px; }
 .rb-mode-btn { height: 23px; padding: 0 8px; border: 1px solid var(--stroke); border-radius: 4px; background: transparent; color: var(--faint); font: 13px var(--font); cursor: pointer; }
 .rb-mode-btn.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
+.rb-group-mode-note { flex: 1; min-width: 180px; color: var(--faint); font: 13px/1.3 var(--font); font-style: normal; }
 
 @media (max-width: 900px) {
   .rb-affix-split { grid-template-columns: minmax(0, 1fr); }

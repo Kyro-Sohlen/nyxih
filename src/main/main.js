@@ -7195,6 +7195,7 @@ let priceTrapOk = false;
   let regexSplitOk = false;
   let regexClearOk = false;
   let regexEditOk = false;
+  let regexRecipeOk = false;
   let communityLinksOk = false;
   let communityLinksDetails = {};
   let communityLinkFailures = [];
@@ -14865,8 +14866,91 @@ let priceTrapOk = false;
         regexAfterClear.emptyText &&
         regexAfterClear.preview !== regexSplitState.preview
     );
+    const regexProfileBeforeRecipe = settingsStore.get().gameProfile;
+    if (regexProfileBeforeRecipe !== 'poe2') {
+      settingsStore.update({ gameProfile: 'poe2' });
+      broadcast();
+      await wait(500);
+    }
+    const regexRecipeState = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      document.querySelector('[data-category="tablet"]')?.click();
+      const tabs = [...document.querySelectorAll('[data-preset-group]')].map((button) => button.textContent.trim());
+      const allCount = document.querySelectorAll('[data-preset]').length;
+      document.querySelector('[data-preset-group="Ritual"]')?.click();
+      const ritualCount = document.querySelectorAll('[data-preset]').length;
+      const ritualTabActive = Boolean(document.querySelector('[data-preset-group="Ritual"]')?.classList.contains('is-active'));
+      document.querySelector('[data-preset="tablet-ritual-jackpot-support"]')?.click();
+      const selected = [...document.querySelectorAll('#rb-selected-list [data-selected-affix]')];
+      return {
+        tabs,
+        allCount,
+        ritualCount,
+        ritualTabActive,
+        selectedCount: selected.length,
+        wanted: selected.filter((entry) => entry.dataset.selectedKind === 'want').length,
+        wantedPreview: [...document.querySelectorAll('#rb-selected-list [data-selected-affix] strong')].slice(0, 2).map((entry) => entry.textContent),
+        headings: [...document.querySelectorAll('#rb-selected-list .rb-rule-group')].map((entry) => ({ label: entry.querySelector('strong')?.textContent || '', mode: entry.querySelector('span')?.textContent || '' })),
+        activePreset: document.querySelector('.rb-preset.is-active')?.dataset.preset || '',
+        activePresetCount: document.querySelectorAll('.rb-preset.is-active').length,
+        activeModeCount: document.querySelectorAll('[data-affix-mode].is-active').length,
+        note: document.querySelector('.rb-group-mode-note')?.textContent || '',
+        ritualType: Boolean(document.querySelector('[data-type="ritual"]')?.classList.contains('is-active')),
+        rare: Boolean(document.querySelector('[data-core="rare"]')?.checked),
+        preview: document.getElementById('rb-preview')?.textContent || '',
+        length: document.getElementById('rb-length')?.textContent || ''
+      };
+    })()`);
+    await wait(250);
+    await capture(regexBuilderWindow, 'regex-builder-tablet-recipes');
+    await regexBuilderWindow.webContents.executeJavaScript(
+      "document.querySelector('.rb-mod-mode')?.scrollIntoView({ block: 'start' }); true"
+    );
+    await wait(250);
+    const regexRecipeDetail = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      const headings = [...document.querySelectorAll('#rb-selected-list .rb-rule-group')];
+      const split = document.querySelector('.rb-affix-split')?.getBoundingClientRect();
+      return {
+        headingsVisible: headings.length === 2 && headings.every((entry) => { const rect = entry.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight; }),
+        selectedRows: document.querySelectorAll('#rb-selected-list .rb-selected').length,
+        leftWanted: document.querySelectorAll('#rb-affix-list .rb-affix.is-on').length,
+        splitWidth: split?.width || 0
+      };
+    })()`);
+    await capture(regexBuilderWindow, 'regex-builder-tablet-recipe-groups');
+    regexRecipeOk = Boolean(
+      regexRecipeState.tabs.includes('All recipes') &&
+        ['Universal', 'Ritual', 'Delirium', 'Breach', 'Temple', 'Abyss', 'Expedition'].every((label) => regexRecipeState.tabs.includes(label)) &&
+        regexRecipeState.allCount === 19 &&
+        regexRecipeState.ritualCount === 4 &&
+        regexRecipeState.ritualTabActive &&
+        regexRecipeState.selectedCount === 5 &&
+        regexRecipeState.wanted === 5 &&
+        regexRecipeState.headings.length === 2 &&
+        regexRecipeState.headings[0].label === 'Ritual jackpot' &&
+        regexRecipeState.headings[0].mode === 'required' &&
+        regexRecipeState.headings[1].label === 'Omens / Tribute support' &&
+        regexRecipeState.headings[1].mode === 'any one matches' &&
+        regexRecipeState.activePreset === 'tablet-ritual-jackpot-support' &&
+        regexRecipeState.activePresetCount === 1 &&
+        regexRecipeState.activeModeCount === 0 &&
+        regexRecipeState.note.includes('Grouped recipe: satisfy every heading') &&
+        regexRecipeState.ritualType &&
+        regexRecipeState.rare === false &&
+        regexRecipeState.preview === '"Tablet" "tual" "allow" "be om|ferri|ling favours at|sacri"' &&
+        regexRecipeState.length === regexRecipeState.preview.length + '/250' &&
+        regexRecipeDetail.headingsVisible &&
+        regexRecipeDetail.selectedRows === 5 &&
+        regexRecipeDetail.leftWanted === 5 &&
+        regexRecipeDetail.splitWidth > 0
+    );
+    if (!regexRecipeOk) console.log('SMOKE_REGEX_RECIPE ' + JSON.stringify({ state: regexRecipeState, detail: regexRecipeDetail }, null, 2));
     closeRegexBuilderWindow();
     await wait(250);
+    if (regexProfileBeforeRecipe !== 'poe2') {
+      settingsStore.update({ gameProfile: regexProfileBeforeRecipe });
+      broadcast();
+      await wait(250);
+    }
     brandLogosOk = Boolean(noteLogoOk && searchLogoOk && marketLogoOk && regexLogoOk);
     dividerOk = Boolean(
       companionRuleOk && noteRuleOk && searchRuleOk && marketRuleOk && regexRuleOk && compareRuleOk
@@ -15146,6 +15230,7 @@ let priceTrapOk = false;
       regexSplitOk,
       regexClearOk,
       regexEditOk,
+      regexRecipeOk,
       noteLensOk,
       brandLogosOk,
       dividerOk,
@@ -15312,6 +15397,7 @@ let priceTrapOk = false;
     if (!regexSplitOk) throw new Error('Regex Builder modifiers did not split into available + added columns');
     if (!regexClearOk) throw new Error('Regex Builder remove / Clear all did not update added modifiers and preview');
     if (!regexEditOk) throw new Error('Regex Builder did not load an existing saved regex or start a new one cleanly');
+    if (!regexRecipeOk) throw new Error('Regex Builder tablet recipe groups did not load or render as an AND of OR requirements');
     if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');

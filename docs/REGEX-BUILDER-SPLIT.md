@@ -3,6 +3,8 @@
 **Date:** 2026-12-15  
 **Scope:** Regex Builder modifier picker (0.103.7)
 
+**Current update (1.0.1319):** grouped recipes extend this layout without changing its equal two-column split. Wanted rows can now sit under `.rb-rule-group` headings (`required` / `any one matches`) produced by `wantedAffixGroups`. Clear all also clears `state.affixGroups`, and choosing a flat All/Any mode clears grouping and refreshes the Added headings. `generateAffixRegex` is now group-aware (one quoted OR term per required group); normal flat selections still produce the same regex as before. Tablet subcategory tabs and recipe cards live above the Modifiers block.
+
 ## Request
 
 > "when somewhere we have these long lists, we can divide that area horizontally
