@@ -71,20 +71,23 @@ export function publicPlanFacts(plan) {
   return facts;
 }
 
-function groupLabel(subtree) {
-  return subtree === 'General' || !subtree ? 'Core Atlas' : String(subtree);
+function groupLabel(subtree, game = 'poe2') {
+  if (subtree === 'General') return 'Core Atlas';
+  if (subtree) return String(subtree);
+  return game === 'poe1' ? 'Atlas' : 'Core Atlas';
 }
 
 export function publicPlanNodeGroups(plan, graph) {
   const groups = new Map();
+  const game = graph?.tree?.game === 'poe1' ? 'poe1' : 'poe2';
   for (const raw of Array.isArray(plan?.nodes) ? plan.nodes : []) {
     const node = graph?.nodes?.get(Number(raw));
     if (!node) continue;
-    const label = node.name || `${groupLabel(node.subTree)} start`;
+    const label = node.name || `${groupLabel(node.subTree, game)} start`;
     const index = Number(plan?.choices?.[raw]);
     const choice = Number.isInteger(index) && node.choices?.[index] ? node.choices[index] : null;
     const entry = { name: label, choice: choice ? choice.name : '' };
-    const group = groupLabel(node.subTree);
+    const group = groupLabel(node.subTree, game);
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(entry);
   }

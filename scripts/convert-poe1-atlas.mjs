@@ -3,6 +3,36 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT_ID = '29045';
+const SOURCE_COMMIT = '24bd611b33fb727c0d1264185599fdd973d02d2d';
+
+function localAssetName(url) {
+  return String(url || '').split('/').pop().split('?')[0];
+}
+
+/**
+ * GGG exports five pixel-density levels per sprite group. Nyxih renders in
+ * world units, so keep the sharpest level and let the canvas scale it. Every
+ * icon stays addressed by the exact official icon key; no art is guessed from
+ * display names.
+ */
+export function normalizePoe1Sprites(source) {
+  const sprites = {};
+  for (const [groupName, levels] of Object.entries(source.sprites || {})) {
+    const best = Object.entries(levels || {})
+      .map(([zoom, sheet]) => ({ zoom: Number(zoom), sheet }))
+      .filter(({ zoom, sheet }) => Number.isFinite(zoom) && zoom > 0 && sheet)
+      .sort((left, right) => right.zoom - left.zoom)[0];
+    if (!best) continue;
+    sprites[groupName] = {
+      zoom: best.zoom,
+      file: `atlas-art-poe1/${localAssetName(best.sheet.filename)}`,
+      w: best.sheet.w,
+      h: best.sheet.h,
+      coords: best.sheet.coords || {}
+    };
+  }
+  return sprites;
+}
 
 /**
  * Convert GGG's official 3.30 Atlas tree (nodes grouped by orbit) into the
@@ -63,21 +93,49 @@ export function convertPoe1Atlas(source, { patch = '3.30.0c' } = {}) {
       edges.set(`${a}:${b}`, { from: a, to: b });
     }
   }
+  const nodesList = Object.values(nodes);
+  const bounds = {
+    minX: Math.min(...nodesList.map((node) => node.x)),
+    minY: Math.min(...nodesList.map((node) => node.y)),
+    maxX: Math.max(...nodesList.map((node) => node.x)),
+    maxY: Math.max(...nodesList.map((node) => node.y))
+  };
   return {
-    schema: 1, game: 'poe1', patch, title: 'Atlas', pointBudget: Number(source.points?.totalPoints) || 150,
-    source: { repo: 'grindinggear/atlastree-export', format: 'official-3.30-node-groups' },
-    bounds: { minX: source.min_x, minY: source.min_y, maxX: source.max_x, maxY: source.max_y },
-    roots: [Number(ROOT_ID)],
+    schema: 1, game: 'poe1', patch, title: 'Path of Exile 1 Atlas Passive Tree', pointBudget: Number(source.points?.totalPoints) || 150,
+    source: { repo: 'grindinggear/atlastree-export', commit: SOURCE_COMMIT, version: patch, format: 'official-3.30-node-groups' },
+    bounds,
+    roots: [Number(source.rootId || ROOT_ID)],
     nodes, edges: [...edges.values()].sort((a, b) => a.from - b.from || a.to - b.to),
-    sprites: source.sprites,
+    sprites: normalizePoe1Sprites(source),
     groups: source.groups,
     constants: source.constants,
-    imageZoomLevels: source.imageZoomLevels
+    imageZoomLevels: source.imageZoomLevels,
+    art: {
+      background: { sprite: 'atlasBackground', coord: 'AtlasPassiveBackground', anchor: 'root' },
+      groupBackgroundSprite: 'groupBackground',
+      startNodeSprite: 'startNode'
+    }
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [input, output] = process.argv.slice(2);
+  const [input, output] = process.argv.slice(2).filter((value) => !value.startsWith('--'));
   if (!input || !output) throw new Error('Usage: node scripts/convert-poe1-atlas.mjs <official-tree.json> <normalized.json>');
-  fs.writeFileSync(output, JSON.stringify(convertPoe1Atlas(JSON.parse(fs.readFileSync(input, 'utf8')))));
+  const normalized = convertPoe1Atlas(JSON.parse(fs.readFileSync(input, 'utf8')));
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.writeFileSync(output, JSON.stringify(normalized));
+  if (!process.argv.includes('--no-assets')) {
+    const sourceAssets = path.join(path.dirname(input), 'assets');
+    const targetAssets = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'renderer', 'assets', 'atlas-art-poe1');
+    fs.mkdirSync(targetAssets, { recursive: true });
+    let copied = 0;
+    for (const file of fs.readdirSync(sourceAssets)) {
+      const from = path.join(sourceAssets, file);
+      if (!fs.statSync(from).isFile()) continue;
+      fs.copyFileSync(from, path.join(targetAssets, file));
+      copied += 1;
+    }
+    console.log(`Copied ${copied} PoE1 Atlas art files to src/renderer/assets/atlas-art-poe1.`);
+  }
+  console.log(`Wrote ${output}: ${Object.keys(normalized.nodes).length} nodes, ${normalized.edges.length} edges, ${normalized.pointBudget} points.`);
 }

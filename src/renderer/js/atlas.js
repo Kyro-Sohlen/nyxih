@@ -1,4 +1,4 @@
-import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, searchNodeHits, pathTo, SUBTREES } from './atlas-core.js';
+import { buildGraph, cleanPlan, emptyPlan, allocatedSet, spent, spentByTree, toggleNode, setChoice, shareEncode, shareDecode, searchNodes, searchNodeHits, pathTo } from './atlas-core.js';
 import { enhanceSelects } from './select-menu.js';
 import { TABLET_TYPES } from './regex-core.js';
 import POE2_AFFIXES from './regex-affixes-poe2.js';
@@ -41,8 +41,10 @@ function nodeIcon(node) {
   }
   const img = iconCache.get(node.icon); return img.complete && img.naturalWidth ? img : null;
 }
-let tree, graph, serverState = { plans: [], activePlanId: '' }, current = null;
+let tree, graph, serverState = { plans: [], activePlanId: '', activePlanIds: {} }, current = null;
 let mastersCatalog = null, pickerKind = '';
+const atlasTrees = {}, atlasGraphs = {}, atlasMasterCatalogs = {};
+let atlasGame = 'poe2';
 let view = { x: 0, y: 0, zoom: 1 }, selected = null, hover = null, undo = [], redo = [], dirtyTimer = null, toastTimer = null;
 let drag = null;
 let searchMatchSet = new Set();
@@ -54,8 +56,13 @@ let sharePayloadTimer = null;
 let reportTargetId = '', reportSubmitting = false;
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const kindOf = (n) => n.keystone ? 'Keystone' : n.notable ? 'Notable' : n.atlasRoot ? 'Tree start' : n.free ? 'Free passive' : 'Passive';
-const subtreeLabel = (s) => s === 'General' ? 'Core Atlas' : s;
+const kindOf = (n) => n.mastery ? 'Mastery' : n.wormhole ? 'Wormhole' : n.keystone ? 'Keystone' : n.notable ? 'Notable' : n.atlasRoot ? 'Tree start' : n.free ? 'Free passive' : 'Passive';
+const subtreeLabel = (s) => s === 'General' ? 'Core Atlas' : s || 'Atlas';
+const gameLabel = (game) => game === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2';
+const planGameOf = (plan) => plan?.game === 'poe1' || plan?.game === 'poe2'
+  ? plan.game
+  : (plan?.patch && atlasTrees.poe1 && plan.patch === atlasTrees.poe1.patch ? 'poe1' : 'poe2');
+const gamePlans = (game = atlasGame) => (serverState.plans || []).filter((plan) => planGameOf(plan) === game);
 const planCost = () => spent(graph, current);
 const lines = (v) => String(v || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 const setupOf = (p = current) => normalizeSetup({
@@ -94,16 +101,18 @@ function refreshButtons() {
   $('atlas-redo').textContent = `↷ Redo${redo.length ? ` (${redo.length})` : ''}`;
 }
 function renderPoints() {
-  const cost = planCost(), label = `${cost} point${cost === 1 ? '' : 's'} spent`;
+  const cost = planCost(), budget = Number(tree?.pointBudget) || 0;
+  const label = budget > 0 ? `${cost} / ${budget} points spent` : `${cost} point${cost === 1 ? '' : 's'} spent`;
   $('atlas-viewer-points').textContent = `${current?.name || 'Atlas'} · ${label}`;
   if (isViewer) return;
   $('atlas-points').textContent = label;
+  $('atlas-points').classList.toggle('is-over-budget', budget > 0 && cost > budget);
   const counts = spentByTree(graph, current), s = setupOf(), bits = [];
   if (s.master) bits.push(`Master: ${s.master}`);
   if (s.waystoneTier) bits.push(`T${s.waystoneTier}${s.waystoneCorrupted ? ' corrupted' : ''} waystone`);
   const tablets = s.tablets.filter(tabletIsConfigured);
   if (tablets.length) bits.push(`Tablets: ${tablets.map((tablet) => tablet.type ? tablet.type.replace(/ Tablet$/i, '') : 'custom').join(', ')}`);
-  $('atlas-tree-counts').innerHTML = SUBTREES.map((name) => `<span><b>${name === 'General' ? 'Atlas' : name}</b> ${counts[name] || 0}</span>`).join('') + (bits.length ? `<span class="atlas-setup-summary">${bits.map(esc).join(' · ')}</span>` : '');
+  $('atlas-tree-counts').innerHTML = Object.entries(counts).map(([name, count]) => `<span><b>${esc(name === 'General' ? 'Atlas' : name)}</b> ${count}</span>`).join('') + (bits.length ? `<span class="atlas-setup-summary">${bits.map(esc).join(' · ')}</span>` : '');
 }
 function renderGuideButton() {
   const button = $('atlas-guide-open');
@@ -300,7 +309,7 @@ function renderPlanSelect() {
   if (isViewer) return;
   const select = $('atlas-plan-select');
   if (!select) return;
-  select.innerHTML = serverState.plans
+  select.innerHTML = gamePlans()
     .map((plan) => {
       const name = plan.id === current.id ? current.name : plan.name;
       return `<option value="${esc(plan.id)}">${esc(name || 'Untitled strategy')}</option>`;
@@ -444,7 +453,7 @@ async function openAtlasGroupTrade(kind) {
   const active = kind === 'tablet' ? activeTablet() : null;
   const statLabels = Object.fromEntries(mapped.filter((m) => m.statId).map((m) => [m.statId, m.text]));
   const label = kind === 'waystone' ? 'Waystone' : `Tablet ${activeTabletIndex + 1}${active?.type ? ` · ${active.type}` : ''}`;
-  const result = await window.nyxih.openInTrade?.({ kind: 'item', queryBody: { query, sort: { price: 'asc' } }, label: `${label} · ${current.name || 'Atlas strategy'}`, statLabels });
+  const result = await window.nyxih.openInTrade?.({ kind: 'item', game: atlasGame, queryBody: { query, sort: { price: 'asc' } }, label: `${label} · ${current.name || 'Atlas strategy'}`, statLabels });
   const included = [
     kind === 'tablet' ? `${positive.filter((m) => m.statId).length} mandatory` : '',
     optional.length ? `${optional.filter((m) => m.statId).length} optional alternative${optional.length === 1 ? '' : 's'}` : '',
@@ -575,6 +584,7 @@ async function persist(immediate = false) {
     const saved = { ...current, updatedAt: new Date().toISOString() };
     serverState.plans = serverState.plans.map((p) => p.id === saved.id ? saved : p);
     serverState.activePlanId = saved.id;
+    serverState.activePlanIds = { ...(serverState.activePlanIds || {}), [saved.game || atlasGame]: saved.id };
     const result = await window.nyxih.atlasSavePlan(saved);
     if (result?.ok === false) toast(result.reason || 'Could not save Atlas strategy.');
   };
@@ -591,13 +601,20 @@ function commit(next, { history = true, message = '' } = {}) {
 function adoptPlan(found) {
   activeTabletIndex = 0;
   resetAnnotationState();
-  current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
-  serverState.activePlanId = current.id; selected = null; undo = []; redo = []; $('atlas-detail').hidden = true;
-  syncMeta(); scheduleDraw(); fitTree();
+  const foundGame = planGameOf(found);
+  if (foundGame !== atlasGame) setAtlasContext(foundGame);
+  current = { ...cleanPlan(graph, found), game: atlasGame, patch: tree.patch, setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
+  serverState.activePlanId = current.id;
+  serverState.activePlanIds = { ...(serverState.activePlanIds || {}), [atlasGame]: current.id };
+  selected = null; hover = null; undo = []; redo = []; $('atlas-detail').hidden = true;
+  searchMatchSet = new Set();
+  if ($('atlas-search').value) { $('atlas-search').value = ''; renderResults(); }
+  if (isViewer) { renderPoints(); renderAnnotations(); } else { syncMeta(); }
+  scheduleDraw(); fitTree();
 }
 async function selectPlan(id) {
   await persist(true);
-  const found = serverState.plans.find((p) => p.id === id); if (!found) return;
+  const found = serverState.plans.find((p) => p.id === id); if (!found || planGameOf(found) !== atlasGame) return;
   adoptPlan(found);
   await window.nyxih.atlasSetActive(current.id);
 }
@@ -605,8 +622,8 @@ async function createPlan(copyFrom = null) {
   if (isViewer) return; await persist(true);
   const now = new Date().toISOString();
   const plan = copyFrom
-    ? { ...clone(copyFrom), id: newId(), name: `${copyFrom.name || 'Strategy'} copy`, share: undefined, createdAt: now, updatedAt: now }
-    : { ...emptyPlan(tree.patch), id: newId(), name: `Strategy ${serverState.plans.length + 1}`, description: '', farming: '', createdAt: now, updatedAt: now };
+    ? { ...clone(copyFrom), game: atlasGame, patch: tree.patch, id: newId(), name: `${copyFrom.name || 'Strategy'} copy`, share: undefined, createdAt: now, updatedAt: now }
+    : { ...emptyPlan(tree.patch), game: atlasGame, id: newId(), name: `Strategy ${gamePlans().length + 1}`, description: '', farming: '', createdAt: now, updatedAt: now };
   serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); await selectPlan(plan.id);
   toast(copyFrom ? 'Strategy duplicated — edit freely.' : 'New Atlas strategy created.');
 }
@@ -621,7 +638,7 @@ async function saveStrategy() {
 let deletingPlan = false;
 async function deletePlan() {
   if (isViewer || deletingPlan) return;
-  if (serverState.plans.length <= 1) { toast('Keep at least one Atlas strategy.'); return; }
+  if (gamePlans().length <= 1) { toast('Keep at least one Atlas strategy.'); return; }
   const publicShare = current.share?.publicAt && current.share?.url && current.share?.editToken ? current.share : null;
   if (!window.confirm(publicShare ? `Delete “${current.name || 'Untitled strategy'}”? This will also remove it from Public Plans.` : `Delete “${current.name || 'Untitled strategy'}”?`)) return;
   deletingPlan = true;
@@ -664,14 +681,70 @@ function fitTree() {
   view.x = (b.minX + b.maxX) / 2; view.y = (b.minY + b.maxY) / 2;
   scheduleDraw();
 }
+function setAtlasContext(game) {
+  atlasGame = game === 'poe1' ? 'poe1' : 'poe2';
+  tree = atlasTrees[atlasGame] || tree;
+  graph = atlasGraphs[atlasGame] || graph;
+  mastersCatalog = atlasMasterCatalogs[atlasGame] || null;
+  document.body.classList.toggle('is-poe1', atlasGame === 'poe1');
+  const gameText = $('atlas-game-label');
+  if (gameText) gameText.textContent = gameLabel(atlasGame).toUpperCase();
+  for (const button of document.querySelectorAll('[data-atlas-game]')) {
+    const active = button.dataset.atlasGame === atlasGame;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', String(active));
+  }
+  const setup = document.querySelector('.atlas-setup');
+  if (setup) setup.hidden = atlasGame === 'poe1';
+}
+async function switchAtlasGame(next, { persistCurrent = true } = {}) {
+  if ((next !== 'poe1' && next !== 'poe2') || !atlasTrees[next]) return;
+  if (next === atlasGame && current) return;
+  if (persistCurrent && current && !isViewer) await persist(true);
+  try { localStorage.setItem('nyxih.atlas.game', next); } catch { /* storage unavailable */ }
+  setAtlasContext(next);
+  let plans = gamePlans(next);
+  if (!plans.length) {
+    const result = await window.nyxih.atlasEnsurePlan?.(next);
+    if (result?.ok) serverState = result;
+    plans = gamePlans(next);
+  }
+  if (!plans.length) return;
+  const found = plans.find((plan) => plan.id === serverState.activePlanIds?.[next]) || plans[0];
+  adoptPlan(found);
+  if (current) await window.nyxih.atlasSetActive(current.id);
+}
 const toScreen = (x, y) => { const r = canvas.getBoundingClientRect(); return { x: (x - view.x) * view.zoom + r.width / 2, y: (y - view.y) * view.zoom + r.height / 2 }; };
 const toWorld = (sx, sy) => { const r = canvas.getBoundingClientRect(); return { x: (sx - r.width / 2) / view.zoom + view.x, y: (sy - r.height / 2) / view.zoom + view.y }; };
 // Radius is in world units so every node shrinks/grows with the map. The
 // largest silhouettes stay below half the minimum node spacing (154 world
 // units) at the fit zoom, eliminating the icon overlap of the first pass.
-const radiusOf = (n) => Math.max(2.6, Math.min(44, (n.keystone ? 96 : n.notable ? 76 : n.atlasRoot ? 72 : n.free ? 76 : 50) * view.zoom));
+const radiusOf = (n) => {
+  if (tree?.game === 'poe1') {
+    const world = n.atlasRoot ? 220 : n.mastery ? 113 : n.wormhole ? 145 : n.keystone ? 55 : n.notable ? 76 : 51;
+    return Math.max(2.6, Math.min(160, world * view.zoom));
+  }
+  return Math.max(2.6, Math.min(44, (n.keystone ? 96 : n.notable ? 76 : n.atlasRoot ? 72 : n.free ? 76 : 50) * view.zoom));
+};
 let drawQueued = false;
 function scheduleDraw() { if (drawQueued) return; drawQueued = true; requestAnimationFrame(() => { drawQueued = false; draw(); }); }
+function drawPoe1Sprite(sheetName, key, point, alpha = 1, clipCircle = false) {
+  const sheet = tree.sprites?.[sheetName];
+  const rect = sheet?.coords?.[key];
+  const img = rect ? artImage(sheet.file) : null;
+  if (!rect || !img) return false;
+  const width = rect.w * view.zoom / sheet.zoom, height = rect.h * view.zoom / sheet.zoom;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  if (clipCircle) {
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, Math.min(width, height) / 2, 0, Math.PI * 2);
+    ctx.clip();
+  }
+  ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h, point.x - width / 2, point.y - height / 2, width, height);
+  ctx.restore();
+  return true;
+}
 
 function atlasCanvasTheme() {
   const style = getComputedStyle(document.body);
@@ -700,21 +773,35 @@ function draw() {
   if (!current) return;
   const allocated = allocatedSet(graph, current), positions = new Map();
   for (const n of graph.nodes.values()) positions.set(n.hash, toScreen(n.x, n.y));
-  // Current game artwork sits beneath the graph: one central Atlas painting
-  // plus the six league-subtree paintings at their exported world bounds.
-  if (tree.art?.background) {
-    const b = tree.art.background, bg = artImage(b.file);
-    if (bg) { const tl = toScreen(b.x, b.y); ctx.save(); ctx.globalAlpha = colors.artAlpha; ctx.drawImage(bg, tl.x, tl.y, b.w * view.zoom, b.h * view.zoom); ctx.restore(); }
+  const isPoe1 = tree.game === 'poe1';
+  if (isPoe1) {
+    // PoE 1 3.30 centres its 5,184px atlas artwork on the start node at 1:1
+    // (world size = sprite pixels / export zoom). Each mastery group carries
+    // its own background plaque in GGG's official export.
+    const root = graph.nodes.get([...graph.roots][0]);
+    if (root) drawPoe1Sprite('atlasBackground', 'AtlasPassiveBackground', positions.get(root.hash), colors.artAlpha, true);
+    for (const group of Object.values(tree.groups || {})) {
+      const image = group?.background?.image;
+      if (!image) continue;
+      drawPoe1Sprite('groupBackground', image, toScreen(group.x, group.y), colors.subtreeAlpha);
+    }
+  } else {
+    // PoE 2 artwork sits beneath the graph: one central Atlas painting plus
+    // the six league-subtree paintings at their exported world bounds.
+    if (tree.art?.background) {
+      const b = tree.art.background, bg = artImage(b.file);
+      if (bg) { const tl = toScreen(b.x, b.y); ctx.save(); ctx.globalAlpha = colors.artAlpha; ctx.drawImage(bg, tl.x, tl.y, b.w * view.zoom, b.h * view.zoom); ctx.restore(); }
+    }
+    for (const sub of tree.art?.subtrees || []) {
+      const bg = artImage(sub.file); if (!bg) continue;
+      const tl = toScreen(sub.x, sub.y); ctx.save(); ctx.globalAlpha = colors.subtreeAlpha;
+      ctx.drawImage(bg, tl.x, tl.y, sub.w * view.zoom, sub.h * view.zoom); ctx.restore();
+    }
+    // Delicate in-world grid rings add depth without obscuring the graph.
+    ctx.save(); ctx.globalAlpha = .13; ctx.strokeStyle = colors.brass; ctx.lineWidth = 1;
+    for (const radius of [850, 1700, 2550, 3400]) { const c = toScreen(2.1, -2950); ctx.beginPath(); ctx.ellipse(c.x, c.y, radius * view.zoom, radius * view.zoom, 0, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
   }
-  for (const sub of tree.art?.subtrees || []) {
-    const bg = artImage(sub.file); if (!bg) continue;
-    const tl = toScreen(sub.x, sub.y); ctx.save(); ctx.globalAlpha = colors.subtreeAlpha;
-    ctx.drawImage(bg, tl.x, tl.y, sub.w * view.zoom, sub.h * view.zoom); ctx.restore();
-  }
-  // Delicate in-world grid rings add depth without obscuring the graph.
-  ctx.save(); ctx.globalAlpha = .13; ctx.strokeStyle = colors.brass; ctx.lineWidth = 1;
-  for (const radius of [850, 1700, 2550, 3400]) { const c = toScreen(2.1, -2950); ctx.beginPath(); ctx.ellipse(c.x, c.y, radius * view.zoom, radius * view.zoom, 0, 0, Math.PI * 2); ctx.stroke(); }
-  ctx.restore();
   for (const edge of tree.edges) {
     const a = positions.get(Number(edge.from)), b = positions.get(Number(edge.to)); if (!a || !b) continue;
     const on = allocated.has(Number(edge.from)) && allocated.has(Number(edge.to));
@@ -724,23 +811,53 @@ function draw() {
   ctx.globalAlpha = 1;
   for (const n of graph.nodes.values()) {
     const p = positions.get(n.hash), rad = radiusOf(n), on = allocated.has(n.hash), isHover = hover === n.hash || selected === n.hash;
-    const img = nodeIcon(n), chosen = current.choices?.[n.hash], hasChosen = on && n.choices?.length && Number.isInteger(chosen);
+    const canAllocate = !on && (graph.adjacency.get(n.hash) || []).some((hash) => allocated.has(hash));
+    let drewArt = false;
+    if (isPoe1) {
+      if (n.atlasRoot) {
+        drewArt = drawPoe1Sprite('startNode', 'AtlasPassiveSkillScreenStart', p, on ? 1 : .94);
+      } else if (n.mastery) {
+        drewArt = drawPoe1Sprite('mastery', n.iconKey, p, on ? 1 : .86);
+      } else {
+        const type = n.wormhole ? 'wormhole' : n.keystone ? 'keystone' : n.notable ? 'notable' : 'normal';
+        const key = n.wormhole ? 'Wormhole' : n.iconKey;
+        drewArt = drawPoe1Sprite(`${type}${on ? 'Active' : 'Inactive'}`, key, p, on ? 1 : .94);
+        if (!drewArt) drewArt = drawPoe1Sprite(`${type}${on ? 'Inactive' : 'Active'}`, key, p, .9);
+        if (drewArt) {
+          const prefix = type === 'wormhole' ? 'WormholeFrame' : type === 'keystone' ? 'KeystoneFrame' : type === 'notable' ? 'NotableFrame' : '';
+          let frameKey;
+          if (on) frameKey = prefix ? `${prefix}Allocated` : 'PSSkillFrameActive';
+          else if (isHover) frameKey = prefix ? `${prefix}Unallocated` : 'PSSkillFrameHighlighted';
+          else if (canAllocate) frameKey = prefix ? `${prefix}CanAllocate` : 'PSSkillFrame';
+          else frameKey = prefix ? `${prefix}Unallocated` : 'PSSkillFrame';
+          drawPoe1Sprite('frame', frameKey, p, on ? 1 : .92);
+        }
+      }
+    }
+    const img = drewArt ? null : nodeIcon(n);
     if (img && view.zoom > .036) {
       const size = rad * 1.72; ctx.save(); ctx.globalAlpha = on ? 1 : .94;
       if (!on) ctx.filter = 'grayscale(18%) brightness(92%)';
-      ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
+      const aspect = img.naturalWidth / img.naturalHeight;
+      const width = aspect >= 1 ? size : size * aspect, height = aspect >= 1 ? size / aspect : size;
+      ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, p.x - width / 2, p.y - height / 2, width, height);
       ctx.restore();
-    } else {
+    } else if (!drewArt) {
       ctx.beginPath(); ctx.arc(p.x, p.y, rad * .74, 0, Math.PI * 2);
       ctx.save(); ctx.globalAlpha = on ? 1 : .26; ctx.fillStyle = on ? colors.brass : colors.muted; ctx.fill(); ctx.restore(); ctx.strokeStyle = on ? colors.brassBright : colors.muted; ctx.globalAlpha = on ? 1 : .34; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
     }
-    const frameFile = tree.art?.frames?.[n.keystone ? 2 : n.notable ? 1 : 0]?.[on ? 1 : 0];
-    const frame = artImage(frameFile);
-    if (frame) {
-      const size = rad * 2.2; ctx.save(); ctx.globalAlpha = on ? 1 : .9;
-      ctx.drawImage(frame, 0, 0, frame.naturalWidth, frame.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
-      ctx.restore();
+    if (!isPoe1) {
+      // The PoE 2 start icons now contain their own ornate frame; only the
+      // ordinary, notable and keystone nodes get the separate frame overlay.
+      const frameFile = n.atlasRoot ? '' : tree.art?.frames?.[n.keystone ? 2 : n.notable ? 1 : 0]?.[on ? 1 : 0];
+      const frame = artImage(frameFile);
+      if (frame) {
+        const size = rad * 2.2; ctx.save(); ctx.globalAlpha = on ? 1 : .9;
+        ctx.drawImage(frame, 0, 0, frame.naturalWidth, frame.naturalHeight, p.x - size / 2, p.y - size / 2, size, size);
+        ctx.restore();
+      }
     }
+    const chosen = current.choices?.[n.hash], hasChosen = on && n.choices?.length && Number.isInteger(chosen);
     if (searchMatchSet.has(n.hash)) {
       ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.28, 0, Math.PI * 2);
       ctx.strokeStyle = colors.info; ctx.lineWidth = Math.max(1.8, view.zoom * 14); ctx.shadowColor = colors.info; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();
@@ -780,7 +897,10 @@ function showTip(n, clientX, clientY) {
   const path = pathTo(graph, current, n.hash) || [], cost = path.filter((h) => !allocated.has(h) && !graph.roots.has(h) && !graph.nodes.get(h).free).length;
   const picked = current.choices?.[n.hash];
   const options = n.choices?.length ? `<div class="atlas-tip-options">${n.choices.map((c, i) => `<div class="atlas-tip-option${picked === i ? ' is-picked' : ''}"><span>${i + 1}</span><div><strong>${esc(c.name)}${picked === i ? ' · Selected' : ''}</strong>${c.stats.map((s) => `<small class="atlas-mod">${esc(s)}</small>`).join('')}</div></div>`).join('')}</div>` : '';
-  const action = graph.roots.has(n.hash) ? 'Tree starting point' : on ? (n.choices?.length ? 'Click to change selected bonus' : 'Click to refund this branch') : `Click to allocate · ${cost} point${cost === 1 ? '' : 's'}`;
+  const action = graph.roots.has(n.hash) ? 'Tree starting point'
+    : n.allocatable === false ? 'Mastery region marker · not allocatable in this planner'
+      : on ? (n.choices?.length ? 'Click to change selected bonus' : 'Click to refund this branch')
+        : `Click to allocate · ${cost} point${cost === 1 ? '' : 's'}`;
   const optionsOnly = Boolean(n.choices?.length);
   tip.className = `atlas-tip${optionsOnly ? ' has-options options-only' : ''}`;
   tip.innerHTML = optionsOnly ? options : `<header><b>${esc(n.name || `${subtreeLabel(n.subTree)} start`)}</b><small>${esc(kindOf(n))} · ${esc(subtreeLabel(n.subTree))}${on ? ' · Allocated' : ''}</small></header><div class="atlas-tip-body">${n.stats.map((s) => `<p class="atlas-mod">${esc(s)}</p>`).join('')}</div><footer>${action}</footer>`;
@@ -794,9 +914,11 @@ function renderDetail() {
   const box = $('atlas-detail'), n = selected ? graph.nodes.get(selected) : null;
   if (!n) { box.hidden = true; return; }
   const allocated = allocatedSet(graph, current).has(n.hash), root = graph.roots.has(n.hash);
+  const allocatable = n.allocatable !== false;
   const picked = current.choices?.[n.hash], bonus = Number.isInteger(picked) ? n.choices?.[picked] : null;
   const choices = n.choices?.length && allocated ? `<div class="atlas-picked-bonus"><div class="atlas-picked-label">Selected bonus</div>${bonus ? `<strong>${esc(bonus.name)}</strong><p>${esc(bonus.stats.join(' ') || 'This option has no additional effect text.')}</p>` : '<p>No bonus selected yet. Click the node to choose one.</p>'}</div>` : '';
-  box.innerHTML = `<button class="atlas-detail-close" id="atlas-detail-close" type="button" aria-label="Close details">✕</button><span class="atlas-detail-type">${esc(kindOf(n))}${allocated ? ' · ALLOCATED' : ''}</span><h2>${esc(n.name || `${subtreeLabel(n.subTree)} start`)}</h2><div class="atlas-detail-sub">${esc(subtreeLabel(n.subTree))} · ${root || n.free ? 'No point cost' : '1 Atlas point'}</div>${n.stats.length ? `<ul>${n.stats.map((s) => `<li class="atlas-mod">${esc(s)}</li>`).join('')}</ul>` : '<p class="atlas-hint">Starting point for this Atlas passive tree.</p>'}${choices}${root ? '' : `<button class="atlas-btn ${allocated ? 'atlas-danger' : 'atlas-btn-accent'}" id="atlas-toggle-node" type="button">${allocated ? 'Refund node' : 'Allocate path'}</button>`}`;
+  const emptyHint = n.mastery ? 'Mastery region marker. It is not an allocatable node in this planner.' : 'Starting point for this Atlas passive tree.';
+  box.innerHTML = `<button class="atlas-detail-close" id="atlas-detail-close" type="button" aria-label="Close details">✕</button><span class="atlas-detail-type">${esc(kindOf(n))}${allocated ? ' · ALLOCATED' : ''}</span><h2>${esc(n.name || `${subtreeLabel(n.subTree)} start`)}</h2><div class="atlas-detail-sub">${esc(subtreeLabel(n.subTree))} · ${root || n.free || !allocatable ? 'No point cost' : '1 Atlas point'}</div>${n.stats.length ? `<ul>${n.stats.map((s) => `<li class="atlas-mod">${esc(s)}</li>`).join('')}</ul>` : `<p class="atlas-hint">${esc(emptyHint)}</p>`}${choices}${root || !allocatable ? '' : `<button class="atlas-btn ${allocated ? 'atlas-danger' : 'atlas-btn-accent'}" id="atlas-toggle-node" type="button">${allocated ? 'Refund node' : 'Allocate path'}</button>`}`;
   box.hidden = false;
   $('atlas-detail-close').addEventListener('click', () => { selected = null; renderDetail(); scheduleDraw(); });
   $('atlas-toggle-node')?.addEventListener('click', () => toggleSelected(n.hash));
@@ -820,7 +942,12 @@ function openChoiceDialog(hash) {
 function toggleSelected(hash) {
   if (isViewer) return;
   const before = snapshot(), result = toggleNode(graph, current, hash);
-  if (!result.ok) { toast('That node cannot be reached from the allocated tree.'); return; }
+  if (!result.ok) {
+    if (result.reason === 'budget') toast(`Not enough Atlas points: that path needs ${result.needed}, and only ${result.remaining} of ${result.budget} remain.`);
+    else if (result.reason === 'unallocatable') toast('Mastery region markers cannot be allocated in this planner.');
+    else toast('That node cannot be reached from the allocated tree.');
+    return;
+  }
   pushUndo(before); current = { ...current, ...result.plan, updatedAt: new Date().toISOString() };
   syncMeta(); renderDetail(); scheduleDraw(); void persist();
   if (result.action === 'allocated') toast(`Allocated ${result.added.length} node${result.added.length === 1 ? '' : 's'}${result.added.length > 1 ? ` (+${result.added.length - 1} path)` : ''}.`);
@@ -940,10 +1067,24 @@ function bindChrome() {
   if (isViewer) {
     document.body.classList.add('is-viewer'); $('atlas-editor-actions').hidden = true; $('atlas-side').hidden = true; $('atlas-viewer-actions').hidden = false;
     $('atlas-heading').textContent = 'Farming Plans Quick Viewer'; $('atlas-viewer-plan').addEventListener('change', async (e) => {
-      await window.nyxih.atlasSetActive(e.target.value); const found = serverState.plans.find((p) => p.id === e.target.value); if (found) { current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; renderPoints(); renderAnnotations(); scheduleDraw(); }
+      await window.nyxih.atlasSetActive(e.target.value);
+      const found = serverState.plans.find((p) => p.id === e.target.value);
+      if (found) { adoptPlan(found); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; }
     });
     $('atlas-viewer-close').addEventListener('click', () => window.nyxih.atlasViewerClose?.());
-    window.nyxih.onAtlasChanged?.((next) => { if (!next?.plans) return; serverState = next; const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0]; if (!found) return; const changed=found.id!==current.id||JSON.stringify(found.nodes)!==JSON.stringify(current.nodes)||JSON.stringify(found.choices)!==JSON.stringify(current.choices)||found.budget!==current.budget; current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name }; $('atlas-viewer-plan').value = found.id; $('atlas-viewer-plan')._nyxihSync?.(); $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderGuideButton(); renderPoints(); renderAnnotations(); if(changed) scheduleDraw(); });
+    window.nyxih.onAtlasChanged?.((next) => {
+      if (!next?.plans || !current) return;
+      serverState = next;
+      const found = serverState.plans.find((p) => p.id === current.id) || serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0];
+      if (!found) return;
+      const changed = found.id !== current.id || planGameOf(found) !== atlasGame || JSON.stringify(found.nodes) !== JSON.stringify(current.nodes) || JSON.stringify(found.choices) !== JSON.stringify(current.choices);
+      if (changed) adoptPlan(found);
+      else { current = { ...current, setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, name: found.name, description: found.description || '', farming: found.farming || '' }; renderAnnotations(); renderPoints(); }
+      $('atlas-viewer-plan').value = current.id;
+      $('atlas-viewer-plan')._nyxihSync?.();
+      $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer';
+      if (changed) scheduleDraw();
+    });
     return;
   }
   window.nyxih.onAtlasChanged?.((next) => {
@@ -958,6 +1099,12 @@ function bindChrome() {
     }
   });
   $('atlas-close').addEventListener('click', () => window.nyxih.atlasClose?.()); $('atlas-open-viewer').addEventListener('click', () => window.nyxih.atlasViewerOpen?.());
+  for (const button of document.querySelectorAll('[data-atlas-game]')) {
+    button.addEventListener('click', () => {
+      const next = button.dataset.atlasGame;
+      if (next !== atlasGame) void switchAtlasGame(next);
+    });
+  }
   $('atlas-new').addEventListener('click', () => void createPlan()); $('atlas-duplicate').addEventListener('click', () => void createPlan(current)); $('atlas-delete').addEventListener('click', () => void deletePlan());
   $('atlas-save').addEventListener('click', () => void saveStrategy());
   $('atlas-plan-select').addEventListener('change', (e) => { if (e.target.value !== current.id) void selectPlan(e.target.value); });
@@ -1201,30 +1348,41 @@ async function applyCode() {
   if (codeMode === 'share') { await copyShareLink(); return; }
   if (codeMode === 'export') { const text = $('atlas-code-text').value; try { await navigator.clipboard.writeText(text); toast('Atlas plan code copied.'); } catch { $('atlas-code-text').select(); document.execCommand('copy'); toast('Atlas plan code copied.'); } d.close(); return; }
   const input = $('atlas-code-text').value.trim();
-  let decoded, isSharedLink = false, sharedSource = null;
+  let decoded = null, isSharedLink = false, sharedSource = null, targetGame = atlasGame;
   if (/^https?:\/\//i.test(input)) {
     isSharedLink = true;
     const result = await window.nyxih.atlasShareFetch(input);
     if (!result?.ok) { toast(result?.error?.message || 'Could not download that Atlas strategy.'); return; }
     if (result.payload?.kind !== 'nyxih.atlas.plan' || Number(result.payload?.version) !== 1 || !result.payload.plan) { toast('That link is not a shared Nyxih Atlas strategy.'); return; }
     const shared = sharedSource = result.payload.plan;
-    if (shared.patch !== graph.tree.patch) { toast(`That strategy is for Atlas ${shared.patch || 'unknown'}; this editor has ${graph.tree.patch}.`); return; }
-    decoded = { ok: true, plan: cleanPlan(graph, { nodes: shared.nodes, choices: shared.choices || {}, setup: shared.setup || {}, patch: shared.patch }) };
-  } else decoded = shareDecode(graph, input);
+    targetGame = planGameOf(shared);
+    const sourceTree = atlasTrees[targetGame];
+    if (!sourceTree || shared.patch !== sourceTree.patch) { toast(`That strategy is for Atlas ${shared.patch || 'unknown'}; this editor has no matching Atlas tree.`); return; }
+    decoded = { ok: true, plan: cleanPlan(atlasGraphs[targetGame], { nodes: shared.nodes, choices: shared.choices || {}, setup: shared.setup || {}, patch: shared.patch }) };
+  } else {
+    let lastReason = 'That Atlas plan code is invalid.';
+    for (const game of [atlasGame, atlasGame === 'poe1' ? 'poe2' : 'poe1']) {
+      const attempt = shareDecode(atlasGraphs[game], input);
+      if (attempt.ok) { decoded = attempt; targetGame = game; break; }
+      lastReason = attempt.reason || lastReason;
+    }
+    if (!decoded) { toast(lastReason); return; }
+  }
   if (!decoded.ok) { toast(decoded.reason); return; }
+  if (targetGame !== atlasGame) await switchAtlasGame(targetGame);
   if (isSharedLink) {
-    await persist(true);
     const source = sharedSource;
-    const now = new Date().toISOString(), plan = { ...decoded.plan, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
+    const now = new Date().toISOString(), plan = { ...decoded.plan, game: targetGame, patch: tree.patch, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
     serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); d.close(); await selectPlan(plan.id); toast('Shared strategy imported as an editable copy.'); return;
   }
-  pushUndo(); current = { ...current, ...decoded.plan, updatedAt: new Date().toISOString() }; selected = null; d.close(); syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Atlas plan imported.');
+  pushUndo(); current = { ...current, ...decoded.plan, game: targetGame, patch: tree.patch, updatedAt: new Date().toISOString() }; selected = null; d.close(); syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Atlas plan imported.');
 }
 function currentSharePayload() {
   return {
     kind: 'nyxih.atlas.plan',
     version: 1,
     plan: {
+      game: current.game || atlasGame,
       patch: current.patch || tree.patch,
       name: current.name || 'Untitled strategy',
       description: String(current.description || '').slice(0, 400),
@@ -1349,7 +1507,10 @@ function publicDate(value) {
 }
 
 function publicPlanPoints(plan) {
-  try { return spent(graph, { nodes: Array.isArray(plan?.nodes) ? plan.nodes : [], choices: plan?.choices && typeof plan.choices === 'object' ? plan.choices : {} }); }
+  try {
+    const planGraph = atlasGraphs[planGameOf(plan)];
+    return planGraph ? spent(planGraph, { nodes: Array.isArray(plan?.nodes) ? plan.nodes : [], choices: plan?.choices && typeof plan.choices === 'object' ? plan.choices : {} }) : 0;
+  }
   catch { return 0; }
 }
 
@@ -1389,7 +1550,7 @@ function publicDetailMarkup(item) {
   const score = Number.isFinite(Number(item.votes?.score)) ? Number(item.votes.score) : up - down;
   const points = publicPlanPoints(plan);
   const facts = publicPlanFacts(plan);
-  const groups = publicPlanNodeGroups(plan, graph);
+  const groups = publicPlanNodeGroups(plan, atlasGraphs[planGameOf(plan)] || graph);
   const annotations = normalizeSetup({ annotations: plan.setup?.annotations }).annotations;
   const factHtml = facts.length
     ? `<dl class="atlas-public-facts">${facts.map((fact) => `<div class="atlas-public-fact${fact.wide ? ' is-wide' : ''}"><dt>${esc(fact.label)}</dt><dd>${esc(fact.value)}</dd></div>`).join('')}</dl>`
@@ -1415,6 +1576,7 @@ function publicDetailMarkup(item) {
     <div class="atlas-public-chips">
       <span class="atlas-public-chip is-gold"><b>${points}</b> point${points === 1 ? '' : 's'} spent</span>
       <span class="atlas-public-chip"><b>${Array.isArray(plan.nodes) ? plan.nodes.length : 0}</b> nodes</span>
+      <span class="atlas-public-chip">${esc(gameLabel(planGameOf(plan)))}</span>
       ${plan.farming ? `<span class="atlas-public-chip">${esc(plan.farming)}</span>` : ''}
       ${plan.patch ? `<span class="atlas-public-chip">Patch ${esc(plan.patch)}</span>` : ''}
       <span class="atlas-public-chip"><b>${up}</b> upvote${up === 1 ? '' : 's'} · <b>${down}</b> downvote${down === 1 ? '' : 's'}</span>
@@ -1629,11 +1791,13 @@ async function copyPublicPlan(id) {
   const item = publicState.items.find((entry) => entry.id === id);
   if (!item?.plan) return;
   const source = item.plan;
-  if (source.patch !== tree.patch) { toast(`That plan is for Atlas ${source.patch || 'unknown'}; this editor has ${tree.patch}.`); return; }
-  const plan = cleanPlan(graph, { nodes: Array.isArray(source.nodes) ? source.nodes : [], choices: source.choices && typeof source.choices === 'object' ? source.choices : {}, setup: source.setup && typeof source.setup === 'object' ? source.setup : {}, patch: source.patch });
-  await persist(true);
+  const sourceGame = planGameOf(source), sourceTree = atlasTrees[sourceGame], sourceGraph = atlasGraphs[sourceGame];
+  if (!sourceTree || source.patch !== sourceTree.patch) { toast(`That plan is for Atlas ${source.patch || 'unknown'}; this editor has no matching Atlas tree.`); return; }
+  const plan = cleanPlan(sourceGraph, { nodes: Array.isArray(source.nodes) ? source.nodes : [], choices: source.choices && typeof source.choices === 'object' ? source.choices : {}, setup: source.setup && typeof source.setup === 'object' ? source.setup : {}, patch: source.patch });
+  if (sourceGame !== atlasGame) await switchAtlasGame(sourceGame);
+  else await persist(true);
   const now = new Date().toISOString();
-  const copy = { ...plan, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
+  const copy = { ...plan, game: sourceGame, patch: sourceTree.patch, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
   serverState.plans.push(copy);
   await window.nyxih.atlasSavePlan(copy);
   closePublicPlans();
@@ -1643,13 +1807,26 @@ async function copyPublicPlan(id) {
 
 async function boot() {
   try {
-    [tree, serverState, mastersCatalog] = await Promise.all([window.nyxih.atlasTree(), window.nyxih.atlasState(), window.nyxih.atlasMasters?.() || null]); graph = buildGraph(tree); tree = graph.tree;
+    let appState = null;
+    try { appState = await window.nyxih.getState?.(); } catch { /* the editor does not require the companion state */ }
+    const [poe1Tree, poe2Tree, poe2Masters, state] = await Promise.all([
+      window.nyxih.atlasTree('poe1'),
+      window.nyxih.atlasTree('poe2'),
+      window.nyxih.atlasMasters?.('poe2') || null,
+      window.nyxih.atlasState()
+    ]);
+    if (!poe1Tree || !poe2Tree) throw new Error('Atlas tree data is missing.');
+    atlasTrees.poe1 = poe1Tree; atlasTrees.poe2 = poe2Tree;
+    atlasGraphs.poe1 = buildGraph(poe1Tree); atlasGraphs.poe2 = buildGraph(poe2Tree);
+    atlasMasterCatalogs.poe2 = poe2Masters;
+    serverState = state;
     if (!serverState?.plans?.length) { toast('No saved Atlas strategies found.'); return; }
     const renamedMasterPassives = { 'Eastern Knowledge': 'Secrets of the Azmeri', 'Careful Procurement': "Doryani's Procurement" };
     for (const plan of serverState.plans) {
+      if (planGameOf(plan) !== 'poe2') continue;
       const names = plan.setup?.masterPassives;
       if (!Array.isArray(names)) continue;
-      const valid = new Set((mastersCatalog?.masters?.[plan.setup.master]?.passives || []).map((p) => p.name));
+      const valid = new Set((atlasMasterCatalogs.poe2?.masters?.[plan.setup.master]?.passives || []).map((p) => p.name));
       const migrated = names.map((name) => renamedMasterPassives[name] || name).filter((name, index, all) => (!valid.size || valid.has(name)) && all.indexOf(name) === index);
       if (migrated.length !== names.length || migrated.some((name, index) => name !== names[index])) {
         plan.setup = { ...plan.setup, masterPassives: migrated };
@@ -1657,12 +1834,34 @@ async function boot() {
       }
     }
     document.title = isViewer ? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans';
-    if (isViewer) { $('atlas-viewer-plan').innerHTML = serverState.plans.map((p) => `<option value="${esc(p.id)}">${esc(p.name || 'Untitled')}</option>`).join(''); $('atlas-viewer-plan').value = serverState.activePlanId || serverState.plans[0].id; }
+    let found;
+    if (isViewer) {
+      found = serverState.plans.find((plan) => plan.id === serverState.activePlanId) || serverState.plans[0];
+      atlasGame = planGameOf(found);
+      $('atlas-viewer-plan').innerHTML = serverState.plans.map((plan) => `<option value="${esc(plan.id)}">${esc(`${gameLabel(planGameOf(plan))} · ${plan.name || 'Untitled'}`)}</option>`).join('');
+      $('atlas-viewer-plan').value = found.id;
+    } else {
+      let savedGame = '';
+      try { savedGame = localStorage.getItem('nyxih.atlas.game') || ''; } catch { /* storage unavailable */ }
+      atlasGame = savedGame === 'poe1' || savedGame === 'poe2'
+        ? savedGame
+        : serverState.plans.some((plan) => planGameOf(plan) === 'poe2') ? 'poe2'
+          : appState?.settings?.gameProfile === 'poe1' ? 'poe1' : 'poe2';
+    }
+    setAtlasContext(atlasGame);
+    if (!isViewer) {
+      let plans = gamePlans();
+      if (!plans.length) {
+        const ensured = await window.nyxih.atlasEnsurePlan?.(atlasGame);
+        if (ensured?.ok) { serverState = ensured; plans = gamePlans(); }
+      }
+      found = plans.find((plan) => plan.id === serverState.activePlanIds?.[atlasGame]) || plans[0];
+      if (!found) throw new Error(`No saved ${gameLabel(atlasGame)} Atlas strategy found.`);
+    }
     enhanceSelects(document);
     bindCanvas(); bindChrome();
-    const found = serverState.plans.find((p) => p.id === serverState.activePlanId) || serverState.plans[0];
-    current = { ...cleanPlan(graph, found), setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
-    if (isViewer) { $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer'; renderPoints(); renderAnnotations(); } else { syncMeta(); }
+    adoptPlan(found);
+    if (isViewer) $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer';
     requestAnimationFrame(() => { fitTree(); scheduleDraw(); });
   } catch (error) { console.error(error); document.body.innerHTML = `<div style="padding:30px;color:#ffb8aa;font:15px Segoe UI"><h2>Atlas editor could not load</h2><p>${esc(error?.message || error)}</p></div>`; }
 }

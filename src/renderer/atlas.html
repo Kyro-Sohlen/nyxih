@@ -33,6 +33,10 @@
       <aside class="atlas-side" id="atlas-side">
         <section class="atlas-panel atlas-strategies">
           <div class="atlas-panel-title"><span>ATLAS STRATEGIES</span></div>
+          <div class="atlas-game-tabs" id="atlas-game-tabs" role="tablist" aria-label="Atlas game">
+            <button type="button" role="tab" data-atlas-game="poe1" aria-selected="false">Path of Exile 1</button>
+            <button type="button" role="tab" data-atlas-game="poe2" aria-selected="true">Path of Exile 2</button>
+          </div>
           <select id="atlas-plan-select" aria-label="Saved Atlas strategy" title="Choose a saved Atlas strategy to load"></select>
           <div class="atlas-strategy-actions">
             <button class="atlas-mini-btn" id="atlas-new" type="button">+ New</button>
@@ -92,7 +96,7 @@
           <span class="atlas-annotation-divider" aria-hidden="true"></span>
           <button type="button" class="atlas-annotation-delete" data-atlas-annotation-delete title="Delete annotation" aria-label="Delete annotation">×</button>
         </div>
-        <div class="atlas-stage-brand"><span>PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button><button id="atlas-annotate" class="atlas-guide-open atlas-annotate-btn" type="button" title="Add text annotations to the tree" aria-label="Add text annotations to the tree" aria-pressed="false">Tt</button></div>
+        <div class="atlas-stage-brand"><span id="atlas-game-label">PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button><button id="atlas-annotate" class="atlas-guide-open atlas-annotate-btn" type="button" title="Add text annotations to the tree" aria-label="Add text annotations to the tree" aria-pressed="false">Tt</button></div>
         <div class="atlas-tree-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Search nodes…" autocomplete="off" /><small id="atlas-search-count"></small><div id="atlas-results" class="atlas-results" hidden></div></div>
         <div class="atlas-legend"><span><i class="is-gold"></i> allocated</span><span><i class="is-dim"></i> available</span><span>Scroll to zoom · drag to pan · click a node</span></div>
         <aside class="atlas-detail" id="atlas-detail" hidden></aside>

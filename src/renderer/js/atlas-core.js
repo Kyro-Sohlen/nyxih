@@ -26,7 +26,7 @@ export function cleanPlan(graph, plan) {
   const candidates = new Set();
   for (const value of plan?.nodes || []) {
     const hash = Number(value);
-    if (graph.nodes.has(hash) && !graph.roots.has(hash)) candidates.add(hash);
+    if (graph.nodes.has(hash) && !graph.roots.has(hash) && graph.nodes.get(hash).allocatable !== false) candidates.add(hash);
   }
   const reachable = new Set(graph.roots);
   const queue = [...graph.roots];
@@ -46,9 +46,23 @@ export function allocatedSet(graph, plan) {
 }
 export const nodeCost = (graph, hash) => graph.roots.has(hash) || graph.nodes.get(hash)?.free ? 0 : 1;
 export const spent = (graph, plan) => cleanPlan(graph, plan).nodes.reduce((sum, hash) => sum + (graph.nodes.get(hash)?.free ? 0 : 1), 0);
+
+/** The PoE 2 export has named wheels; the official PoE 1 3.30 export is one tree. */
+export function subtreeNames(tree) {
+  if (tree?.game === 'poe2') return [...SUBTREES];
+  const names = [...new Set(Object.values(tree?.nodes || {}).map((node) => String(node.subTree || '').trim()).filter(Boolean))].sort();
+  return names.length ? names : ['Atlas'];
+}
+
 export function spentByTree(graph, plan) {
-  const counts = Object.fromEntries(SUBTREES.map((s) => [s, 0]));
-  for (const hash of cleanPlan(graph, plan).nodes) { const n = graph.nodes.get(hash); if (!n.free) counts[n.subTree] = (counts[n.subTree] || 0) + 1; }
+  const counts = Object.fromEntries(subtreeNames(graph.tree).map((name) => [name, 0]));
+  for (const hash of cleanPlan(graph, plan).nodes) {
+    const n = graph.nodes.get(hash);
+    if (!n || n.free) continue;
+    const name = String(n.subTree || '').trim() || (graph.tree?.game === 'poe1' ? 'Atlas' : 'General');
+    if (!(name in counts)) counts[name] = 0;
+    counts[name] += 1;
+  }
   return counts;
 }
 
@@ -82,6 +96,7 @@ export function pathTo(graph, plan, targetHash) {
 
 export function toggleNode(graph, inputPlan, targetHash) {
   const hash = Number(targetHash), plan = cleanPlan(graph, inputPlan);
+  if (!graph.nodes.has(hash)) return { ok: false, reason: 'missing', plan };
   if (graph.roots.has(hash)) return { ok: false, reason: 'root', plan };
   const allocated = allocatedSet(graph, plan);
   if (allocated.has(hash)) {
@@ -90,11 +105,19 @@ export function toggleNode(graph, inputPlan, targetHash) {
     const next = cleanPlan(graph, { ...plan, nodes: [...keep] });
     return { ok: true, action: 'refunded', plan: next, removed: plan.nodes.filter((h) => !next.nodes.includes(h)) };
   }
+  if (graph.nodes.get(hash).allocatable === false) return { ok: false, reason: 'unallocatable', plan };
   const path = pathTo(graph, plan, hash);
   if (!path) return { ok: false, reason: 'unreachable', plan };
   const added = path.filter((h) => !allocated.has(h) && !graph.roots.has(h));
-  // GGG's files do not state per-tree point caps. The planner therefore counts
-  // spent points honestly and never invents a limit that could block a valid build.
+  // PoE 2's export has no point caps, so its plans must stay uncapped. The
+  // official PoE 1 export supplies points.totalPoints (150 for 3.30); enforce
+  // only a cap the tree itself supplies.
+  const budget = Number(graph.tree?.pointBudget);
+  const before = spent(graph, plan);
+  const cost = added.reduce((sum, node) => sum + nodeCost(graph, node), 0);
+  if (budget > 0 && before + cost > budget) {
+    return { ok: false, reason: 'budget', needed: cost, remaining: Math.max(0, budget - before), budget, plan };
+  }
   const next = cleanPlan(graph, { ...plan, nodes: [...plan.nodes, ...added] });
   return { ok: true, action: 'allocated', plan: next, added, path };
 }
@@ -108,7 +131,7 @@ export function setChoice(plan, hash, index) {
 
 export function shareEncode(graph, plan) {
   const cleaned = cleanPlan(graph, plan);
-  const payload = JSON.stringify({ v: 1, p: graph.tree.patch, n: cleaned.nodes, c: cleaned.choices, s: cleaned.setup || {} });
+  const payload = JSON.stringify({ v: 1, g: graph.tree.game || '', p: graph.tree.patch, n: cleaned.nodes, c: cleaned.choices, s: cleaned.setup || {} });
   const b64 = typeof Buffer !== 'undefined' ? Buffer.from(payload).toString('base64url') : btoa(payload).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return `NYXATLAS1.${b64}`;
 }
@@ -120,6 +143,7 @@ export function shareDecode(graph, text) {
     const obj = JSON.parse(json);
     if (obj.v !== 1 || !Array.isArray(obj.n)) return { ok: false, reason: 'Unsupported Atlas code version.' };
     const plan = cleanPlan(graph, { nodes: obj.n, choices: obj.c || {}, patch: obj.p, setup: obj.s || {} });
+    if (obj.g && graph.tree.game && obj.g !== graph.tree.game) return { ok: false, reason: `Code is for ${obj.g === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2'}, not this Atlas.` };
     if (obj.p && obj.p !== graph.tree.patch) return { ok: false, reason: `Code is for patch ${obj.p}; this editor has ${graph.tree.patch}.` };
     return { ok: true, plan };
   } catch { return { ok: false, reason: 'That Atlas code is damaged.' }; }

@@ -83,7 +83,7 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.match(html, /id="atlas-new"[^>]*>\+ New<\/button>[\s\S]*id="atlas-save"[^>]*>Save<\/button>/);
   assert.doesNotMatch(html, /id="atlas-load"|id="atlas-plan-list"|id="atlas-name" type="hidden"/);
   assert.match(js, /function renderPlanSelect\(\)/);
-  assert.match(js, /select\.innerHTML = serverState\.plans/);
+  assert.match(js, /select\.innerHTML = gamePlans\(\)/);
   assert.match(js, /const name = plan\.id === current\.id \? current\.name : plan\.name;/);
   assert.match(js, /select\.value = current\.id;/);
   assert.match(js, /select\._nyxihSync\?\.\(\);/);
@@ -298,7 +298,7 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(js, /\$\('atlas-share-description'\)\.addEventListener\('input'/);
   assert.match(js, /await publishCurrentPlan\(\{ quiet: true \}\)/);
   assert.match(css, /\.atlas-share-link-row \{ display: flex;/);
-  assert.match(js, /publicPlanNodeGroups\(plan, graph\)/);
+  assert.match(js, /publicPlanNodeGroups\(plan, atlasGraphs\[planGameOf\(plan\)\] \|\| graph\)/);
   assert.match(js, /private link only/i);
   assert.match(windowSource, /title: viewer \? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans'/);
   assert.doesNotMatch(html, /Atlas Tree/);

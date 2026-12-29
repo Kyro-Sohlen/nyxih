@@ -6365,10 +6365,11 @@ async function start() {
   closeAtlas: () => closeAtlasWindow(),
   atlasViewerOpen: () => openAtlasViewerWindow(),
   closeAtlasViewer: () => closeAtlasViewerWindow(),
-  atlasTree: () => atlasStore.tree,
-  atlasMasters: () => atlasStore.masters,
+  atlasTree: (game) => atlasStore.treeFor(game),
+  atlasMasters: (game) => atlasStore.mastersFor(game),
   atlasState: () => atlasStateNow(),
-  atlasSavePlan: (payload) => { const result = atlasStore.save(app.getPath('userData'), payload); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.plan.id, plans: result.state.plans }); return { ok: true, plan: result.plan }; },
+  atlasEnsurePlan: (game) => { const state = atlasStore.ensure(app.getPath('userData'), game); broadcastAtlasState({ ok: true, ...state }); return { ok: true, ...state }; },
+  atlasSavePlan: (payload) => { const result = atlasStore.save(app.getPath('userData'), payload); if (result.ok) broadcastAtlasState({ ...result.state, ok: true }); return { ok: true, plan: result.plan }; },
   atlasGuideNoteSave: (payload = {}) => {
     const userData = app.getPath('userData');
     const state = atlasStore.read(userData);
@@ -6377,12 +6378,12 @@ async function start() {
     if (!existing) return { ok: false, reason: 'missing' };
     const guide = String(payload.note ?? '').replace(/\u0000/g, '').slice(0, 20000);
     const result = atlasStore.save(userData, { ...existing, setup: { ...(existing.setup || {}), guide } });
-    if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.plan.id, plans: result.state.plans });
+    if (result.ok) broadcastAtlasState({ ...result.state, ok: true });
     return result.ok
       ? { ok: true, note: result.plan.setup?.guide || '', plan: result.plan }
       : { ok: false, reason: result.reason || 'Could not save the guide note.' };
   },
-  atlasDeletePlan: (id) => { const result = atlasStore.remove(app.getPath('userData'), String(id || '')); if (result.ok) broadcastAtlasState({ ok: true, activePlanId: result.activePlanId, plans: result.plans }); return result; },
+  atlasDeletePlan: (id) => { const result = atlasStore.remove(app.getPath('userData'), String(id || '')); if (result.ok) broadcastAtlasState({ ok: true, ...result }); return result; },
   atlasSetActive: (id) => { const next = atlasStore.setActive(app.getPath('userData'), String(id || '')); broadcastAtlasState({ ok: true, ...next }); return { ok: true }; },
   atlasShareCreate: async (payload) => {
     if (SMOKE) {
@@ -7155,6 +7156,7 @@ let warAtlasOk = false;
     let atlasStrategiesUiOk = false;
     let atlasPlansRestoredOk = false;
     let atlasDeleteOk = false;
+    let atlasPoe1Ok = false;
     let buildsTreeReopenOk = false;
     let buildsTreeReleaseOk = false;
     let buildsHotkeyOpened = false;
@@ -12483,6 +12485,8 @@ let priceTrapOk = false;
     // Add/Trade/Regex buttons that share the farming set-up.
     const atlasPlansPath = path.join(app.getPath('userData'), 'atlas-plans.json');
     const atlasOriginalBytes = fs.existsSync(atlasPlansPath) ? fs.readFileSync(atlasPlansPath) : null;
+    let atlasGamePreferenceBefore = null;
+    let atlasGamePreferenceChanged = false;
     const atlasUiDetails = { error: null };
     try {
       if (!atlasWindow || atlasWindow.isDestroyed()) await openAtlasWindow();
@@ -13086,10 +13090,53 @@ let priceTrapOk = false;
       };
       atlasStrategiesUiOk = atlasStrategiesUiOk && atlasDeleteOk;
       if (atlasDeleteOk) await capture(atlasWindow, 'atlas-after-delete');
+      // PoE 1 3.30 Atlas: official 1118-node tree, independent saved plans,
+      // 150-point budget and a game selector that lives inside Farming Plans.
+      let atlasPoe1Ready = false, atlasPoe1Search = false, atlasPoe1Detail = false, atlasPoe1Allocated = false, atlasPoe2Restored = false;
+      let atlasPoe1Points = '';
+      try {
+        atlasGamePreferenceBefore = await atlasEval("localStorage.getItem('nyxih.atlas.game')");
+        atlasGamePreferenceChanged = true;
+        await atlasEval("document.querySelector('[data-atlas-game=\"poe1\"]')?.click(); true");
+        atlasPoe1Ready = await smokeWaitFor(async () => {
+          const ui = await atlasEval(`(() => ({ label: document.getElementById('atlas-game-label')?.textContent || '', selected: document.querySelector('[data-atlas-game="poe1"]')?.getAttribute('aria-selected') || '', budget: document.getElementById('atlas-points')?.textContent || '', setupHidden: document.querySelector('.atlas-setup')?.hidden === true, plans: document.getElementById('atlas-plan-select')?.options.length || 0 }))()`);
+          if (ui.label !== 'PATH OF EXILE 1' || ui.selected !== 'true' || !ui.budget.includes('/ 150 points spent') || !ui.setupHidden || ui.plans < 1) return false;
+          const state = atlasStore.read(app.getPath('userData'));
+          const active = state.plans.find((plan) => plan.id === state.activePlanIds?.poe1);
+          return Boolean(active && active.game === 'poe1' && active.patch === '3.30.0c' && state.activePlanIds?.poe1 === active.id);
+        }, 6000);
+        if (atlasPoe1Ready) {
+          await wait(350);
+          await capture(atlasWindow, 'atlas-poe1');
+        }
+        await atlasEval("(() => { const q = document.getElementById('atlas-search'); if (!q) return false; q.value = 'Thread Drop Chance'; q.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+        atlasPoe1Search = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-results .atlas-result').length > 0 && document.querySelector('#atlas-results .atlas-result')?.textContent.includes('Thread Drop Chance')"), 3000);
+        if (atlasPoe1Search) await atlasEval("document.querySelector('#atlas-results .atlas-result')?.click(); true");
+        atlasPoe1Detail = atlasPoe1Search && await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-detail')?.hidden && document.getElementById('atlas-detail')?.textContent.includes('Thread Drop Chance') && document.getElementById('atlas-toggle-node')?.textContent.includes('Allocate path')"), 3000);
+        if (atlasPoe1Detail) await atlasEval("document.getElementById('atlas-toggle-node')?.click(); true");
+        atlasPoe1Allocated = atlasPoe1Detail && await smokeWaitFor(() => {
+          const state = atlasStore.read(app.getPath('userData'));
+          const active = state.plans.find((plan) => plan.id === state.activePlanIds?.poe1);
+          return Boolean(active && active.nodes.includes(31) && active.nodes.length >= 9);
+        }, 5000);
+        atlasPoe1Points = await atlasEval("document.getElementById('atlas-points')?.textContent || ''");
+        await atlasEval("document.querySelector('[data-atlas-game=\"poe2\"]')?.click(); true");
+        atlasPoe2Restored = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-game-label')?.textContent === 'PATH OF EXILE 2' && document.querySelector('[data-atlas-game=\"poe2\"]')?.getAttribute('aria-selected') === 'true' && document.querySelector('.atlas-setup')?.hidden === false && document.querySelectorAll('#atlas-plan-select option').length >= 1"), 6000);
+        if (atlasPoe2Restored) await capture(atlasWindow, 'atlas-poe2-restored');
+        atlasPoe1Ok = Boolean(atlasPoe1Ready && atlasPoe1Search && atlasPoe1Detail && atlasPoe1Allocated && atlasPoe1Points.includes('/ 150 points spent') && atlasPoe2Restored);
+        atlasUiDetails.poe1 = { atlasPoe1Ready, atlasPoe1Search, atlasPoe1Detail, atlasPoe1Allocated, atlasPoe1Points, atlasPoe2Restored };
+      } catch (poe1Error) { atlasUiDetails.poe1 = { error: poe1Error?.message || String(poe1Error) }; }
+      if (!atlasPoe1Ok) console.log('SMOKE_ATLAS_POE1 ' + JSON.stringify(atlasUiDetails.poe1, null, 2));
+      atlasStrategiesUiOk = atlasStrategiesUiOk && atlasPoe1Ok;
     } catch (error) {
       atlasUiDetails.error = error?.message || String(error);
       atlasStrategiesUiOk = false;
     } finally {
+      try {
+        if (atlasGamePreferenceChanged && atlasWindow && !atlasWindow.isDestroyed()) {
+          await atlasWindow.webContents.executeJavaScript(`(() => { const old = ${JSON.stringify(atlasGamePreferenceBefore)}; if (old === null) localStorage.removeItem('nyxih.atlas.game'); else localStorage.setItem('nyxih.atlas.game', old); return true; })()`);
+        }
+      } catch { /* best effort */ }
       try { closeAtlasWindow(); } catch { /* best effort */ }
       try {
         if (atlasOriginalBytes) fs.writeFileSync(atlasPlansPath, atlasOriginalBytes);
@@ -15561,6 +15608,7 @@ let priceTrapOk = false;
       atlasStrategiesUiOk,
       atlasPlansRestoredOk,
       atlasDeleteOk,
+      atlasPoe1Ok,
       buildsSmokeOk,
       buildsTreeReopenOk,
       buildsTreeReleaseOk,

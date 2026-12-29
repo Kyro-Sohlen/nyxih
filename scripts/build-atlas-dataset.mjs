@@ -55,12 +55,17 @@ for (const t of raw.nodes) {
   // raw.sub is indexed exactly like raw.nodes (the tuple's last value is the icon index).
   const index = raw.nodes.indexOf(t);
   const subtree = raw.subtrees[raw.sub[index]]?.name || names[0];
-  const iconName = raw.icons[iconIndex] || '';
+  // ExileDB's node tuple stores the generic masteryblank icon for every
+  // subtree start. The official subtree records carry the actual, distinct
+  // starting-point artwork (the seven large circular root portraits).
+  const startArt = kindIndex === 3 ? raw.subtrees[raw.sub[index]]?.icon || '' : '';
+  const iconName = startArt ? startArt.split('/').pop() : raw.icons[iconIndex] || '';
   if (!iconName) missingIcon += 1;
   const node = {
     id: String(gameId), hash: gameId, name, kind: raw.kinds[kindIndex], subTree: subtreeName(subtree),
     x, y, group: 0, orbit: 0, orbitIndex: 0,
-    stats: choice ? choice.base : lines, icon: iconName ? `atlas-icons/${iconName}.webp` : ''
+    stats: choice ? choice.base : lines,
+    icon: iconName ? (startArt ? `atlas-art/${iconName}` : `atlas-icons/${iconName}.webp`) : ''
   };
   if (kindIndex === 1) node.notable = true;
   if (kindIndex === 2) node.keystone = true;
@@ -89,6 +94,7 @@ const out = {
   art: {
     background: { ...raw.background, file: `atlas-art/${raw.background.src.split('/').pop()}` },
     subtrees: raw.subtrees.map((s) => s.background ? { name: s.name, ...s.background, file: `atlas-art/${s.background.src.split('/').pop()}` } : null).filter(Boolean),
+    startIcons: raw.subtrees.map((s) => s.icon ? { name: subtreeName(s.name), src: s.icon, file: `atlas-art/${s.icon.split('/').pop()}` } : null).filter(Boolean),
     frames: raw.frames.map((pair) => pair.map((src) => `atlas-art/${src.split('/').pop()}`))
   }
 };

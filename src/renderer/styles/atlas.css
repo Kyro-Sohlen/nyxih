@@ -43,6 +43,12 @@ button { color: inherit; -webkit-tap-highlight-color: transparent; }
 .atlas-strategies { background: radial-gradient(125% 120% at 0 0, var(--brass-soft), transparent 52%), linear-gradient(158deg, var(--atlas-card), var(--atlas-sheet)); }
 .atlas-panel-title { display: flex; justify-content: flex-start; align-items: center; gap: 9px; margin-bottom: 9px; color: var(--brass); font-size: 13px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
 .atlas-panel-title::after { content: ''; flex: 1; height: 1px; margin-left: 2px; background: linear-gradient(90deg, var(--atlas-line-soft), transparent); }
+.atlas-game-tabs { display: flex; gap: 4px; margin-bottom: 8px; padding: 3px; border: 1px solid var(--atlas-line-soft); border-radius: 8px; background: var(--atlas-card-deep); }
+.atlas-game-tabs button { flex: 1; min-height: 28px; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.atlas-game-tabs button:hover { color: var(--brass-bright); }
+.atlas-game-tabs button.is-active { border-color: var(--brass-line); background: var(--brass-soft); color: var(--brass-bright); font-weight: 600; }
+.atlas-setup[hidden] { display: none; }
+#atlas-points.is-over-budget { color: var(--danger); }
 .atlas-mini-btn { min-height: 29px; padding: 4px 9px; border: 1px solid var(--atlas-line-soft); border-radius: 7px; background: var(--atlas-field); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; box-shadow: var(--inset-hi); transition: background 120ms ease, border-color 120ms ease, color 120ms ease; }
 .atlas-mini-btn:hover { border-color: var(--brass-line); color: var(--brass-bright); background: var(--hover-2); }
 .atlas-actions-row { display: flex; gap: 5px; margin-top: 8px; }
