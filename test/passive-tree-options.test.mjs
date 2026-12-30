@@ -31,6 +31,30 @@ test('PoE2 class and ascendancy switchable nodes use the build-specific name, st
   assert.equal(abyssal[13].alloc, 'Abyssal LichFrameSmallAllocated');
 });
 
+test('every class and ascendancy selector in the option table resolves its replacement', () => {
+  const selectors = new Set();
+  let replacements = 0;
+  for (const [id, bySelector] of Object.entries(options.switchable)) {
+    const base = node(Number(id));
+    for (const [selector, expected] of Object.entries(bySelector)) {
+      selectors.add(selector);
+      const context = selector === 'Abyssal Lich'
+        ? { className: 'Witch', ascendancyName: selector }
+        : { className: selector };
+      const resolved = resolvePassiveNode(base, options, context);
+      assert.equal(resolved[0], base[0], `${selector} keeps base allocation id ${id}`);
+      if (expected.name) assert.equal(resolved[4], expected.name, `${selector} name ${id}`);
+      if (expected.stats !== undefined) assert.equal(resolved[5], expected.stats, `${selector} stats ${id}`);
+      if (expected.icon) assert.equal(resolved[11], expected.icon, `${selector} icon ${id}`);
+      if (expected.ascendancyName) assert.equal(resolved[6], expected.ascendancyName, `${selector} ascendancy ${id}`);
+      if (expected.overlay) assert.deepEqual(resolved[13], expected.overlay, `${selector} overlay ${id}`);
+      replacements += 1;
+    }
+  }
+  assert.deepEqual([...selectors].sort(), ['Abyssal Lich', 'Druid', 'Duelist', 'Huntress', 'Shadow', 'Warrior', 'Witch']);
+  assert.equal(replacements, 175, 'all 175 switchable nodes are covered by a class or ascendancy selector');
+});
+
 test('the passiveTree IPC payload carries the option manifest and the refreshed base tree', () => {
   const loaded = passiveTree('poe2', '1_0');
   assert.equal(loaded.ok, true);
