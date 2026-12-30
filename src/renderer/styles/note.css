@@ -104,8 +104,7 @@
   padding: 7px 9px;
 }
 
-.note-name::placeholder,
-.note-text::placeholder {
+.note-name::placeholder {
   color: var(--faint);
 }
 
@@ -120,10 +119,11 @@
 .note-text {
   flex: 1;
   min-height: 0;
-  resize: none;
+  overflow-y: auto;
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.5;
+  white-space: pre-wrap;
 }
 
 .note-name:focus,

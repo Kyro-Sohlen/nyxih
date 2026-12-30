@@ -108,6 +108,8 @@
   --poe-mod-foulborn: #b84e84;
   --poe-mod-prefix: #e87070;
   --poe-mod-suffix: #78a8e8;
+  --poe-mod-prefix-matte: color-mix(in srgb, var(--poe-mod-prefix) 62%, var(--muted));
+  --poe-mod-suffix-matte: color-mix(in srgb, var(--poe-mod-suffix) 62%, var(--muted));
   --poe-mod-corrupt: #d20000;
   --poe-rarity-normal: #c8c8c8;
   --poe-rarity-magic: #7996fc;

@@ -11,6 +11,10 @@ const GROUP_LABELS = {
 };
 const GROUP_ORDER = ['type_filters', 'equipment_filters', 'req_filters', 'map_filters', 'misc_filters', 'trade_filters'];
 
+function richNotePreview(value) {
+  return String(value || '').replace(/\\([\\\[\]])/g, '$1').replace(/\[\/?(?:b|i|u)\]/gi, '');
+}
+
 // GGG trade stat groups. `type` maps to the trade API; `variant` only changes
 // the UI label (WEIGHTED SUM v2 currently uses the same `weight` API group).
 const STAT_GROUP_TYPES = [
@@ -2878,7 +2882,7 @@ function renderSaved() {
     savedFolderTitle.title = folder.name;
   }
   const folderNote = String(folder?.note || '').trim();
-  savedFolderNote.title = folderNote ? `Open folder note: ${folderNote}` : '';
+  savedFolderNote.title = folderNote ? `Open folder note: ${richNotePreview(folderNote)}` : '';
   savedFolderNote.hidden = !folderNote;
   const folderDeleteButton = document.getElementById('folder-delete');
   if (folderDeleteButton) {
@@ -2934,7 +2938,7 @@ function renderSaved() {
         : `<span class="saved-item-icon"><span class="saved-item-dot" style="--saved-color:${esc(color)}"></span></span>`;
       const savedNote = String(item.note || '').trim();
       return `<div class="saved-item ${state.selectedSavedId === item.id ? 'is-selected' : ''}" data-saved-row="${esc(item.id)}" style="--saved-color:${esc(color)}">
-        <div class="saved-item-main" data-saved-id="${esc(item.id)}" role="button" tabindex="0" draggable="true" title="${esc(item.name)}">${icon}<span class="saved-item-labels"><span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span>${savedNote ? `<button class="saved-note-chip saved-item-note-btn" type="button" data-saved-open-note="${esc(item.id)}" title="${esc(savedNote)}">Open Note</button>` : ''}</span></div>
+        <div class="saved-item-main" data-saved-id="${esc(item.id)}" role="button" tabindex="0" draggable="true" title="${esc(item.name)}">${icon}<span class="saved-item-labels"><span class="saved-item-name" title="${esc(item.name)}">${esc(item.name)}</span>${savedNote ? `<button class="saved-note-chip saved-item-note-btn" type="button" data-saved-open-note="${esc(item.id)}" title="${esc(richNotePreview(savedNote))}">Open Note</button>` : ''}</span></div>
         <button class="saved-item-run" data-saved-run="${esc(item.id)}" type="button" title="Run this search" aria-label="Run ${esc(item.name)}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>
         </button>
@@ -2965,7 +2969,7 @@ function renderSaved() {
           </button>
         </span>`}
       </div>
-      ${categoryNote ? `<button class="saved-note-chip saved-category-note-btn" type="button" data-category-open-note="${esc(category)}" title="${esc(categoryNote)}">Open Note</button>` : ''}
+      ${categoryNote ? `<button class="saved-note-chip saved-category-note-btn" type="button" data-category-open-note="${esc(category)}" title="${esc(richNotePreview(categoryNote))}">Open Note</button>` : ''}
       ${collapsed ? '' : `<div class="saved-group-items">${rows || '<div class="saved-empty">No saved searches in this category.</div>'}</div>`}
     </div>`;
   }).join('');

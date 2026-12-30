@@ -1,3 +1,5 @@
+import { initRichEditors, readRichEditorValue, setRichEditorValue } from './rich-text.js';
+
 let note = { mode: 'note', id: null, planId: null, searchId: null, name: '', body: '' };
 let dirty = false;
 const SAVED_NOTE_LABELS = {
@@ -12,6 +14,7 @@ const eyebrow = document.getElementById('note-eyebrow');
 const nameInput = document.getElementById('note-name');
 const text = document.getElementById('note-text');
 const status = document.getElementById('note-status');
+initRichEditors(document);
 
 function paint() {
   const savedMode = Boolean(SAVED_NOTE_LABELS[note.mode]);
@@ -21,9 +24,9 @@ function paint() {
   eyebrow.textContent = savedMode ? savedLabel : 'Note';
   nameInput.value = note.name;
   nameInput.readOnly = note.mode === 'atlas-guide';
-  text.value = note.body;
+  setRichEditorValue(text, note.body);
   title.textContent = note.name || 'Untitled';
-  text.placeholder = note.mode === 'atlas-guide'
+  text.dataset.placeholder = note.mode === 'atlas-guide'
     ? 'Write your farming guide — map prep, tablet order, rotations, boss notes…'
     : savedMode
       ? `Write a note for this ${note.mode === 'search-folder' ? 'folder' : note.mode === 'search-category' ? 'category' : 'saved search'}…`
@@ -65,12 +68,12 @@ async function save() {
       return;
     }
     try {
-      const saved = await window.nyxih.atlasGuideNoteSave({ id: note.planId, note: text.value });
+      const saved = await window.nyxih.atlasGuideNoteSave({ id: note.planId, note: readRichEditorValue(text) });
       if (!saved?.ok) {
         status.textContent = saved?.reason === 'missing' ? 'plan no longer exists' : 'save failed';
         return;
       }
-      note.body = saved.note ?? text.value;
+      note.body = saved.note ?? readRichEditorValue(text);
       dirty = false;
       status.textContent = 'saved';
     } catch (error) {
@@ -86,7 +89,7 @@ async function save() {
     try {
       const saved = await window.nyxih.tradeSearchNoteSave({
         id: note.searchId,
-        note: text.value,
+        note: readRichEditorValue(text),
         ...(note.mode === 'search' ? {} : { kind: note.mode === 'search-folder' ? 'folder' : 'category' })
       });
       if (!saved?.ok) {
@@ -95,7 +98,7 @@ async function save() {
           : 'save failed';
         return;
       }
-      note.body = saved.item?.note ?? text.value;
+      note.body = saved.item?.note ?? readRichEditorValue(text);
       dirty = false;
       status.textContent = 'saved';
     } catch (error) {
@@ -108,7 +111,7 @@ async function save() {
     return;
   }
   note.name = nameInput.value;
-  note.body = text.value;
+  note.body = readRichEditorValue(text);
   try {
     const saved = await window.nyxih.librarySave({
       kind: 'notes',

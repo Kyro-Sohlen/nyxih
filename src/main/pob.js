@@ -447,6 +447,12 @@ async function fetchNativeMobalyticsBuild(documentId, ref, data, fetchImpl) {
   poe2 { documents { userGeneratedDocumentById(input: $input) {
     error errorMessage
     data { ... on Poe2UserGeneratedDocument { data { buildVariants { values { id
+      passiveTree {
+        mainTree { selectedSlugs }
+        ascendancyTree { selectedSlugs }
+        set1Tree { selectedSlugs }
+        set2Tree { selectedSlugs }
+      }
       skillGems { gems { activeSkill { name level } subSkills { gemSlug } } }
     } } } } }
   } } }
@@ -472,7 +478,11 @@ async function fetchNativeMobalyticsBuild(documentId, ref, data, fetchImpl) {
         return {
           id: String(variant.id),
           export: exported,
-          skillGems: variant.skillGems || { gems: [] }
+          skillGems: variant.skillGems || { gems: [] },
+          // exportToGame's early-level passives can contain attribute-node
+          // picks that are not actual tree allocations. The planner's own
+          // selectedSlugs lists are authoritative for the four PoE 2 trees.
+          passiveTree: variant.passiveTree || null
         };
       } catch {
         return null;

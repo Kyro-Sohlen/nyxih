@@ -17,6 +17,18 @@ test('local build library exposes in-place rename and remove controls', () => {
   assert.match(styles, /\.pb-btn-danger/);
 });
 
+test('saved Path of Building-folder builds can be removed from Nyxih without deleting their source files', () => {
+  assert.match(builds, /const HIDDEN_POB_KEY = 'nyxih\.pobLibrary\.hidden\.v1'/);
+  assert.match(builds, /function readHiddenPobBuildIds\(/);
+  assert.match(builds, /build\.source === 'pob-file' && build\.pobBuildId/);
+  assert.match(builds, /data-remove-build="\$\{esc\(build\.pobBuildId\)\}"/);
+  assert.match(builds, /function applyPobScanResult\(result\)/);
+  assert.match(builds, /allBuilds\.filter\(\(build\) => !hiddenPobBuildIds\.has\(String\(build\.id\)\)\)/);
+  assert.match(builds, /async function removePobFileBuild\(id\)/);
+  assert.match(builds, /The original file in your Path of Building folder will not be deleted\./);
+  assert.match(builds, /Your Path of Building file is unchanged\./);
+});
+
 test('build smoke saves and restores the user build library instead of leaving fixtures behind', () => {
   assert.match(smoke, /let savedBuildLibrary = null;/);
   assert.match(smoke, /savedBuildLibrary = await companionWindow\.webContents\.executeJavaScript/);

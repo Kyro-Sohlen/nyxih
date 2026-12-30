@@ -14,6 +14,7 @@ import {
 import { sortPublicPlans } from './atlas-public-core.js';
 import { normalizeSetup, normalizeTablets, emptyTablet, tabletIsConfigured, MAX_TABLETS, WAYSTONE_ENDGAME_FILTERS, waystoneFilterIsActive, ANNOTATION_DEFAULT_SIZE, ANNOTATION_MIN_SIZE, ANNOTATION_MAX_SIZE } from './atlas-setup.js';
 import { atlasBuildMods as buildAtlasMods, buildAtlasGroupQuery } from './atlas-trade-core.js';
+import { initRichEditors, readRichEditorValue, richTextToHtml, setRichEditorValue } from './rich-text.js';
 
 const $ = (id) => document.getElementById(id);
 const isViewer = new URLSearchParams(location.search).get('viewer') === '1';
@@ -200,26 +201,26 @@ function renderDescriptionButton() {
   button.setAttribute('aria-label', hasDescription ? 'Edit public plan description' : 'Add public plan description');
 }
 function updateDescriptionCount() {
-  const value = $('atlas-description-editor')?.value || '';
+  const value = readRichEditorValue($('atlas-description-editor'));
   $('atlas-description-count').textContent = `${value.length} / 1200`;
 }
 function openDescriptionEditor() {
   if (!current || isViewer) return;
-  $('atlas-description-editor').value = current.description || '';
+  setRichEditorValue($('atlas-description-editor'), current.description || '');
   updateDescriptionCount();
   $('atlas-description-dialog').showModal();
   $('atlas-description-editor').focus();
 }
 async function saveDescriptionEditor() {
   if (!current) return;
-  const text = $('atlas-description-editor').value
+  const text = readRichEditorValue($('atlas-description-editor'))
     .replace(/\r\n/g, '\n')
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
     .trim()
     .slice(0, 1200);
   current.description = text;
   $('atlas-description').value = text;
-  $('atlas-share-description').value = text;
+  setRichEditorValue($('atlas-share-description'), text);
   renderDescriptionButton();
   $('atlas-description-dialog').close();
   await persist(true);
@@ -1326,7 +1327,7 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-share-copy').addEventListener('click', () => void copyShareLink());
   $('atlas-share-link').addEventListener('click', (event) => event.target.select());
   $('atlas-share-description').addEventListener('input', (event) => {
-    current.description = event.target.value;
+    current.description = readRichEditorValue(event.target);
     $('atlas-description').value = current.description;
     renderDescriptionButton();
     void persist();
@@ -1396,7 +1397,7 @@ function updateShareDialogPublic() {
   status.hidden = !isShare;
   if (!isShare) return;
   $('atlas-share-link').value = share.url || '';
-  $('atlas-share-description').value = current.description || '';
+  setRichEditorValue($('atlas-share-description'), current.description || '');
   syncLeagueSelect($('atlas-share-league'), current.league || '');
   const eligible = shareEligibility.known && shareEligibility.gggLinked;
   const gggAccount = String(shareEligibility.gggAccount || '');
@@ -1756,7 +1757,7 @@ function publicDetailMarkup(item) {
     <div class="atlas-public-like-area">${likeArea}</div>
     <div class="atlas-public-description-card">
       <span class="atlas-public-description-label">About this plan</span>
-      <p class="atlas-public-description${description ? '' : ' is-empty'}">${description ? esc(description).replace(/\n/g, '<br>') : 'The creator has not added a description yet.'}</p>
+      <p class="atlas-public-description${description ? '' : ' is-empty'}">${description ? richTextToHtml(description) : 'The creator has not added a description yet.'}</p>
     </div>
     <div class="atlas-public-detail-actions">
       ${copyAction}
@@ -2201,4 +2202,5 @@ async function boot() {
   } catch (error) { console.error(error); document.body.innerHTML = `<div style="padding:30px;color:#ffb8aa;font:15px Segoe UI"><h2>Atlas editor could not load</h2><p>${esc(error?.message || error)}</p></div>`; }
 }
 window.nyxih.onState?.(() => scheduleDraw());
+initRichEditors(document);
 void boot();

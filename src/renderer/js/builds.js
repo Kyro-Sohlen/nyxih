@@ -16,14 +16,36 @@ import { applyPoe1ClusterJewels } from './poe1-cluster-jewels.js';
 import './search-card.js';
 import { gggListingDetailHtml } from './views/price.js';
 import { pobItemPreviewListing } from './build-item-preview.js';
+import { richTextToHtml } from './rich-text.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
 const LAST_POB_KEY = 'nyxih.pobLibrary.lastSelected';
 const BUILD_GAME_KEY = 'nyxih.pobBuilds.game';
 const BUILD_GAME_LAST_KEY = 'nyxih.pobBuilds.lastByGame';
+const HIDDEN_POB_KEY = 'nyxih.pobLibrary.hidden.v1';
 const MAX_BUILDS = 30;
 const statsAutoRefreshTried = new Set();
+
+function readHiddenPobBuildIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HIDDEN_POB_KEY) || '[]');
+    return new Set(Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string' && id) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function persistHiddenPobBuildIds() {
+  try {
+    localStorage.setItem(HIDDEN_POB_KEY, JSON.stringify([...hiddenPobBuildIds]));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const hiddenPobBuildIds = readHiddenPobBuildIds();
 
 const STAT_FIELDS = [
   { key: 'Life', label: 'Life', tone: 'life' },
@@ -530,6 +552,10 @@ function buildHeader(build) {
     sourceButtons.push(
       `<button class="pb-btn" type="button" data-rename-build="${esc(build.id)}" title="Rename this build">Rename</button>`,
       `<button class="pb-btn pb-btn-danger" type="button" data-remove-build="${esc(build.id)}" title="Remove this build">Remove</button>`
+    );
+  } else if (build.source === 'pob-file' && build.pobBuildId) {
+    sourceButtons.push(
+      `<button class="pb-btn pb-btn-danger" type="button" data-remove-build="${esc(build.pobBuildId)}" title="Remove this saved build from Nyxih">Remove</button>`
     );
   }
   return `<header class="pb-build-head pb-build-meta">
@@ -3969,7 +3995,7 @@ function hoverTreeNode(index) {
 
 function renderNotes(data) {
   const notes = data.notes || '';
-  return `<pre class="pb-notes${notes ? '' : ' pb-notes-empty'}">${esc(notes || 'No notes in this build.')}</pre>`;
+  return `<pre class="pb-notes${notes ? '' : ' pb-notes-empty'}">${notes ? richTextToHtml(notes) : 'No notes in this build.'}</pre>`;
 }
 
 function tabCounts(data) {
@@ -4237,9 +4263,7 @@ async function refreshPobSources({ initial = false, reloadCurrent = false, prefe
     const result = await (autoOnly && api.pobAutoDetect ? api.pobAutoDetect() : api.pobSources());
     if (seq !== state.pobScanSeq) return false;
     if (!result?.ok) throw new Error(result?.message || 'Path of Building folders could not be scanned.');
-    state.pobSources = Array.isArray(result.sources) ? result.sources : [];
-    state.pobBuilds = Array.isArray(result.builds) ? result.builds : [];
-    state.pobExePaths = Array.isArray(result.exePaths) ? result.exePaths : [];
+    applyPobScanResult(result);
     if (!state.buildGame) {
       const last = readLastPobSelection();
       const inferred =
@@ -4300,9 +4324,7 @@ async function locatePobFolder() {
     const result = await api.pobLocate();
     if (!result || result.canceled) return;
     if (!result.ok) throw new Error(result.message || 'Path of Building could not be located.');
-    state.pobSources = Array.isArray(result.sources) ? result.sources : [];
-    state.pobBuilds = Array.isArray(result.builds) ? result.builds : [];
-    state.pobExePaths = Array.isArray(result.exePaths) ? result.exePaths : [];
+    applyPobScanResult(result);
     if (state.pobBuilds.length) {
       const currentId = state.pobCurrent?.pobBuildId;
       if (!currentId || !state.pobBuilds.some((build) => build.id === currentId)) {
@@ -4822,7 +4844,10 @@ function renameBuild(id, value) {
 
 async function removeBuild(id) {
   const build = state.builds.find((entry) => entry.id === id);
-  if (!build) return;
+  if (!build) {
+    await removePobFileBuild(id);
+    return;
+  }
   const ok = await window.NyxihConfirm.showConfirmDialog({
     title: `Remove “${build.name}”?`,
     message: 'This saved build will be removed from this PC. This cannot be undone.',
@@ -4845,6 +4870,57 @@ async function removeBuild(id) {
   hideMenu();
   renderAll();
   showToast(`Removed “${build.name}”.`);
+}
+
+function applyPobScanResult(result) {
+  const allBuilds = Array.isArray(result.builds) ? result.builds : [];
+  const builds = allBuilds.filter((build) => !hiddenPobBuildIds.has(String(build.id)));
+  const counts = new Map();
+  for (const build of builds) counts.set(build.sourceId, (counts.get(build.sourceId) || 0) + 1);
+  state.pobSources = (Array.isArray(result.sources) ? result.sources : [])
+    .map((source) => ({ ...source, buildCount: counts.get(source.id) || 0 }))
+    .filter((source) => source.buildCount > 0);
+  state.pobBuilds = builds;
+  state.pobExePaths = Array.isArray(result.exePaths) ? result.exePaths : [];
+}
+
+async function removePobFileBuild(id) {
+  const entry = state.pobBuilds.find((build) => build.id === id);
+  if (!entry) return false;
+  const name = String(entry.fileName || state.pobCurrent?.name || entry.label || 'this saved build').replace(/\.xml$/i, '');
+  const ok = await window.NyxihConfirm.showConfirmDialog({
+    title: `Remove “${name}” from Nyxih?`,
+    message: 'This hides the saved build from Nyxih on this PC. The original file in your Path of Building folder will not be deleted.',
+    confirmLabel: 'Remove build',
+    danger: true
+  });
+  if (!ok) return false;
+  hiddenPobBuildIds.add(id);
+  const persisted = persistHiddenPobBuildIds();
+  state.pobBuilds = state.pobBuilds.filter((build) => build.id !== id);
+  const counts = new Map();
+  for (const build of state.pobBuilds) counts.set(build.sourceId, (counts.get(build.sourceId) || 0) + 1);
+  state.pobSources = state.pobSources
+    .map((source) => ({ ...source, buildCount: counts.get(source.id) || 0 }))
+    .filter((source) => source.buildCount > 0);
+  if (state.pobCurrent?.pobBuildId === id) state.pobCurrent = null;
+  hideMenu();
+  if (!selectedBuild()) {
+    const next = state.pobBuilds.find((build) => buildGameOf(build) === state.buildGame) || state.pobBuilds[0];
+    if (next) await loadPobBuild(next.id, { silent: true });
+    else {
+      writeLastPobSelection('');
+      renderAll();
+    }
+  } else {
+    renderAll();
+  }
+  if (!persisted) {
+    showToast('Removed from the list for this session, but the removal could not be saved.', { tone: 'error', duration: 4200 });
+  } else {
+    showToast(`Removed “${name}” from Nyxih. Your Path of Building file is unchanged.`);
+  }
+  return true;
 }
 
 function bindEvents() {

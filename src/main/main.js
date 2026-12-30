@@ -10598,14 +10598,14 @@ let priceTrapOk = false;
           ? await noteWindow.webContents.executeJavaScript(`({
               eyebrow: document.getElementById('note-eyebrow')?.textContent || '',
               title: document.title,
-              value: document.getElementById('note-text')?.value || '',
+              value: document.getElementById('note-text')?.textContent || '',
               status: document.getElementById('note-status')?.textContent || ''
             })`)
           : null;
       const clickSaveInNoteWindow = async (text) => {
         await noteWindow.webContents.executeJavaScript(`(() => {
           const field = document.getElementById('note-text');
-          field.value = ${JSON.stringify(text)};
+          field.textContent = ${JSON.stringify(text)};
           field.dispatchEvent(new Event('input', { bubbles: true }));
           document.getElementById('btn-save').click();
           return true;
@@ -12860,13 +12860,13 @@ let priceTrapOk = false;
       await atlasEval("document.getElementById('atlas-guide-open').click(); true");
       const atlasGuideOpened = await smokeWaitFor(async () => {
         if (!noteWindow || noteWindow.isDestroyed() || !noteWindow.isVisible()) return false;
-        return noteWindow.webContents.executeJavaScript("document.getElementById('note-eyebrow')?.textContent === 'Farming Plan guide' && document.getElementById('note-name')?.value === 'Smoke Atlas Farm B Updated' && document.getElementById('note-text')?.value === ''");
+        return noteWindow.webContents.executeJavaScript("document.getElementById('note-eyebrow')?.textContent === 'Farming Plan guide' && document.getElementById('note-name')?.value === 'Smoke Atlas Farm B Updated' && document.getElementById('note-text')?.textContent === ''");
       }, 3000);
       let atlasGuideSaved = false;
       let atlasGuideUiOk = false;
       if (atlasGuideOpened) {
         await capture(noteWindow, 'atlas-guide-note');
-        await noteWindow.webContents.executeJavaScript(`(() => { const field = document.getElementById('note-text'); field.value = ${JSON.stringify(smokeAtlasGuide)}; field.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('btn-save').click(); return true; })()`);
+        await noteWindow.webContents.executeJavaScript(`(() => { const field = document.getElementById('note-text'); field.textContent = ${JSON.stringify(smokeAtlasGuide)}; field.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('btn-save').click(); return true; })()`);
         atlasGuideSaved = await smokeWaitFor(() => readActiveAtlas()?.setup?.guide === smokeAtlasGuide, 3000);
         atlasGuideUiOk = Boolean(atlasGuideSaved) && await smokeWaitFor(() => atlasEval("document.getElementById('atlas-guide-open')?.classList.contains('has-note') && document.getElementById('atlas-guide-open')?.textContent === 'Open guide note'"), 3000);
         noteWindow.hide();
@@ -12940,7 +12940,7 @@ let priceTrapOk = false;
           () => atlasEval("document.getElementById('atlas-share-identity')?.textContent.includes('current character name: SmokeCharacter') && document.getElementById('atlas-share-ggg-name')?.disabled === false && document.getElementById('atlas-share-ggg-label')?.textContent.includes('SmokeAccount#1234')"),
           5000
         );
-        const layout = identityReady ? await atlasEval("(() => { const input = document.getElementById('atlas-share-link'), copy = document.getElementById('atlas-share-copy'), ir = input.getBoundingClientRect(), cr = copy.getBoundingClientRect(); return { tag: input.tagName, readOnly: input.readOnly, sameLine: Math.abs((ir.top + ir.bottom) / 2 - (cr.top + cr.bottom) / 2) < 2, inputHeight: ir.height, copyText: copy.textContent.trim(), bottomCopyHidden: document.getElementById('atlas-code-apply').hidden, descriptionVisible: document.getElementById('atlas-share-description').offsetParent !== null, descriptionMax: document.getElementById('atlas-share-description').maxLength, checkboxText: document.getElementById('atlas-share-ggg-label').textContent.trim(), checkboxChecked: document.getElementById('atlas-share-ggg-name').checked, checkboxDisabled: document.getElementById('atlas-share-ggg-name').disabled, identity: document.getElementById('atlas-share-identity').textContent }; })()") : null;
+        const layout = identityReady ? await atlasEval("(() => { const input = document.getElementById('atlas-share-link'), copy = document.getElementById('atlas-share-copy'), ir = input.getBoundingClientRect(), cr = copy.getBoundingClientRect(); return { tag: input.tagName, readOnly: input.readOnly, sameLine: Math.abs((ir.top + ir.bottom) / 2 - (cr.top + cr.bottom) / 2) < 2, inputHeight: ir.height, copyText: copy.textContent.trim(), bottomCopyHidden: document.getElementById('atlas-code-apply').hidden, descriptionVisible: document.getElementById('atlas-share-description').offsetParent !== null, descriptionMax: Number(document.getElementById('atlas-share-description').dataset.maxlength || 0), checkboxText: document.getElementById('atlas-share-ggg-label').textContent.trim(), checkboxChecked: document.getElementById('atlas-share-ggg-name').checked, checkboxDisabled: document.getElementById('atlas-share-ggg-name').disabled, identity: document.getElementById('atlas-share-identity').textContent }; })()") : null;
         let descriptionLocal = false;
         let descriptionShared = false;
         let switchedToGgg = false;
@@ -12948,7 +12948,7 @@ let priceTrapOk = false;
         let characterSwitchedBack = false;
         let closed = false;
         if (layout) {
-          await atlasEval(`(() => { const field = document.getElementById('atlas-share-description'); field.value = ${JSON.stringify(desiredDescription)}; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+          await atlasEval(`(() => { const field = document.getElementById('atlas-share-description'); field.textContent = ${JSON.stringify(desiredDescription)}; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
           descriptionLocal = await smokeWaitFor(() => readActiveAtlas()?.description === desiredDescription, 3000);
           descriptionShared = await smokeWaitFor(() => smokeTradeShares.get(shareId)?.payload?.plan?.description === desiredDescription, 3000);
           await atlasEval("document.getElementById('atlas-share-ggg-name').click(); true");
@@ -13158,11 +13158,29 @@ let priceTrapOk = false;
       atlasPublicUi.closed = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-public-backdrop').hidden"), 2000);
       await atlasEval("document.getElementById('atlas-description-open')?.click(); true");
       atlasPublicUi.descriptionDialog = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-description-dialog')?.open === true"), 2000);
-      await atlasEval("(() => { const field = document.getElementById('atlas-description-editor'); field.value = 'Smoke authored description.\\nSecond line.'; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+      await atlasEval("(() => { const field = document.getElementById('atlas-description-editor'); field.textContent = 'Smoke authored description.\\nSecond line.'; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+      atlasPublicUi.descriptionToolbar = await atlasEval(`(() => {
+        const field = document.getElementById('atlas-description-editor');
+        const button = document.querySelector('[data-rich-toolbar="atlas-description-editor"] [data-rich-format="b"]');
+        const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const start = String(node.nodeValue || '').indexOf('Second line.');
+          if (start < 0) continue;
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, start + 'Second line.'.length);
+          const selection = getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.click();
+          return true;
+        }
+        return false;
+      })()`);
       await atlasEval("document.getElementById('atlas-description-save').click(); true");
       atlasPublicUi.descriptionSaved = await smokeWaitFor(() => {
         const savedNow = atlasStore.read(app.getPath('userData'));
-        return savedNow.plans.find((plan) => plan.id === atlasPublicUi.copyId)?.description === 'Smoke authored description.\nSecond line.';
+        return savedNow.plans.find((plan) => plan.id === atlasPublicUi.copyId)?.description === 'Smoke authored description.\n[b]Second line.[/b]';
       }, 3000);
       atlasPublicUi.descriptionButton = await atlasEval("document.getElementById('atlas-description-open')?.textContent.trim() || ''");
       const atlasLeagueUi = await atlasEval("(() => { const select = document.getElementById('atlas-league-select'); return { value: select?.value || '', options: [...(select?.options || [])].map((option) => option.value) }; })()");
@@ -13202,7 +13220,7 @@ let priceTrapOk = false;
           await atlasEval("document.getElementById('atlas-description-open')?.click(); true");
           const ownDialogOpen = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-description-dialog')?.open === true"), 2000);
           if (ownDialogOpen) {
-            await atlasEval(`(() => { const field = document.getElementById('atlas-description-editor'); field.value = ${JSON.stringify(ownUpdatedDescription)}; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+            await atlasEval(`(() => { const field = document.getElementById('atlas-description-editor'); field.textContent = ${JSON.stringify(ownUpdatedDescription)}; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
             await atlasEval("document.getElementById('atlas-description-save').click(); true");
             atlasPublicUi.ownDescriptionSaved = await smokeWaitFor(() => readActiveAtlas()?.description === ownUpdatedDescription, 3000);
           }
@@ -13288,6 +13306,7 @@ let priceTrapOk = false;
           atlasReportUi.targetMatches &&
           atlasPublicUi.closed &&
           atlasPublicUi.descriptionDialog &&
+          atlasPublicUi.descriptionToolbar &&
           atlasPublicUi.descriptionSaved &&
           atlasPublicUi.descriptionButton === 'Edit description' &&
           Boolean(atlasPublicUi.leagueSelected) &&

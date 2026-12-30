@@ -642,6 +642,14 @@ test('Farming Plans UI names Optional / extra and renders typed badges, mandator
   assert.match(js, /atlas-affix-count is-prefix/);
   assert.match(js, /atlas-affix-badge is-\$\{affix\}/);
   assert.match(js, /row\.affix/);
+  const atlasCss = read('src/renderer/styles/atlas.css');
+  const badgeRule = atlasCss.match(/\.atlas-affix-badge\s*\{([^}]*)\}/)?.[1] || '';
+  assert.match(badgeRule, /border:\s*0/, 'Atlas affix markers are simple letters, not bordered badges');
+  assert.match(badgeRule, /background:\s*none/);
+  assert.match(atlasCss, /\.atlas-affix-badge\.is-prefix\s*\{[^}]*var\(--poe-mod-prefix-matte\)/);
+  assert.match(atlasCss, /\.atlas-affix-badge\.is-suffix\s*\{[^}]*var\(--poe-mod-suffix-matte\)/);
+  assert.match(read('src/renderer/styles/tokens.css'), /--poe-mod-prefix-matte:\s*color-mix\(in srgb, var\(--poe-mod-prefix\) 62%, var\(--muted\)\)/);
+  assert.match(read('src/renderer/styles/tokens.css'), /--poe-mod-suffix-matte:\s*color-mix\(in srgb, var\(--poe-mod-suffix\) 62%, var\(--muted\)\)/);
   assert.match(js, /tabletAvailableAffixes\(active\)/);
   assert.match(js, /tabletAffixCanBeAdded\(tablet, field, token\.text\)/);
   assert.match(js, /buildTabletFarmingRegex\(activeTablet\(\)/);

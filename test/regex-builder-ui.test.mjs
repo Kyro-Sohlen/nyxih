@@ -183,9 +183,10 @@ test('Added rows are built from both wanted and avoided maps, wanted first', () 
 
 test('Added rows show a badge, name and remove button; empty state is clear', () => {
   const htmlBody = extractFunctionBody(js, 'selectedAffixHtml');
-  const renderRow = compile(htmlBody, ['esc', '{ token, kind, locked }'], 'selectedAffixHtml');
+  const affixMarker = compile(extractFunctionBody(js, 'affixMarker'), ['token'], 'affixMarker');
+  const renderRow = compile(htmlBody, ['esc', 'affixMarker', '{ token, kind, locked }'], 'selectedAffixHtml');
 
-  const avoided = renderRow(escapeHtml, { token: { id: 2, name: 'of "Testing"', text: 'ignored text', regex: 'te"st' }, kind: 'avoid' });
+  const avoided = renderRow(escapeHtml, affixMarker, { token: { id: 2, name: 'of "Testing"', text: 'ignored text', regex: 'te"st' }, kind: 'avoid' });
   assert.match(avoided, /class="rb-selected is-avoid"/);
   assert.match(avoided, /data-selected-affix="2"/);
   assert.match(avoided, /data-selected-kind="avoid"/);
@@ -198,7 +199,7 @@ test('Added rows show a badge, name and remove button; empty state is clear', ()
   assert.match(avoided, /aria-label="Remove of &quot;Testing&quot; from avoided"/);
   assert.match(avoided, /×<\/button>/);
 
-  const wanted = renderRow(escapeHtml, { token: { id: 7, name: '', text: 'Long modifier name', regex: 'ln' }, kind: 'want' });
+  const wanted = renderRow(escapeHtml, affixMarker, { token: { id: 7, name: '', text: 'Long modifier name', regex: 'ln' }, kind: 'want' });
   assert.match(wanted, /class="rb-selected is-want"/);
   assert.match(wanted, /data-selected-affix="7"/);
   assert.match(wanted, /data-selected-kind="want"/);
@@ -216,6 +217,21 @@ test('Added rows show a badge, name and remove button; empty state is clear', ()
     renderList(rowStub, escapeHtml, [{ token: { id: 1 }, kind: 'want' }, { token: { id: 2 }, kind: 'avoid' }]),
     '[1:want][2:avoid]'
   );
+});
+
+test('Regex Builder modifiers show a small matte P/S only when the dataset knows the affix type', () => {
+  const affixMarker = compile(extractFunctionBody(js, 'affixMarker'), ['token'], 'affixMarker');
+  assert.equal(affixMarker({ id: 1 }), '');
+  assert.equal(affixMarker({ id: 2, prefix: undefined }), '');
+  assert.match(affixMarker({ id: 3, affix: 'prefix' }), /<b class="rb-affix-tag is-prefix" title="Prefix" aria-label="Prefix">P<\/b>/);
+  assert.match(affixMarker({ id: 4, affix: 'suffix' }), /<b class="rb-affix-tag is-suffix" title="Suffix" aria-label="Suffix">S<\/b>/);
+  assert.match(affixMarker({ id: 5, prefix: true }), /class="rb-affix-tag is-prefix"[^>]*>P<\/b>/);
+  assert.match(affixMarker({ id: 6, prefix: false }), /class="rb-affix-tag is-suffix"[^>]*>S<\/b>/);
+  assert.match(js, /<strong>\$\{affixMarker\(token\)\}\$\{esc\(token\.name \|\| token\.text\)\}<\/strong>/);
+  assert.match(js, /<strong title="\$\{esc\(label\)\}">\$\{affixMarker\(token\)\}\$\{esc\(label\)\}<\/strong>/);
+  assert.match(css, /\.rb-affix-tag\s*\{[^}]*font:\s*600 13px\/1/);
+  assert.match(css, /\.rb-affix-tag\.is-prefix\s*\{[^}]*var\(--poe-mod-prefix-matte\)/);
+  assert.match(css, /\.rb-affix-tag\.is-suffix\s*\{[^}]*var\(--poe-mod-suffix-matte\)/);
 });
 
 test('Grouped recipes keep OR alternatives together under explicit AND headings', () => {

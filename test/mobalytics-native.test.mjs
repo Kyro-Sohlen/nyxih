@@ -69,6 +69,27 @@ test('Mobalytics weapon_set passives keep their set; a normal duplicate override
   assert.deepEqual(spec.nodeIds, [10364, 7576, 36778]);
 });
 
+test('structured Mobalytics passiveTree wins over polluted exportToGame passives', () => {
+  const startHere = variant('🔰Start Here');
+  startHere.export.passives = [
+    { id: 'attack_speed25' },
+    { id: 'attack_damage1' },
+    { id: 'lightning42' } // disconnected-looking attribute-pick noise from the old export
+  ];
+  startHere.passiveTree = {
+    mainTree: { selectedSlugs: ['node-10364', 'node-7576'] },
+    ascendancyTree: { selectedSlugs: ['node-4991'] },
+    set1Tree: { selectedSlugs: ['node-42857'] },
+    set2Tree: { selectedSlugs: ['node-33866', 'node-10364'] }
+  };
+  const data = parsePobBuild(buildNativeMobalyticsXml([startHere]));
+  const spec = data.treeSpecs[0];
+  assert.deepEqual(spec.nodeIds, [10364, 7576, 4991, 42857, 33866]);
+  assert.deepEqual(spec.weaponSetNodeIds, { 1: [42857], 2: [33866] });
+  assert.ok(!spec.nodeIds.includes(36778), 'obsolete exportToGame passives must not leak into the structured tree');
+  assert.equal(spec.nodeCount, 5);
+});
+
 test('a guide without top-level PoB code falls back to native exportToGame variants', async () => {
   const calls = [];
   const fetchImpl = async (_url, options) => {

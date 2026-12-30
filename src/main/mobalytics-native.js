@@ -116,6 +116,42 @@ function variantLevel(title) {
   return 1;
 }
 
+function passiveNodeIdFromSlug(slug) {
+  const match = /^node-(\d+)$/i.exec(String(slug || '').trim());
+  if (!match) return null;
+  const id = Number(match[1]);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+/**
+ * Read Mobalytics' structured planner tree. The first `passiveTree` payload
+ * separates the main/ascendancy trees from the weapon-set trees; its numeric
+ * `node-*` slugs are already the node ids used by the PoB data.
+ */
+function structuredPassiveAllocations(passiveTree) {
+  if (!passiveTree || typeof passiveTree !== 'object') return null;
+  const treeKeys = ['mainTree', 'ascendancyTree', 'set1Tree', 'set2Tree'];
+  if (!treeKeys.some((key) => passiveTree[key] && Array.isArray(passiveTree[key].selectedSlugs))) return null;
+  const selected = { mainTree: [], ascendancyTree: [], set1Tree: [], set2Tree: [] };
+  for (const key of treeKeys) {
+    const slugs = passiveTree[key]?.selectedSlugs;
+    if (!Array.isArray(slugs)) continue;
+    for (const slug of slugs) {
+      const id = passiveNodeIdFromSlug(slug);
+      if (id && !selected[key].includes(id)) selected[key].push(id);
+    }
+  }
+  const allocations = new Map();
+  for (const id of [...selected.mainTree, ...selected.ascendancyTree]) allocations.set(id, 0);
+  for (const [key, set] of [['set1Tree', 1], ['set2Tree', 2]]) {
+    for (const id of selected[key]) {
+      if (!allocations.has(id)) allocations.set(id, set);
+      else if (allocations.get(id) !== set) allocations.set(id, 0);
+    }
+  }
+  return allocations;
+}
+
 /**
  * @param {Array<{id:string,title?:string,export:object,skillGems?:object}>} variants
  * @param {object} [options]
@@ -182,15 +218,18 @@ function buildNativeMobalyticsXml(variants, options = {}) {
       `    <SkillSet id="${setNumber}" title="${xml(title)}">\n${groups.join('\n')}\n    </SkillSet>`
     );
 
-    const allocations = new Map();
-    for (const passive of Array.isArray(exp.passives) ? exp.passives : []) {
-      const id = meta.passiveIds?.[passive?.id];
-      if (!Number.isFinite(Number(id))) continue;
-      const set = Number(passive?.weapon_set ?? passive?.weaponSet ?? 0);
-      const validSet = Number.isInteger(set) && set >= 1 && set <= 3 ? set : 0;
-      const nodeId = Number(id);
-      // A node listed both normally and with weapon_set is a normal passive.
-      if (!allocations.has(nodeId) || validSet === 0) allocations.set(nodeId, validSet);
+    const structuredAllocations = structuredPassiveAllocations(variant.passiveTree);
+    const allocations = structuredAllocations || new Map();
+    if (!structuredAllocations) {
+      for (const passive of Array.isArray(exp.passives) ? exp.passives : []) {
+        const id = meta.passiveIds?.[passive?.id];
+        if (!Number.isFinite(Number(id))) continue;
+        const set = Number(passive?.weapon_set ?? passive?.weaponSet ?? 0);
+        const validSet = Number.isInteger(set) && set >= 1 && set <= 3 ? set : 0;
+        const nodeId = Number(id);
+        // A node listed both normally and with weapon_set is a normal passive.
+        if (!allocations.has(nodeId) || validSet === 0) allocations.set(nodeId, validSet);
+      }
     }
     const nodes = [...allocations.keys()];
     const weaponSetNodeIds = {};

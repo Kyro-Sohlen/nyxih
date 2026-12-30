@@ -98,6 +98,17 @@ function affixTokensFor(active) {
   return tokens;
 }
 
+function affixMarker(token) {
+  const kind = token?.affix === 'prefix' || token?.prefix === true
+    ? 'prefix'
+    : token?.affix === 'suffix' || token?.prefix === false
+      ? 'suffix'
+      : '';
+  if (!kind) return '';
+  const label = kind === 'prefix' ? 'Prefix' : 'Suffix';
+  return `<b class="rb-affix-tag is-${kind}" title="${label}" aria-label="${label}">${kind === 'prefix' ? 'P' : 'S'}</b>`;
+}
+
 function presetTokenMap(entries, tokens) {
   const map = new Map();
   for (const entry of entries || []) {
@@ -255,7 +266,7 @@ function selectedAffixHtml({ token, kind, locked }) {
   const removeKind = kind === 'want' ? 'wanted' : 'avoided';
   return `<div class="rb-selected ${kind === 'want' ? 'is-want' : 'is-avoid'}" data-selected-affix="${esc(token.id)}" data-selected-kind="${kind}">
     <span class="rb-selected-badge">${kindLabel}</span>
-    <span class="rb-selected-copy"><strong title="${esc(label)}">${esc(label)}</strong><code title="${esc(token.regex)}">${esc(token.regex)}</code></span>
+    <span class="rb-selected-copy"><strong title="${esc(label)}">${affixMarker(token)}${esc(label)}</strong><code title="${esc(token.regex)}">${esc(token.regex)}</code></span>
     ${locked ? '' : `<button class="rb-selected-remove" data-remove-affix="${esc(token.id)}" data-remove-kind="${kind}" type="button" title="Remove ${esc(label)} from ${removeKind}" aria-label="Remove ${esc(label)} from ${removeKind}">×</button>`}
   </div>`;
 }
@@ -392,7 +403,7 @@ function renderMain() {
                   : groupedEditing
                     ? `<span class="rb-affix-seg"><button type="button" class="rb-seg-add ${state.affixes.has(token.id) ? 'is-active' : ''}" data-add-affix="${token.id}" title="${state.affixes.has(token.id) ? 'Already added' : `Add to ${state.groupTarget === 'required' ? 'Required' : 'the active Any one matches group'}`}"${state.affixes.has(token.id) ? ' disabled' : ''}>${state.affixes.has(token.id) ? 'Added' : 'Add'}</button></span>`
                     : `<span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>`}
-                <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
+                <span class="rb-affix-copy"><strong>${affixMarker(token)}${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
                 <code title="${esc(token.regex)}">${esc(token.regex)}</code>
               </div>`).join('') || `<div class="rb-empty">${search ? 'No modifiers match that search.' : 'No modifiers available.'}</div>`}
             </div>

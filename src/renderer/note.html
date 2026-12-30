@@ -31,7 +31,12 @@
 
     <main class="note-main">
       <input class="note-name" id="note-name" type="text" maxlength="80" placeholder="Note name" spellcheck="false" />
-      <textarea class="note-text" id="note-text" spellcheck="false" placeholder="Write anything — builds, shopping lists, reminders…"></textarea>
+      <div class="rich-toolbar" role="toolbar" aria-label="Text formatting" data-rich-toolbar="note-text">
+        <button class="rich-btn" type="button" data-rich-format="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+        <button class="rich-btn" type="button" data-rich-format="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+        <button class="rich-btn" type="button" data-rich-format="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+      </div>
+      <div class="note-text rich-editor" id="note-text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note text" spellcheck="false" data-placeholder="Write anything — builds, shopping lists, reminders…"></div>
       <footer class="note-foot">
         <button class="btn" id="btn-save">Save</button>
         <span class="muted small" id="note-status">ready</span>

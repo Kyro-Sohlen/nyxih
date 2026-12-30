@@ -122,11 +122,16 @@
           <small>Shown on the public post so players can find plans for the right league.</small>
           <select id="atlas-share-league" aria-label="League shown on the public post"></select>
         </label>
-        <label class="atlas-report-field atlas-share-description">
+        <div class="atlas-report-field atlas-share-description">
           <span>Public description</span>
           <small>This is shown on your Public Plan post in Public Plans.</small>
-          <textarea id="atlas-share-description" rows="3" maxlength="1200" placeholder="What should players know about this plan?"></textarea>
-        </label>
+          <div class="rich-toolbar" role="toolbar" aria-label="Description formatting" data-rich-toolbar="atlas-share-description">
+            <button class="rich-btn" type="button" data-rich-format="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+            <button class="rich-btn" type="button" data-rich-format="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+            <button class="rich-btn" type="button" data-rich-format="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+          </div>
+          <div class="rich-editor" id="atlas-share-description" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Public description" spellcheck="false" data-maxlength="1200" data-placeholder="What should players know about this plan?"></div>
+        </div>
         <p id="atlas-share-identity" class="atlas-share-identity"></p>
         <label id="atlas-share-name-choice" class="atlas-share-name-choice">
           <input id="atlas-share-ggg-name" type="checkbox" />
@@ -145,10 +150,15 @@
     <dialog class="atlas-dialog atlas-description-dialog" id="atlas-description-dialog">
       <h2>Public description</h2>
       <p>This description appears on your Public Plan post. The tree, guide note, annotations and farming set-up stay hidden until someone copies the plan.</p>
-      <label class="atlas-report-field">
+      <div class="atlas-report-field">
         <span>Description <small>(up to 1200 characters)</small></span>
-        <textarea id="atlas-description-editor" rows="8" maxlength="1200" placeholder="Tell other players what this plan is for and how to use it."></textarea>
-      </label>
+        <div class="rich-toolbar" role="toolbar" aria-label="Description formatting" data-rich-toolbar="atlas-description-editor">
+          <button class="rich-btn" type="button" data-rich-format="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+          <button class="rich-btn" type="button" data-rich-format="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+          <button class="rich-btn" type="button" data-rich-format="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+        </div>
+        <div class="rich-editor" id="atlas-description-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Public description editor" spellcheck="false" data-maxlength="1200" data-placeholder="Tell other players what this plan is for and how to use it."></div>
+      </div>
       <div class="atlas-description-footer">
         <span id="atlas-description-count">0 / 1200</span>
         <div class="atlas-dialog-actions">

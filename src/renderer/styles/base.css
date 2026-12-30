@@ -414,3 +414,44 @@ body.transparent-window {
     max-width: 110px;
   }
 }
+
+.rich-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.rich-btn {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 13px/1 var(--font);
+  cursor: pointer;
+}
+.rich-btn:hover {
+  border-color: var(--brass-line);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  color: var(--text);
+}
+.rich-btn.is-active {
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
+  color: var(--brass-bright);
+}
+.rich-btn b, .rich-btn i, .rich-btn u { font-size: 13px; line-height: 1; }
+.rich-editor {
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+.rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--faint);
+  pointer-events: none;
+}
+.rich-editor strong { font-weight: 700; }
+.rich-editor em { font-style: italic; }
+.rich-editor u { text-decoration: underline; text-underline-offset: 2px; }

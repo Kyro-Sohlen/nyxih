@@ -154,7 +154,7 @@ body.is-viewer .atlas-annotation { pointer-events: none; }
 .atlas-dialog p { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .atlas-dialog textarea { resize: vertical; font: 13px Consolas, monospace; }
 .atlas-description-dialog { width: min(650px, 92vw); }
-.atlas-description-dialog textarea { min-height: 170px; font: 14px/1.55 var(--font); resize: vertical; }
+.atlas-description-dialog .rich-editor { min-height: 170px; font: 14px/1.55 var(--font); overflow-y: auto; }
 .atlas-description-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .atlas-description-footer > span { color: var(--faint); font-size: 13px; }
 .atlas-description-footer .atlas-dialog-actions { margin-top: 0; }
@@ -232,23 +232,25 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-chip-list { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; }
 .atlas-empty-mods { color: var(--faint); font-size: 13px; }
 .atlas-affix-badge {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin-right: 5px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  background: color-mix(in srgb, currentColor 14%, transparent);
-  font: 700 13px/1 var(--font-ui, sans-serif);
-  vertical-align: 1px;
+  width: auto;
+  height: auto;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: 600 13px/1 var(--font-ui, sans-serif);
+  letter-spacing: .03em;
+  vertical-align: 0;
 }
-.atlas-affix-badge.is-prefix { color: var(--poe-mod-prefix); }
-.atlas-affix-badge.is-suffix { color: var(--poe-mod-suffix); }
+.atlas-affix-badge.is-prefix { color: var(--poe-mod-prefix-matte); }
+.atlas-affix-badge.is-suffix { color: var(--poe-mod-suffix-matte); }
 .atlas-affix-counts { display: inline-flex; align-items: center; gap: 10px; margin-left: 9px; font-size: 13px; font-weight: 500; letter-spacing: 0; }
 .atlas-affix-count { display: inline-flex; align-items: center; white-space: nowrap; }
-.atlas-affix-count .atlas-affix-badge { width: 20px; height: 20px; margin-right: 4px; }
+.atlas-affix-count .atlas-affix-badge { width: auto; height: auto; margin-right: 3px; }
 .atlas-mod-chip.is-no-slot { opacity: .62; border-style: dashed; }
 .atlas-mod-chip.is-no-slot .atlas-mod { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--danger) 65%, transparent); }
 .atlas-mod-no-slot { color: var(--danger); white-space: nowrap; }
@@ -379,8 +381,10 @@ body.is-viewer .atlas-viewer-points { display: block !important; }
 .atlas-report-dialog { width: min(520px, 92vw); }
 .atlas-report-field { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; color: var(--text); font-size: 13px; font-weight: 600; }
 .atlas-report-field small { color: var(--faint); font-weight: 400; }
-.atlas-report-field select, .atlas-report-field textarea { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--atlas-line-soft); border-radius: 7px; background: var(--atlas-field); color: var(--text); font-weight: 400; }
-.atlas-report-field select:focus, .atlas-report-field textarea:focus { border-color: var(--brass-line); background: var(--atlas-card); outline: none; }
+.atlas-report-field select, .atlas-report-field textarea, .atlas-report-field .rich-editor { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--atlas-line-soft); border-radius: 7px; background: var(--atlas-field); color: var(--text); font-weight: 400; }
+.atlas-report-field select:focus, .atlas-report-field textarea:focus, .atlas-report-field .rich-editor:focus { border-color: var(--brass-line); background: var(--atlas-card); outline: none; }
+.atlas-report-field .rich-editor { min-height: 72px; max-height: 180px; overflow-y: auto; font-size: 14px; line-height: 1.55; }
+.atlas-description-dialog .atlas-report-field .rich-editor { min-height: 170px; max-height: none; }
 .atlas-report-gate { margin: 12px 0 0 !important; padding: 10px 12px; border: 1px solid var(--brass-line); border-radius: 5px; background: var(--brass-soft); color: var(--text) !important; }
 .atlas-report-error { margin: 11px 0 0 !important; color: var(--danger) !important; font-weight: 600; }
 .atlas-public-report { color: var(--danger); }

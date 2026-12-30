@@ -230,6 +230,15 @@ button, input { font-family: var(--font); }
 .rb-affix-copy { grid-area: copy; display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .rb-affix-copy strong { color: var(--text); font: 600 13px var(--font); }
 .rb-affix-copy span { color: var(--faint); font-size: 13px; line-height: 1.35; }
+.rb-affix-tag {
+  display: inline-block;
+  margin-right: 4px;
+  color: var(--muted);
+  font: 600 13px/1 var(--font-ui, sans-serif);
+  letter-spacing: .03em;
+}
+.rb-affix-tag.is-prefix { color: var(--poe-mod-prefix-matte); }
+.rb-affix-tag.is-suffix { color: var(--poe-mod-suffix-matte); }
 .rb-affix code { grid-area: code; color: var(--brass); font: 13px var(--mono); min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Modifiers split: available list on the left, added (wanted/avoided) on the
