@@ -154,6 +154,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   atlasViewerClose: () => ipcRenderer.invoke('nyxih:atlas:viewer-close'),
   atlasTree: (game) => ipcRenderer.invoke('nyxih:atlas:tree', game || ''),
   atlasMasters: (game) => ipcRenderer.invoke('nyxih:atlas:masters', game || ''),
+  atlasLeagues: () => ipcRenderer.invoke('nyxih:atlas:leagues'),
   atlasState: () => ipcRenderer.invoke('nyxih:atlas:state'),
   atlasEnsurePlan: (game) => ipcRenderer.invoke('nyxih:atlas:ensure-plan', game || ''),
   atlasSavePlan: (plan) => ipcRenderer.invoke('nyxih:atlas:save-plan', plan || {}),

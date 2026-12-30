@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/select-menu.css" />
     <link rel="stylesheet" href="./styles/atlas.css" />
+    <link rel="stylesheet" href="./styles/confirm-dialog.css" />
       <link rel="stylesheet" href="./styles/slim-window.css" />
   </head>
   <body class="slim-window atlas-body">
@@ -96,8 +97,9 @@
           <span class="atlas-annotation-divider" aria-hidden="true"></span>
           <button type="button" class="atlas-annotation-delete" data-atlas-annotation-delete title="Delete annotation" aria-label="Delete annotation">×</button>
         </div>
-        <div class="atlas-stage-brand"><span id="atlas-game-label">PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button><button id="atlas-annotate" class="atlas-guide-open atlas-annotate-btn" type="button" title="Add text annotations to the tree" aria-label="Add text annotations to the tree" aria-pressed="false">Tt</button></div>
+        <div class="atlas-stage-brand"><span id="atlas-game-label">PATH OF EXILE 2</span><strong id="atlas-tree-title">FARMING PLAN</strong><button id="atlas-guide-open" class="atlas-guide-open" type="button" title="Open the strategy guide note">Add guide note</button><button id="atlas-description-open" class="atlas-guide-open" type="button" title="Write the description shown on your Public Plan post">Add description</button><button id="atlas-annotate" class="atlas-guide-open atlas-annotate-btn" type="button" title="Add text annotations to the tree" aria-label="Add text annotations to the tree" aria-pressed="false">Tt</button></div>
         <div class="atlas-tree-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Search nodes…" autocomplete="off" /><small id="atlas-search-count"></small><div id="atlas-results" class="atlas-results" hidden></div></div>
+        <div class="atlas-league-pick"><label for="atlas-league-select">League</label><select id="atlas-league-select" aria-label="League this Atlas plan is for"></select></div>
         <div class="atlas-legend"><span><i class="is-gold"></i> allocated</span><span><i class="is-dim"></i> available</span><span>Scroll to zoom · drag to pan · click a node</span></div>
         <aside class="atlas-detail" id="atlas-detail" hidden></aside>
         <div class="atlas-tip" id="atlas-tip" hidden></div>
@@ -115,10 +117,15 @@
       </div>
       <textarea id="atlas-code-text" rows="6" spellcheck="false"></textarea>
       <div id="atlas-share-options" class="atlas-share-options" hidden>
+        <label class="atlas-report-field">
+          <span>League</span>
+          <small>Shown on the public post so players can find plans for the right league.</small>
+          <select id="atlas-share-league" aria-label="League shown on the public post"></select>
+        </label>
         <label class="atlas-report-field atlas-share-description">
-          <span>Public listing description <small>(optional)</small></span>
-          <small>This is shown below the plan name in Public Plans.</small>
-          <textarea id="atlas-share-description" rows="3" maxlength="400" placeholder="What should players know about this plan?"></textarea>
+          <span>Public description</span>
+          <small>This is shown on your Public Plan post in Public Plans.</small>
+          <textarea id="atlas-share-description" rows="3" maxlength="1200" placeholder="What should players know about this plan?"></textarea>
         </label>
         <p id="atlas-share-identity" class="atlas-share-identity"></p>
         <label id="atlas-share-name-choice" class="atlas-share-name-choice">
@@ -132,6 +139,21 @@
         <button class="atlas-btn atlas-btn-accent" id="atlas-code-login" type="button" hidden>Open Services login</button>
         <button class="atlas-btn" id="atlas-code-public" type="button" hidden>Share publicly</button>
         <button class="atlas-btn atlas-btn-accent" id="atlas-code-apply" type="button">Copy code</button>
+      </div>
+    </dialog>
+    <dialog class="atlas-dialog atlas-description-dialog" id="atlas-description-dialog">
+      <h2>Public description</h2>
+      <p>This description appears on your Public Plan post. The tree, guide note, annotations and farming set-up stay hidden until someone copies the plan.</p>
+      <label class="atlas-report-field">
+        <span>Description <small>(up to 1200 characters)</small></span>
+        <textarea id="atlas-description-editor" rows="8" maxlength="1200" placeholder="Tell other players what this plan is for and how to use it."></textarea>
+      </label>
+      <div class="atlas-description-footer">
+        <span id="atlas-description-count">0 / 1200</span>
+        <div class="atlas-dialog-actions">
+          <button class="atlas-btn" id="atlas-description-cancel" type="button">Cancel</button>
+          <button class="atlas-btn atlas-btn-accent" id="atlas-description-save" type="button">Save description</button>
+        </div>
       </div>
     </dialog>
     <dialog class="atlas-dialog atlas-report-dialog" id="atlas-report-dialog">
@@ -169,16 +191,22 @@
           <div>
             <span class="atlas-eyebrow">Community Farming Plans</span>
             <h2 id="atlas-public-title">Public Plans</h2>
-            <p>Browse complete Farming Plans shared by other players. Upvote the plans that work for you.</p>
+            <p>Find a plan, copy it to your Atlas, and like the ones that work for you.</p>
           </div>
           <button class="atlas-choice-x atlas-public-x" id="atlas-public-close" type="button" aria-label="Close Public Plans">✕</button>
         </header>
         <div class="atlas-public-tools">
           <div class="atlas-public-tabs" id="atlas-public-sort" role="tablist" aria-label="Sort public plans">
             <button type="button" role="tab" data-atlas-public-sort="new" class="is-active">New Plans</button>
-            <button type="button" role="tab" data-atlas-public-sort="top">Top Plans</button>
-            <button type="button" role="tab" data-atlas-public-sort="voted">Most Voted</button>
+            <button type="button" role="tab" data-atlas-public-sort="liked">Most Liked</button>
           </div>
+          <select id="atlas-public-range" class="atlas-public-range" aria-label="Liked time range" title="Show plans ranked by likes received in this period" hidden>
+            <option value="all">All time in this league</option>
+            <option value="7">Last 7 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="28">Last 28 days</option>
+          </select>
+          <label class="atlas-public-league-filter"><span>League</span><select id="atlas-public-league" aria-label="Filter public plans by league"></select></label>
           <label class="atlas-public-search">
             <span class="atlas-public-search-icon" aria-hidden="true">⌕</span>
             <input id="atlas-public-search" type="search" maxlength="80" autocomplete="off" placeholder="Search plans or creators…" aria-label="Search public plans by plan name or creator" />
@@ -210,6 +238,7 @@
         <div class="atlas-picker-done"><button class="atlas-btn atlas-btn-accent" id="atlas-picker-done" type="button">Done</button></div>
       </section>
     </div>
+    <script src="./js/confirm-dialog.js"></script>
     <script type="module" src="./js/atlas.js"></script>
   </body>
 </html>

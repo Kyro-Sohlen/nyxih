@@ -181,40 +181,44 @@ function smokeAtlasPublicApi(action, arg, value) {
     smokeAtlasPublicSeeded = true;
     const state = atlasStore.read(app.getPath('userData'));
     const source = state.plans.find((plan) => plan.id === state.activePlanId) || state.plans[0];
-    for (const [index, name, author, up, down] of [[1, 'Community Breach Farm', 'CommunityTester', 7, 2], [2, 'Community Delirium Rush', 'AtlasNerd', 3, 0]]) {
+    const seedLeague = savedTradeLeague(settingsStore.get(), source?.game === 'poe1' ? 'poe1' : 'poe2') || 'Conquerors of Wraeclast';
+    for (const [index, name, author, likes] of [[1, 'Community Breach Farm', 'CommunityTester', 7], [2, 'Community Delirium Rush', 'AtlasNerd', 3]]) {
       const id = `ts_${String(index).padStart(24, '0')}`;
       const stamp = `2026-12-27T18:3${index}:00.000Z`;
       smokeAtlasPublicPlans.set(id, {
         id, authorName: author, createdAt: stamp, updatedAt: stamp, publishedAt: stamp,
-        votes: { up, down, score: up - down, total: up + down }, viewerVote: 0, isOwn: false,
-        plan: { ...JSON.parse(JSON.stringify(source)), name, description: `${name} shared by ${author}.`, farming: 'Delirium' }
+        likes, rangeLikes: likes, viewerLiked: false,
+        votes: { up: likes, down: 0, score: likes, total: likes }, viewerVote: 0, isOwn: false,
+        league: seedLeague,
+        plan: { ...JSON.parse(JSON.stringify(source)), name, description: `${name} shared by ${author}.`, league: seedLeague, farming: 'Delirium' }
       });
     }
   }
   if (action === 'list') {
     const input = arg && typeof arg === 'object' ? arg : {};
-    const sort = ['new', 'top', 'voted'].includes(input.sort) ? input.sort : 'new';
+    const sort = input.sort === 'new' ? 'new' : 'liked';
+    const range = ['7', '14', '28'].includes(String(input.range || '')) ? String(input.range) : 'all';
+    const league = String(input.league || '').trim().toLowerCase();
     const q = String(input.q || '').trim().toLowerCase();
-    let plans = [...smokeAtlasPublicPlans.values()].filter((plan) => !q || `${plan.plan.name} ${plan.authorName}`.toLowerCase().includes(q));
-    plans.sort((a, b) => sort === 'top' ? b.votes.score - a.votes.score || b.votes.total - a.votes.total || String(b.publishedAt).localeCompare(String(a.publishedAt))
-      : sort === 'voted' ? b.votes.total - a.votes.total || b.votes.score - a.votes.score || String(b.publishedAt).localeCompare(String(a.publishedAt))
-        : String(b.publishedAt).localeCompare(String(a.publishedAt)));
+    let plans = [...smokeAtlasPublicPlans.values()].filter((plan) => (!q || `${plan.plan.name} ${plan.authorName}`.toLowerCase().includes(q)) && (!league || String(plan.league || '').toLowerCase() === league));
+    plans.sort((a, b) => sort === 'liked'
+      ? (range === 'all' ? b.likes - a.likes : b.rangeLikes - a.rangeLikes) || b.likes - a.likes || String(b.publishedAt).localeCompare(String(a.publishedAt))
+      : String(b.publishedAt).localeCompare(String(a.publishedAt)));
     const limit = Math.max(1, Math.min(50, Number(input.limit) || 20)), offset = Math.max(0, Number(input.offset) || 0);
-    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, viewer: { linked: true, gggLinked: true, character: 'SmokeCharacter', gggAccount: 'SmokeAccount#1234', displayName: 'SmokeDisplay' } };
+    return { ok: true, plans: JSON.parse(JSON.stringify(plans.slice(offset, offset + limit))), total: plans.length, limit, offset, sort, range, league: String(input.league || ''), viewer: { linked: true, gggLinked: true, character: 'SmokeCharacter', gggAccount: 'SmokeAccount#1234', displayName: 'SmokeDisplay' } };
   }
   if (action === 'vote') {
     const item = smokeAtlasPublicPlans.get(String(arg || ''));
     if (!item) return { ok: false, error: { code: 'not_found', message: 'Public plan was not found.' } };
     const next = Number(value);
-    if (![-1, 0, 1].includes(next)) return { ok: false, error: { code: 'invalid_vote', message: 'Invalid vote.' } };
-    if (item.viewerVote === 1) item.votes.up -= 1;
-    if (item.viewerVote === -1) item.votes.down -= 1;
+    if (![0, 1].includes(next)) return { ok: false, error: { code: 'invalid_vote', message: 'Like must be 1 or 0.' } };
+    const wasLiked = Boolean(item.viewerLiked);
+    item.likes = Math.max(0, item.likes + ((next === 1 ? 1 : 0) - (wasLiked ? 1 : 0)));
+    item.rangeLikes = item.likes;
+    item.viewerLiked = next === 1;
     item.viewerVote = next;
-    if (next === 1) item.votes.up += 1;
-    if (next === -1) item.votes.down += 1;
-    item.votes.score = item.votes.up - item.votes.down;
-    item.votes.total = item.votes.up + item.votes.down;
-    return { ok: true, viewerVote: item.viewerVote, votes: JSON.parse(JSON.stringify(item.votes)) };
+    item.votes = { up: item.likes, down: 0, score: item.likes, total: item.likes };
+    return { ok: true, liked: item.viewerLiked, viewerLiked: item.viewerLiked, likes: item.likes, viewerVote: item.viewerVote, votes: JSON.parse(JSON.stringify(item.votes)) };
   }
   if (action === 'publish') {
     const options = value && typeof value === 'object' ? value : {};
@@ -6367,6 +6371,17 @@ async function start() {
   closeAtlasViewer: () => closeAtlasViewerWindow(),
   atlasTree: (game) => atlasStore.treeFor(game),
   atlasMasters: (game) => atlasStore.mastersFor(game),
+  atlasLeagues: async () => {
+    const settings = settingsStore.get();
+    return {
+      ok: true,
+      selected: {
+        poe1: savedTradeLeague(settings, 'poe1'),
+        poe2: savedTradeLeague(settings, 'poe2')
+      },
+      lists: await resolveServicesLeagues()
+    };
+  },
   atlasState: () => atlasStateNow(),
   atlasEnsurePlan: (game) => { const state = atlasStore.ensure(app.getPath('userData'), game); broadcastAtlasState({ ok: true, ...state }); return { ok: true, ...state }; },
   atlasSavePlan: (payload) => { const result = atlasStore.save(app.getPath('userData'), payload); if (result.ok) broadcastAtlasState({ ...result.state, ok: true }); return { ok: true, plan: result.plan }; },
@@ -10782,11 +10797,27 @@ let priceTrapOk = false;
       state.currentFolderId = importedFolder.id;
       renderSaved();
       openFolderShareDialog(importedFolder.id);
-      const previousConfirm = window.confirm;
-      window.confirm = () => true;
-      await runFolderShareAction();
-      window.confirm = previousConfirm;
+      const updateConfirm = { shown: false, title: '', className: '' };
+      const updateConfirmWatcher = new Promise((resolve) => {
+        const deadline = Date.now() + 3000;
+        const poll = () => {
+          const dialog = document.querySelector('.nyxih-confirm-dialog[open]');
+          if (dialog) {
+            updateConfirm.shown = true;
+            updateConfirm.title = document.getElementById('nyxih-confirm-title')?.textContent || '';
+            updateConfirm.className = dialog.className;
+            dialog.querySelector('[data-nyxih-confirm="confirm"]')?.click();
+            resolve(true);
+          } else if (Date.now() > deadline) resolve(false);
+          else setTimeout(poll, 25);
+        };
+        poll();
+      });
+      const folderShareActionPromise = runFolderShareAction();
+      await updateConfirmWatcher;
+      await folderShareActionPromise;
       await wait(40);
+      debug.updateConfirm = updateConfirm;
       const afterFolder = folderById(importedFolder.id);
       const afterCategory = categoriesInFolder(importedFolder.id)[0];
       const afterSearch = state.saved.find((entry) => savedFolderId(entry) === importedFolder.id);
@@ -10806,7 +10837,9 @@ let priceTrapOk = false;
         debug.dialogOpen && debug.created && debug.shareUrlShown && debug.initialSnapshot &&
         debug.creatorUpdated && debug.imported && debug.noEditKey && debug.notesCopied &&
         debug.importedEditable && debug.localEditSaved && debug.recipientUpdated &&
-        debug.localEditReplaced && debug.originalKept && debug.updatedTimestamp
+        debug.localEditReplaced && debug.originalKept && debug.updatedTimestamp &&
+        debug.updateConfirm?.shown && debug.updateConfirm?.title === 'Update this folder from its shared link?' &&
+        debug.updateConfirm?.className === 'nyxih-confirm-dialog'
       );
       closeFolderShareDialog();
       return debug;
@@ -12894,7 +12927,7 @@ let priceTrapOk = false;
           closed = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-code-dialog')?.open === false"), 2000);
         }
         atlasShareUiDetails = { opened, shareId, identityReady, layout, descriptionLocal, descriptionShared, switchedToGgg, publishedAsGgg, characterSwitchedBack, closed };
-        atlasShareUiOk = Boolean(opened && identityReady && layout?.tag === 'INPUT' && layout.readOnly && layout.sameLine && layout.copyText === 'Copy link' && layout.bottomCopyHidden && layout.descriptionVisible && layout.descriptionMax === 400 && layout.checkboxText.includes('Use my GGG account name') && !layout.checkboxChecked && !layout.checkboxDisabled && descriptionLocal && descriptionShared && switchedToGgg && publishedAsGgg && characterSwitchedBack && closed);
+        atlasShareUiOk = Boolean(opened && identityReady && layout?.tag === 'INPUT' && layout.readOnly && layout.sameLine && layout.copyText === 'Copy link' && layout.bottomCopyHidden && layout.descriptionVisible && layout.descriptionMax === 1200 && layout.checkboxText.includes('Use my GGG account name') && !layout.checkboxChecked && !layout.checkboxDisabled && descriptionLocal && descriptionShared && switchedToGgg && publishedAsGgg && characterSwitchedBack && closed);
         atlasUiDetails.share = atlasShareUiDetails;
         if (!atlasShareUiOk) console.log('SMOKE_ATLAS_SHARE ' + JSON.stringify(atlasUiDetails.share, null, 2));
       }
@@ -12944,7 +12977,7 @@ let priceTrapOk = false;
       await wait(250);
       await capture(atlasWindow, 'atlas-setup-headings');
 
-      // Public Plans: the new window title and the browse/search/sort/vote UI.
+      // Public Plans: description-first browser, like-only after a copy, copy updates and themed confirms.
       const atlasPublicUi = { opened: false };
       atlasPublicUi.heading = await atlasEval("document.getElementById('atlas-heading')?.textContent.trim() || ''");
       atlasPublicUi.documentTitle = await atlasEval('document.title');
@@ -12955,24 +12988,24 @@ let priceTrapOk = false;
       );
       if (!atlasPublicUi.opened) throw new Error('Public Plans did not load the public plan list');
       atlasPublicUi.initialFirst = await atlasEval("document.querySelector('#atlas-public-list .atlas-public-name')?.textContent || ''");
-      await atlasEval(`document.querySelector('[data-atlas-public-sort="top"]').click(); true`);
+      atlasPublicUi.listShape = await atlasEval("(() => { const items = [...document.querySelectorAll('#atlas-public-list .atlas-public-item')]; return items.every((item) => item.querySelectorAll('.atlas-public-name,.atlas-public-meta').length === 2 && Boolean(item.querySelector('.atlas-public-item-top')) && !item.querySelector('.atlas-public-item-votes, .atlas-public-vote, [data-atlas-public-vote]')); })()");
+      atlasPublicUi.firstLikes = await atlasEval("Number(document.querySelector('#atlas-public-list .atlas-public-likes b')?.textContent || '0')");
+      atlasPublicUi.detailHasDescription = await atlasEval("(document.querySelector('#atlas-public-detail .atlas-public-description')?.textContent || '').includes('Community Delirium Rush shared by AtlasNerd.')");
+      atlasPublicUi.detailHasSetup = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('farming set-up')");
+      atlasPublicUi.detailHasNodes = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('allocated passives')");
+      atlasPublicUi.detailHasGuide = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('strategy guide')");
+      atlasPublicUi.likeBlockedBeforeCopy = await atlasEval("!document.querySelector('#atlas-public-detail [data-atlas-public-like]') && (document.querySelector('#atlas-public-detail .atlas-public-like-note')?.textContent || '').includes('Copy this plan')");
+      await atlasEval(`document.querySelector('[data-atlas-public-sort="liked"]').click(); true`);
       atlasPublicUi.topFirst = await smokeWaitFor(
         () => atlasEval("document.querySelector('#atlas-public-list .atlas-public-name')?.textContent === 'Community Breach Farm'"),
         3000
       );
-      atlasPublicUi.detailHasSetup = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('farming set-up')");
-      atlasPublicUi.detailHasNodes = await atlasEval("document.getElementById('atlas-public-detail').innerText.toLowerCase().includes('allocated passives')");
-      atlasPublicUi.upBefore = await atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up b')?.textContent || ''");
-      await atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up').click(); true");
-      atlasPublicUi.upVoted = await smokeWaitFor(
-        () => atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up.is-active b')?.textContent === '8'"),
-        3000
-      );
-      await atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up').click(); true");
-      atlasPublicUi.upRetracted = await smokeWaitFor(
-        () => atlasEval("document.querySelector('#atlas-public-list .atlas-public-vote.is-up b')?.textContent === '7'"),
-        3000
-      );
+      atlasPublicUi.topLikes = await atlasEval("Number(document.querySelector('#atlas-public-list .atlas-public-likes b')?.textContent || '0')");
+      atlasPublicUi.rangeVisible = await atlasEval("Boolean(document.querySelector('.nyxih-select-atlas-public-range')) && !document.querySelector('.nyxih-select-atlas-public-range').hidden");
+      atlasPublicUi.rangeOptions = await atlasEval("Array.from(document.getElementById('atlas-public-range').options).map((option) => option.value + ':' + option.textContent).join('|')");
+      atlasPublicUi.hasLeagueFilter = await atlasEval("Boolean(document.getElementById('atlas-public-league')) && document.getElementById('atlas-public-league').options.length >= 2");
+      await atlasEval("(() => { const select = document.getElementById('atlas-public-range'); select.value = '7'; select.dispatchEvent(new Event('change', { bubbles: true })); return true; })()");
+      atlasPublicUi.rangeSelected = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-public-range').value === '7'"), 2500);
       await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = 'atlasnerd'; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
       atlasPublicUi.search = await smokeWaitFor(
         () => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 1 && document.querySelector('#atlas-public-list .atlas-public-name')?.textContent === 'Community Delirium Rush'"),
@@ -12980,6 +13013,48 @@ let priceTrapOk = false;
       );
       await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
       await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 2"), 4000);
+      const atlasPublicTargetId = await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-report]')?.dataset.atlasPublicReport || ''");
+      atlasPublicUi.targetId = atlasPublicTargetId;
+      atlasPublicUi.likesBefore = await atlasEval("Number(document.querySelector('#atlas-public-detail .atlas-public-liked-total b')?.textContent || '0')");
+      atlasPublicUi.copyBefore = await atlasEval("Boolean(document.querySelector('#atlas-public-detail [data-atlas-public-copy]'))");
+      await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-copy]')?.click(); true");
+      atlasPublicUi.copied = await smokeWaitFor(async () => {
+        const savedNow = atlasStore.read(app.getPath('userData'));
+        const linked = savedNow.plans.find((plan) => plan.publicSource?.id === atlasPublicTargetId);
+        return Boolean(linked) && await atlasEval("Boolean(document.querySelector('#atlas-public-detail [data-atlas-public-update]') && document.querySelector('#atlas-public-detail [data-atlas-public-like]'))");
+      }, 5000);
+      const copiedAfterPublic = atlasStore.read(app.getPath('userData')).plans.find((plan) => plan.publicSource?.id === atlasPublicTargetId);
+      atlasPublicUi.copyId = copiedAfterPublic?.id || '';
+      atlasPublicUi.modalStayedOpen = await atlasEval("!document.getElementById('atlas-public-backdrop').hidden");
+      await wait(250);
+      await capture(atlasWindow, 'atlas-public-copied');
+      await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-like]')?.click(); true");
+      atlasPublicUi.liked = await smokeWaitFor(async () => (await atlasEval("Number(document.querySelector('#atlas-public-detail .atlas-public-liked-total b')?.textContent || '0')")) === atlasPublicUi.likesBefore + 1, 3000);
+      atlasPublicUi.likedInList = await smokeWaitFor(() => atlasEval(`Number(document.querySelector('#atlas-public-list .atlas-public-item[data-atlas-public-id="${atlasPublicTargetId}"] .atlas-public-likes b')?.textContent || '0') === ${atlasPublicUi.likesBefore + 1}`), 3000);
+      await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-like]')?.click(); true");
+      atlasPublicUi.likeRemoved = await smokeWaitFor(() => atlasEval(`Number(document.querySelector('#atlas-public-detail .atlas-public-liked-total b')?.textContent || '0') === ${atlasPublicUi.likesBefore}`), 3000);
+      const publicSmokeItem = smokeAtlasPublicPlans.get(atlasPublicTargetId);
+      publicSmokeItem.updatedAt = '2026-12-30T01:30:00.000Z';
+      publicSmokeItem.plan.description = `${publicSmokeItem.plan.description} Updated by the creator.`;
+      await atlasEval("document.getElementById('atlas-public-refresh').click(); true");
+      atlasPublicUi.updateOffered = await smokeWaitFor(() => atlasEval("(document.querySelector('#atlas-public-detail .atlas-public-hint')?.textContent || '').includes('newer version')"), 4000);
+      await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-update]')?.click(); true");
+      atlasPublicUi.updateConfirmOpen = await smokeWaitFor(() => atlasEval("Boolean(document.querySelector('.nyxih-confirm-dialog[open]') && document.querySelector('#nyxih-confirm-title')?.textContent === 'Update your copy?')"), 3000);
+      if (atlasPublicUi.updateConfirmOpen) {
+        await wait(200);
+        await capture(atlasWindow, 'nyxih-atlas-update-copy-confirm');
+        await atlasEval(`document.querySelector('.nyxih-confirm-dialog [data-nyxih-confirm="cancel"]')?.click(); true`);
+        atlasPublicUi.updateConfirmDismissed = await smokeWaitFor(() => atlasEval("!document.querySelector('.nyxih-confirm-dialog')"), 2000);
+      }
+      await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-update]')?.click(); true");
+      await smokeWaitFor(() => atlasEval("Boolean(document.querySelector('.nyxih-confirm-dialog[open]'))"), 3000);
+      await atlasEval(`document.querySelector('.nyxih-confirm-dialog [data-nyxih-confirm="confirm"]')?.click(); true`);
+      atlasPublicUi.updatedCopy = await smokeWaitFor(() => {
+        const savedNow = atlasStore.read(app.getPath('userData'));
+        const linked = savedNow.plans.find((plan) => plan.publicSource?.id === atlasPublicTargetId);
+        return Boolean(linked && linked.description.includes('Updated by the creator.') && linked.publicSource?.updatedAt === publicSmokeItem.updatedAt);
+      }, 5000);
+      atlasPublicUi.updateUpToDate = await smokeWaitFor(() => atlasEval("(document.querySelector('#atlas-public-detail .atlas-public-hint')?.textContent || '').includes('up to date')"), 3000);
       const atlasReportUi = { button: false, opened: false, requiresReason: false, submitted: false };
       atlasReportUi.button = await atlasEval("Boolean(document.querySelector('#atlas-public-detail [data-atlas-public-report]:not([disabled])'))");
       if (atlasReportUi.button) {
@@ -13013,30 +13088,79 @@ let priceTrapOk = false;
       await capture(atlasWindow, 'atlas-public-plans');
       await atlasEval("document.getElementById('atlas-public-close').click(); true");
       atlasPublicUi.closed = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-public-backdrop').hidden"), 2000);
+      await atlasEval("document.getElementById('atlas-description-open')?.click(); true");
+      atlasPublicUi.descriptionDialog = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-description-dialog')?.open === true"), 2000);
+      await atlasEval("(() => { const field = document.getElementById('atlas-description-editor'); field.value = 'Smoke authored description.\\nSecond line.'; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+      await atlasEval("document.getElementById('atlas-description-save').click(); true");
+      atlasPublicUi.descriptionSaved = await smokeWaitFor(() => {
+        const savedNow = atlasStore.read(app.getPath('userData'));
+        return savedNow.plans.find((plan) => plan.id === atlasPublicUi.copyId)?.description === 'Smoke authored description.\nSecond line.';
+      }, 3000);
+      atlasPublicUi.descriptionButton = await atlasEval("document.getElementById('atlas-description-open')?.textContent.trim() || ''");
+      const atlasLeagueUi = await atlasEval("(() => { const select = document.getElementById('atlas-league-select'); return { value: select?.value || '', options: [...(select?.options || [])].map((option) => option.value) }; })()");
+      atlasPublicUi.leagueSelected = atlasLeagueUi.value;
+      const atlasOtherLeague = atlasLeagueUi.options.find((value) => value && value !== atlasLeagueUi.value) || '';
+      if (atlasOtherLeague) {
+        await atlasEval(`(() => { const select = document.getElementById('atlas-league-select'); select.value = ${JSON.stringify(atlasOtherLeague)}; select.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+        atlasPublicUi.leagueSaved = await smokeWaitFor(() => {
+          const savedNow = atlasStore.read(app.getPath('userData'));
+          return savedNow.plans.find((plan) => plan.id === atlasPublicUi.copyId)?.league === atlasOtherLeague;
+        }, 3000);
+        atlasPublicUi.leagueValue = atlasOtherLeague;
+      } else { atlasPublicUi.leagueSaved = false; }
+      const atlasRestoreB = await chooseAtlas('Smoke Atlas Farm B Updated');
+      atlasPublicUi.restoredPlanB = Boolean(atlasRestoreB?.clicked) && await smokeWaitFor(async () => readActiveAtlas()?.id === planB.id, 5000);
       atlasUiDetails.public = atlasPublicUi;
       const atlasPublicPlansUiOk = Boolean(
         atlasPublicUi.heading === 'Farming Plans' &&
           atlasPublicUi.documentTitle === 'Nyxih — Farming Plans' &&
           atlasPublicUi.opened &&
           atlasPublicUi.initialFirst === 'Community Delirium Rush' &&
+          atlasPublicUi.listShape &&
+          atlasPublicUi.firstLikes === 3 &&
+          atlasPublicUi.detailHasDescription &&
+          !atlasPublicUi.detailHasSetup &&
+          !atlasPublicUi.detailHasNodes &&
+          !atlasPublicUi.detailHasGuide &&
+          atlasPublicUi.likeBlockedBeforeCopy &&
           atlasPublicUi.topFirst &&
-          atlasPublicUi.detailHasSetup &&
-          atlasPublicUi.detailHasNodes &&
-          atlasPublicUi.upBefore === '7' &&
-          atlasPublicUi.upVoted &&
-          atlasPublicUi.upRetracted &&
+          atlasPublicUi.topLikes === 7 &&
+          atlasPublicUi.rangeVisible &&
+          atlasPublicUi.rangeOptions.startsWith('all:All time') &&
+          atlasPublicUi.rangeOptions.includes('|7:Last 7 days') &&
+          atlasPublicUi.rangeOptions.includes('|14:Last 14 days') &&
+          atlasPublicUi.rangeOptions.includes('|28:Last 28 days') &&
+          atlasPublicUi.hasLeagueFilter &&
+          atlasPublicUi.rangeSelected &&
           atlasPublicUi.search &&
+          atlasPublicUi.copyBefore &&
+          atlasPublicUi.copied &&
+          atlasPublicUi.modalStayedOpen &&
+          atlasPublicUi.liked &&
+          atlasPublicUi.likedInList &&
+          atlasPublicUi.likeRemoved &&
+          atlasPublicUi.updateOffered &&
+          atlasPublicUi.updateConfirmOpen &&
+          atlasPublicUi.updateConfirmDismissed &&
+          atlasPublicUi.updatedCopy &&
+          atlasPublicUi.updateUpToDate &&
           atlasReportUi.button &&
           atlasReportUi.opened &&
           atlasReportUi.requiresReason &&
           atlasReportUi.submitted &&
           atlasReportUi.targetMatches &&
-          atlasPublicUi.closed
+          atlasPublicUi.closed &&
+          atlasPublicUi.descriptionDialog &&
+          atlasPublicUi.descriptionSaved &&
+          atlasPublicUi.descriptionButton === 'Edit description' &&
+          Boolean(atlasPublicUi.leagueSelected) &&
+          atlasPublicUi.leagueSaved &&
+          atlasPublicUi.restoredPlanB
       );
       console.log('SMOKE_ATLAS_PUBLIC ' + JSON.stringify(atlasPublicUi));
       if (!atlasPublicPlansUiOk) {
         atlasStrategiesUiOk = false;
-        throw new Error('Public Plans header, sorting, search, details or voting failed');
+        throw new Error('Public Plans description, likes, copy update, league or themed confirm failed');
       }
       atlasStrategiesUiOk = atlasStrategiesUiOk && atlasPublicPlansUiOk;
 
@@ -13044,17 +13168,27 @@ let priceTrapOk = false;
       // input (leaving a pending debounce), immediately accept the Delete
       // prompt, then verify the store, active selection and UI all forget it.
       const beforeDeleteState = atlasStore.read(app.getPath('userData'));
-      const confirmCalls = await atlasEval(`(() => {
+      await atlasEval(`(() => {
         const input = document.getElementById('atlas-name');
         input.value = 'Smoke Atlas Pending Delete';
         input.dispatchEvent(new Event('input', { bubbles: true }));
-        const oldConfirm = window.confirm;
-        let calls = 0;
-        window.confirm = () => { calls += 1; return true; };
-        try { document.getElementById('atlas-delete').click(); }
-        finally { window.confirm = oldConfirm; }
-        return calls;
+        document.getElementById('atlas-delete').click();
+        return true;
       })()`);
+      const deleteConfirmOpen = await smokeWaitFor(() => atlasEval("Boolean(document.querySelector('.nyxih-confirm-dialog[open]') && (document.querySelector('#nyxih-confirm-title')?.textContent || '').includes('Smoke Atlas Pending Delete'))"), 3000);
+      const deleteConfirmUi = deleteConfirmOpen ? await atlasEval("({ title: document.getElementById('nyxih-confirm-title')?.textContent || '', message: document.getElementById('nyxih-confirm-message')?.textContent || '', buttons: [...document.querySelectorAll('.nyxih-confirm-dialog [data-nyxih-confirm]')].map((button) => button.textContent.trim()) })") : null;
+      if (deleteConfirmOpen) {
+        await wait(250);
+        await capture(atlasWindow, 'nyxih-atlas-delete-confirm');
+        await atlasEval(`document.querySelector('.nyxih-confirm-dialog [data-nyxih-confirm="cancel"]')?.click(); true`);
+        await smokeWaitFor(() => atlasEval("!document.querySelector('.nyxih-confirm-dialog')"), 2000);
+      }
+      const deleteCancelKept = atlasStore.read(app.getPath('userData')).plans.some((plan) => plan.id === planB.id);
+      await atlasEval("document.getElementById('atlas-delete').click(); true");
+      const deleteConfirmAgain = await smokeWaitFor(() => atlasEval("Boolean(document.querySelector('.nyxih-confirm-dialog[open]'))"), 3000);
+      if (deleteConfirmAgain) {
+        await atlasEval(`document.querySelector('.nyxih-confirm-dialog [data-nyxih-confirm="confirm"]')?.click(); true`);
+      }
       const deleteRemoved = await smokeWaitFor(() => {
         const stored = atlasStore.read(app.getPath('userData'));
         return stored.plans.length === beforeDeleteState.plans.length - 1 &&
@@ -13071,7 +13205,12 @@ let priceTrapOk = false;
         heading: document.getElementById('atlas-tree-title')?.textContent || ''
       })`);
       atlasDeleteOk = Boolean(
-        confirmCalls === 1 &&
+        deleteConfirmOpen &&
+          deleteConfirmUi?.title === 'Delete “Smoke Atlas Pending Delete”?' &&
+          deleteConfirmUi?.buttons?.includes('Delete strategy') &&
+          deleteConfirmUi?.buttons?.includes('Cancel') &&
+          deleteConfirmAgain &&
+          deleteCancelKept &&
           deleteRemoved &&
           afterDeleteState.plans.length === beforeDeleteState.plans.length - 1 &&
           !afterDeleteState.plans.some((plan) => plan.id === planB.id || plan.name === 'Smoke Atlas Pending Delete') &&
@@ -13080,7 +13219,10 @@ let priceTrapOk = false;
           afterDeleteUi.heading === afterDeleteActive.name.toUpperCase()
       );
       atlasUiDetails.delete = {
-        confirmCalls,
+        confirmOpen: deleteConfirmOpen,
+        confirmAgain: deleteConfirmAgain,
+        confirmUi: deleteConfirmUi,
+        cancelKept: deleteCancelKept,
         deleteRemoved,
         beforeCount: beforeDeleteState.plans.length,
         afterCount: afterDeleteState.plans.length,

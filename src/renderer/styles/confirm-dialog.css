@@ -1,0 +1,28 @@
+/* Shared Nyxih-blue confirmation used instead of unthemed OS dialogs. */
+.nyxih-confirm-dialog {
+  width: min(470px, calc(100vw - 40px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(116, 159, 202, 0.42);
+  border-radius: 14px;
+  background: linear-gradient(155deg, #182838 0%, #101b28 52%, #0b131d 100%);
+  color: #d7e3ef;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68), 0 2px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--font, "Segoe UI", system-ui, sans-serif);
+}
+.nyxih-confirm-dialog::backdrop { background: rgba(2, 7, 13, 0.73); backdrop-filter: blur(4px); }
+.nyxih-confirm-stripe { height: 3px; background: linear-gradient(90deg, #31577c, #77a7d5 46%, #3b6389); }
+.nyxih-confirm-copy { padding: 22px 25px 8px; }
+.nyxih-confirm-eyebrow { display: block; margin-bottom: 7px; color: #8fb8e0; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.nyxih-confirm-copy h2 { margin: 0; color: #eff5fb; font: 600 24px/1.18 var(--font-display, var(--font, "Segoe UI", sans-serif)); letter-spacing: -0.01em; }
+.nyxih-confirm-copy p { margin: 10px 0 0; color: #b9c9d9; font-size: 14px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.nyxih-confirm-copy .nyxih-confirm-detail { margin-top: 7px; color: #8fa7bd; font-size: 13px; }
+.nyxih-confirm-dialog .nyxih-confirm-detail[hidden] { display: none; }
+.nyxih-confirm-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 17px; padding: 14px 25px 18px; border-top: 1px solid rgba(137, 174, 211, 0.14); background: rgba(5, 11, 18, 0.28); }
+.nyxih-confirm-dialog .nyxih-confirm-button { min-width: 98px; height: 36px; padding: 0 16px; border: 1px solid rgba(139, 170, 202, 0.23); border-radius: 7px; background: rgba(255, 255, 255, 0.035); color: #c8d8e8; font: 600 13px/1 var(--font, "Segoe UI", sans-serif); cursor: pointer; }
+.nyxih-confirm-dialog .nyxih-confirm-button:hover { border-color: rgba(123, 171, 220, 0.55); background: rgba(96, 142, 192, 0.15); color: #eff7ff; }
+.nyxih-confirm-dialog .nyxih-confirm-button.is-primary { border-color: rgba(140, 187, 236, 0.5); background: linear-gradient(180deg, #5684b1, #3d648b); color: #f6fbff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 14px rgba(0, 0, 0, 0.24); }
+.nyxih-confirm-dialog .nyxih-confirm-button.is-primary:hover { border-color: rgba(179, 215, 252, 0.7); background: linear-gradient(180deg, #6495c4, #49759f); }
+.nyxih-confirm-dialog .nyxih-confirm-button.is-primary.is-danger { border-color: rgba(204, 148, 148, 0.55); background: linear-gradient(180deg, #5c88b4, #416b92); }
+.nyxih-confirm-dialog .nyxih-confirm-button:focus-visible { outline: 2px solid #8fc0ef; outline-offset: 2px; }

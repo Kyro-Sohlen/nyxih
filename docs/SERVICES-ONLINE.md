@@ -204,38 +204,44 @@ canMarkDone,canComplete,canCancel,canReview,canEditReview}}`.
   message, createdAt, acknowledgedAt); the Services window shows the first
   unacknowledged warning banner and acknowledges it explicitly.
 
-### Farming Plans public sharing (Worker 0.5.0)
+### Farming Plans public sharing (Worker 0.6.3 contract, pending backend deploy)
 
-- `atlasPublicPlans({sort,q,limit,offset})` → `{ok,plans,total,limit,offset,sort,viewer}`.
-  Main calls the Worker's `GET /public/plans`; `sort` is `new` (newest
-  publication first), `top` (net score then votes then newest) or `voted`
-  (total votes then score); `q` searches plan name or current creator display
-  name; limit1–50, offset used for **Load more**. Each plan has `id`, the
-  validated `plan` snapshot (patch/name/description/farming/nodes/choices/setup),
-  `authorName`, timestamps, `votes:{up,down,score,total}`, `viewerVote`, `isOwn`.
-  Anonymous browsing is allowed; the bridge sends the stored Services token when
-  linked to fill viewer fields. No edit token/hash/user id is returned.
-- `atlasPublicPlanVote(id,value)` → `{ok,viewerVote,votes}`. `value` is the
-  desired state: `1` up, `-1` down, `0` clear. Only a linked non-banned Services
-  identity may vote; one row per (plan,user) and creators get 403 `self_vote`.
-  The renderer sends `0` when the active arrow is clicked again.
-- `atlasPublicPlanPublish({link,editToken})` → `{ok,id,url,publishedAt,authorName}`.
-  Publishes the private snapshot behind the share link; requires the linked
-  Services identity AND the creator's edit token. Only `nyxih.atlas.plan`
-  snapshots can be listed. The private link remains anonymous/unlisted and
-  still readable. It records the Services display name; creator attribution
-  follows current display-name changes. Repeat publish is idempotent while
-  public; publishing again after unpublishing resets votes and date.
+- `atlasPublicPlans({sort,range,league,q,limit,offset})` → `{ok,plans,total,limit,offset,sort,range,league,viewer}`.
+  Main calls the Worker's `GET /public/plans`; `sort` is `new` or `liked`
+  (legacy `top`/`voted` sort strings still map to liked). `range=all|7|14|28`
+  ranks liked plans by likes created inside that window; `league` filters to
+  the creator's chosen league. `q` searches plan name or creator display name;
+  limit1–50, offset used for **Load more**. Each plan has `id`, validated plan
+  snapshot (patch/name/description/league/farming/nodes/choices/setup),
+  `authorName`, timestamps, `likes`, `rangeLikes`, `viewerLiked`, `league`,
+  `isOwn`; legacy `votes:{up,down,score,total}`/`viewerVote` keep old clients
+  alive with `down` always 0. Anonymous browsing is allowed; the bridge sends the
+  stored Services token when linked. No edit token/hash/user id is returned.
+- `atlasPublicPlanVote(id,value)` → `{ok,liked,viewerLiked,likes,viewerVote,votes}`.
+  `value` is now only `1` (like) or `0` (remove like); `-1` is rejected with 400
+  `invalid_vote`. Only a linked non-banned Services identity may like; one row per
+  (plan,user) and creators get 403 `self_vote`. The renderer only shows its Like
+  control when a saved local plan carries `publicSource.id === plan.id`.
+- `atlasPublicPlanPublish({link,editToken,useGggAccountName?})` → `{ok,id,url,publishedAt,authorName}`.
+  Publishes the private snapshot behind the share link; requires linked Services
+  identity, GGG-derived identity (0.6.0) and the creator's edit token. Only
+  `nyxih.atlas.plan` snapshots can be listed. The private link remains anonymous
+  and readable. Creator attribution uses the saved GGG character/account byline
+  choice from 0.6.2. Repeat publish is idempotent while public; publishing again
+  after unpublishing resets likes and date.
 - `atlasPublicPlanUnpublish({link,editToken})` → `{ok}`. Removes the public
-  listing and its votes while keeping the private link. Requires the linked
+  listing and its likes while keeping the private link. Requires the linked
   owner and creator edit token.
-- Planned public data is kept in `trade_shares.author_user_id/author_name/
-  published_at/public_hidden_at` + `plan_votes` (migration `0005_public_plans.sql`).
-  Banned or deleted authors are excluded from the feed; `DELETE /me` clears the
-  author's public listing fields and their votes. `PUT /trade-shares/:id` with
-  the edit token updates a public plan's displayed snapshot in place without
-  resetting votes. The bridge methods are `publicPlans`, `votePublicPlan`,
-  `publishPublicPlan`, `unpublishPublicPlan`; IPC is `nyxih:atlas:public-*`.
+- Public data stays in `trade_shares.author_user_id/author_name/published_at/
+  public_hidden_at` + `plan_votes`. Migration `0005_public_plans.sql` added those;
+  pending `0008_public_plan_likes.sql` removes old downvotes, keeps existing
+  upvotes as likes with original timestamps, and adds the like-window index.
+  `plan.league` (80 chars) and a 1200-char `plan.description` are kept by
+  `validateTradeSharePayload`. Banned/deleted authors are excluded; `DELETE /me`
+  clears authored listing fields and votes. `PUT /trade-shares/:id` updates the
+  public snapshot in place without resetting likes. Bridge methods remain
+  `publicPlans`, `votePublicPlan`, `publishPublicPlan`, `unpublishPublicPlan`;
+  IPC stays `nyxih:atlas:public-*`.
 
 ### Incoming popup (main-owned, works with Services closed)
 

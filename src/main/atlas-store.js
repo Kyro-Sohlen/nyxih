@@ -17,6 +17,19 @@ const ROOTS_BY_GAME = Object.fromEntries(GAMES.map((game) => [game, new Set(tree
 function normalizeGame(value, fallback = 'poe2') {
   return value === 'poe1' || value === 'poe2' ? value : fallback;
 }
+function normalizeLeague(value) {
+  return String(value || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 80);
+}
+function normalizePublicSource(value) {
+  if (!value || typeof value !== 'object') return null;
+  const id = String(value.id || '');
+  if (!/^ts_[a-f0-9]{24}$/.test(id)) return null;
+  return {
+    id,
+    updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt.slice(0, 40) : '',
+    copiedAt: typeof value.copiedAt === 'string' ? value.copiedAt.slice(0, 40) : ''
+  };
+}
 function gameForPatch(patch, fallback = 'poe2') {
   const value = String(patch || '');
   return GAMES.find((game) => String(trees[game].patch || '') === value) || fallback;
@@ -37,7 +50,7 @@ function defaultPlan(game = 'poe2', now = new Date().toISOString()) {
   game = normalizeGame(game);
   return {
     schema: 1, game, patch: trees[game].patch,
-    id: game === 'poe1' ? 'atlas-default-poe1' : 'atlas-default', name: 'My Atlas Plan', description: '', farming: 'General mapping', nodes: [], choices: {}, setup: {}, createdAt: now, updatedAt: now
+    id: game === 'poe1' ? 'atlas-default-poe1' : 'atlas-default', name: 'My Atlas Plan', description: '', league: '', farming: 'General mapping', nodes: [], choices: {}, setup: {}, createdAt: now, updatedAt: now
   };
 }
 function normalizePlan(raw, existing = null) {
@@ -55,9 +68,11 @@ function normalizePlan(raw, existing = null) {
   return {
     schema: 1, game, patch: currentTree.patch, id,
     name: String(raw.name || 'Untitled strategy').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 70) || 'Untitled strategy',
-    description: String(raw.description || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 400),
+    description: String(raw.description || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, 1200),
+    league: normalizeLeague(raw.league),
     farming: String(raw.farming || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40),
     nodes, choices, setup: raw.setup && typeof raw.setup === 'object' ? raw.setup : {},
+    ...(normalizePublicSource(raw.publicSource) ? { publicSource: normalizePublicSource(raw.publicSource) } : {}),
     ...(raw.share && typeof raw.share === 'object' && typeof raw.share.url === 'string' ? { share: { url: raw.share.url.slice(0, 500), editToken: /^[a-f0-9]{64}$/.test(String(raw.share.editToken || '')) ? raw.share.editToken : '', updatedAt: String(raw.share.updatedAt || '').slice(0, 40), ...(raw.share.publicAt ? { publicAt: String(raw.share.publicAt).slice(0, 40) } : {}), ...(raw.share.authorName ? { authorName: String(raw.share.authorName).slice(0, 80) } : {}), ...(raw.share.useGggAccountName === true ? { useGggAccountName: true } : {}) } } : {}),
     createdAt: existing?.createdAt || (typeof raw.createdAt === 'string' ? raw.createdAt : now), updatedAt: now
   };
@@ -99,7 +114,7 @@ function write(userData, state) {
 function save(userData, raw) {
   const state = read(userData), index = state.plans.findIndex((plan) => plan.id === raw?.id);
   if (index < 0 && state.plans.length >= MAX_PLANS) return { ok: false, reason: 'Atlas strategy limit reached.' };
-  if (String(raw?.name || '').trim().length > 70 || String(raw?.description || '').length > 400 || String(raw?.farming || '').length > 40) return { ok: false, reason: 'Atlas strategy text is too long.' };
+  if (String(raw?.name || '').trim().length > 70 || String(raw?.description || '').length > 1200 || String(raw?.farming || '').length > 40 || String(raw?.league || '').length > 80) return { ok: false, reason: 'Atlas strategy text is too long.' };
   const plan = normalizePlan(raw, index >= 0 ? state.plans[index] : null); if (!plan) return { ok: false, reason: 'Invalid Atlas strategy.' };
   if (index >= 0) state.plans[index] = plan; else state.plans.push(plan);
   state.activePlanId = plan.id;

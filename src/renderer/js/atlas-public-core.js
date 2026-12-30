@@ -8,14 +8,11 @@ const textList = (value) =>
     ? value.filter((entry) => typeof entry === 'string').map((entry) => entry.trim()).filter(Boolean)
     : [];
 
-function scoreOf(plan) {
-  const votes = plan && typeof plan.votes === 'object' && plan.votes ? plan.votes : {};
-  return Number(votes.score) || 0;
+function likeCountOf(plan) {
+  return Math.max(0, Number(plan?.likes ?? plan?.votes?.up ?? plan?.votes?.total) || 0);
 }
-
-function voteTotalOf(plan) {
-  const votes = plan && typeof plan.votes === 'object' && plan.votes ? plan.votes : {};
-  return Number(votes.total) || 0;
+function rangeLikeCountOf(plan) {
+  return plan?.rangeLikes !== undefined && plan?.rangeLikes !== null ? Math.max(0, Number(plan.rangeLikes) || 0) : likeCountOf(plan);
 }
 
 function publishedTime(plan) {
@@ -26,11 +23,8 @@ function publishedTime(plan) {
 export function sortPublicPlans(items, sort) {
   const list = Array.isArray(items) ? items.slice() : [];
   const newest = (a, b) => publishedTime(b) - publishedTime(a) || String(b.id).localeCompare(String(a.id));
-  if (sort === 'top') {
-    return list.sort((a, b) => scoreOf(b) - scoreOf(a) || voteTotalOf(b) - voteTotalOf(a) || newest(a, b));
-  }
-  if (sort === 'voted') {
-    return list.sort((a, b) => voteTotalOf(b) - voteTotalOf(a) || scoreOf(b) - scoreOf(a) || newest(a, b));
+  if (['liked', 'top', 'voted'].includes(sort)) {
+    return list.sort((a, b) => rangeLikeCountOf(b) - rangeLikeCountOf(a) || likeCountOf(b) - likeCountOf(a) || newest(a, b));
   }
   return list.sort(newest);
 }

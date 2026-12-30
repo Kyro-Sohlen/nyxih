@@ -11,7 +11,7 @@ import {
   tabletAvailableAffixes,
   tabletEligibleOptional
 } from './atlas-farming-core.js';
-import { sortPublicPlans, publicPlanFacts, publicPlanNodeGroups } from './atlas-public-core.js';
+import { sortPublicPlans } from './atlas-public-core.js';
 import { normalizeSetup, normalizeTablets, emptyTablet, tabletIsConfigured, MAX_TABLETS, WAYSTONE_ENDGAME_FILTERS, waystoneFilterIsActive, ANNOTATION_DEFAULT_SIZE, ANNOTATION_MIN_SIZE, ANNOTATION_MAX_SIZE } from './atlas-setup.js';
 import { atlasBuildMods as buildAtlasMods, buildAtlasGroupQuery } from './atlas-trade-core.js';
 
@@ -44,13 +44,15 @@ function nodeIcon(node) {
 let tree, graph, serverState = { plans: [], activePlanId: '', activePlanIds: {} }, current = null;
 let mastersCatalog = null, pickerKind = '';
 const atlasTrees = {}, atlasGraphs = {}, atlasMasterCatalogs = {};
+let atlasLeagueLists = { poe1: [], poe2: [] };
+let atlasSelectedLeagues = { poe1: '', poe2: '' };
 let atlasGame = 'poe2';
 let view = { x: 0, y: 0, zoom: 1 }, selected = null, hover = null, undo = [], redo = [], dirtyTimer = null, toastTimer = null;
 let drag = null;
 let searchMatchSet = new Set();
 let activeTabletIndex = 0;
 let annotationMode = false, selectedAnnotationId = '', annotationDraft = null;
-const publicState = { sort: 'new', query: '', items: [], total: 0, selectedId: '', linked: false, gggLinked: false, loading: false, error: '', sequence: 0, votingId: '', searchTimer: null };
+const publicState = { sort: 'new', range: 'all', league: '', leagues: [], query: '', items: [], total: 0, selectedId: '', linked: false, gggLinked: false, loading: false, error: '', sequence: 0, likingId: '', searchTimer: null };
 let shareEligibility = { known: false, linked: false, gggLinked: false, checking: false, character: '', gggAccount: '', displayName: '' };
 let sharePayloadTimer = null;
 let reportTargetId = '', reportSubmitting = false;
@@ -134,6 +136,95 @@ async function openGuideNote() {
     body: String(setupOf().guide || ''),
     focus: true
   });
+}
+function leagueChoicesForGame(game = atlasGame) {
+  const entries = Array.isArray(atlasLeagueLists?.[game]) ? atlasLeagueLists[game] : [];
+  const choices = [];
+  const seen = new Set();
+  for (const entry of entries) {
+    const id = String(entry?.id || '').trim().slice(0, 80);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    choices.push({ id, text: String(entry?.text || id) });
+  }
+  const saved = String(atlasSelectedLeagues?.[game] || '').trim().slice(0, 80);
+  if (saved && !seen.has(saved)) { seen.add(saved); choices.unshift({ id: saved, text: saved }); }
+  const chosen = String(current?.league || '').trim().slice(0, 80);
+  if (chosen && !seen.has(chosen)) { seen.add(chosen); choices.unshift({ id: chosen, text: chosen }); }
+  return choices;
+}
+function syncLeagueSelect(select, value) {
+  if (!select) return;
+  const choices = leagueChoicesForGame(atlasGame);
+  select.innerHTML = choices.map((entry) => `<option value="${esc(entry.id)}">${esc(entry.text)}</option>`).join('');
+  select.value = choices.some((entry) => entry.id === value) ? value : (choices[0]?.id || '');
+  select.disabled = !choices.length;
+  select._nyxihSync?.();
+}
+function renderLeagueSelectors() {
+  if (!current || isViewer) return;
+  syncLeagueSelect($('atlas-league-select'), current.league || '');
+  syncLeagueSelect($('atlas-share-league'), current.league || '');
+}
+async function loadAtlasLeagues() {
+  try {
+    const result = await window.nyxih.atlasLeagues?.();
+    if (result?.ok) {
+      if (result.lists && typeof result.lists === 'object') atlasLeagueLists = result.lists;
+      if (result.selected && typeof result.selected === 'object') atlasSelectedLeagues = result.selected;
+    }
+  } catch { /* static/saved fallback is enough to keep the selectors usable offline */ }
+}
+function defaultLeagueForGame(game = atlasGame) {
+  return String(atlasSelectedLeagues?.[game] || '').trim().slice(0, 80);
+}
+function setCurrentLeague(value) {
+  if (!current || isViewer) return;
+  const next = String(value || '').trim().slice(0, 80);
+  if (!next || next === current.league) return;
+  current.league = next;
+  serverState.plans = serverState.plans.map((plan) => plan.id === current.id ? current : plan);
+  renderLeagueSelectors();
+  void persist();
+  if (current.share?.url) scheduleSharePayloadSync();
+  toast(`Plan league set to ${next}.`);
+}
+function renderDescriptionButton() {
+  const button = $('atlas-description-open');
+  if (!button) return;
+  const description = String(current?.description || '');
+  const hasDescription = Boolean(description.trim());
+  button.textContent = hasDescription ? 'Edit description' : 'Add description';
+  button.classList.toggle('has-note', hasDescription);
+  button.title = hasDescription ? `Edit the public description (${description.length} characters)` : 'Add the description shown on your Public Plan post';
+  button.setAttribute('aria-label', hasDescription ? 'Edit public plan description' : 'Add public plan description');
+}
+function updateDescriptionCount() {
+  const value = $('atlas-description-editor')?.value || '';
+  $('atlas-description-count').textContent = `${value.length} / 1200`;
+}
+function openDescriptionEditor() {
+  if (!current || isViewer) return;
+  $('atlas-description-editor').value = current.description || '';
+  updateDescriptionCount();
+  $('atlas-description-dialog').showModal();
+  $('atlas-description-editor').focus();
+}
+async function saveDescriptionEditor() {
+  if (!current) return;
+  const text = $('atlas-description-editor').value
+    .replace(/\r\n/g, '\n')
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+    .trim()
+    .slice(0, 1200);
+  current.description = text;
+  $('atlas-description').value = text;
+  $('atlas-share-description').value = text;
+  renderDescriptionButton();
+  $('atlas-description-dialog').close();
+  await persist(true);
+  if (current.share?.url) scheduleSharePayloadSync();
+  toast('Description saved for your Public Plan post.');
 }
 function annotationViews() {
   const stored = setupOf().annotations || [];
@@ -327,6 +418,8 @@ function syncMeta() {
   renderMasterSelection();
   $('atlas-waystone-tier').value = s.waystoneTier ?? ''; $('atlas-waystone-mods').value = s.waystoneMinMods ?? ''; $('atlas-waystone-corrupted').checked = Boolean(s.waystoneCorrupted);
   renderGuideButton();
+  renderDescriptionButton();
+  renderLeagueSelectors();
   renderAnnotations();
   renderTabletEditor();
   renderSetupLists();
@@ -603,7 +696,8 @@ function adoptPlan(found) {
   resetAnnotationState();
   const foundGame = planGameOf(found);
   if (foundGame !== atlasGame) setAtlasContext(foundGame);
-  current = { ...cleanPlan(graph, found), game: atlasGame, patch: tree.patch, setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
+  const fallbackLeague = String(found.league || '').trim() || defaultLeagueForGame(foundGame);
+  current = { ...cleanPlan(graph, found), game: atlasGame, patch: tree.patch, setup: clone(found.setup || {}), share: found.share ? clone(found.share) : null, id: found.id, name: found.name, description: found.description || '', league: fallbackLeague, ...(found.publicSource ? { publicSource: clone(found.publicSource) } : {}), farming: found.farming || '', createdAt: found.createdAt, updatedAt: found.updatedAt };
   serverState.activePlanId = current.id;
   serverState.activePlanIds = { ...(serverState.activePlanIds || {}), [atlasGame]: current.id };
   selected = null; hover = null; undo = []; redo = []; $('atlas-detail').hidden = true;
@@ -621,9 +715,14 @@ async function selectPlan(id) {
 async function createPlan(copyFrom = null) {
   if (isViewer) return; await persist(true);
   const now = new Date().toISOString();
-  const plan = copyFrom
-    ? { ...clone(copyFrom), game: atlasGame, patch: tree.patch, id: newId(), name: `${copyFrom.name || 'Strategy'} copy`, share: undefined, createdAt: now, updatedAt: now }
-    : { ...emptyPlan(tree.patch), game: atlasGame, id: newId(), name: `Strategy ${gamePlans().length + 1}`, description: '', farming: '', createdAt: now, updatedAt: now };
+  let plan;
+  if (copyFrom) {
+    const duplicated = clone(copyFrom);
+    delete duplicated.publicSource;
+    plan = { ...duplicated, game: atlasGame, patch: tree.patch, id: newId(), name: `${copyFrom.name || 'Strategy'} copy`, share: undefined, league: duplicated.league || defaultLeagueForGame(atlasGame), createdAt: now, updatedAt: now };
+  } else {
+    plan = { ...emptyPlan(tree.patch), game: atlasGame, id: newId(), name: `Strategy ${gamePlans().length + 1}`, description: '', league: defaultLeagueForGame(atlasGame), farming: '', createdAt: now, updatedAt: now };
+  }
   serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); await selectPlan(plan.id);
   toast(copyFrom ? 'Strategy duplicated — edit freely.' : 'New Atlas strategy created.');
 }
@@ -640,7 +739,15 @@ async function deletePlan() {
   if (isViewer || deletingPlan) return;
   if (gamePlans().length <= 1) { toast('Keep at least one Atlas strategy.'); return; }
   const publicShare = current.share?.publicAt && current.share?.url && current.share?.editToken ? current.share : null;
-  if (!window.confirm(publicShare ? `Delete “${current.name || 'Untitled strategy'}”? This will also remove it from Public Plans.` : `Delete “${current.name || 'Untitled strategy'}”?`)) return;
+  const confirmed = await window.NyxihConfirm.showConfirmDialog({
+    title: `Delete “${current.name || 'Untitled strategy'}”?`,
+    message: publicShare
+      ? 'This strategy and its Public Plan listing will be removed. The private share link will keep working.'
+      : 'This strategy will be removed from your saved Atlas strategies. This cannot be undone.',
+    confirmLabel: 'Delete strategy',
+    danger: true
+  });
+  if (!confirmed) return;
   deletingPlan = true;
   try {
     if (publicShare) {
@@ -1115,6 +1222,12 @@ function bindChrome() {
   $('atlas-name').addEventListener('input', (e) => { current.name = e.target.value; syncTitleOnly(); void persist(); }); $('atlas-farming').addEventListener('input', (e) => { current.farming = e.target.value; void persist(); renderPlanSelect(); });
   $('atlas-description').addEventListener('input', (e) => { current.description = e.target.value; void persist(); });
   $('atlas-guide-open').addEventListener('click', () => void openGuideNote());
+  $('atlas-description-open').addEventListener('click', openDescriptionEditor);
+  $('atlas-description-editor').addEventListener('input', updateDescriptionCount);
+  $('atlas-description-cancel').addEventListener('click', () => $('atlas-description-dialog').close());
+  $('atlas-description-save').addEventListener('click', () => void saveDescriptionEditor());
+  $('atlas-league-select').addEventListener('change', (event) => setCurrentLeague(event.target.value));
+  $('atlas-share-league').addEventListener('change', (event) => setCurrentLeague(event.target.value));
   bindAnnotationControls();
   $('atlas-master').addEventListener('change', (e) => { saveSetup({ master: e.target.value, masterPassives: [] }); syncMeta(); });
   $('atlas-master-passives').addEventListener('click', openMasterPassivesPicker);
@@ -1175,6 +1288,16 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-public-close').addEventListener('click', closePublicPlans);
   $('atlas-public-backdrop').addEventListener('mousedown', (event) => { if (event.target === $('atlas-public-backdrop')) closePublicPlans(); });
   $('atlas-public-sort').addEventListener('click', (event) => choosePublicSort(event.target.closest('[data-atlas-public-sort]')?.dataset.atlasPublicSort));
+  $('atlas-public-range').addEventListener('change', (event) => {
+    publicState.range = ['7', '14', '28'].includes(event.target.value) ? event.target.value : 'all';
+    publicState.selectedId = '';
+    void loadPublicPlans();
+  });
+  $('atlas-public-league').addEventListener('change', (event) => {
+    publicState.league = event.target.value || '';
+    publicState.selectedId = '';
+    void loadPublicPlans();
+  });
   $('atlas-public-search').addEventListener('input', (event) => {
     clearTimeout(publicState.searchTimer);
     const value = event.target.value;
@@ -1205,6 +1328,7 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   $('atlas-share-description').addEventListener('input', (event) => {
     current.description = event.target.value;
     $('atlas-description').value = current.description;
+    renderDescriptionButton();
     void persist();
     scheduleSharePayloadSync();
   });
@@ -1271,6 +1395,7 @@ function updateShareDialogPublic() {
   if (!isShare) return;
   $('atlas-share-link').value = share.url || '';
   $('atlas-share-description').value = current.description || '';
+  syncLeagueSelect($('atlas-share-league'), current.league || '');
   const eligible = shareEligibility.known && shareEligibility.gggLinked;
   const gggAccount = String(shareEligibility.gggAccount || '');
   const character = String(shareEligibility.character || '');
@@ -1376,7 +1501,7 @@ async function applyCode() {
   if (targetGame !== atlasGame) await switchAtlasGame(targetGame);
   if (isSharedLink) {
     const source = sharedSource;
-    const now = new Date().toISOString(), plan = { ...decoded.plan, game: targetGame, patch: tree.patch, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
+    const now = new Date().toISOString(), plan = { ...decoded.plan, game: targetGame, patch: tree.patch, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', league: source.league || defaultLeagueForGame(targetGame), farming: source.farming || '', createdAt: now, updatedAt: now };
     serverState.plans.push(plan); await window.nyxih.atlasSavePlan(plan); d.close(); await selectPlan(plan.id); toast('Shared strategy imported as an editable copy.'); return;
   }
   pushUndo(); current = { ...current, ...decoded.plan, game: targetGame, patch: tree.patch, updatedAt: new Date().toISOString() }; selected = null; d.close(); syncMeta(); renderDetail(); scheduleDraw(); void persist(); toast('Atlas plan imported.');
@@ -1389,7 +1514,8 @@ function currentSharePayload() {
       game: current.game || atlasGame,
       patch: current.patch || tree.patch,
       name: current.name || 'Untitled strategy',
-      description: String(current.description || '').slice(0, 400),
+      description: String(current.description || '').slice(0, 1200),
+      league: String(current.league || '').slice(0, 80),
       farming: current.farming || '',
       nodes: [...current.nodes],
       choices: { ...current.choices },
@@ -1483,7 +1609,7 @@ async function publishCurrentPlan({ quiet = false } = {}) {
   await persist(true);
   updateShareDialogPublic();
   if (!quiet) {
-    $('atlas-code-copy').textContent = 'This plan is now listed in Public Plans. Everyone can view its allocation, farming set-up and creator name.';
+    $('atlas-code-copy').textContent = 'This plan is now listed in Public Plans. Its public post shows your description, league and creator name; the tree and guide stay hidden until someone copies it.';
     toast('Plan shared publicly.');
   } else {
     toast(`Public creator name updated to ${share.authorName}.`);
@@ -1518,79 +1644,108 @@ function publicPlanPoints(plan) {
   catch { return 0; }
 }
 
-function publicVoteMarkup(item, detailed = false) {
-  const up = Math.max(0, Number(item.votes?.up) || 0), down = Math.max(0, Number(item.votes?.down) || 0);
-  const viewerVote = Number(item.viewerVote) || 0;
-  const title = item.isOwn ? 'You cannot vote on your own plan.' : `${up} upvote${up === 1 ? '' : 's'}, ${down} downvote${down === 1 ? '' : 's'}`;
-  const disabled = item.isOwn ? ' disabled' : '';
-  return `<button class="atlas-public-vote is-up${viewerVote === 1 ? ' is-active' : ''}" type="button" data-atlas-public-vote="1" data-atlas-public-id="${esc(item.id)}" aria-pressed="${viewerVote === 1}" aria-label="${detailed ? 'Upvote' : `Upvote (${up})`}" title="${esc(title)}"${disabled}>▲ ${detailed ? '<span>Upvote</span> ' : ''}<b>${up}</b></button><button class="atlas-public-vote is-down${viewerVote === -1 ? ' is-active' : ''}" type="button" data-atlas-public-vote="-1" data-atlas-public-id="${esc(item.id)}" aria-pressed="${viewerVote === -1}" aria-label="${detailed ? 'Downvote' : `Downvote (${down})`}" title="${esc(title)}"${disabled}>▼ ${detailed ? '<span>Downvote</span> ' : ''}<b>${down}</b></button>`;
+function publicLikesOf(item) {
+  return Math.max(0, Number(item.likes ?? item.votes?.up) || 0);
+}
+function publicViewerLiked(item) {
+  return Boolean(item.viewerLiked ?? Number(item.viewerVote) === 1);
+}
+function publicPlanLeague(item) {
+  return String(item.league || item.plan?.league || '').trim();
+}
+function publicCopyFor(publicId) {
+  return (serverState.plans || []).find((plan) => plan?.publicSource?.id === publicId) || null;
+}
+function publicCopyIsCurrent(copy, item) {
+  return Boolean(copy) && String(copy.publicSource?.updatedAt || '') === String(item.updatedAt || '');
+}
+function publicLeagueChoices() {
+  const choices = [], seen = new Set();
+  for (const game of [atlasGame, atlasGame === 'poe1' ? 'poe2' : 'poe1']) {
+    for (const entry of atlasLeagueLists?.[game] || []) {
+      const id = String(entry?.id || '').trim().slice(0, 80);
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      choices.push({ id, text: String(entry?.text || id) });
+    }
+  }
+  for (const value of [publicState.league, ...publicState.items.map((item) => publicPlanLeague(item))]) {
+    const id = String(value || '').trim().slice(0, 80);
+    if (id && !seen.has(id)) { seen.add(id); choices.push({ id, text: id }); }
+  }
+  return choices;
+}
+function renderPublicLeagueFilter() {
+  const select = $('atlas-public-league');
+  if (!select) return;
+  const choices = publicLeagueChoices();
+  select.innerHTML = `<option value="">All leagues</option>${choices.map((entry) => `<option value="${esc(entry.id)}">${esc(entry.text)}</option>`).join('')}`;
+  select.value = choices.some((entry) => entry.id === publicState.league) ? publicState.league : '';
+  select._nyxihSync?.();
 }
 
 function renderPublicList() {
   const list = $('atlas-public-list');
   if (!publicState.items.length) {
-    const title = publicState.loading ? 'Loading Public Plans…' : publicState.error ? 'Public Plans could not be loaded' : publicState.query ? 'No matching plans' : 'No public plans yet';
-    const body = publicState.loading ? 'Fetching plans shared by the community.' : publicState.error ? 'Check your connection and press Refresh.' : publicState.query ? 'Try a different plan name or creator, or switch back to New Plans.' : 'Share a Farming Plan publicly and it will appear here.';
+    const title = publicState.loading ? 'Loading Public Plans…' : publicState.error ? 'Public Plans could not be loaded' : publicState.query ? 'No matching plans' : publicState.league ? 'No public plans in this league' : 'No public plans yet';
+    const body = publicState.loading ? 'Fetching plans shared by the community.' : publicState.error ? 'Check your connection and press Refresh.' : publicState.query ? 'Try a different plan name or creator.' : publicState.league ? 'Choose All leagues or another league from the league filter.' : 'Share a Farming Plan publicly and it will appear here.';
     list.innerHTML = `<div class="atlas-public-empty"><strong>${esc(title)}</strong>${esc(body)}</div>`;
     return;
   }
   list.innerHTML = publicState.items.map((item) => {
     const plan = item.plan || {}, selected = item.id === publicState.selectedId;
-    const points = publicPlanPoints(plan);
+    const likes = publicLikesOf(item);
     return `<article class="atlas-public-item${selected ? ' is-selected' : ''}" data-atlas-public-id="${esc(item.id)}">
       <button class="atlas-public-pick" type="button" data-atlas-public-pick="${esc(item.id)}">
-        <strong class="atlas-public-name">${esc(plan.name || 'Untitled strategy')}</strong>
+        <span class="atlas-public-item-top"><strong class="atlas-public-name">${esc(plan.name || 'Untitled strategy')}</strong><span class="atlas-public-likes" aria-label="${likes} like${likes === 1 ? '' : 's'}">Liked <b>${likes}</b></span></span>
         <span class="atlas-public-meta">by <b>${esc(item.authorName || 'Unknown')}</b></span>
-        <span class="atlas-public-meta"><b>${points} pt${points === 1 ? '' : 's'}</b>${plan.farming ? ` · ${esc(plan.farming)}` : ''}</span>
       </button>
-      <div class="atlas-public-item-votes">${publicVoteMarkup(item)}</div>
     </article>`;
   }).join('');
 }
 
 function publicDetailMarkup(item) {
   const plan = item.plan || {};
-  const up = Math.max(0, Number(item.votes?.up) || 0), down = Math.max(0, Number(item.votes?.down) || 0);
-  const score = Number.isFinite(Number(item.votes?.score)) ? Number(item.votes.score) : up - down;
-  const points = publicPlanPoints(plan);
-  const facts = publicPlanFacts(plan);
-  const groups = publicPlanNodeGroups(plan, atlasGraphs[planGameOf(plan)] || graph);
-  const annotations = normalizeSetup({ annotations: plan.setup?.annotations }).annotations;
-  const factHtml = facts.length
-    ? `<dl class="atlas-public-facts">${facts.map((fact) => `<div class="atlas-public-fact${fact.wide ? ' is-wide' : ''}"><dt>${esc(fact.label)}</dt><dd>${esc(fact.value)}</dd></div>`).join('')}</dl>`
-    : '<p class="atlas-public-description is-empty">No farming set-up details were added to this plan.</p>';
-  const nodeHtml = groups.length
-    ? `<div class="atlas-public-nodes">${groups.map((group) => `<div class="atlas-public-node-group"><h5>${esc(group.group)} · ${group.nodes.length}</h5><p>${group.nodes.map((node) => `<b>${esc(node.name)}</b>${node.choice ? ` — ${esc(node.choice)}` : ''}`).join('<br>')}</p></div>`).join('')}</div>`
-    : '<p class="atlas-public-description is-empty">This plan has no allocated Atlas passives.</p>';
-  const hint = item.isOwn
-    ? '<span class="atlas-public-hint">This is your public plan. You cannot vote on it.</span>'
-    : !publicState.gggLinked
-      ? '<span class="atlas-public-hint">Log in with your GGG account through Services to vote, report or share public plans.</span>'
-      : '';
+  const likes = publicLikesOf(item);
+  const liked = publicViewerLiked(item);
+  const localCopy = publicCopyFor(item.id);
+  const copyCurrent = publicCopyIsCurrent(localCopy, item);
+  const league = publicPlanLeague(item);
+  const description = String(plan.description || '').trim();
+  const published = publicDate(item.publishedAt);
+  const updated = item.updatedAt && item.updatedAt !== item.publishedAt ? publicDate(item.updatedAt) : '';
+  let likeArea;
+  if (item.isOwn) {
+    likeArea = '<span class="atlas-public-like-note">This is your public plan.</span>';
+  } else if (localCopy) {
+    likeArea = `<button class="atlas-public-like-button${liked ? ' is-liked' : ''}" type="button" data-atlas-public-like="${esc(item.id)}" aria-pressed="${liked}">♥ ${liked ? 'Liked — remove like' : 'Like this plan'}</button><span class="atlas-public-like-note">${liked ? 'Thanks for liking it.' : 'Tried it? Give the creator a like.'}</span>`;
+  } else {
+    likeArea = '<span class="atlas-public-like-note">Copy this plan to your Atlas first. After you try it, you can like it here.</span>';
+  }
+  const copyAction = localCopy
+    ? `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-update="${esc(item.id)}">Update my copy</button>`
+    : `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-copy="${esc(item.id)}">Copy to my plans</button>`;
+  const copyStatus = localCopy
+    ? `<span class="atlas-public-hint">${copyCurrent ? 'Your copy is up to date.' : 'The creator has posted a newer version.'}</span>`
+    : '';
+  const report = item.isOwn ? '' : `<button class="atlas-btn atlas-public-report" type="button" data-atlas-public-report="${esc(item.id)}"${item.reported ? ' disabled' : ''}>${item.reported ? 'Reported' : 'Report'}</button>`;
   return `<div class="atlas-public-detail-top">
       <div>
         <h3>${esc(plan.name || 'Untitled strategy')}</h3>
-        <div class="atlas-public-byline">by <b>${esc(item.authorName || 'Unknown')}</b>${item.publishedAt ? ` · published ${esc(publicDate(item.publishedAt))}` : ''}${item.updatedAt && item.updatedAt !== item.publishedAt ? ` · updated ${esc(publicDate(item.updatedAt))}` : ''}</div>
+        <div class="atlas-public-byline">by <b>${esc(item.authorName || 'Unknown')}</b>${published ? ` · published ${esc(published)}` : ''}${updated ? ` · updated ${esc(updated)}` : ''}</div>
+        <div class="atlas-public-detail-meta">${esc(gameLabel(planGameOf(plan)))} · ${esc(league || 'League not set')}</div>
       </div>
-      <div class="atlas-public-score">${publicVoteMarkup(item, true)}<span class="atlas-public-score-label"><strong>${score}</strong>score</span></div>
+      <div class="atlas-public-liked-total" aria-label="${likes} like${likes === 1 ? '' : 's'}">Liked <b>${likes}</b></div>
     </div>
-    <p class="atlas-public-description${plan.description ? '' : ' is-empty'}">${esc(plan.description || 'No description was added.')}</p>
-    ${String(plan.setup?.guide || '').trim() ? `<div class="atlas-public-guide"><h4>Strategy guide</h4><p>${esc(plan.setup.guide)}</p></div>` : ''}
-    ${annotations.length ? `<div class="atlas-public-guide atlas-public-annotations"><h4>Tree annotations</h4><p>${annotations.map((annotation) => esc(annotation.text)).join('<br>')}</p></div>` : ''}
-    <div class="atlas-public-chips">
-      <span class="atlas-public-chip is-gold"><b>${points}</b> point${points === 1 ? '' : 's'} spent</span>
-      <span class="atlas-public-chip"><b>${Array.isArray(plan.nodes) ? plan.nodes.length : 0}</b> nodes</span>
-      <span class="atlas-public-chip">${esc(gameLabel(planGameOf(plan)))}</span>
-      ${plan.farming ? `<span class="atlas-public-chip">${esc(plan.farming)}</span>` : ''}
-      ${plan.patch ? `<span class="atlas-public-chip">Patch ${esc(plan.patch)}</span>` : ''}
-      <span class="atlas-public-chip"><b>${up}</b> upvote${up === 1 ? '' : 's'} · <b>${down}</b> downvote${down === 1 ? '' : 's'}</span>
+    <div class="atlas-public-like-area">${likeArea}</div>
+    <div class="atlas-public-description-card">
+      <span class="atlas-public-description-label">About this plan</span>
+      <p class="atlas-public-description${description ? '' : ' is-empty'}">${description ? esc(description).replace(/\n/g, '<br>') : 'The creator has not added a description yet.'}</p>
     </div>
-    <div class="atlas-public-section"><h4>Farming set-up</h4>${factHtml}</div>
-    <div class="atlas-public-section"><h4>Allocated passives</h4>${nodeHtml}</div>
     <div class="atlas-public-detail-actions">
-      <button class="atlas-btn atlas-btn-accent" id="atlas-public-copy" type="button" data-atlas-public-copy="${esc(item.id)}">Use plan as copy</button>
-      ${item.isOwn ? '' : `<button class="atlas-btn atlas-public-report" type="button" data-atlas-public-report="${esc(item.id)}"${item.reported ? ' disabled' : ''}>${item.reported ? 'Reported' : 'Report'}</button>`}
-      ${hint}
+      ${copyAction}
+      ${report}
+      ${copyStatus}
     </div>`;
 }
 
@@ -1598,7 +1753,7 @@ function renderPublicDetail() {
   const detail = $('atlas-public-detail');
   const item = publicState.items.find((entry) => entry.id === publicState.selectedId);
   if (!item) {
-    detail.innerHTML = '<div class="atlas-public-detail-empty"><div><strong>Select a Public Plan</strong>Pick a plan from the list to read its allocation, farming set-up and votes.</div></div>';
+    detail.innerHTML = '<div class="atlas-public-detail-empty"><div><strong>Select a Public Plan</strong>Pick a plan from the list to read its description and see how to copy it.</div></div>';
     return;
   }
   detail.innerHTML = publicDetailMarkup(item);
@@ -1610,6 +1765,16 @@ function renderPublicPlans() {
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-selected', String(active));
   }
+  const rangeSelect = $('atlas-public-range');
+  rangeSelect.hidden = publicState.sort !== 'liked';
+  rangeSelect.disabled = publicState.sort !== 'liked';
+  const rangeWrap = rangeSelect.closest('.nyxih-select');
+  if (rangeWrap) rangeWrap.hidden = publicState.sort !== 'liked';
+  rangeSelect.value = publicState.range;
+  const allOption = rangeSelect.querySelector('option[value="all"]');
+  if (allOption) allOption.textContent = publicState.league ? 'All time in this league' : 'All time';
+  rangeSelect._nyxihSync?.();
+  renderPublicLeagueFilter();
   const status = $('atlas-public-status');
   status.className = `atlas-public-status${publicState.error ? ' is-error' : ''}`;
   status.textContent = publicState.error
@@ -1633,7 +1798,14 @@ async function loadPublicPlans({ append = false } = {}) {
   renderPublicPlans();
   let result;
   try {
-    result = await window.nyxih.atlasPublicPlans({ sort: publicState.sort, q: publicState.query, limit: 20, offset });
+    result = await window.nyxih.atlasPublicPlans({
+      sort: publicState.sort,
+      range: publicState.sort === 'liked' ? publicState.range : 'all',
+      league: publicState.league,
+      q: publicState.query,
+      limit: 20,
+      offset
+    });
   } catch (error) {
     result = { ok: false, error: { message: error?.message || 'Could not load public plans.' } };
   }
@@ -1667,9 +1839,10 @@ async function loadPublicPlans({ append = false } = {}) {
 function openPublicPlans() {
   if (isViewer) return;
   clearTimeout(publicState.searchTimer);
-  publicState.sort = 'new'; publicState.query = ''; publicState.selectedId = ''; publicState.items = []; publicState.total = 0; publicState.error = '';
+  publicState.sort = 'new'; publicState.range = 'all'; publicState.league = String(current?.league || '').trim(); publicState.query = ''; publicState.selectedId = ''; publicState.items = []; publicState.total = 0; publicState.error = '';
   publicState.linked = false; publicState.gggLinked = false;
   $('atlas-public-search').value = '';
+  $('atlas-public-range').value = 'all';
   $('atlas-public-backdrop').hidden = false;
   void loadPublicPlans();
 }
@@ -1681,25 +1854,26 @@ function closePublicPlans() {
 }
 
 function choosePublicSort(sort) {
-  if (!['new', 'top', 'voted'].includes(sort) || sort === publicState.sort) return;
+  if (!['new', 'liked'].includes(sort) || sort === publicState.sort) return;
   publicState.sort = sort;
   publicState.selectedId = '';
   void loadPublicPlans();
 }
 
 function handlePublicListClick(event) {
-  const vote = event.target.closest('[data-atlas-public-vote]');
-  if (vote) { void voteOnPublicPlan(vote.dataset.atlasPublicId, Number(vote.dataset.atlasPublicVote)); return; }
   const pick = event.target.closest('[data-atlas-public-pick]');
   if (pick) { publicState.selectedId = pick.dataset.atlasPublicPick; renderPublicPlans(); }
 }
 
 function handlePublicDetailClick(event) {
-  const vote = event.target.closest('[data-atlas-public-vote]');
-  if (vote) { void voteOnPublicPlan(vote.dataset.atlasPublicId, Number(vote.dataset.atlasPublicVote)); return; }
+  const like = event.target.closest('[data-atlas-public-like]');
+  if (like) { void likePublicPlan(like.dataset.atlasPublicLike); return; }
   const report = event.target.closest('[data-atlas-public-report]');
   if (report) { openPublicReport(report.dataset.atlasPublicReport); return; }
-  if (event.target.closest('[data-atlas-public-copy]')) void copyPublicPlan(publicState.selectedId);
+  const update = event.target.closest('[data-atlas-public-update]');
+  if (update) { void updatePublicCopy(update.dataset.atlasPublicUpdate); return; }
+  const copy = event.target.closest('[data-atlas-public-copy]');
+  if (copy) void copyPublicPlan(copy.dataset.atlasPublicCopy);
 }
 
 function setReportFieldsHidden(hidden) {
@@ -1774,45 +1948,128 @@ async function submitPublicReport() {
   toast('Report submitted for moderator review.');
 }
 
-async function voteOnPublicPlan(id, value) {
+async function likePublicPlan(id) {
   const item = publicState.items.find((entry) => entry.id === id);
-  if (!item || item.isOwn || publicState.votingId) return;
-  const next = Number(item.viewerVote) === value ? 0 : value;
-  publicState.votingId = id;
+  if (!item || item.isOwn || publicState.likingId) return;
+  if (!publicCopyFor(id)) {
+    toast('Copy this plan to your Atlas first — you can like it after you try it.');
+    return;
+  }
+  const wasLiked = publicViewerLiked(item);
+  const next = wasLiked ? 0 : 1;
+  publicState.likingId = id;
   let result;
   try { result = await window.nyxih.atlasPublicPlanVote(id, next); }
-  catch (error) { result = { ok: false, error: { message: error?.message || 'Vote failed.' } }; }
-  publicState.votingId = '';
-  if (!result?.ok) { toast(result?.error?.message || 'Could not save your vote.'); return; }
-  item.votes = result.votes || item.votes;
-  item.viewerVote = Number(result.viewerVote) || 0;
+  catch (error) { result = { ok: false, error: { message: error?.message || 'Like failed.' } }; }
+  publicState.likingId = '';
+  if (!result?.ok) { toast(result?.error?.message || 'Could not save your like.'); return; }
+  const nowLiked = result.viewerLiked !== undefined ? Boolean(result.viewerLiked) : next === 1;
+  item.likes = Math.max(0, Number(result.likes) || 0);
+  item.viewerLiked = nowLiked;
+  item.viewerVote = nowLiked ? 1 : 0;
+  item.votes = result.votes || { up: item.likes, down: 0, score: item.likes, total: item.likes };
+  if (typeof item.rangeLikes === 'number') item.rangeLikes = Math.max(0, item.rangeLikes + ((nowLiked ? 1 : 0) - (wasLiked ? 1 : 0)));
   publicState.items = sortPublicPlans(publicState.items, publicState.sort);
   renderPublicPlans();
-  toast(next === 0 ? 'Vote removed.' : next === 1 ? 'Upvoted.' : 'Downvoted.');
+  toast(nowLiked ? 'Plan liked — thank you!' : 'Like removed.');
+}
+
+function preparePublicPlanCopy(item) {
+  const source = item?.plan;
+  if (!source) return { ok: false, message: 'This public plan has no snapshot.' };
+  const sourceGame = planGameOf(source), sourceTree = atlasTrees[sourceGame], sourceGraph = atlasGraphs[sourceGame];
+  if (!sourceTree || !sourceGraph || source.patch !== sourceTree.patch) {
+    return { ok: false, message: `That plan is for Atlas ${source.patch || 'unknown'}; this editor has no matching Atlas tree.` };
+  }
+  const plan = cleanPlan(sourceGraph, {
+    nodes: Array.isArray(source.nodes) ? source.nodes : [],
+    choices: source.choices && typeof source.choices === 'object' ? source.choices : {},
+    setup: source.setup && typeof source.setup === 'object' ? source.setup : {},
+    patch: source.patch
+  });
+  return { ok: true, source, sourceGame, sourceTree, plan };
 }
 
 async function copyPublicPlan(id) {
   const item = publicState.items.find((entry) => entry.id === id);
   if (!item?.plan) return;
-  const source = item.plan;
-  const sourceGame = planGameOf(source), sourceTree = atlasTrees[sourceGame], sourceGraph = atlasGraphs[sourceGame];
-  if (!sourceTree || source.patch !== sourceTree.patch) { toast(`That plan is for Atlas ${source.patch || 'unknown'}; this editor has no matching Atlas tree.`); return; }
-  const plan = cleanPlan(sourceGraph, { nodes: Array.isArray(source.nodes) ? source.nodes : [], choices: source.choices && typeof source.choices === 'object' ? source.choices : {}, setup: source.setup && typeof source.setup === 'object' ? source.setup : {}, patch: source.patch });
-  if (sourceGame !== atlasGame) await switchAtlasGame(sourceGame);
+  if (publicCopyFor(id)) {
+    toast('You already have this plan — use Update my copy to get the latest version.');
+    renderPublicPlans();
+    return;
+  }
+  const prepared = preparePublicPlanCopy(item);
+  if (!prepared.ok) { toast(prepared.message); return; }
+  if (prepared.sourceGame !== atlasGame) await switchAtlasGame(prepared.sourceGame);
   else await persist(true);
-  const now = new Date().toISOString();
-  const copy = { ...plan, game: sourceGame, patch: sourceTree.patch, id: newId(), name: `${source.name || 'Shared strategy'} (shared)`.slice(0, 70), description: source.description || '', farming: source.farming || '', createdAt: now, updatedAt: now };
+  const now = new Date().toISOString(), source = prepared.source;
+  const copy = {
+    ...prepared.plan,
+    setup: clone(prepared.plan.setup || {}),
+    game: prepared.sourceGame,
+    patch: prepared.sourceTree.patch,
+    id: newId(),
+    name: String(source.name || 'Shared strategy').slice(0, 70),
+    description: String(source.description || '').slice(0, 1200),
+    league: String(source.league || defaultLeagueForGame(prepared.sourceGame) || '').slice(0, 80),
+    farming: String(source.farming || '').slice(0, 40),
+    createdAt: now,
+    updatedAt: now,
+    publicSource: { id: item.id, updatedAt: String(item.updatedAt || ''), copiedAt: now }
+  };
   serverState.plans.push(copy);
   await window.nyxih.atlasSavePlan(copy);
-  closePublicPlans();
   await selectPlan(copy.id);
-  toast('Public plan imported as an editable copy.');
+  renderPublicPlans();
+  toast('Copied to your plans. If you like it, give it a like.');
+}
+
+async function updatePublicCopy(id) {
+  const item = publicState.items.find((entry) => entry.id === id);
+  const copy = publicCopyFor(id);
+  if (!copy) { await copyPublicPlan(id); return; }
+  if (!item?.plan) return;
+  const prepared = preparePublicPlanCopy(item);
+  if (!prepared.ok) { toast(prepared.message); return; }
+  const confirmed = await window.NyxihConfirm.showConfirmDialog({
+    title: 'Update your copy?',
+    message: `Use the creator’s latest version for “${copy.name || 'this shared plan'}”?`,
+    detail: 'This replaces the copy’s allocation, description, guide note, annotations, farming set-up and name. Any local changes in it will be lost. Your like on the original stays attached.',
+    confirmLabel: 'Update my copy'
+  });
+  if (!confirmed) return;
+  const now = new Date().toISOString(), source = prepared.source;
+  const next = {
+    ...copy,
+    ...prepared.plan,
+    setup: clone(prepared.plan.setup || {}),
+    game: prepared.sourceGame,
+    patch: prepared.sourceTree.patch,
+    name: String(source.name || copy.name || 'Shared strategy').slice(0, 70),
+    description: String(source.description || '').slice(0, 1200),
+    league: String(source.league || copy.league || defaultLeagueForGame(prepared.sourceGame) || '').slice(0, 80),
+    farming: String(source.farming || '').slice(0, 40),
+    createdAt: copy.createdAt || now,
+    updatedAt: now,
+    publicSource: { id: item.id, updatedAt: String(item.updatedAt || ''), copiedAt: copy.publicSource?.copiedAt || now }
+  };
+  await persist(true);
+  serverState.plans = serverState.plans.map((plan) => plan.id === next.id ? next : plan);
+  await window.nyxih.atlasSavePlan(next);
+  if (prepared.sourceGame !== atlasGame) await switchAtlasGame(prepared.sourceGame, { persistCurrent: false });
+  adoptPlan(clone(next));
+  await window.nyxih.atlasSetActive(next.id);
+  if (next.share?.url) scheduleSharePayloadSync();
+  renderPublicPlans();
+  toast('Your copy was updated to the latest version.');
 }
 
 async function boot() {
   try {
     let appState = null;
     try { appState = await window.nyxih.getState?.(); } catch { /* the editor does not require the companion state */ }
+    const savedLeagues = appState?.settings?.trade?.leagues || {};
+    atlasSelectedLeagues = { poe1: String(savedLeagues.poe1 || ''), poe2: String(savedLeagues.poe2 || '') };
     const [poe1Tree, poe2Tree, poe2Masters, state] = await Promise.all([
       window.nyxih.atlasTree('poe1'),
       window.nyxih.atlasTree('poe2'),
@@ -1866,6 +2123,11 @@ async function boot() {
     bindCanvas(); bindChrome();
     adoptPlan(found);
     if (isViewer) $('atlas-heading').textContent = current.name || 'Farming Plans Quick Viewer';
+    void loadAtlasLeagues().then(() => {
+      if (!current || isViewer) return;
+      renderLeagueSelectors();
+      if (!$('atlas-public-backdrop').hidden) renderPublicPlans();
+    });
     requestAnimationFrame(() => { fitTree(); scheduleDraw(); });
   } catch (error) { console.error(error); document.body.innerHTML = `<div style="padding:30px;color:#ffb8aa;font:15px Segoe UI"><h2>Atlas editor could not load</h2><p>${esc(error?.message || error)}</p></div>`; }
 }

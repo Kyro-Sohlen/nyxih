@@ -3549,7 +3549,12 @@ async function runFolderShareAction() {
       folderShareStatus.textContent = 'Shared link updated. Recipients can use Update from link to get your changes.';
       note('Shared link updated.');
     } else {
-      if (!window.confirm('Update this folder from its shared link? Local changes in this folder will be replaced by the creator’s latest version.')) {
+      const ok = await window.NyxihConfirm.showConfirmDialog({
+        title: 'Update this folder from its shared link?',
+        message: 'Local changes in this folder will be replaced by the creator’s latest version.',
+        confirmLabel: 'Update folder'
+      });
+      if (!ok) {
         return;
       }
       folderShareStatus.textContent = 'Downloading latest shared folder…';

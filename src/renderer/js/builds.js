@@ -4820,13 +4820,16 @@ function renameBuild(id, value) {
   showToast(`Renamed build to “${name}”.`);
 }
 
-function removeBuild(id) {
+async function removeBuild(id) {
   const build = state.builds.find((entry) => entry.id === id);
   if (!build) return;
-  if (typeof window.confirm === 'function') {
-    const ok = window.confirm(`Remove “${build.name}” from the saved builds?`);
-    if (!ok) return;
-  }
+  const ok = await window.NyxihConfirm.showConfirmDialog({
+    title: `Remove “${build.name}”?`,
+    message: 'This saved build will be removed from this PC. This cannot be undone.',
+    confirmLabel: 'Remove build',
+    danger: true
+  });
+  if (!ok) return;
   state.builds = state.builds.filter((entry) => entry.id !== id);
   if (state.renamingId === id) state.renamingId = null;
   if (state.selectedId === id) {

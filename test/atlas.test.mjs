@@ -117,11 +117,11 @@ test('Atlas editor exposes structured farming setup, per-tree counters, hover-on
   assert.match(html, /id="atlas-guide-open"[^>]*type="button"/);
   assert.equal((html.match(/id="atlas-annotate"/g) || []).length, 1, 'Tt exists once, under the guide button');
   assert.ok(html.indexOf('id="atlas-guide-open"') < html.indexOf('id="atlas-annotate"'));
-  assert.match(html, /<div class="atlas-stage-brand">[\s\S]*?id="atlas-guide-open"[^>]*>Add guide note<\/button><button id="atlas-annotate"[\s\S]*?<\/div>/);
+  assert.match(html, /<div class="atlas-stage-brand">[\s\S]*?id="atlas-guide-open"[^>]*>Add guide note<\/button><button id="atlas-description-open"[^>]*>Add description<\/button><button id="atlas-annotate"[\s\S]*?<\/div>/);
   assert.doesNotMatch(html, /class="atlas-btn atlas-annotate-btn"/);
   assert.doesNotMatch(html, /atlas-patch-label/);
   assert.match(js, /mode: 'atlas-guide'/);
-  assert.match(js, /plan\.setup\?\.guide/);
+  assert.match(js, /setupOf\(\)\.guide/);
   assert.match(js, /window\.nyxih\.openNote\?\.\(\{/);
   const noteWindowSource = fs.readFileSync(new URL('../src/renderer/js/note-window.js', import.meta.url), 'utf8');
   assert.match(noteWindowSource, /'atlas-guide': 'Farming Plan guide'/);
@@ -273,8 +273,17 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(html, /id="atlas-code-public"[^>]*>Share publicly<\/button>/);
   assert.match(html, /id="atlas-code-public-off"[^>]*>Remove from Public Plans<\/button>/);
   assert.match(html, /data-atlas-public-sort="new"[^>]*>New Plans<\/button>/);
-  assert.match(html, /data-atlas-public-sort="top"[^>]*>Top Plans<\/button>/);
-  assert.match(html, /data-atlas-public-sort="voted"[^>]*>Most Voted<\/button>/);
+  assert.match(html, /data-atlas-public-sort="liked"[^>]*>Most Liked<\/button>/);
+  assert.doesNotMatch(html, /data-atlas-public-sort="(?:top|voted)"/);
+  assert.match(html, /id="atlas-public-range"[^>]*aria-label="Liked time range"/);
+  for (const [value, label] of [['all', 'All time in this league'], ['7', 'Last 7 days'], ['14', 'Last 14 days'], ['28', 'Last 28 days']]) {
+    assert.match(html, new RegExp(`<option value="${value}">${label}<\\/option>`));
+  }
+  assert.match(html, /id="atlas-public-league"[^>]*aria-label="Filter public plans by league"/);
+  assert.match(html, /id="atlas-league-select"[^>]*aria-label="League this Atlas plan is for"/);
+  assert.match(html, /id="atlas-description-open"[^>]*>Add description<\/button>/);
+  assert.match(html, /id="atlas-description-dialog"[\s\S]*?id="atlas-description-editor"[\s\S]*?maxlength="1200"/);
+  assert.match(html, /id="atlas-share-league"/);
   assert.match(html, /id="atlas-public-search"[^>]*placeholder="Search plans or creators…"/);
   assert.match(html, /id="atlas-public-more"[^>]*>Load more plans<\/button>/);
   assert.match(js, /window\.nyxih\.atlasPublicPlans\(/);
@@ -289,7 +298,7 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(html, /id="atlas-code-login"[^>]*>Open Services login<\/button>/);
   for (const id of ['atlas-share-link-row', 'atlas-share-link', 'atlas-share-copy', 'atlas-share-description', 'atlas-share-identity', 'atlas-share-ggg-name', 'atlas-share-ggg-label']) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /<input id="atlas-share-link" type="text" readonly spellcheck="false" aria-label="Private share link" \/>\s*<button[^>]*id="atlas-share-copy"[^>]*>Copy link<\/button>/);
-  assert.match(html, /id="atlas-share-description"[^>]*maxlength="400"/);
+  assert.match(html, /id="atlas-share-description"[^>]*maxlength="1200"/);
   assert.match(html, /Use my GGG account name/);
   assert.match(js, /window\.nyxih\.atlasPublicPlanReport\(\{ targetId: reportTargetId, reason, note:/);
   assert.match(js, /async function refreshShareEligibility\(\)/);
@@ -302,7 +311,8 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(ipc, /ipcMain\.handle\('nyxih:atlas:public-report'/);
   assert.match(js, /Public sharing requires logging in with your GGG account through Services/);
   assert.match(js, /function currentSharePayload\(\)/);
-  assert.match(js, /description: String\(current\.description \|\| ''\)\.slice\(0, 400\)/);
+  assert.match(js, /description: String\(current\.description \|\| ''\)\.slice\(0, 1200\)/);
+  assert.match(js, /league: String\(current\.league \|\| ''\)\.slice\(0, 80\)/);
   assert.match(js, /async function syncSharePayloadNow\(\)/);
   assert.match(js, /function scheduleSharePayloadSync\(\)/);
   assert.match(js, /current character name:/);
@@ -312,22 +322,34 @@ test('Farming Plans is the window name and exposes the public browser and public
   assert.match(js, /\$\('atlas-share-description'\)\.addEventListener\('input'/);
   assert.match(js, /await publishCurrentPlan\(\{ quiet: true \}\)/);
   assert.match(css, /\.atlas-share-link-row \{ display: flex;/);
-  assert.match(js, /publicPlanNodeGroups\(plan, atlasGraphs\[planGameOf\(plan\)\] \|\| graph\)/);
+  const detailStart = js.indexOf('function publicDetailMarkup(');
+  const detailBlock = js.slice(detailStart, js.indexOf('function renderPublicDetail(', detailStart));
+  assert.match(detailBlock, /publicCopyFor\(item\.id\)/);
+  assert.match(detailBlock, /data-atlas-public-update/);
+  assert.match(detailBlock, /data-atlas-public-like/);
+  assert.doesNotMatch(detailBlock, /publicPlanNodeGroups|publicPlanFacts|atlas-public-guide|atlas-public-annotations|Farming set-up/i);
+  assert.match(js, /function publicLeagueChoices\(\)/);
+  assert.match(js, /window\.nyxih\.atlasLeagues\?\.\(\)/);
+  assert.match(js, /data-atlas-public-update/);
+  assert.match(js, /async function updatePublicCopy\(/);
+  assert.match(js, /function publicCopyFor\(/);
+  assert.match(js, /publicSource: \{ id: item\.id, updatedAt/);
   assert.match(js, /private link only/i);
   assert.match(windowSource, /title: viewer \? 'Nyxih — Farming Plans Quick Viewer' : 'Nyxih — Farming Plans'/);
   assert.doesNotMatch(html, /Atlas Tree/);
   assert.doesNotMatch(js, /Nyxih — Atlas|Atlas Quick Viewer|'ATLAS TREE'/);
 });
 
-test('public Farming Plan helpers sort, expose every farming detail and resolve allocated nodes', () => {
+test('public Farming Plan helpers sort by likes and keep pure detail helpers', () => {
   const items = [
-    { id: 'a', publishedAt: '2026-12-27T18:30:00.000Z', votes: { up: 2, down: 0, score: 2, total: 2 } },
-    { id: 'b', publishedAt: '2026-12-27T18:31:00.000Z', votes: { up: 2, down: 1, score: 1, total: 3 } },
-    { id: 'c', publishedAt: '2026-12-27T18:32:00.000Z', votes: { up: 1, down: 0, score: 1, total: 1 } }
+    { id: 'a', publishedAt: '2026-12-27T18:30:00.000Z', likes: 5, rangeLikes: 5 },
+    { id: 'b', publishedAt: '2026-12-27T18:31:00.000Z', likes: 4, rangeLikes: 6 },
+    { id: 'c', publishedAt: '2026-12-27T18:32:00.000Z', likes: 1, rangeLikes: 1 }
   ];
   assert.deepEqual(sortPublicPlans(items, 'new').map((x) => x.id), ['c', 'b', 'a']);
-  assert.deepEqual(sortPublicPlans(items, 'top').map((x) => x.id), ['a', 'b', 'c']);
-  assert.deepEqual(sortPublicPlans(items, 'voted').map((x) => x.id), ['b', 'a', 'c']);
+  assert.deepEqual(sortPublicPlans(items, 'liked').map((x) => x.id), ['b', 'a', 'c']);
+  assert.deepEqual(sortPublicPlans(items, 'top').map((x) => x.id), ['b', 'a', 'c'], 'legacy UI sort names map to likes');
+  assert.deepEqual(sortPublicPlans(items, 'voted').map((x) => x.id), ['b', 'a', 'c'], 'legacy UI sort names map to likes');
   assert.notEqual(sortPublicPlans(items, 'new'), items, 'sorting never mutates the loaded list');
 
   const facts = publicPlanFacts({ setup: { master: 'Jado', masterPassives: ['A', 'B'], waystoneTier: 15, waystoneCorrupted: true, waystoneMinMods: 3, waystoneRolls: ['Roll one', 'Roll two'], tablets: [{ type: 'Breach Tablet', must: ['Must one'], optional: ['Luxury one'] }, { type: 'Abyss Tablet', must: ['Must two'], optional: [] }] } });
@@ -406,7 +428,7 @@ test('tree text annotations are sanitized and round-trip through setup persisten
   assert.match(js, /function addAnnotationAt\(clientX, clientY\)/);
   assert.match(js, /function updateSelectedAnnotation\(patch\)/);
   assert.match(js, /setupOf\(\)\.annotations/);
-  assert.match(js, /normalizeSetup\(\{ annotations: plan\.setup\?\.annotations \}\)\.annotations/);
+  assert.doesNotMatch(js, /normalizeSetup\(\{ annotations: plan\.setup\?\.annotations \}\)\.annotations/, 'public previews no longer render annotation text');
   assert.match(js, /function renderAnnotations\(\)/);
   const css = read('src/renderer/styles/atlas.css');
   assert.match(css, /\.atlas-stage\.is-annotating #atlas-canvas \{ cursor: text; \}/);

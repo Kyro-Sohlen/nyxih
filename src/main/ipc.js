@@ -439,6 +439,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:atlas:viewer-close', () => { ctx.closeAtlasViewer?.(); return true; });
   ipcMain.handle('nyxih:atlas:tree', (_event, game) => ctx.atlasTree?.(game) || null);
   ipcMain.handle('nyxih:atlas:masters', (_event, game) => ctx.atlasMasters?.(game) || null);
+  ipcMain.handle('nyxih:atlas:leagues', () => ctx.atlasLeagues?.() || { ok: false });
   ipcMain.handle('nyxih:atlas:state', () => ctx.atlasState?.() || { ok: false });
   ipcMain.handle('nyxih:atlas:ensure-plan', (_event, game) => ctx.atlasEnsurePlan?.(game) || { ok: false });
   ipcMain.handle('nyxih:atlas:save-plan', (_event, payload) => ctx.atlasSavePlan?.(payload) || { ok: false });
