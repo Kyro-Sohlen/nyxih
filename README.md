@@ -15,7 +15,7 @@ Nyxih sits above the game and brings price checks, trade search, build viewing, 
 - **Price Check** (**Alt+Q**) — copy an item in game and get editable trade filters with live listings. Works for rare, magic and unique gear, gems, bulk items and corrupted uniques. On uniques every rolled stat starts checked at its exact value; unticking a socketed rune recalculates DPS as if the socket were empty. Listings expand into full item cards and open in Trade Search or your browser.
 - **Trade Search** — a full market search window with GGG-style listing cards, stat groups (AND / NOT / IF / COUNT / weighted sum), saved searches and folders, Live Search, server sorting and **Rapid Buy**. Price Check and normal listings feed it directly.
 - **Builds** (**Alt+B**) — a read-only Path of Building viewer for PoE1 and PoE2. Open local builds or shared planner links, switch presets, compare items, and browse gear, gems, notes and full passive trees.
-- **Farming Plans** (**Alt+A**) — PoE2 Atlas passive tree with choices, Master passives, Waystone and Tablet set-up, saved strategies, share codes, a public community plans browser with upvotes/downvotes and a separate Quick Viewer (**Alt+Shift+A**).
+- **Farming Plans** (**Alt+A**) — official Path of Exile 1 and Path of Exile 2 Atlas trees with their own plans, a Path of Exile 1 / Path of Exile 2 selector, choices, saved strategies, share codes, a public community plans browser with upvotes/downvotes and a separate Quick Viewer (**Alt+Shift+A**). PoE 2 plans also include Master passives, Waystone and Tablet set-up.
 - **Campaign Companion** — area-by-area checklists for both games with optional progress detection from the game's own `Client.txt`, a Stopwatch and timers (**Alt+T**), notes, regex tools and a screen-check OCR tool (**Alt+S**).
 - **War Atlas** — a community-powered map of the Conquerors of Wraeclast with castles, factions, rankings and hourly history.
 - **Services** *(optional)* — a player listing board for in-game services. Browse without an account; link only if you want to post, request or set availability.
@@ -26,8 +26,8 @@ Use **Ctrl+Shift+H** to show or hide the Companion. All shortcuts can be changed
 
 ## Install on Windows
 
-1. Download **`Nyxih-1.0.1324-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
-2. A **`Nyxih-1.0.1324-portable.exe`** is on the same release page if you prefer no installation.
+1. Download **`Nyxih-1.0.1325-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
+2. A **`Nyxih-1.0.1325-portable.exe`** is on the same release page if you prefer no installation.
 3. Installed builds check for updates automatically.
 
 Nyxih is currently **unsigned**, so Windows SmartScreen may show “Windows protected your PC”. Choose **More info → Run anyway** after verifying the download below. Code signing may be added later.
@@ -49,8 +49,8 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored and sent, and [SECURITY.
 Releases are built by **GitHub Actions** from the tagged source; current releases also carry GitHub artifact attestations (Sigstore-backed SLSA build provenance). With the [GitHub CLI](https://cli.github.com/) installed, verify a downloaded file:
 
 ```powershell
-gh attestation verify .\Nyxih-1.0.1324-setup.exe --repo Kyro-Sohlen/nyxih
-gh attestation verify .\Nyxih-1.0.1324-portable.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1325-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1325-portable.exe --repo Kyro-Sohlen/nyxih
 ```
 
 The attestations cover the installer, portable executable, installer blockmap and `latest.yml`. The installer's SHA-512 digest is also recorded in `latest.yml` on the release page.
@@ -68,6 +68,6 @@ Feedback or bugs: [GitHub Issues](https://github.com/Kyro-Sohlen/nyxih/issues) �
 
 Nyxih is free software under [GPL-3.0-only](LICENSE). It is an unofficial fan project and is **not affiliated with, endorsed by, or sponsored by Grinding Gear Games**. Path of Exile, Path of Exile 2 and their associated assets belong to GGG; third-party components and attributions are listed in [NOTICE.md](NOTICE.md). See [docs/1.0.0.md](docs/1.0.0.md) and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for notices and safety notes, [PRIVACY.md](PRIVACY.md) for data practices, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## Status: 1.0.1324
+## Status: 1.0.1325
 
-Released 2026-12-29. **Price Check is back to filters and prices only.** The unwanted roll-comparison block and listing labels are removed, and exact unique rolls keep their printed minimum after listings load. Rite of Passage remains recognised with its exact 12-second Serpent roll. See the [changelog](Development/CHANGELOG.md) for full release history.
+Released 2026-12-30. **Farming Plans now supports Path of Exile 1 with its own official Atlas tree**, alongside Path of Exile 2, with separate per-game plans, a selector, the 150-point budget and corrected PoE 2 start artwork and chosen-option icons. The tablet prefix/suffix budgets and grouped Trade/regex rules are included. See the [changelog](Development/CHANGELOG.md) for full release history.

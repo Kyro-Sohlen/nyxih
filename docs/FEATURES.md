@@ -1,18 +1,20 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1324 plus unreleased Farming Plans changes (2026-12-30)
+**Status:** current as of 1.0.1325 (2026-12-30)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
 
-## Unreleased — Farming Plans tablet affix budgets
+## 1.0.1325 highlights (2026-12-30)
+
+### Farming Plans tablet affix budgets, typed pickers and grouped searches
 
 - **Prefix / suffix types and counters:** tablet modifier chips and the picker show red **P** or blue **S**; the mandatory heading shows `P used/2` and `S used/2`. Rare tablets cap at 2 prefixes and 2 suffixes. When a type is full, the mandatory and optional pickers show only modifier types that still fit.
 - **Optional / extra is any-one-matches:** mandatory picks form required AND terms. Optional / extra candidates form one any-one-matches group in regex and Trade, and only candidates whose type still has a free slot after mandatory picks are included. Existing over-budget optional chips are marked “no free slot — not searched” rather than silently deleted.
 - **Trade stacking:** Trade is kept explicitly above Farming Plans through its initial load (re-raised at 180, 550 and 1100 ms, released at 2200 ms).
 
-## Unreleased — official PoE 1 Atlas tree and corrected PoE 2 Atlas artwork
+### Official PoE 1 Atlas tree and corrected PoE 2 Atlas artwork
 
 - **PoE 1 3.30 Atlas:** Farming Plans has a `Path of Exile 1` / `Path of Exile 2` selector at the top of Atlas Strategies. Switching games swaps the tree and shows only that game's plans; the selection is remembered locally. Existing plans migrate to PoE 2, plans and their active selections are isolated per game, and old PoE 2 plan codes continue to work. PoE 1 data is GGG's pinned official `atlastree-export` 3.30.0c export: **1,118 nodes, 1,052 edges**, one root (29045), 149 mastery markers, **150 points**.
 - **PoE 1 rules and art:** allocation uses the normal connected-path model, shows `n / 150 points spent`, and refuses a path that would exceed the export's supplied 150-point budget. Mastery markers are visible but cannot be allocated. GGG's official sprite sheets render normal/notable/keystone/wormhole active and inactive art, frames, group backgrounds, the start node, and the central atlas painting; the opaque atlas background is clipped to its circular artwork. No PoE 2 wheel names, masters, or tablet/waystone data are invented for PoE 1.

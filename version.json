@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1324",
+  "latestAppVersion": "1.0.1325",
   "dataVersion": "1.0-guide-nyxih-7",
-  "released": "2026-12-29",
+  "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1324 — Removed the unwanted roll-comparison block and listing labels from Price Check. Exact unique rolls now keep their printed minimum after listings load; Rite of Passage stays at 12 with no automatic maximum.",
+  "notes": "Nyxih 1.0.1325 — Farming Plans now supports the official Path of Exile 1 Atlas alongside Path of Exile 2, with separate per-game plans and the 150-point budget. PoE 2 Atlas artwork now uses each subtree's real start image and the chosen option's icon on multi-choice keystones.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1324-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1324-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1325-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1325-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
