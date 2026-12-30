@@ -1,10 +1,22 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1326 (2026-12-30)
+**Status:** current as of 1.0.1327 (2026-12-30)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 ---
+
+## 1.0.1327 highlights (2026-12-30)
+
+**Released 2026-12-30.** Services **0.6.4** with migration `0010_carry_party_spots_repost.sql` is live and Nyxih 1.0.1327 contains the Public Plans fixes and the new carry spot lifecycle.
+
+- **Bottom league picker and public filters fixed:** removed the `backdrop-filter` on the bottom-left Atlas league pill that broke its theme menu positioning. The Services bridge now forwards `sort=liked|new`, `range` and `league` to Public Plans instead of dropping them, so Most Liked ranges and the league filter actually query the server. Smoke chooses through the visible themed menus; `Standard` returns no plans and `All leagues` returns all three.
+- **Update your own public listing in place:** an owned Public Plan now offers **Update public listing** (also in the Share dialog). It saves pending edits, finds the local original through its share link, pushes the latest snapshot to the same public listing and keeps its ID, likes and publication date. No remove/re-share needed. Other creators' plans still offer **Update my copy** after copying.
+- **Carry base allowance, 0–5:** posting requires 1–5 free spots; **Edit spots** sets the base allowance 0–5. The server keeps that base and stores actual joined party members. Open spots = `max(0, baseSpots − joined)`; editing recalculates against the current party. Accepts and invites never reserve or decrement spots.
+- **Real party membership only:** only the poster's Client.txt `has joined the party` and `has left the party` lines for an accepted/invited buyer character change spots. Area joins/leaves, disconnects, sent invites and acceptance do not count. Duplicate joins are idempotent; a third actual join against base 2 still shows zero, and one leave does not falsely reopen a spot.
+- **Full hides; Repost reuses the listing:** at 0 open spots the carry becomes **Full**, leaves the board, rejects new requests and no longer expires. A real party leave makes it **Ready to repost** while still hidden; **Repost** reopens the same listing (same details, base, reviews/history) with a fresh one-hour lifetime and bump order, skipping the old 30-minute Refresh cooldown. Pause/Resume remains separate.
+- **Services 0.6.4 deployment:** full D1 backup before migration was **223,868,387 bytes** (SHA-256 `C5D525FF11A2C0195753F78F4A77E392B0F88979114C51A59BADA627A909FFA9`); migration `0010` applied; Worker version **`cf6e3574-6218-4437-9392-a1d4db7f22c9`**; `/health` and `/meta` both **0.6.4**. Existing online check **20/20** and a focused five-identity carry lifecycle smoke passed with all temporary rows cleaned.
+- **Verification:** public **995/995**, backend **28/28**, overlay input audit **130**, `validate:data` **2 valid/31 warnings**, npm audit **0**. Source smoke with `--skip-lens-focus`: **SMOKE_OK, 128 captures, 0 renderer errors**, all Atlas flags true plus `servicesSpotSyncOk:true`; backup `.smoke/state-backup-spots-pre-smoke` restored byte-exact.
 
 ## 1.0.1326 highlights (2026-12-30)
 

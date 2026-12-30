@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1326",
+  "latestAppVersion": "1.0.1327",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1326 — Public Plans now shows a clean two-line list and a description-first page. Like plans after copying them, filter Most Liked by week or league, update copied plans in place, and add a public description and league from Farming Plans. Confirmation dialogs, setup folder selection and the installer/update screens use the Nyxih style again.",
+  "notes": "Nyxih 1.0.1327 — The bottom league picker and Public Plans league filters now work, and you can update your own public listing in place without losing its likes. Services carry spots now follow real party joins and leaves only: a full carry hides automatically and the same listing can be Reposted for another hour when a spot opens.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1326-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1326-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1327-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1327-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
