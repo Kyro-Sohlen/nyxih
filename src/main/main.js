@@ -7157,6 +7157,7 @@ let warAtlasOk = false;
     let atlasPlansRestoredOk = false;
     let atlasDeleteOk = false;
     let atlasPoe1Ok = false;
+    let atlasChoiceIconOk = false;
     let buildsTreeReopenOk = false;
     let buildsTreeReleaseOk = false;
     let buildsHotkeyOpened = false;
@@ -13090,6 +13091,33 @@ let priceTrapOk = false;
       };
       atlasStrategiesUiOk = atlasStrategiesUiOk && atlasDeleteOk;
       if (atlasDeleteOk) await capture(atlasWindow, 'atlas-after-delete');
+      // A PoE 2 multi-choice keystone must show its chosen option's icon, not
+      // repeatedly show the generic base icon for every option.
+      let atlasChoiceIconDetails = null;
+      try {
+        await atlasEval("(() => { const q = document.getElementById('atlas-search'); if (!q) return false; q.value = 'History of the Faridun'; q.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
+        const choiceResult = await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-results .atlas-result').length > 0 && document.querySelector('#atlas-results .atlas-result')?.textContent.includes('History of the Faridun')"), 3000);
+        if (choiceResult) await atlasEval("document.querySelector('#atlas-results .atlas-result')?.click(); true");
+        const choiceDetail = choiceResult && await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-detail')?.hidden && document.querySelector('#atlas-detail h2')?.textContent === 'History of the Faridun' && document.getElementById('atlas-toggle-node')?.textContent.includes('Allocate path')"), 3000);
+        if (choiceDetail) await atlasEval("document.getElementById('atlas-toggle-node')?.click(); true");
+        const choiceDialog = choiceDetail && await smokeWaitFor(() => atlasEval("!document.getElementById('atlas-choice-backdrop')?.hidden && document.querySelectorAll('#atlas-choice-content [data-choice-index]').length === 2"), 3000);
+        if (choiceDialog) await atlasEval("document.querySelector('#atlas-choice-content [data-choice-index=\"0\"]')?.click(); true");
+        const choicePersisted = choiceDialog && await smokeWaitFor(() => {
+          const currentState = atlasStore.read(app.getPath('userData'));
+          const active = currentState.plans.find((plan) => plan.id === currentState.activePlanId);
+          return Boolean(active && active.choices?.['30270'] === 0 && active.nodes.includes(30270));
+        }, 4000);
+        const expectedChoiceIcon = atlasStore.treeFor('poe2').nodes['30270'].choices[0].icon;
+        atlasChoiceIconOk = Boolean(choiceResult && choiceDetail && choiceDialog && choicePersisted && expectedChoiceIcon === 'atlas-icons/atlastrees-desertbiome.webp');
+        atlasChoiceIconDetails = { choiceResult, choiceDetail, choiceDialog, choicePersisted, expectedChoiceIcon };
+        if (choicePersisted) {
+          await wait(350);
+          await capture(atlasWindow, 'atlas-choice-option-art');
+        }
+      } catch (choiceError) { atlasChoiceIconDetails = { error: choiceError?.message || String(choiceError) }; }
+      atlasUiDetails.choiceIcon = atlasChoiceIconDetails;
+      if (!atlasChoiceIconOk) console.log('SMOKE_ATLAS_CHOICE_ICON ' + JSON.stringify(atlasChoiceIconDetails, null, 2));
+      atlasStrategiesUiOk = atlasStrategiesUiOk && atlasChoiceIconOk;
       // PoE 1 3.30 Atlas: official 1118-node tree, independent saved plans,
       // 150-point budget and a game selector that lives inside Farming Plans.
       let atlasPoe1Ready = false, atlasPoe1Search = false, atlasPoe1Detail = false, atlasPoe1Allocated = false, atlasPoe2Restored = false;
@@ -15609,6 +15637,7 @@ let priceTrapOk = false;
       atlasPlansRestoredOk,
       atlasDeleteOk,
       atlasPoe1Ok,
+      atlasChoiceIconOk,
       buildsSmokeOk,
       buildsTreeReopenOk,
       buildsTreeReleaseOk,

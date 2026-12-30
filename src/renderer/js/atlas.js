@@ -834,7 +834,11 @@ function draw() {
         }
       }
     }
-    const img = drewArt ? null : nodeIcon(n);
+    const chosen = current.choices?.[n.hash];
+    const chosenOption = on && Number.isInteger(chosen) ? n.choices?.[chosen] : null;
+    // PoE 2 multi-choice keystones swap to the chosen option's icon in game.
+    // The base node art is only the unallocated/default representation.
+    const img = drewArt ? null : chosenOption?.icon ? nodeIcon({ icon: chosenOption.icon }) : nodeIcon(n);
     if (img && view.zoom > .036) {
       const size = rad * 1.72; ctx.save(); ctx.globalAlpha = on ? 1 : .94;
       if (!on) ctx.filter = 'grayscale(18%) brightness(92%)';
@@ -857,7 +861,7 @@ function draw() {
         ctx.restore();
       }
     }
-    const chosen = current.choices?.[n.hash], hasChosen = on && n.choices?.length && Number.isInteger(chosen);
+    const hasChosen = on && n.choices?.length && Number.isInteger(chosen);
     if (searchMatchSet.has(n.hash)) {
       ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, rad * 1.28, 0, Math.PI * 2);
       ctx.strokeStyle = colors.info; ctx.lineWidth = Math.max(1.8, view.zoom * 14); ctx.shadowColor = colors.info; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();

@@ -1,0 +1,1174 @@
+{
+  "schema": 1,
+  "game": "poe2",
+  "patch": "1.0.1.2.2",
+  "source": {
+    "tables": [
+      "PassiveSkills",
+      "PassiveSkillVariants",
+      "PassiveSkillVariantTypes"
+    ],
+    "description": "Normalized from ggpk-explorer export-tables of the installed GGG PoE 2 1.0.1.2.2 client"
+  },
+  "nodes": {
+    "182": {
+      "variantType": {
+        "row": 83,
+        "id": "AtlasExpeditionNotable8"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasExpeditionNotable8a",
+          "name": "Strategic Advantage: Speed",
+          "icon": "atlas-icons/atlastrees-expeditionnotable5.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable8b_",
+          "name": "Strategic Advantage: Impact",
+          "icon": "atlas-icons/atlastrees-expeditionnotable5.webp"
+        }
+      ]
+    },
+    "379": {
+      "variantType": {
+        "row": 79,
+        "id": "AtlasExpeditionNotable1"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasExpeditionNotable1a",
+          "name": "Cultivate the Sea: Water",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable1b_",
+          "name": "Cultivate the Sea: Mountain",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable1c",
+          "name": "Cultivate the Sea: Grass",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable1d",
+          "name": "Cultivate the Sea: Forest",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable1e",
+          "name": "Cultivate the Sea: Swamp",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable1f",
+          "name": "Cultivate the Sea: Desert",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        }
+      ]
+    },
+    "717": {
+      "variantType": {
+        "row": 124,
+        "id": "YellowBiomeMultichoice3"
+      },
+      "choices": [
+        {
+          "variantId": "YellowBiomeMultichoice3A",
+          "name": "Grass Mastery: Greater Currency",
+          "icon": "atlas-icons/atlastrees-grassbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice3B",
+          "name": "Grass Mastery: Perfect Currency",
+          "icon": "atlas-icons/atlastrees-grassbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice3C",
+          "name": "Grass Mastery: Effectiveness",
+          "icon": "atlas-icons/atlastrees-grassbiome.webp"
+        }
+      ]
+    },
+    "965": {
+      "variantType": {
+        "row": 12,
+        "id": "AtlasAbyssNotable8"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasAbyssNotable8a",
+          "name": "Balance of Power: Amanamu",
+          "icon": "atlas-icons/atlastrees-abyssnotable1.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable8b",
+          "name": "Balance of Power: Kurgal",
+          "icon": "atlas-icons/atlastrees-abyssnotable1.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable8c",
+          "name": "Balance of Power: Ulaman",
+          "icon": "atlas-icons/atlastrees-abyssnotable1.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable8d_",
+          "name": "Balance of Power: Anarchy",
+          "icon": "atlas-icons/atlastrees-abyssnotable1.webp"
+        }
+      ]
+    },
+    "1242": {
+      "variantType": {
+        "row": 119,
+        "id": "WhiteRogueExilesMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "WhiteRogueExilesMultichoiceA",
+          "name": "Well-equipped Opponents: Strength",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        },
+        {
+          "variantId": "WhiteRogueExilesMultichoiceB",
+          "name": "Well-equipped Opponents: Dexterity",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        },
+        {
+          "variantId": "WhiteRogueExilesMultichoiceC",
+          "name": "Well-equipped Opponents: Intelligence",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        }
+      ]
+    },
+    "2427": {
+      "variantType": {
+        "row": 123,
+        "id": "YellowBiomeMultichoice2"
+      },
+      "choices": [
+        {
+          "variantId": "YellowBiomeMultichoice2A",
+          "name": "Water Mastery: Currency",
+          "icon": "atlas-icons/atlastrees-waterbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice2B",
+          "name": "Water Mastery: Jewellery",
+          "icon": "atlas-icons/atlastrees-waterbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice2C",
+          "name": "Water Mastery: Gold",
+          "icon": "atlas-icons/atlastrees-waterbiome.webp"
+        }
+      ]
+    },
+    "4871": {
+      "variantType": {
+        "row": 5,
+        "id": "AtlasBreachNotable16"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasBreachNotable16a",
+          "name": "Breeding Program: Lavish Fruit",
+          "icon": "atlas-icons/atlastrees-breachbossclaspedhands.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable16b",
+          "name": "Breeding Program: Ornate Fruit",
+          "icon": "atlas-icons/atlastrees-breachbossclaspedhands.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable16c",
+          "name": "Breeding Program: Banded Fruit",
+          "icon": "atlas-icons/atlastrees-breachbossclaspedhands.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable16d_",
+          "name": "Breeding Program: Signet Fruit",
+          "icon": "atlas-icons/atlastrees-breachbossclaspedhands.webp"
+        }
+      ]
+    },
+    "5401": {
+      "variantType": {
+        "row": 127,
+        "id": "YellowBiomeMultichoice6"
+      },
+      "choices": [
+        {
+          "variantId": "YellowBiomeMultichoice6A",
+          "name": "Forest Mastery: Uncut Gems",
+          "icon": "atlas-icons/atlastrees-forestbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice6B",
+          "name": "Forest Mastery: Lineage Gems",
+          "icon": "atlas-icons/atlastrees-forestbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice6C",
+          "name": "Forest Mastery: Rare Monsters",
+          "icon": "atlas-icons/atlastrees-forestbiome.webp"
+        }
+      ]
+    },
+    "6151": {
+      "variantType": {
+        "row": 9,
+        "id": "AtlasIncursionNotable10"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasIncursionNotable10a",
+          "name": "Atziri's Assets: Offerings",
+          "icon": "atlas-icons/atlastrees-alvanotable3.webp"
+        },
+        {
+          "variantId": "AtlasIncursionNotable10b",
+          "name": "Atziri's Assets: Designs",
+          "icon": "atlas-icons/atlastrees-alvanotable3.webp"
+        },
+        {
+          "variantId": "AtlasIncursionNotable10c",
+          "name": "Atziri's Assets: Wealth",
+          "icon": "atlas-icons/atlastrees-alvanotable3.webp"
+        },
+        {
+          "variantId": "AtlasIncursionNotable10d",
+          "name": "Atziri's Assets: Heirlooms",
+          "icon": "atlas-icons/atlastrees-alvanotable3.webp"
+        }
+      ]
+    },
+    "8652": {
+      "variantType": {
+        "row": 117,
+        "id": "WhiteStrongboxMultichoice_"
+      },
+      "choices": [
+        {
+          "variantId": "WhiteStrongboxMultichoiceA_",
+          "name": "Craftsman's Creed: Strength of Arm",
+          "icon": "atlas-icons/atlastrees-strongboxnotable1.webp"
+        },
+        {
+          "variantId": "WhiteStrongboxMultichoiceB",
+          "name": "Craftsman's Creed: Skill of Hand",
+          "icon": "atlas-icons/atlastrees-strongboxnotable1.webp"
+        },
+        {
+          "variantId": "WhiteStrongboxMultichoiceC",
+          "name": "Craftsman's Creed: Sharpness of Mind",
+          "icon": "atlas-icons/atlastrees-strongboxnotable1.webp"
+        },
+        {
+          "variantId": "WhiteStrongboxMultichoiceD_",
+          "name": "Craftsman's Creed: Starkness of Heart",
+          "icon": "atlas-icons/atlastrees-strongboxnotable1.webp"
+        }
+      ]
+    },
+    "12090": {
+      "variantType": {
+        "row": 84,
+        "id": "AtlasExpeditionNotable9_"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasExpeditionNotable9a",
+          "name": "Expanding Territory: Remnants",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable9b",
+          "name": "Expanding Territory: Expeditions",
+          "icon": "atlas-icons/atlastrees-expeditionnotable3.webp"
+        }
+      ]
+    },
+    "14472": {
+      "variantType": {
+        "row": 110,
+        "id": "YellowShrinesMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "YellowShrinesMultichoiceA",
+          "name": "Fabled Showdown: Favour the Hero",
+          "icon": "atlas-icons/atlastrees-shrinesnode.webp"
+        },
+        {
+          "variantId": "YellowShrinesMultichoiceB",
+          "name": "Fabled Showdown: Favour the Villain",
+          "icon": "atlas-icons/atlastrees-shrinesnode.webp"
+        }
+      ]
+    },
+    "16758": {
+      "variantType": {
+        "row": 116,
+        "id": "YellowGenericMonsterMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "YellowGenericMonsterMultichoiceA",
+          "name": "The Journey Ahead: Pack Size",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        },
+        {
+          "variantId": "YellowGenericMonsterMultichoiceB",
+          "name": "The Journey Ahead: Effectiveness",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        },
+        {
+          "variantId": "YellowGenericMonsterMultichoiceC_",
+          "name": "The Journey Ahead: Rarity",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        }
+      ]
+    },
+    "20223": {
+      "variantType": {
+        "row": 70,
+        "id": "AtlasRitualNotable2"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasRitualNotable2a",
+          "name": "Invigorated Sacrifices: Repetition",
+          "icon": "atlas-icons/atlastrees-ritualnotable4.webp"
+        },
+        {
+          "variantId": "AtlasRitualNotable2b",
+          "name": "Invigorated Sacrifices: Contrition",
+          "icon": "atlas-icons/atlastrees-ritualnotable4.webp"
+        },
+        {
+          "variantId": "AtlasRitualNotable2c",
+          "name": "Invigorated Sacrifices: Attrition",
+          "icon": "atlas-icons/atlastrees-ritualnotable4.webp"
+        }
+      ]
+    },
+    "21420": {
+      "variantType": {
+        "row": 3,
+        "id": "AtlasDeliriumNotable10"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasDeliriumNotable10a",
+          "name": "Recurring Nightmares: Always Different.",
+          "icon": "atlas-icons/atlastrees-deliriumnotable5.webp"
+        },
+        {
+          "variantId": "AtlasDeliriumNotable10b",
+          "name": "Recurring Nightmares: Always the Same.",
+          "icon": "atlas-icons/atlastrees-deliriumnotable5.webp"
+        }
+      ]
+    },
+    "24620": {
+      "variantType": {
+        "row": 4,
+        "id": "AtlasBreachNotable13"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasBreachNotable13a",
+          "name": "Sole Purpose: Versatility",
+          "icon": "atlas-icons/atlastrees-breachnotable3.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable13b",
+          "name": "Sole Purpose: Destruction",
+          "icon": "atlas-icons/atlastrees-breachnotable3.webp"
+        }
+      ]
+    },
+    "25524": {
+      "variantType": {
+        "row": 14,
+        "id": "AtlasAbyssNotable9"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasAbyssNotable9a",
+          "name": "Vile Treasures: Eyes",
+          "icon": "atlas-icons/atlastrees-abyssnotable3.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable9b",
+          "name": "Vile Treasures: Omens",
+          "icon": "atlas-icons/atlastrees-abyssnotable3.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable9c",
+          "name": "Vile Treasures: Lineage Supports",
+          "icon": "atlas-icons/atlastrees-abyssnotable3.webp"
+        }
+      ]
+    },
+    "26531": {
+      "variantType": {
+        "row": 103,
+        "id": "RedAzmeriSpiritMultichoice_"
+      },
+      "choices": [
+        {
+          "variantId": "RedAzmeriSpiritMultichoiceA_",
+          "name": "Sacred Sap: Purified",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "RedAzmeriSpiritMultichoiceB_",
+          "name": "Sacred Sap: Commingled",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "RedAzmeriSpiritMultichoiceC_",
+          "name": "Sacred Sap: Distilled",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        }
+      ]
+    },
+    "26988": {
+      "variantType": {
+        "row": 113,
+        "id": "YellowEssencesMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "YellowEssencesMultichoiceA",
+          "name": "Crystalline Patterns: Battle",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowEssencesMultichoiceB",
+          "name": "Crystalline Patterns: Sorcery",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowEssencesMultichoiceC",
+          "name": "Crystalline Patterns: Alacrity",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowEssencesMultichoiceD",
+          "name": "Crystalline Patterns: Infinite",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowEssencesMultichoiceE",
+          "name": "Crystalline Patterns: Seeking",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowEssencesMultichoiceF",
+          "name": "Crystalline Patterns: Opulence",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowEssencesMultichoiceG_",
+          "name": "Crystalline Patterns: Command",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        }
+      ]
+    },
+    "30270": {
+      "variantType": {
+        "row": 107,
+        "id": "RedFaridunCityMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "RedFaridunCityMultichoiceA",
+          "name": "History of the Faridun: Vastiri Woes",
+          "icon": "atlas-icons/atlastrees-desertbiome.webp"
+        },
+        {
+          "variantId": "RedFaridunCityMultichoiceB__",
+          "name": "History of the Faridun: Mutewind Alliance",
+          "icon": "atlas-icons/atlastrees-mountainbiome.webp"
+        }
+      ]
+    },
+    "32649": {
+      "variantType": {
+        "row": 109,
+        "id": "YellowPowerfulBossesLeagueMultichoice2"
+      },
+      "choices": [
+        {
+          "variantId": "YellowPowerfulBossesLeagueMultichoice2A_",
+          "name": "Overlord's Domain: Essence",
+          "icon": "atlas-icons/atlastrees-bossnotablespawnadditionalessence.webp"
+        },
+        {
+          "variantId": "YellowPowerfulBossesLeagueMultichoice2B_",
+          "name": "Overlord's Domain: Summoning Circle",
+          "icon": "atlas-icons/atlastrees-bossnotablespawnadditionalessence.webp"
+        },
+        {
+          "variantId": "YellowPowerfulBossesLeagueMultichoice2C",
+          "name": "Overlord's Domain: Rogue Exile",
+          "icon": "atlas-icons/atlastrees-bossnotablespawnadditionalessence.webp"
+        }
+      ]
+    },
+    "35272": {
+      "variantType": {
+        "row": 131,
+        "id": "RedCleansedMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "RedCleansedMultichoiceA_",
+          "name": "Gift of the Cleansed: Shrines",
+          "icon": "atlas-icons/atlastrees-modifiertier.webp"
+        },
+        {
+          "variantId": "RedCleansedMultichoiceB_",
+          "name": "Gift of the Cleansed: Summoning Stones",
+          "icon": "atlas-icons/atlastrees-modifiertier.webp"
+        },
+        {
+          "variantId": "RedCleansedMultichoiceC",
+          "name": "Gift of the Cleansed: Azmeri Spirits",
+          "icon": "atlas-icons/atlastrees-modifiertier.webp"
+        }
+      ]
+    },
+    "35469": {
+      "variantType": {
+        "row": 13,
+        "id": "AtlasAbyssNotable14__"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasAbyssNotable14a",
+          "name": "Lord of the Pit: Proliferation",
+          "icon": "atlas-icons/atlastrees-abyssmonstersspawn.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable14b",
+          "name": "Lord of the Pit: Agitation",
+          "icon": "atlas-icons/atlastrees-abyssmonstersspawn.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable14c",
+          "name": "Lord of the Pit: Extension",
+          "icon": "atlas-icons/atlastrees-abyssmonstersspawn.webp"
+        }
+      ]
+    },
+    "35678": {
+      "variantType": {
+        "row": 118,
+        "id": "WhiteShrinesMultichoice_"
+      },
+      "choices": [
+        {
+          "variantId": "WhiteShrinesMultichoiceA",
+          "name": "Divined Blessing: Seeking Shrine",
+          "icon": "atlas-icons/atlastrees-shrinesnode.webp"
+        },
+        {
+          "variantId": "WhiteShrinesMultichoiceB_",
+          "name": "Divined Blessing: Enlightening Shrine",
+          "icon": "atlas-icons/atlastrees-shrinesnode.webp"
+        },
+        {
+          "variantId": "WhiteShrinesMultichoiceC",
+          "name": "Divined Blessing: Gloom Shrine",
+          "icon": "atlas-icons/atlastrees-shrinesnode.webp"
+        }
+      ]
+    },
+    "36527": {
+      "variantType": {
+        "row": 108,
+        "id": "YellowPowerfulBossesLeagueMultichoice1"
+      },
+      "choices": [
+        {
+          "variantId": "YellowPowerfulBossesLeagueMultichoice1A_",
+          "name": "Overlord's Influence: Strongbox",
+          "icon": "atlas-icons/atlastrees-bossnotablespawnadditionalstrongbox.webp"
+        },
+        {
+          "variantId": "YellowPowerfulBossesLeagueMultichoice1B",
+          "name": "Overlord's Influence: Shrine",
+          "icon": "atlas-icons/atlastrees-bossnotablespawnadditionalshrine.webp"
+        },
+        {
+          "variantId": "YellowPowerfulBossesLeagueMultichoice1C",
+          "name": "Overlord's Influence: Azmeri Spirit",
+          "icon": "atlas-icons/atlastrees-bossnotableazmerispirit.webp"
+        }
+      ]
+    },
+    "39487": {
+      "variantType": {
+        "row": 102,
+        "id": "WhiteAzmeriSpiritMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "WhiteAzmeriSpiritMultichoiceA",
+          "name": "Unseen Rivers: Primal",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "WhiteAzmeriSpiritMultichoiceB_",
+          "name": "Unseen Rivers: Wild",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "WhiteAzmeriSpiritMultichoiceC",
+          "name": "Unseen Rivers: Vivid",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        }
+      ]
+    },
+    "39561": {
+      "variantType": {
+        "row": 29,
+        "id": "AtlasRitualNotable6"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasRitualNotable6a",
+          "name": "Traveller's Woe: Contaminated",
+          "icon": "atlas-icons/atlastrees-ritualnotable2.webp"
+        },
+        {
+          "variantId": "AtlasRitualNotable6b_",
+          "name": "Traveller's Woe: Infested",
+          "icon": "atlas-icons/atlastrees-ritualnotable2.webp"
+        },
+        {
+          "variantId": "AtlasRitualNotable6c",
+          "name": "Traveller's Woe: Tainted",
+          "icon": "atlas-icons/atlastrees-ritualnotable2.webp"
+        },
+        {
+          "variantId": "AtlasRitualNotable6d",
+          "name": "Traveller's Woe: Smothered",
+          "icon": "atlas-icons/atlastrees-ritualnotable2.webp"
+        },
+        {
+          "variantId": "AtlasRitualNotable6e",
+          "name": "Traveller's Woe: Sapping",
+          "icon": "atlas-icons/atlastrees-ritualnotable2.webp"
+        }
+      ]
+    },
+    "39795": {
+      "variantType": {
+        "row": 125,
+        "id": "YellowBiomeMultichoice4"
+      },
+      "choices": [
+        {
+          "variantId": "YellowBiomeMultichoice4A",
+          "name": "Mountain Mastery: Tablets",
+          "icon": "atlas-icons/atlastrees-mountainbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice4B",
+          "name": "Mountain Mastery: Runes",
+          "icon": "atlas-icons/atlastrees-mountainbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice4C",
+          "name": "Mountain Mastery: Rarity",
+          "icon": "atlas-icons/atlastrees-mountainbiome.webp"
+        }
+      ]
+    },
+    "42673": {
+      "variantType": {
+        "row": 80,
+        "id": "AtlasExpeditionNotable2_"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasExpeditionNotable2a",
+          "name": "Double or Nothing: Double",
+          "icon": "atlas-icons/atlastrees-expeditionnotable1.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable2b_",
+          "name": "Double or Nothing: Nothing",
+          "icon": "atlas-icons/atlastrees-expeditionnotable1.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable2c",
+          "name": "Double or Nothing: Default",
+          "icon": "atlas-icons/atlastrees-expeditionnotable1.webp"
+        }
+      ]
+    },
+    "45387": {
+      "variantType": {
+        "row": 104,
+        "id": "RedEssencesMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "RedEssencesMultichoiceA",
+          "name": "Corrupted Lattices: Stable Prison",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "RedEssencesMultichoiceB",
+          "name": "Corrupted Lattices: Duplication",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "RedEssencesMultichoiceC_",
+          "name": "Corrupted Lattices: Deepened Corruption",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "RedEssencesMultichoiceD",
+          "name": "Corrupted Lattices: Ruptured Flesh",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        }
+      ]
+    },
+    "45795": {
+      "variantType": {
+        "row": 111,
+        "id": "YellowAzmeriSpiritMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "YellowAzmeriSpiritMultichoiceA",
+          "name": "On the Wind: Speed",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "YellowAzmeriSpiritMultichoiceB",
+          "name": "On the Wind: Stability",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "YellowAzmeriSpiritMultichoiceC",
+          "name": "On the Wind: Trapped",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        }
+      ]
+    },
+    "45829": {
+      "variantType": {
+        "row": 128,
+        "id": "RedCityMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "RedCityMultichoiceA",
+          "name": "History of the Precursors: Cartography",
+          "icon": "atlas-icons/atlastrees-citybiome.webp"
+        },
+        {
+          "variantId": "RedCityMultichoiceB",
+          "name": "History of the Precursors: Citadels",
+          "icon": "atlas-icons/atlastrees-citybiome.webp"
+        },
+        {
+          "variantId": "RedCityMultichoiceC",
+          "name": "History of the Precursors: Outskirts",
+          "icon": "atlas-icons/atlastrees-citybiome.webp"
+        }
+      ]
+    },
+    "49430": {
+      "variantType": {
+        "row": 126,
+        "id": "YellowBiomeMultichoice5"
+      },
+      "choices": [
+        {
+          "variantId": "YellowBiomeMultichoice5A_",
+          "name": "Swamp Mastery: Exalted",
+          "icon": "atlas-icons/atlastrees-swampbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice5B",
+          "name": "Swamp Mastery: Chaos",
+          "icon": "atlas-icons/atlastrees-swampbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice5C",
+          "name": "Swamp Mastery: Pack Size",
+          "icon": "atlas-icons/atlastrees-swampbiome.webp"
+        }
+      ]
+    },
+    "51877": {
+      "variantType": {
+        "row": 81,
+        "id": "AtlasExpeditionNotable6"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasExpeditionNotable6a",
+          "name": "Calculated Investment: Power",
+          "icon": "atlas-icons/atlastrees-expeditionnotable4.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable6b_",
+          "name": "Calculated Investment: Experience",
+          "icon": "atlas-icons/atlastrees-expeditionnotable4.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable6c",
+          "name": "Calculated Investment: Quantity",
+          "icon": "atlas-icons/atlastrees-expeditionnotable4.webp"
+        }
+      ]
+    },
+    "52474": {
+      "variantType": {
+        "row": 114,
+        "id": "YellowMagicMultichoice_"
+      },
+      "choices": [
+        {
+          "variantId": "YellowMagicMultichoiceA_",
+          "name": "Evolving Throngs: Adaptation",
+          "icon": "atlas-icons/atlastrees-itemquantityandrarity.webp"
+        },
+        {
+          "variantId": "YellowMagicMultichoiceB__",
+          "name": "Evolving Throngs: Swarm",
+          "icon": "atlas-icons/atlastrees-itemquantityandrarity.webp"
+        }
+      ]
+    },
+    "52933": {
+      "variantType": {
+        "row": 82,
+        "id": "AtlasExpeditionNotable7_"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasExpeditionNotable7a",
+          "name": "Steady Development: Remnants",
+          "icon": "atlas-icons/atlastrees-extremearchaeology.webp"
+        },
+        {
+          "variantId": "AtlasExpeditionNotable7b",
+          "name": "Steady Development: Explosives",
+          "icon": "atlas-icons/atlastrees-extremearchaeology.webp"
+        }
+      ]
+    },
+    "54111": {
+      "variantType": {
+        "row": 122,
+        "id": "YellowBiomeMultichoice1"
+      },
+      "choices": [
+        {
+          "variantId": "YellowBiomeMultichoice1A",
+          "name": "Desert Mastery: Alchemy",
+          "icon": "atlas-icons/atlastrees-desertbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice1B",
+          "name": "Desert Mastery: Regal",
+          "icon": "atlas-icons/atlastrees-desertbiome.webp"
+        },
+        {
+          "variantId": "YellowBiomeMultichoice1C",
+          "name": "Desert Mastery: Effectiveness",
+          "icon": "atlas-icons/atlastrees-desertbiome.webp"
+        }
+      ]
+    },
+    "54245": {
+      "variantType": {
+        "row": 106,
+        "id": "RedEzomyteCityMultichoice__"
+      },
+      "choices": [
+        {
+          "variantId": "RedEzomyteCityMultichoiceA",
+          "name": "History of the Ezomytes: Eastern Phaaryl",
+          "icon": "atlas-icons/atlastrees-grassbiome.webp"
+        },
+        {
+          "variantId": "RedEzomyteCityMultichoiceB___",
+          "name": "History of the Ezomytes: Northern Ezomyr",
+          "icon": "atlas-icons/atlastrees-swampbiome.webp"
+        }
+      ]
+    },
+    "54341": {
+      "variantType": {
+        "row": 121,
+        "id": "WhiteStoneCircleMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "WhiteStoneCircleMultichoiceA",
+          "name": "Blood on the Stones: Bosses",
+          "icon": "atlas-icons/atlastrees-stonecircles.webp"
+        },
+        {
+          "variantId": "WhiteStoneCircleMultichoiceB",
+          "name": "Blood on the Stones: Guardians",
+          "icon": "atlas-icons/atlastrees-stonecircles.webp"
+        }
+      ]
+    },
+    "55675": {
+      "variantType": {
+        "row": 101,
+        "id": "YellowLeagueWeightingMultichoice_"
+      },
+      "choices": [
+        {
+          "variantId": "YellowLeagueWeightingMultichoiceStrongbox_",
+          "name": "The Chosen Path: Strongboxes",
+          "icon": "atlas-icons/atlastrees-strongboxnotable1.webp"
+        },
+        {
+          "variantId": "YellowLeagueWeightingMultichoiceShrines",
+          "name": "The Chosen Path: Shrines",
+          "icon": "atlas-icons/atlastrees-shrinesnode.webp"
+        },
+        {
+          "variantId": "YellowLeagueWeightingMultichoiceAzmeriSpirit",
+          "name": "The Chosen Path: Azmeri Spirits",
+          "icon": "atlas-icons/atlastrees-azmerispiritsnode.webp"
+        },
+        {
+          "variantId": "YellowLeagueWeightingMultichoiceRogueExiles",
+          "name": "The Chosen Path: Rogue Exiles",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        },
+        {
+          "variantId": "YellowLeagueWeightingMultichoiceEssences",
+          "name": "The Chosen Path: Essences",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "YellowLeagueWeightingMultichoiceStoneCircle",
+          "name": "The Chosen Path: Summoning Circles",
+          "icon": "atlas-icons/atlastrees-stonecircles.webp"
+        }
+      ]
+    },
+    "57514": {
+      "variantType": {
+        "row": 15,
+        "id": "AtlasBreachNotable6"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasBreachNotable6a",
+          "name": "Shape the Chains: Empower Rares",
+          "icon": "atlas-icons/atlastrees-mapsadditionalbreaches.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable6b",
+          "name": "Shape the Chains: Bolster Strength",
+          "icon": "atlas-icons/atlastrees-mapsadditionalbreaches.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable6c",
+          "name": "Shape the Chains: Grow Quantity",
+          "icon": "atlas-icons/atlastrees-mapsadditionalbreaches.webp"
+        }
+      ]
+    },
+    "59874": {
+      "variantType": {
+        "row": 140,
+        "id": "AtlasAbyssNotable17"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasAbyssNotable17a",
+          "name": "Armaments of Evil: Desecration",
+          "icon": "atlas-icons/atlastrees-abyssnotable4.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable17b",
+          "name": "Armaments of Evil: Double Desecration",
+          "icon": "atlas-icons/atlastrees-abyssnotable4.webp"
+        },
+        {
+          "variantId": "AtlasAbyssNotable17c",
+          "name": "Armaments of Evil: Sockets",
+          "icon": "atlas-icons/atlastrees-abyssnotable4.webp"
+        }
+      ]
+    },
+    "62587": {
+      "variantType": {
+        "row": 132,
+        "id": "RedCorruptedMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "RedCorruptedMultichoiceA",
+          "name": "Heart of Corruption: Rogue Exiles",
+          "icon": "atlas-icons/blood2.webp"
+        },
+        {
+          "variantId": "RedCorruptedMultichoiceB_",
+          "name": "Heart of Corruption: Essences",
+          "icon": "atlas-icons/blood2.webp"
+        },
+        {
+          "variantId": "RedCorruptedMultichoiceC",
+          "name": "Heart of Corruption: Strongboxes",
+          "icon": "atlas-icons/blood2.webp"
+        }
+      ]
+    },
+    "63810": {
+      "variantType": {
+        "row": 120,
+        "id": "WhiteEssencesMultichoice_"
+      },
+      "choices": [
+        {
+          "variantId": "WhiteEssencesMultichoiceA",
+          "name": "Essence Dowsing: Body",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceB",
+          "name": "Essence Dowsing: Mind",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceC",
+          "name": "Essence Dowsing: Enhancement",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceD",
+          "name": "Essence Dowsing: Abrasion",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceE_",
+          "name": "Essence Dowsing: Flames",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceF",
+          "name": "Essence Dowsing: Ice",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceG",
+          "name": "Essence Dowsing: Electricity",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        },
+        {
+          "variantId": "WhiteEssencesMultichoiceH",
+          "name": "Essence Dowsing: Ruin",
+          "icon": "atlas-icons/atlastrees-essencenode1.webp"
+        }
+      ]
+    },
+    "63846": {
+      "variantType": {
+        "row": 71,
+        "id": "AtlasBreachNotable5"
+      },
+      "choices": [
+        {
+          "variantId": "AtlasBreachNotable5a",
+          "name": "Tear Open the Rift: Major Breach",
+          "icon": "atlas-icons/atlastrees-breachnotable4.webp"
+        },
+        {
+          "variantId": "AtlasBreachNotable5b",
+          "name": "Tear Open the Rift: Minor Breach",
+          "icon": "atlas-icons/atlastrees-breachnotable4.webp"
+        }
+      ]
+    },
+    "64253": {
+      "variantType": {
+        "row": 112,
+        "id": "YellowRogueExilesMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "YellowRogueExilesMultichoiceA",
+          "name": "Legendary Duels: Renowned Weapons",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        },
+        {
+          "variantId": "YellowRogueExilesMultichoiceB",
+          "name": "Legendary Duels: Renowned Armours",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        },
+        {
+          "variantId": "YellowRogueExilesMultichoiceC",
+          "name": "Legendary Duels: Renowned Jewelry",
+          "icon": "atlas-icons/atlastrees-anarchynotable3.webp"
+        }
+      ]
+    },
+    "64675": {
+      "variantType": {
+        "row": 105,
+        "id": "RedVaalCityMultichoice"
+      },
+      "choices": [
+        {
+          "variantId": "RedVaalCityMultichoiceA",
+          "name": "History of the Vaal: Reign of the First Queen",
+          "icon": "atlas-icons/atlastrees-forestbiome.webp"
+        },
+        {
+          "variantId": "RedVaalCityMultichoiceB",
+          "name": "History of the Vaal: Grand Waterways",
+          "icon": "atlas-icons/atlastrees-waterbiome.webp"
+        }
+      ]
+    },
+    "64838": {
+      "variantType": {
+        "row": 115,
+        "id": "YellowRareMultichoice__"
+      },
+      "choices": [
+        {
+          "variantId": "YellowRareMultichoiceA",
+          "name": "Nemesis Rising: Effectiveness",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        },
+        {
+          "variantId": "YellowRareMultichoiceB",
+          "name": "Nemesis Rising: Monster Modifiers",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        },
+        {
+          "variantId": "YellowRareMultichoiceC",
+          "name": "Nemesis Rising: Additional Rare Monster",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        },
+        {
+          "variantId": "YellowRareMultichoiceD",
+          "name": "Nemesis Rising: Rarity",
+          "icon": "atlas-icons/atlastrees-raremonstersnode.webp"
+        }
+      ]
+    }
+  }
+}

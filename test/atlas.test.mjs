@@ -37,14 +37,18 @@ test('current Atlas snapshot is complete, positioned and connected to all seven 
   assert.ok(Object.values(tree.nodes).filter((n) => n.choices).length >= 40);
 });
 
-test('ExileDB 1.0.1.2.2 wording, ordering and all 159 choose-one options are preserved', () => {
+test('ExileDB 1.0.1.2.2 wording, ordering and all 155 real choose-one options are preserved', () => {
   const nodes = Object.values(tree.nodes);
   const choices = nodes.filter((n) => n.choices);
-  assert.equal(choices.length, 49);
-  assert.equal(choices.reduce((sum, n) => sum + n.choices.length, 0), 159);
+  assert.equal(choices.length, 48);
+  assert.equal(choices.reduce((sum, n) => sum + n.choices.length, 0), 155);
   for (const node of choices) {
     assert.ok(node.choices.length >= 2, node.name);
-    for (const option of node.choices) assert.ok(option.name && Array.isArray(option.stats), `${node.name}: ${option.name}`);
+    for (const option of node.choices) {
+      assert.ok(option.name && Array.isArray(option.stats), `${node.name}: ${option.name}`);
+      assert.ok(option.variantId, `${node.name}: ${option.name} variant id`);
+      assert.ok(option.icon && fs.statSync(new URL(`../src/renderer/assets/${option.icon}`, import.meta.url)).size > 0, `${node.name}: ${option.name} icon`);
+    }
   }
   // The former prototype collapsed newlines and mixed stale July numbers.
   assert.deepEqual(nodes.find((n) => n.name === 'Mutating Monsters').stats, [
@@ -59,6 +63,16 @@ test('ExileDB 1.0.1.2.2 wording, ordering and all 159 choose-one options are pre
   assert.deepEqual(nodes.find((n) => n.name === 'Nemesis Rising').choices.map((c) => c.name), ['Effectiveness', 'Monster Modifiers', 'Additional Rare Monster', 'Rarity']);
   assert.match(nodes.find((n) => n.name === 'Gift of the Cleansed').choices[2].stats[0], /100% increased chance to contain Azmeri Spirits/);
   assert.equal(nodes.find((n) => n.name === 'Mutating Monsters').choices, undefined, 'fixed-effect notables are not falsely turned into choice pickers');
+  assert.equal(nodes.find((n) => n.name === 'Eons of Escalation').choices, undefined, 'a multi-line notable is not a multi-choice node');
+  assert.equal(nodes.find((n) => n.name === 'Eons of Escalation').stats.length, 5, 'all stat lines of the ordinary notable remain visible');
+  assert.deepEqual(nodes.find((n) => n.name === 'History of the Faridun').choices.map((option) => option.icon), [
+    'atlas-icons/atlastrees-desertbiome.webp',
+    'atlas-icons/atlastrees-mountainbiome.webp'
+  ]);
+  assert.deepEqual(nodes.find((n) => n.name === 'History of the Vaal').choices.map((option) => option.icon), [
+    'atlas-icons/atlastrees-forestbiome.webp',
+    'atlas-icons/atlastrees-waterbiome.webp'
+  ]);
 });
 
 test('Atlas editor exposes structured farming setup, per-tree counters, hover-only names and current icon assets', () => {
@@ -611,4 +625,29 @@ test('Trade is raised above Farming Plans through the full initial render window
   assert.match(main, /win\.setAlwaysOnTop\(true, 'screen-saver'\)/);
   assert.match(main, /win\.moveTop\(\)/);
   assert.match(main, /\}, 2200\)\);/);
+});
+
+test('PoE 2 choice-option icons come from the client variant tables and allocated nodes draw the chosen option', () => {
+  const manifest = JSON.parse(read('data/poe2/atlas/choice-variants.json'));
+  const nodesWithChoices = Object.values(tree.nodes).filter((node) => node.choices?.length);
+  assert.equal(Object.keys(manifest.nodes).length, 48);
+  assert.equal(nodesWithChoices.length, 48);
+  for (const node of nodesWithChoices) {
+    const entry = manifest.nodes[node.id];
+    assert.ok(entry, `${node.name} choice manifest`);
+    assert.ok(entry.variantType.id && typeof entry.variantType.id === 'string', `${node.name} variant type`);
+    assert.equal(entry.variantType.row >= 0, true);
+    assert.equal(entry.choices.length, node.choices.length);
+    assert.deepEqual(node.choices.map((choice) => choice.variantId), entry.choices.map((choice) => choice.variantId));
+    assert.deepEqual(node.choices.map((choice) => choice.icon), entry.choices.map((choice) => choice.icon));
+    for (const option of node.choices) assert.ok(fs.statSync(new URL(`../src/renderer/assets/${option.icon}`, import.meta.url)).size > 0, option.icon);
+  }
+  assert.equal(manifest.nodes['46509'], undefined, 'Eons of Escalation is not a choice node');
+  assert.equal(new Set(nodesWithChoices.flatMap((node) => node.choices.map((choice) => choice.icon))).size, 38);
+  const js = read('src/renderer/js/atlas.js');
+  assert.match(js, /const chosenOption = on && Number\.isInteger\(chosen\) \? n\.choices\?\.\[chosen\] : null;/);
+  assert.match(js, /chosenOption\?\.icon \? nodeIcon\(\{ icon: chosenOption\.icon \}\) : nodeIcon\(n\)/);
+  assert.match(read('scripts/build-atlas-dataset.mjs'), /const variantChoices = variantChoicesFor\(gameId\)/);
+  assert.match(read('scripts/build-atlas-dataset.mjs'), /choiceNodes !== 48 \|\| optionCount !== 155/);
+  assert.match(read('scripts/import-poe2-atlas-choices.mjs'), /PassiveSkillVariants/);
 });

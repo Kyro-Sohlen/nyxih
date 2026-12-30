@@ -1,6 +1,9 @@
 // Build the bundled Path of Exile 2 1.0.1.2.2 Atlas snapshot.
 // Authoritative source: ExileDB's public Atlas planner payload, read from the
 // game files and checked against client build 1.0.1.2.2 (captured 2026-12-27).
+// Option art comes from the installed client's PassiveSkills /
+// PassiveSkillVariants / PassiveSkillVariantTypes tables, normalized into
+// data/poe2/atlas/choice-variants.json by import-poe2-atlas-choices.mjs.
 // Run: node scripts/build-atlas-dataset.mjs [saved-exiledb-atlas-tree.html]
 // The first argument is optional; without it the live public page is fetched.
 import fs from 'node:fs';
@@ -22,6 +25,8 @@ for (let i = start; i >= 0 && i < flight.length; i += 1) {
 }
 if (start < 0 || end < 0) throw new Error('ExileDB Atlas payload not found');
 const raw = JSON.parse(flight.slice(start, end));
+const variantManifest = JSON.parse(fs.readFileSync(path.join(root, 'data', 'poe2', 'atlas', 'choice-variants.json'), 'utf8'));
+const variantChoicesFor = (id) => variantManifest.nodes?.[String(id)] || null;
 const names = ['Atlas', 'Ritual', 'Breach', 'Delirium', 'Abyss', 'Incursion', 'Expedition'];
 const subtreeName = (n) => n === 'Atlas' ? 'General' : n;
 function choicesFrom(name, lines) {
@@ -50,8 +55,22 @@ for (const t of raw.nodes) {
   const name = raw.strings[nameIndex] || '';
   const description = raw.strings[descIndex] || '';
   const lines = description.split('\n').map((s) => s.trim()).filter(Boolean);
-  const choice = choicesFrom(name, lines);
-  const sub = raw.subtrees[raw.sub[t[7] === undefined ? 0 : raw.nodes.indexOf(t)] ?? 0];
+  const variantChoices = variantChoicesFor(gameId);
+  let choice = variantChoices ? choicesFrom(name, lines) : null;
+  if (variantChoices) {
+    if (!choice || choice.options.length !== variantChoices.choices.length) throw new Error(`Choice parse mismatch for ${name} (${gameId})`);
+    choice.options = choice.options.map((option, index) => {
+      const variant = variantChoices.choices[index];
+      const variantName = String(variant?.name || '').replace(/\.$/, '');
+      if (!variant || (variantName !== option.name && !variantName.endsWith(`: ${option.name}`))) throw new Error(`Choice variant order mismatch for ${name} (${gameId})`);
+      return { ...option, variantId: variant.variantId, icon: variant.icon };
+    });
+  } else if (choice) {
+    // An ordinary long notable can look like a list of options to the
+    // description heuristic. The client's variant tables are authoritative:
+    // without a PassiveSkillVariants entry it is not a multi-choice node.
+    choice = null;
+  }
   // raw.sub is indexed exactly like raw.nodes (the tuple's last value is the icon index).
   const index = raw.nodes.indexOf(t);
   const subtree = raw.subtrees[raw.sub[index]]?.name || names[0];
@@ -84,10 +103,11 @@ const roots = raw.subtrees.map((s) => raw.nodes[s.root]?.[6]).filter(Boolean);
 let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
 for (const n of Object.values(nodes)) { minX = Math.min(minX, n.x); minY = Math.min(minY, n.y); maxX = Math.max(maxX, n.x); maxY = Math.max(maxY, n.y); }
 if (Object.keys(nodes).length !== 281 || edges.length !== 300 || roots.length !== 7 || raw.patch !== '1.0.1.2.2') throw new Error(`unexpected ExileDB snapshot ${Object.keys(nodes).length}/${edges.length}/${roots.length}/${raw.patch}`);
+if (choiceNodes !== 48 || optionCount !== 155) throw new Error(`unexpected choice count ${choiceNodes}/${optionCount}`);
 const out = {
-  schema: 2, game: 'poe2', patch: raw.patch, generated: '2026-12-27', title: 'Path of Exile 2 Atlas Passive Tree',
+  schema: 2, game: 'poe2', patch: raw.patch, generated: '2026-12-30', title: 'Path of Exile 2 Atlas Passive Tree',
   pointBudget: null, perTreeBudgets: false,
-  source: { url: URL_PAGE, dataset: 'Atlas Tree Planner serialized payload', attribution: 'ExileDB (exiledb.com/atlas/tree), read from GGG client files 1.0.1.2.2, captured 2026-12-27', sha256: crypto.createHash('sha256').update(JSON.stringify(raw)).digest('hex') },
+  source: { url: URL_PAGE, dataset: 'Atlas Tree Planner serialized payload', attribution: 'ExileDB (exiledb.com/atlas/tree), read from GGG client files 1.0.1.2.2; rebuilt 2026-12-30; choice option art from PassiveSkills/PassiveSkillVariants/PassiveSkillVariantTypes normalized in data/poe2/atlas/choice-variants.json', sha256: crypto.createHash('sha256').update(JSON.stringify(raw)).digest('hex') },
   attribution: 'Atlas names, descriptions, options, geometry and icons © Grinding Gear Games. Extracted by ExileDB; not affiliated with or endorsed by GGG. No per-tree point caps are invented: the game files do not state them.',
   bounds: { minX, minY, maxX, maxY }, roots: [...new Set(roots)], nodes, edges,
   subtrees: raw.subtrees.map((s) => ({ name: s.name === 'Atlas' ? 'Core Atlas' : s.name, sourceName: s.name, budget: null })),
