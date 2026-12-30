@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { DOMParser } from '@xmldom/xmldom';
 
@@ -13,9 +14,13 @@ const {
 const {
   decodePobCode,
   decodePobInput,
+  BUILD_SOURCE_ACCESS,
   parsePobbSlug,
+  parsePobbTarget,
   parsePoeNinjaUrl,
   parseMobalyticsUrl,
+  fetchPoeNinjaPob,
+  fetchMobalyticsPob,
   gemItemText,
   inferPobItemClass,
   preparePobItemText
@@ -138,21 +143,39 @@ test('PoB share codes decode from base64url + zlib, and raw XML is accepted', as
   assert.equal(raw.source, 'xml');
 });
 
-test('pobb.in links are fetched through the main-process helper and bad links rejected', async () => {
+test('pobb.in links use the documented public raw API with a descriptive User-Agent', async () => {
   const xml = xmlWith();
   const code = zlib.deflateSync(Buffer.from(xml, 'utf8')).toString('base64url');
   assert.equal(parsePobbSlug('https://pobb.in/qKp7M0TK22QS#1'), 'qKp7M0TK22QS');
   assert.equal(parsePobbSlug('https://example.com/qKp7M0TK22QS'), null);
+  assert.deepEqual(parsePobbTarget('https://pobb.in/u/Example_User/qKp7M0TK22QS'), {
+    slug: 'qKp7M0TK22QS',
+    username: 'Example_User',
+    pagePath: '/u/Example_User/qKp7M0TK22QS',
+    rawPath: '/u/Example_User/qKp7M0TK22QS/raw'
+  });
   const calls = [];
+  const headers = [];
   const result = await decodePobInput('https://pobb.in/qKp7M0TK22QS', {
-    async fetchImpl(url) {
+    async fetchImpl(url, options) {
       calls.push(url);
+      headers.push(options.headers);
       return { ok: true, status: 200, text: async () => code };
     }
   });
   assert.equal(result.ok, true);
   assert.equal(result.source, 'pobb.in');
-  assert.deepEqual(calls, ['https://pobb.in/pob/qKp7M0TK22QS']);
+  assert.deepEqual(calls, ['https://pobb.in/qKp7M0TK22QS/raw']);
+  assert.match(headers[0]['User-Agent'], /^Nyxih\/[\d.]+ \(Path of Exile companion; \+https:\/\/github\.com\/Kyro-Sohlen\/nyxih\)$/);
+  const userCalls = [];
+  const userResult = await decodePobInput('https://pobb.in/u/Example_User/qKp7M0TK22QS', {
+    async fetchImpl(url) {
+      userCalls.push(url);
+      return { ok: true, status: 200, text: async () => code };
+    }
+  });
+  assert.equal(userResult.ok, true);
+  assert.deepEqual(userCalls, ['https://pobb.in/u/Example_User/qKp7M0TK22QS/raw']);
   assert.equal((await decodePobInput('not a code at all!')).ok, false);
 });
 
@@ -165,7 +188,7 @@ test('poe.ninja PoE2 character links resolve snapshot and decode the raw PoB exp
   assert.equal(ref.league, 'standard');
   assert.equal(parsePoeNinjaUrl('https://poe.ninja/poe2/profile/Example-1234/standard/character/MyCharacter')?.account, 'Example-1234');
   const calls = [];
-  const result = await decodePobInput('https://poe.ninja/poe2/builds/standard/character/Example-1234/MyCharacter', {
+  const result = await fetchPoeNinjaPob(ref, {
     async fetchImpl(url) {
       calls.push(url);
       if (url.includes('/api/data/snapshot-versions')) {
@@ -184,6 +207,53 @@ test('poe.ninja PoE2 character links resolve snapshot and decode the raw PoB exp
   assert.match(calls[1], /account=Example%231234/);
 });
 
+test('permission-gated website imports are disabled by default and make zero network calls', async () => {
+  assert.deepEqual(BUILD_SOURCE_ACCESS, {
+    mobalytics: false,
+    maxroll: false,
+    poeNinja: false,
+    solvedExile: true,
+    pobbIn: true
+  });
+  const disabledUrls = [
+    'https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide',
+    'https://mobalytics.gg/poe-2/profile/screamheart/builds/some-build',
+    'https://maxroll.gg/poe2/planner/s66a8402',
+    'https://maxroll.gg/poe/pob/qm59ma0w',
+    'https://poe.ninja/poe2/builds/standard/character/Example-1234/MyCharacter'
+  ];
+  for (const url of disabledUrls) {
+    let calls = 0;
+    const result = await decodePobInput(url, {
+      async fetchImpl() {
+        calls += 1;
+        throw new Error(`disabled source must not make a request: ${url}`);
+      }
+    });
+    assert.equal(result.ok, false, url);
+    assert.match(result.message, /website import is currently disabled/i, url);
+    assert.equal(calls, 0, url);
+    assert.equal(result.xml, undefined, url);
+  }
+});
+
+test('renderer copy hides disabled sources and automatic hydration skips them', () => {
+  const builds = fs.readFileSync(new URL('../src/renderer/js/builds.js', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../src/renderer/builds.html', import.meta.url), 'utf8');
+  assert.match(builds, /AUTOMATIC_SITE_IMPORT_DISABLED = new Set\(\['mobalytics', 'maxroll', 'poe\.ninja'\]\)/);
+  const mobalyticsHydrator = builds.indexOf('async function hydrateMobalyticsEquipment');
+  const maxrollHydrator = builds.indexOf('async function hydrateMaxrollItems');
+  assert.ok(mobalyticsHydrator >= 0 && maxrollHydrator > mobalyticsHydrator);
+  assert.match(builds.slice(mobalyticsHydrator, maxrollHydrator), /AUTOMATIC_SITE_IMPORT_DISABLED\.has\(build\.source\)/);
+  assert.match(builds.slice(maxrollHydrator, maxrollHydrator + 800), /AUTOMATIC_SITE_IMPORT_DISABLED\.has\(build\.source\)/);
+  assert.doesNotMatch(html, /Mobalytics|mobalytics|Maxroll|maxroll|poe\.ninja/i);
+  assert.match(html, /id="pb-import-submit"[^>]*>Import build<\/button>/);
+  assert.match(html, /For other build guides, open the guide\s+in your browser and paste its Path of Building export code here\./);
+  assert.match(builds, /data-open-import>Import build</);
+  assert.match(builds, /For other build guides, open the guide in your browser and paste its Path of Building export code here\./);
+  assert.doesNotMatch(builds, /Paste a Path of Building code, pobb\.in, SolvedExile, Mobalytics or poe\.ninja page link first/);
+});
+
 test('Mobalytics guides import as PoB builds for both games, including profile-by-id URLs', async () => {
   const xml = xmlWith();
   const code = zlib.deflateSync(Buffer.from(xml, 'utf8')).toString('base64url');
@@ -194,7 +264,7 @@ test('Mobalytics guides import as PoB builds for both games, including profile-b
   assert.equal(parseMobalyticsUrl(poe1Url)?.game, 'poe1');
   assert.equal(parseMobalyticsUrl('https://mobalytics.gg/poe-2/builds/bellshatter-martial-artist')?.kind, 'slug');
   assert.equal(parseMobalyticsUrl('https://example.com/poe-2/builds/nope'), null);
-  const prepared = await decodePobInput(poe2Url, {
+  const prepared = await fetchMobalyticsPob(parseMobalyticsUrl(poe2Url), {
     async fetchImpl(url, options) {
       assert.equal(url, 'https://mobalytics.gg/api/poe-2/v1/graphql/query');
       const body = JSON.parse(options.body);
@@ -216,7 +286,7 @@ test('Mobalytics guides import as PoB builds for both games, including profile-b
   assert.equal(prepared.source, 'mobalytics');
   assert.equal(prepared.game, 'poe2');
   assert.equal(prepared.name, 'Profile build');
-  const poe1 = await decodePobInput('https://mobalytics.gg/poe/builds/fubgun-winter-orb-elementalist', {
+  const poe1 = await fetchMobalyticsPob(parseMobalyticsUrl('https://mobalytics.gg/poe/builds/fubgun-winter-orb-elementalist'), {
     async fetchImpl(url, options) {
       assert.equal(url, 'https://mobalytics.gg/api/poe/v1/graphql/query');
       const body = JSON.parse(options.body);
@@ -251,7 +321,7 @@ test('Mobalytics profile-by-slug build URLs use the author-aware lookup', async 
   });
   const xml = xmlWith();
   const code = zlib.deflateSync(Buffer.from(xml, 'utf8')).toString('base64url');
-  const prepared = await decodePobInput(url, {
+  const prepared = await fetchMobalyticsPob(ref, {
     async fetchImpl(endpoint, options) {
       assert.equal(endpoint, 'https://mobalytics.gg/api/poe-2/v1/graphql/query');
       const body = JSON.parse(options.body);

@@ -24,6 +24,9 @@ const LAST_POB_KEY = 'nyxih.pobLibrary.lastSelected';
 const BUILD_GAME_KEY = 'nyxih.pobBuilds.game';
 const BUILD_GAME_LAST_KEY = 'nyxih.pobBuilds.lastByGame';
 const HIDDEN_POB_KEY = 'nyxih.pobLibrary.hidden.v1';
+// Mirrors BUILD_SOURCE_ACCESS in src/main/pob.js. Keep these sources'
+// automatic fetches off until we have explicit permission to use the site.
+const AUTOMATIC_SITE_IMPORT_DISABLED = new Set(['mobalytics', 'maxroll', 'poe.ninja']);
 const MAX_BUILDS = 30;
 const statsAutoRefreshTried = new Set();
 
@@ -629,7 +632,7 @@ function renderSourceBar() {
     <button class="pb-btn" type="button" data-pob-locate title="Choose the Path of Building Builds folder">Locate PoB ${currentGame === 'poe1' ? '1' : '2'} Folder</button>
     <button class="pb-btn" type="button" data-pob-auto title="Find the default Path of Building build folders again">Auto-detect</button>
     <span class="pb-pob-hint" title="Build folders for this game">${currentGame === 'poe1' ? 'Path of Building · PoE 1 builds only' : 'Path of Building (PoE2) · PoE 2 builds only'}</span>
-    <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a build code or website link">Import from website</button>
+    <button class="pb-btn pb-btn-accent" id="pb-import-open" type="button" data-open-import title="Import a Path of Building code or supported share link">Import build</button>
   </section>`;
 }
 
@@ -928,7 +931,7 @@ async function hydrateMobalyticsEquipment(build) {
   const data = build?.data;
   const nativePlannerBuild = /^Imported from Mobalytics Build Planner\b/m.test(String(data?.notes || ''));
   const metadataCurrent = data?.itemMetadataVersion === ITEM_METADATA_VERSION && data.mobalyticsEquipment;
-  if (!data || metadataCurrent || build.source !== 'mobalytics' || !nativePlannerBuild) return;
+  if (!data || metadataCurrent || build.source !== 'mobalytics' || !nativePlannerBuild || AUTOMATIC_SITE_IMPORT_DISABLED.has(build.source)) return;
   if (itemMetadataRefreshPending.has(build.id) || itemMetadataRefreshTried.has(build.id)) return;
   const url = String(build.rawInput || build.url || '');
   if (!/^https?:\/\//i.test(url)) return;
@@ -947,7 +950,7 @@ async function hydrateMaxrollItems(build) {
   const data = build?.data;
   const plannerBuild = /^Imported from the Maxroll PoE2 Planner\b/m.test(String(data?.notes || ''));
   const metadataCurrent = data?.itemMetadataVersion === ITEM_METADATA_VERSION && data.mobalyticsEquipment;
-  if (!data || metadataCurrent || build.source !== 'maxroll' || !plannerBuild) return;
+  if (!data || metadataCurrent || build.source !== 'maxroll' || !plannerBuild || AUTOMATIC_SITE_IMPORT_DISABLED.has(build.source)) return;
   if (itemMetadataRefreshPending.has(build.id) || itemMetadataRefreshTried.has(build.id)) return;
   const url = String(build.rawInput || build.url || '');
   if (!/^https?:\/\//i.test(url)) return;
@@ -4047,8 +4050,8 @@ function renderMain() {
     host.innerHTML = `${renderSourceBar()}<div class="pb-main-scroll"><div class="pb-empty">
       <div class="pb-empty-mark" aria-hidden="true">▤</div>
       <h2>Load a build</h2>
-    <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code or link, pobb.in, SolvedExile, Mobalytics (PoE 1 or PoE 2) or a poe.ninja PoE2 character page link.</p>
-      <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import from website</button>
+    <p>Pick a saved build from your Path of Building folder above. You can also import a Path of Building code or link, a pobb.in link, or a SolvedExile link. For other build guides, open the guide in your browser and paste its Path of Building export code here.</p>
+      <button class="pb-btn pb-btn-accent" type="button" data-open-import>Import build</button>
     </div></div>`;
     return;
   }
@@ -4694,7 +4697,7 @@ async function submitImport() {
   const submit = byId('pb-import-submit');
   const rawInput = input?.value.trim() || '';
   if (!rawInput) {
-    setImportStatus('Paste a Path of Building code, pobb.in, SolvedExile, Mobalytics or poe.ninja page link first.', 'error');
+    setImportStatus('Paste a Path of Building code or link, a pobb.in link, or a SolvedExile link first.', 'error');
     input?.focus();
     return;
   }

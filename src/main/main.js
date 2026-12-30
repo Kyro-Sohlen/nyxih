@@ -12386,7 +12386,7 @@ let priceTrapOk = false;
           buildsPobAuto.toolbarButtons.includes('Refresh') &&
           buildsPobAuto.toolbarButtons.includes('Locate PoB 2 Folder') &&
           buildsPobAuto.toolbarButtons.includes('Auto-detect') &&
-          buildsPobAuto.toolbarButtons.includes('Import from website') &&
+          buildsPobAuto.toolbarButtons.includes('Import build') &&
           buildsPobAuto.savedOptions >= 2 &&
           !buildsPobAuto.hasSavedList &&
           buildsPobAuto.statRows >= 4 &&

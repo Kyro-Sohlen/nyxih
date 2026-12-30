@@ -51,7 +51,28 @@ const LOCAL_CLASS_ALIASES = {
 };
 const baseClassMaps = new Map();
 
-function parsePobbSlug(input) {
+/**
+ * Automatic website imports are explicit permission gates. Keep the fetchers
+ * and parsers in place so we can turn a source back on later, but do not infer
+ * permission from a successful public request. Mobalytics and Maxroll block
+ * automated third-party website access; poe.ninja explicitly closes its
+ * builds/profiles API to third-party use. SolvedExile permits ordinary
+ * automated access that does not impose unreasonable load, and pobb.in has a
+ * documented public API for reading shared builds.
+ */
+const BUILD_SOURCE_ACCESS = Object.freeze({
+  mobalytics: false,
+  maxroll: false,
+  poeNinja: false,
+  solvedExile: true,
+  pobbIn: true
+});
+
+function disabledSourceMessage(label, hint) {
+  return { ok: false, message: `Automatic ${label} website import is currently disabled. ${hint}` };
+}
+
+function parsePobbTarget(input) {
   let url;
   try {
     url = new URL(String(input || '').trim());
@@ -60,11 +81,26 @@ function parsePobbSlug(input) {
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
   if (url.hostname !== 'pobb.in' && url.hostname !== 'www.pobb.in') return null;
-  const parts = url.pathname.split('/').filter(Boolean);
+  let parts;
+  try {
+    parts = url.pathname.split('/').filter(Boolean).map((part) => decodeURIComponent(part));
+  } catch {
+    return null;
+  }
   if (!parts.length) return null;
   if (parts[0] === 'pob' || parts[0] === 'raw') return null;
+  if (parts[0] === 'u' && parts.length >= 3) {
+    const [, username, slug] = parts;
+    if (!/^[A-Za-z0-9_.-]{1,64}$/.test(username) || !/^[A-Za-z0-9_-]{4,64}$/.test(slug)) return null;
+    return { slug, username, pagePath: `/u/${username}/${slug}`, rawPath: `/u/${username}/${slug}/raw` };
+  }
   const slug = parts[0];
-  return /^[A-Za-z0-9_-]{4,64}$/.test(slug) ? slug : null;
+  if (!/^[A-Za-z0-9_-]{4,64}$/.test(slug)) return null;
+  return { slug, username: '', pagePath: `/${slug}`, rawPath: `/${slug}/raw` };
+}
+
+function parsePobbSlug(input) {
+  return parsePobbTarget(input)?.slug || null;
 }
 
 /** Parse a poe.ninja PoE2 character page URL into its indexed character key. */
@@ -804,6 +840,9 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
 
   const solvedRef = parseSolvedExileUrl(text);
   if (solvedRef) {
+    if (!BUILD_SOURCE_ACCESS.solvedExile) {
+      return disabledSourceMessage('SolvedExile', 'Open the build in your browser and copy its Path of Building export code here.');
+    }
     const fetched = await fetchSolvedExileShare(solvedRef, { fetchImpl });
     if (!fetched.ok) return fetched;
     const row = fetched.row;
@@ -848,31 +887,76 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
 
   const ninjaRef = parsePoeNinjaUrl(text);
   if (ninjaRef) {
+    if (!BUILD_SOURCE_ACCESS.poeNinja) {
+      return disabledSourceMessage(
+        'poe.ninja',
+        'Open the character page in your browser, use its Path of Building export button, and paste the export code here.'
+      );
+    }
     return await fetchPoeNinjaPob(ninjaRef, { fetchImpl });
   }
   if (/^https?:\/\/(?:www\.)?poe\.ninja(?:\/|$)/i.test(text)) {
+    if (!BUILD_SOURCE_ACCESS.poeNinja) {
+      return disabledSourceMessage(
+        'poe.ninja',
+        'Open the character page in your browser, use its Path of Building export button, and paste the export code here.'
+      );
+    }
     return { ok: false, message: 'Paste a poe.ninja PoE2 character page link (…/poe2/builds/<league>/character/<account>/<name> or …/poe2/profile/<account>/<league>/character/<name>).' };
   }
 
   const mobalyticsRef = parseMobalyticsUrl(text);
-  if (mobalyticsRef) return await fetchMobalyticsPob(mobalyticsRef, { fetchImpl });
+  if (mobalyticsRef) {
+    if (!BUILD_SOURCE_ACCESS.mobalytics) {
+      return disabledSourceMessage(
+        'Mobalytics',
+        'Open the build guide in your browser, copy its Path of Building export code if it has one, and paste that code here.'
+      );
+    }
+    return await fetchMobalyticsPob(mobalyticsRef, { fetchImpl });
+  }
   if (/^https?:\/\/(?:www\.)?mobalytics\.gg(?:\/|$)/i.test(text)) {
+    if (!BUILD_SOURCE_ACCESS.mobalytics) {
+      return disabledSourceMessage(
+        'Mobalytics',
+        'Open the build guide in your browser, copy its Path of Building export code if it has one, and paste that code here.'
+      );
+    }
     return { ok: false, message: 'Paste a public Mobalytics Path of Exile 1 or Path of Exile 2 build guide link.' };
   }
 
   const maxrollRef = parseMaxrollPlannerUrl(text);
-  if (maxrollRef) return await fetchMaxrollPlanner(maxrollRef, { fetchImpl });
+  if (maxrollRef) {
+    if (!BUILD_SOURCE_ACCESS.maxroll) {
+      return disabledSourceMessage(
+        'Maxroll',
+        'Open the build guide in your browser, copy its Path of Building export code if it has one, and paste that code here.'
+      );
+    }
+    return await fetchMaxrollPlanner(maxrollRef, { fetchImpl });
+  }
   if (/^https?:\/\/(?:www\.)?maxroll\.gg(?:\/|$)/i.test(text)) {
+    if (!BUILD_SOURCE_ACCESS.maxroll) {
+      return disabledSourceMessage(
+        'Maxroll',
+        'Open the build guide in your browser, copy its Path of Building export code if it has one, and paste that code here.'
+      );
+    }
     return { ok: false, message: 'Paste a Maxroll Path of Exile 2 planner share link (…/poe2/planner/<id>).' };
   }
 
-  const slug = parsePobbSlug(text);
-  if (slug) {
+  const pobbTarget = parsePobbTarget(text);
+  if (pobbTarget) {
+    if (!BUILD_SOURCE_ACCESS.pobbIn) {
+      return disabledSourceMessage('pobb.in', 'Open the build in your browser and copy its Path of Building export code here.');
+    }
     if (typeof fetchImpl !== 'function') {
       return { ok: false, message: 'This app cannot fetch pobb.in links in this environment.' };
     }
     try {
-      const response = await fetchImpl(`${POBB_ORIGIN}/pob/${slug}`, {
+      // Use the owner-documented public API (/:id/raw or /u/:username/:id/raw)
+      // and identify Nyxih with a contact URL in the User-Agent.
+      const response = await fetchImpl(`${POBB_ORIGIN}${pobbTarget.rawPath}`, {
         method: 'GET',
         redirect: 'follow',
         headers: {
@@ -892,7 +976,7 @@ async function decodePobInput(input, { fetchImpl = globalThis.fetch } = {}) {
       }
       const decoded = decodePobCode(code);
       if (!decoded.ok) return decoded;
-      return { ...decoded, source: 'pobb.in', url: `${POBB_ORIGIN}/${slug}` };
+      return { ...decoded, source: 'pobb.in', url: `${POBB_ORIGIN}${pobbTarget.pagePath}` };
     } catch (error) {
       return { ok: false, message: `Could not fetch pobb.in: ${error?.message || 'network error'}` };
     }
@@ -1078,6 +1162,8 @@ function preparePobItemText(raw, game = 'poe2') {
 module.exports = {
   MAX_CODE_LENGTH,
   MAX_XML_LENGTH,
+  BUILD_SOURCE_ACCESS,
+  parsePobbTarget,
   parsePobbSlug,
   parsePoeNinjaUrl,
   fetchPoeNinjaPob,

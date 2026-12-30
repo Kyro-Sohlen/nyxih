@@ -50,10 +50,14 @@ Nyxih contacts only the services below, over HTTPS (the GGG Live Search socket i
 | --- | --- | --- |
 | GGG (`pathofexile.com`, `pathofexile2.com`, `web.poecdn.com`) | Price Check, Trade Search, Live Search, bulk values, icons, league lists, optional login, account-character features, Services character list, War Atlas public castle data (from the Nyxih Worker) | Item text or manual search terms; trade filters; game/league identifiers; listing IDs; your GGG account's character list when you are logged in and an account-aware feature loads it; the league's public Conquerors castle data for War Atlas; standard request metadata (IP, headers, User-Agent). If logged in, GGG session cookies are attached only to matching GGG hosts. |
 | [poe.ninja](https://poe.ninja/) | Bulk price checks and item-family values | The overview request for the game; standard request metadata. |
+| [pobb.in](https://pobb.in/) | Only when you import or refresh a pobb.in share link | The public build id; standard request metadata. Uses its documented public raw endpoint and a Nyxih User-Agent with contact URL. |
+| [SolvedExile](https://app.solvedexile.com/) | Only when you import or refresh a SolvedExile share link | The public share slug/handle; standard request metadata. |
 | [PoE Wiki](https://www.poewiki.net/) / [PoE 2 Wiki](https://www.poe2wiki.net/) | Opening item details for bulk items | The item page title being looked up; standard request metadata. |
 | GitHub Releases | Update checks (startup, hourly, manual) | Standard request metadata; download of a newer release when available. |
 | Nyxih Services (`services.nyxih.com`; fallback `nyxih-services.kyro-sohlen.workers.dev`) | Opening Services or War Atlas (public reads), or linking/using Services (writes, presence, requests) | See below. |
 | External links | Only when you click one | Opens your default browser to that URL (Discord, Ko-fi, GitHub, wikis, exljbris and so on). |
+
+Automatic website imports from Mobalytics, Maxroll and poe.ninja builds/profiles are disabled. Their links are rejected locally without contacting those sites; open those guides in your browser and paste a Path of Building export code if one is available. The existing parser code is retained behind an explicit permission gate.
 
 **GGG login window.** Live Search, travel/whisper, Services identity and some other account-aware features use an optional login. **Login** opens a separate Nyxih window on GGG's own `pathofexile.com` / `pathofexile2.com` login page (restricted to GGG login hosts and Cloudflare challenge pages). Nyxih does not ask for or store your GGG password; the site sets its cookies in Electron's local session on your PC. Those cookies go only to matching GGG hosts, never to Nyxih Services. **Log out** clears GGG cookies and storage.
 
