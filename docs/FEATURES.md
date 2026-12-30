@@ -1,12 +1,23 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1327 (2026-12-30)
+**Status:** current as of 1.0.1328 (2026-12-30)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
-**Import source policy (2026-12-30, unreleased):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
+**Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1328 highlights (2026-12-30)
+
+**Released 2026-12-30.** Client-only polish and permission cleanup; Services 0.6.4 remains live with no backend change.
+
+- **Matte affix markers:** Farming Plans P/S are simple muted letters without bordered boxes; Regex Builder shows the same small P/S before modifiers only where the source data knows prefix/suffix type. Other token sets have no affix-type metadata and stay unmarked. The no-slot “not searched” treatment is unchanged.
+- **Safe note and description formatting:** Bold / Italic / Underline via toolbar or Ctrl+B/I/U is available in the shared note window (generic notes, saved-search/folder/category notes and Farming Plan guide notes) and both Atlas Public description editors. Values stay plain strings using `[b]`/`[i]`/`[u]` markers with safe escaping, so saves, private share payloads, public plan payloads and Public Plans rendering work without HTML or a backend deploy. Saved-note tooltips show plain previews. Imported Build notes are display-only and never editable.
+- **Remove local builds without touching files:** local Path of Building-folder builds now have Remove. It hides the entry in Nyxih via `nyxih.pobLibrary.hidden.v1`; the original XML in the Path of Building folder is not deleted. Scan/locate filter hidden ids and recalculate source counts; confirmation text states the file is unchanged.
+- **Mobalytics native-tree parser fixed (permission-gated):** `buildVariants.values.passiveTree` (`mainTree`, `ascendancyTree`, `set1Tree`, `set2Tree` `selectedSlugs`) is now authoritative; polluted `exportToGame.passives` remains fallback only when structure is absent. The Screamheart Start Here variant corrected from 38 disconnected/noisy nodes to 26 (24 connected + 2 ascendancy), with all six variant counts and weapon-set allocations retained.
+- **Restricted imports disabled pending permission:** `BUILD_SOURCE_ACCESS` gates Mobalytics, Maxroll and poe.ninja builds/profiles off. Recognised links from those hosts return manual browser-copy guidance with zero network calls; renderer keeps the matching `AUTOMATIC_SITE_IMPORT_DISABLED` set and skips existing saved-build metadata hydration. UI copy removes those brands and uses “Import build”; fetchers/parsers stay intact for future written permission. Direct PoB codes/XML and SolvedExile share/SEJ1 remain enabled. pobb.in now uses its owner-documented public `/raw` API (plus `/u/:username/:id`) instead of `/pob/`, with an identifying User-Agent and contact URL.
+- **Verification before final install:** public **1004/1004**, overlay input audit **130**, `validate:data` **2 valid / 31 warnings**, `git diff --check` clean. Source smoke `--skip-lens-focus`: **SMOKE_OK, 128 captures, 0 renderer errors**, buildsSmokeOk / atlasStrategiesUiOk / searchSavedNoteWindowOk true and formatted-description toolbar round-trip true. Final release/install record will be appended below after CI.
 
 ## 1.0.1327 highlights (2026-12-30)
 

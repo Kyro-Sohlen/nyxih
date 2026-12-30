@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1327",
+  "latestAppVersion": "1.0.1328",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1327 — The bottom league picker and Public Plans league filters now work, and you can update your own public listing in place without losing its likes. Services carry spots now follow real party joins and leaves only: a full carry hides automatically and the same listing can be Reposted for another hour when a spot opens.",
+  "notes": "Nyxih 1.0.1328 — Matte P/S affix markers in Farming Plans and Regex Builder, Bold/Italic/Underline formatting for notes and Atlas descriptions, and a Remove action for local Path of Building-folder builds without deleting their files. Automatic Mobalytics, Maxroll and poe.ninja build imports are disabled pending permission; direct PoB codes, pobb.in and SolvedExile links remain.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1327-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1327-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1328-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1328-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
