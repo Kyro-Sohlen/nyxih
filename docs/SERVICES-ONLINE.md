@@ -204,7 +204,7 @@ canMarkDone,canComplete,canCancel,canReview,canEditReview}}`.
   message, createdAt, acknowledgedAt); the Services window shows the first
   unacknowledged warning banner and acknowledges it explicitly.
 
-### Farming Plans public sharing (Worker 0.6.3 contract, pending backend deploy)
+### Farming Plans public sharing (Worker 0.6.3)
 
 - `atlasPublicPlans({sort,range,league,q,limit,offset})` → `{ok,plans,total,limit,offset,sort,range,league,viewer}`.
   Main calls the Worker's `GET /public/plans`; `sort` is `new` or `liked`
@@ -234,7 +234,7 @@ canMarkDone,canComplete,canCancel,canReview,canEditReview}}`.
   owner and creator edit token.
 - Public data stays in `trade_shares.author_user_id/author_name/published_at/
   public_hidden_at` + `plan_votes`. Migration `0005_public_plans.sql` added those;
-  pending `0008_public_plan_likes.sql` removes old downvotes, keeps existing
+  live `0008_public_plan_likes.sql` removes old downvotes, keeps existing
   upvotes as likes with original timestamps, and adds the like-window index.
   `plan.league` (80 chars) and a 1200-char `plan.description` are kept by
   `validateTradeSharePayload`. Banned/deleted authors are excluded; `DELETE /me`

@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — Public Plans cover-note redesign, leagues, copy updates and Nyxih-blue dialogs (source only)
+## Release 1.0.1326 — Public Plans redesign, likes after copying, leagues, copy updates and Nyxih-blue dialogs (2026-12-30)
 
-**Not released or deployed.** Installed remains 1.0.1325.0 and live Services remains 0.6.2; local backend source (0.6.3 + `0008_public_plan_likes.sql`) is prepared but needs an explicit deploy approval.
+**User approved deployment and release.** Services **0.6.3** with migration `0008_public_plan_likes.sql` is live (Worker `d2baa75b-7b53-4e6d-bb3c-358795a5ca06`); local backend source was committed as `9523c58b07e8c2c2900340506c7b9dd4dbb84373` and the deployment record as `d69d68a`.
 
 - **Public list is two lines, like-only:** each row shows the plan name and a non-interactive `Liked N` pill on the first line, then only the creator name. All arrows, point counts and farming labels are removed from the list. Tabs are New Plans and Most Liked; Most Liked has `All time in this league` (default), Last 7 days, Last 14 days and Last 28 days, plus a league filter defaulting to the current plan's league. Downvotes are removed from the UI and API; the backend keeps legacy vote fields readable with `down:0`, accepts only `value:1|0`/`liked:true|false`, deletes old downvotes in migration 0008, keeps existing upvotes as likes with original timestamps, and ranks windows by like `created_at`.
 - **Public detail is description-first:** it shows name, creator, date, game/league, like count, description, and Copy/Update/Report actions only. Tree allocation, points, farming setup, guide note and annotations are intentionally not rendered publicly; they return with the copy. A Like button exists only after a local copy linked by `publicSource.id` exists; one per Services identity, toggleable; list shows counts only.
