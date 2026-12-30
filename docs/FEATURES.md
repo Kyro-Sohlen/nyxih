@@ -1,12 +1,22 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1328 (2026-12-30)
+**Status:** current as of 1.0.1329 (2026-12-30)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1329 highlights (2026-12-30)
+
+**Released 2026-12-30.** Client-only Path of Exile 2 passive-tree correction; Services 0.6.4 remains live with no backend change.
+
+- **Class- and ascendancy-specific passives now display correctly:** Nyxih was using only the generic base form from GGG's public tree file, which omits the per-class alternatives. Shadow's allocated **Essence of the Storm** position is now **Weak Points**, with its Extracted Impale effect text and its own icon rather than Storm Weaver art. The same correction covers all 175 switchable nodes.
+- **Chosen attributes and player variants are respected:** PoB XML `VariantOverride` and `AttributeOverride` selections are read, so an allocated attribute shows the chosen attribute's name, +5 stat and icon (for example Dexterity), and choice passives show the selected option rather than the generic header.
+- **Refreshed tree and artwork:** official tree rows were updated from the previous snapshot to the current 1.0.1 layout (5,458 named nodes, 5,677 edges, 2,054 groups). The icon/overlay atlas was rebuilt to include all replacement icons and Abyssal Lich frames, and leftover formatting codes such as `[Jewel] Socket` or `<underline>` no longer appear in names or effects.
+- **Coverage:** all 10 classes and 27 ascendancies were audited as 37 context combinations (583 option selections, 0 resolver mismatches, 0 missing replacement icons). The switchable table belongs to Huntress, Warrior, Duelist, Druid, Witch and Shadow plus Abyssal Lich; Ranger, Mercenary, Sorceress and Monk have no class-key entries in that table. New regression coverage walks every selector.
+- **Pre-tag verification:** public **1009/1009**, overlay **130**, `validate:data` **2 valid / 31 warnings**, `git diff --check` clean. Source smoke passed **SMOKE_OK with 0 renderer errors** on a known-good baseline with `--skip-lens-focus`; the real active Atlas plan trips the unrelated harness `Allocate path` check because its node is already allocated. The real state was restored hash-exact.
 
 ## 1.0.1328 highlights (2026-12-30)
 
