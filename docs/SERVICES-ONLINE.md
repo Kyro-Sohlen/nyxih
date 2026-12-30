@@ -236,6 +236,8 @@ canMarkDone,canComplete,canCancel,canReview,canEditReview}}`.
   public_hidden_at` + `plan_votes`. Migration `0005_public_plans.sql` added those;
   live `0008_public_plan_likes.sql` removes old downvotes, keeps existing
   upvotes as likes with original timestamps, and adds the like-window index.
+  `0009_public_plan_league_backfill.sql` assigns the current PoE 2 league to
+  the pre-selector active public plans that had no league yet.
   `plan.league` (80 chars) and a 1200-char `plan.description` are kept by
   `validateTradeSharePayload`. Banned/deleted authors are excluded; `DELETE /me`
   clears authored listing fields and votes. `PUT /trade-shares/:id` updates the
