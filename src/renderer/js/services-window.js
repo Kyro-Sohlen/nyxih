@@ -628,6 +628,8 @@ function mapListing(raw, { own = false } = {}) {
     priceLabel: raw.priceLabel || '',
     details: raw.details && typeof raw.details === 'object' ? raw.details : {},
     status: raw.status || 'open',
+    baseSpots: raw.baseSpots == null ? null : Number(raw.baseSpots),
+    partyJoined: Number(raw.partyJoined) || 0,
     createdAt: raw.createdAt || null,
     updatedAt: raw.updatedAt || null,
     bumpedAt: raw.bumpedAt || raw.createdAt || null,
@@ -1122,8 +1124,8 @@ function validatePostDraft() {
       if (title.length > 80) return 'Title must be 80 characters or fewer.';
     }
     if (extraInfo.length > 500) return 'Extra info must be 500 characters or fewer.';
-    if (draft.spots === '' || !Number.isInteger(Number(draft.spots)) || Number(draft.spots) < 1 || Number(draft.spots) > 6) {
-      return 'Choose between 1 and 6 open spots.';
+    if (draft.spots === '' || !Number.isInteger(Number(draft.spots)) || Number(draft.spots) < 1 || Number(draft.spots) > 5) {
+      return 'Choose between 1 and 5 open spots.';
     }
     if (draft.subtype === 'challenges' && draft.challengeCount !== '') {
       if (!Number.isInteger(Number(draft.challengeCount)) || Number(draft.challengeCount) < 1 || Number(draft.challengeCount) > 99) {
@@ -1880,7 +1882,7 @@ function renderPost() {
           ${targetFieldMarkup(draft)}
           <div class="svc-form-grid">
             ${['boss', 'trial'].includes(subtype) ? postField('Loot rule', postSelect('lootRule', [['carry_keeps', 'Carry keeps loot'], ['your_loot', 'Your loot'], ['split', 'Split loot']], draft.lootRule || 'carry_keeps')) : ''}
-            ${postField('Open spots', postInput('spots', '1–6', draft.spots, { type: 'number', extra: 'min="1" max="6"' }), 'required · auto on join/leave')}
+            ${postField('Open spots', postInput('spots', '1–5', draft.spots, { type: 'number', extra: 'min="1" max="5"' }), 'required · party join/leave only')}
             ${subtype === 'challenges' ? postField('Challenge count', postInput('challengeCount', '1–99', draft.challengeCount, { type: 'number', extra: 'min="1" max="99"' }), 'optional') : ''}
           </div>
           ${postField('Extra info', postTextarea('extraInfo', 'Anything else buyers should know (optional)', draft.extraInfo || '', 'maxlength="500"'), 'optional · max 500', true)}
@@ -1999,7 +2001,7 @@ function renderIncomingCard(request) {
       <span class="svc-party-sync-icon">${icon('i-users')}</span>
       <span class="svc-party-sync-copy">
         <strong>Open-spot sync — automatic</strong>
-        <span>When ${esc(request.buyerCharacter)} joins or leaves your area, Nyxih updates your open spots from Client.txt and refreshes the listing here. You can still edit spots at any time.</span>
+        <span>When ${esc(request.buyerCharacter)} joins or leaves your party, Nyxih updates your open spots from Client.txt. Area changes and disconnects are ignored. You can still edit the allowance at any time.</span>
       </span>
     </div>` : ''}
     ${active ? `<div class="svc-req-actions">
@@ -2231,7 +2233,7 @@ function renderRequests() {
 function renderRequestsSafetyNote() {
   return `<div class="svc-form-note" style="margin-top:12px">
     ${icon('i-shield')}
-    <div><strong>One click, one game action.</strong> Accept sends one reply whisper; Invite sends one <code>/invite</code>; Decline sends one decline whisper; Mark done, completion and reviews are server state changes with no game input. Open spots follow Client.txt area join/leave lines automatically and the seller can edit them at any time. Nyxih never auto-accepts, auto-invites or retries. Copy is always available as a fallback.</div>
+    <div><strong>One click, one game action.</strong> Accept sends one reply whisper; Invite sends one <code>/invite</code>; Decline sends one decline whisper; Mark done, completion and reviews are server state changes with no game input. Open spots follow only party join/leave lines in Client.txt; the seller can edit the 0–5 allowance at any time. Nyxih never auto-accepts, auto-invites or retries. Copy is always available as a fallback.</div>
   </div>`;
 }
 
@@ -2281,20 +2283,32 @@ function renderMyListings() {
       const spotsText = listing.category === 'carries' && spots !== undefined && spots !== null
         ? ` · ${Number(spots)} open spot${Number(spots) === 1 ? '' : 's'}`
         : '';
-      const statusLabel = listing.status === 'open' ? 'Open' : listing.status === 'paused' ? 'Paused' : 'Expired';
-      const expired = listing.status === 'expired' || listing.expiresLabel === 'Expired';
+      const full = listing.status === 'full';
+      const canRepost = full && Number(spots) > 0;
+      const statusLabel = listing.status === 'open'
+        ? 'Open'
+        : listing.status === 'paused'
+          ? 'Paused'
+          : full
+            ? (canRepost ? 'Ready to repost' : 'Full — hidden')
+            : 'Expired';
+      const expiryText = full
+        ? (canRepost ? 'Repost is ready' : 'Hidden until a party member leaves')
+        : (listing.expiresLabel || '—');
+      const expired = listing.status === 'expired';
       const confirming = state.deleteConfirm === listing.id;
       return `<div class="svc-my-item">
         <article class="svc-my-row">
           <span class="svc-tag svc-tag-${group.accent}">${icon(group.icon)}${esc(group.subtypes[listing.subtype] || listing.subtype || group.label)}</span>
           <span class="svc-my-row-main">
             <strong>${esc(listing.title)}</strong>
-            <span>${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${esc(statusLabel)}${esc(spotsText)} · ${esc(listing.expiresLabel || '—')} · ${listing.category === 'carries' ? 'refreshed' : 'bumped'} ${esc(listing.bumpedLabel || 'just now')}</span>
+            <span>${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${esc(statusLabel)}${esc(spotsText)} · ${esc(expiryText)} · ${listing.category === 'carries' ? 'refreshed' : 'bumped'} ${esc(listing.bumpedLabel || 'just now')}</span>
           </span>
           <span class="svc-my-row-side">
             ${incomingCount ? `<span class="svc-status svc-status-pending">${incomingCount} request${incomingCount === 1 ? '' : 's'}</span>` : ''}
             ${listing.category === 'carries' && listing.status !== 'expired' ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="edit-spots" data-listing="${esc(listing.id)}">Edit spots</button>` : ''}
             ${listing.status === 'open' ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="bump-listing" data-listing="${esc(listing.id)}">${listing.category === 'carries' ? 'Refresh' : 'Bump'}</button>` : ''}
+            ${full ? `<button class="svc-btn ${canRepost ? 'svc-btn-primary' : 'svc-btn-ghost'} svc-btn-sm" type="button" data-action="repost-listing" data-listing="${esc(listing.id)}" ${canRepost ? '' : 'disabled'} title="${canRepost ? 'Reopen this listing for another hour' : 'No party spot is open yet'}">${icon('i-refresh')} Repost</button>` : ''}
             ${['open', 'paused'].includes(listing.status) ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="pause-listing" data-listing="${esc(listing.id)}">${listing.status === 'open' ? 'Pause' : 'Resume'}</button>` : ''}
             ${incomingCount ? `<button class="svc-btn svc-btn-sm" type="button" data-action="tab" data-tab="requests">Incoming</button>` : ''}
             <button class="svc-btn svc-btn-danger svc-btn-sm" type="button" data-action="delete-listing" data-listing="${esc(listing.id)}">Delete</button>
@@ -2308,6 +2322,7 @@ function renderMyListings() {
           </div>
         </div>` : ''}
         ${expired ? `<div class="svc-inline-notice">${icon('i-info')}<span>This listing has expired and is no longer on the board. Post a new one to advertise again.</span></div>` : ''}
+        ${full ? `<div class="svc-inline-notice">${icon('i-info')}<span>${canRepost ? 'A party spot is open. Repost reopens this same listing for another hour without rebuilding it.' : 'Full — hidden from the board. Only real party joins and leaves from your Client.txt change this count; Repost becomes available when a party member leaves.'}</span></div>` : ''}
       </div>`;
     }).join('');
   }
@@ -2315,7 +2330,7 @@ function renderMyListings() {
   <div class="services-my-grid">
     <section class="svc-my-list">
       ${listBody}
-      <div class="svc-form-note" style="margin-top:2px">${icon('i-info')}<div><strong>Listing limits (server-enforced):</strong> up to 5 active listings. Carries expire after 1 hour and can be manually refreshed every 30 minutes; bulk exchange and crafting services expire after 24 hours and can be bumped once per hour. Open spots follow Client.txt join/leave lines for accepted buyers and can be edited at any time.</div></div>
+      <div class="svc-form-note" style="margin-top:2px">${icon('i-info')}<div><strong>Listing limits (server-enforced):</strong> up to 5 active listings. Carries last 1 hour and can be refreshed every 30 minutes; bulk exchange and crafting services last 24 hours and can be bumped once per hour. Carries hide automatically when their party spots fill, stay reusable as Full, and can be reposted for another hour after a party member leaves. Only party join/leave lines in your Client.txt update spots; you can edit the 0–5 allowance at any time.</div></div>
     </section>
     <aside class="svc-me-panel">
       <div class="services-me-top">
@@ -2404,7 +2419,7 @@ function renderHelpModal() {
         <ul class="svc-help-list">
           <li>${icon('i-users')}<span><strong>Presence:</strong> sellers show Available, AFK or Offline. While you are in game, AFK and return are read from Client.txt; “Available now” hides AFK/offline sellers. Listings are not deleted when someone goes offline.</span></li>
           <li>${icon('i-inbox')}<span><strong>Requests:</strong> clicking Request sends one whisper — <code>/w Name requests: …</code>. The seller sees a minimal <strong>New request</strong> popup with Invite / Decline. Invite sends one <code>/invite</code>; Decline sends a polite “your request was declined” whisper. The desk keeps Accept, Copy, Mark done and open-spot sync.</span></li>
-          <li>${icon('i-users')}<span><strong>Open spots:</strong> the advertiser sets them and can edit them at any time. When an accepted buyer joins or leaves your area, Client.txt updates the open spots automatically.</span></li>
+          <li>${icon('i-users')}<span><strong>Open spots:</strong> the advertiser sets a base allowance (1–5 when posting) and can edit it anytime. Only accepted/invited buyers actually joining or leaving your <strong>party</strong> change open spots from Client.txt; area changes and disconnects do not count. When spots reach 0 the carry hides as Full, and a party leave makes the same listing ready to Repost.</span></li>
           <li>${icon('i-check')}<span><strong>Completion:</strong> the buyer confirms “I got the service”; only that unlocks a review. Unconfirmed requests auto-close.</span></li>
           <li>${icon('i-star')}<span><strong>Reviews:</strong> one Good or Bad vote plus optional short text per completed request; no open voting or star ratings. Self-reported signal, not proof.</span></li>
           <li>${icon('i-shield')}<span><strong>Safety:</strong> listing board only — no payments, escrow, account access or automation. Leveling is group play only; crafting is in-game trades with collateral.</span></li>
@@ -2512,31 +2527,38 @@ function renderSpotsModal() {
   if (!state.modal || state.modal.type !== 'spots') return '';
   const listing = myListingById(state.modal.listingId);
   if (!listing || !isOwnListing(listing)) return '';
-  const current = Number(listing.details?.spots ?? 0);
+  const current = listing.baseSpots != null ? Number(listing.baseSpots) : Number(listing.details?.spots ?? 0);
   const value = state.spotsDraft.listingId === listing.id ? state.spotsDraft.value : String(current);
+  const statusText = listing.status === 'open'
+    ? 'Open'
+    : listing.status === 'paused'
+      ? 'Paused'
+      : listing.status === 'full'
+        ? 'Full — hidden'
+        : 'Expired';
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
-    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Edit open spots">
+    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Edit party spots">
       <div class="svc-modal-head">
         <div>
-          <span class="svc-modal-kicker">${icon('i-users')} Edit open spots</span>
+          <span class="svc-modal-kicker">${icon('i-users')} Edit party spots</span>
           <h2 class="svc-modal-title">${esc(listing.title)}</h2>
-          <p class="svc-modal-sub">${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${listing.status === 'open' ? 'Open' : listing.status === 'paused' ? 'Paused' : 'Expired'}</p>
+          <p class="svc-modal-sub">${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${statusText}</p>
         </div>
         <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close">×</button>
       </div>
       <div class="svc-modal-body">
         <label class="svc-field">
-          <span class="svc-field-label">Open spots <em>0–6 · sellers can update anytime</em></span>
+          <span class="svc-field-label">Free spot allowance <em>0–5 · includes the poster's party</em></span>
           <select class="svc-select" id="spots-value" data-spots-field="value">
-            ${[0, 1, 2, 3, 4, 5, 6].map((count) => `<option value="${count}" ${String(value) === String(count) ? 'selected' : ''}>${count} open spot${count === 1 ? '' : 's'}${count === 0 ? ' — full' : ''}</option>`).join('')}
+            ${[0, 1, 2, 3, 4, 5].map((count) => `<option value="${count}" ${String(value) === String(count) ? 'selected' : ''}>${count} free spot${count === 1 ? '' : 's'}${count === 0 ? ' — full' : ''}</option>`).join('')}
           </select>
         </label>
         <div class="svc-form-note">
           ${icon('i-info')}
-          <div><strong>Auto-sync:</strong> when an accepted buyer joins your area, Nyxih lowers open spots by 1 from Client.txt; when they leave, opens spots go back up (0–6). This listing refreshes after each change. Editing here sets the open spots a buyer can claim.</div>
+          <div><strong>This sets your total free-spot allowance.</strong> Nyxih subtracts each accepted/invited buyer who actually joins your <strong>party</strong> and adds the spot back when they leave the party. It never counts area joins, disconnects or sent invites. Your new allowance is recalculated against the current party immediately.</div>
         </div>
         ${state.spotsError ? `<div class="svc-form-error" role="alert">${esc(state.spotsError)}</div>` : ''}
-        <div class="svc-modal-info">${icon('i-users')}<div>Joining and leaving are read from the area join/leave lines in Client.txt. Nothing is sent to the game from this dialog.</div></div>
+        <div class="svc-modal-info">${icon('i-users')}<div>Only “has joined the party” and “has left the party” lines in your Client.txt count. Nothing is sent to the game from this dialog.</div></div>
       </div>
       <div class="svc-modal-actions">
         <button class="svc-btn svc-btn-primary" type="button" data-action="save-spots" ${state.spotsBusy ? 'disabled' : ''}>${icon('i-check')} ${state.spotsBusy ? 'Saving…' : 'Save spots'}</button>
@@ -4284,6 +4306,27 @@ async function bumpListing(listingId) {
     : 'Listing bumped — it moves to the top of the board.', 'ok');
 }
 
+async function repostListing(listingId) {
+  const listing = myListingById(listingId);
+  if (!listing || state.actionBusy) return;
+  state.actionBusy = `repost:${listing.id}`;
+  render({ keepScroll: true });
+  let res;
+  try {
+    res = await window.nyxih?.servicesRepostListing?.(listing.id);
+  } catch (error) {
+    res = { ok: false, error: { message: String(error?.message || error) } };
+  }
+  state.actionBusy = '';
+  if (!res || res.ok === false) {
+    await loadMyListings({ silent: true });
+    notify(actionError(res, 'Could not repost the carry.'), 'error');
+    return;
+  }
+  await Promise.all([loadMyListings({ silent: true }), loadBoard({ silent: true })]);
+  notify('Carry reposted — the same listing is live for another hour.', 'ok');
+}
+
 async function togglePauseListing(listingId) {
   const listing = myListingById(listingId);
   if (!listing || state.actionBusy) return;
@@ -4331,7 +4374,10 @@ async function deleteListing(listingId) {
 function openSpotsModal(listingId) {
   const listing = myListingById(listingId);
   if (!listing || !isOwnListing(listing) || listing.category !== 'carries') return;
-  state.spotsDraft = { listingId: listing.id, value: String(Number(listing.details?.spots ?? 0)) };
+  state.spotsDraft = {
+    listingId: listing.id,
+    value: String(listing.baseSpots != null ? Number(listing.baseSpots) : Number(listing.details?.spots ?? 0))
+  };
   state.spotsError = '';
   state.spotsBusy = false;
   state.modal = { type: 'spots', listingId: listing.id };
@@ -4343,8 +4389,8 @@ async function saveSpots() {
   const listing = myListingById(state.modal.listingId);
   if (!listing || !isOwnListing(listing)) return;
   const value = Number(document.getElementById('spots-value')?.value ?? state.spotsDraft.value);
-  if (!Number.isInteger(value) || value < 0 || value > 6) {
-    state.spotsError = 'Choose between 0 and 6 open spots.';
+  if (!Number.isInteger(value) || value < 0 || value > 5) {
+    state.spotsError = 'Choose between 0 and 5 free spots.';
     render({ keepScroll: true });
     return;
   }
@@ -4365,7 +4411,7 @@ async function saveSpots() {
   }
   state.modal = null;
   await Promise.all([loadMyListings({ silent: true }), loadBoard({ silent: true })]);
-  notify(`Open spots updated to ${value}.`, 'ok');
+  notify(`Free spot allowance updated to ${value} — open spots recalculated.`, 'ok');
 }
 
 /* ---------- posting ---------- */
@@ -4918,6 +4964,10 @@ async function handleClick(event) {
   }
   if (action === 'bump-listing') {
     void bumpListing(listingId);
+    return;
+  }
+  if (action === 'repost-listing') {
+    void repostListing(listingId);
     return;
   }
   if (action === 'pause-listing') {

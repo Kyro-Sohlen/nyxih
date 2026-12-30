@@ -52,7 +52,7 @@ let drag = null;
 let searchMatchSet = new Set();
 let activeTabletIndex = 0;
 let annotationMode = false, selectedAnnotationId = '', annotationDraft = null;
-const publicState = { sort: 'new', range: 'all', league: '', leagues: [], query: '', items: [], total: 0, selectedId: '', linked: false, gggLinked: false, loading: false, error: '', sequence: 0, likingId: '', searchTimer: null };
+const publicState = { sort: 'new', range: 'all', league: '', leagues: [], query: '', items: [], total: 0, selectedId: '', linked: false, gggLinked: false, loading: false, error: '', sequence: 0, likingId: '', ownUpdatingId: '', searchTimer: null };
 let shareEligibility = { known: false, linked: false, gggLinked: false, checking: false, character: '', gggAccount: '', displayName: '' };
 let sharePayloadTimer = null;
 let reportTargetId = '', reportSubmitting = false;
@@ -1343,6 +1343,7 @@ document.querySelectorAll('[data-atlas-group-regex]').forEach((b) => b.addEventL
   });
   $('atlas-code-public').addEventListener('click', () => void publishCurrentPlan());
   $('atlas-code-public-off').addEventListener('click', () => void unpublishCurrentPlan());
+  $('atlas-code-update-public').addEventListener('click', () => void pushCurrentPublicListingUpdate());
   window.addEventListener('focus', () => {
     if (isViewer) return;
     if (codeMode === 'share' && $('atlas-code-dialog').open) void refreshShareEligibility();
@@ -1389,6 +1390,7 @@ function updateShareDialogPublic() {
   $('atlas-code-apply').hidden = isShare;
   $('atlas-code-public').hidden = !isShare || isPublic;
   $('atlas-code-public-off').hidden = !isShare || !isPublic;
+  $('atlas-code-update-public').hidden = !isShare || !isPublic;
   $('atlas-code-login').hidden = true;
   $('atlas-code-public').disabled = false;
   status.hidden = !isShare;
@@ -1418,7 +1420,7 @@ function updateShareDialogPublic() {
   }
   if (isPublic) {
     status.className = 'atlas-share-status is-public';
-    status.textContent = `Public · listed in Public Plans by ${share.authorName || 'you'}. Edit the plan and click Share again to update the public copy.`;
+    status.textContent = `Public · listed in Public Plans by ${share.authorName || 'you'}. Use Update public listing to push your latest saved version to the same listing; its likes, publication date and creator stay the same.`;
   } else {
     status.className = 'atlas-share-status';
     if (eligible) {
@@ -1656,6 +1658,14 @@ function publicPlanLeague(item) {
 function publicCopyFor(publicId) {
   return (serverState.plans || []).find((plan) => plan?.publicSource?.id === publicId) || null;
 }
+function ownPublicOriginalFor(publicId) {
+  const id = String(publicId || '').trim();
+  if (!id) return null;
+  return (serverState.plans || []).find((plan) => {
+    const link = String(plan?.share?.url || '').split(/[?#]/)[0].replace(/\/+$/, '');
+    return link.slice(link.lastIndexOf('/') + 1) === id;
+  }) || null;
+}
 function publicCopyIsCurrent(copy, item) {
   return Boolean(copy) && String(copy.publicSource?.updatedAt || '') === String(item.updatedAt || '');
 }
@@ -1709,6 +1719,7 @@ function publicDetailMarkup(item) {
   const likes = publicLikesOf(item);
   const liked = publicViewerLiked(item);
   const localCopy = publicCopyFor(item.id);
+  const ownOriginal = item.isOwn ? ownPublicOriginalFor(item.id) : null;
   const copyCurrent = publicCopyIsCurrent(localCopy, item);
   const league = publicPlanLeague(item);
   const description = String(plan.description || '').trim();
@@ -1722,12 +1733,17 @@ function publicDetailMarkup(item) {
   } else {
     likeArea = '<span class="atlas-public-like-note">Copy this plan to your Atlas first. After you try it, you can like it here.</span>';
   }
-  const copyAction = localCopy
-    ? `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-update="${esc(item.id)}">Update my copy</button>`
-    : `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-copy="${esc(item.id)}">Copy to my plans</button>`;
-  const copyStatus = localCopy
-    ? `<span class="atlas-public-hint">${copyCurrent ? 'Your copy is up to date.' : 'The creator has posted a newer version.'}</span>`
-    : '';
+  let copyAction;
+  let copyStatus = '';
+  if (item.isOwn && ownOriginal) {
+    copyAction = `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-update-own="${esc(item.id)}">Update public listing</button>`;
+    copyStatus = '<span class="atlas-public-hint">Pushes your latest saved plan to this same listing and keeps its likes.</span>';
+  } else if (localCopy) {
+    copyAction = `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-update="${esc(item.id)}">Update my copy</button>`;
+    copyStatus = `<span class="atlas-public-hint">${copyCurrent ? 'Your copy is up to date.' : 'The creator has posted a newer version.'}</span>`;
+  } else {
+    copyAction = `<button class="atlas-btn atlas-btn-accent" type="button" data-atlas-public-copy="${esc(item.id)}">Copy to my plans</button>`;
+  }
   const report = item.isOwn ? '' : `<button class="atlas-btn atlas-public-report" type="button" data-atlas-public-report="${esc(item.id)}"${item.reported ? ' disabled' : ''}>${item.reported ? 'Reported' : 'Report'}</button>`;
   return `<div class="atlas-public-detail-top">
       <div>
@@ -1870,6 +1886,8 @@ function handlePublicDetailClick(event) {
   if (like) { void likePublicPlan(like.dataset.atlasPublicLike); return; }
   const report = event.target.closest('[data-atlas-public-report]');
   if (report) { openPublicReport(report.dataset.atlasPublicReport); return; }
+  const ownUpdate = event.target.closest('[data-atlas-public-update-own]');
+  if (ownUpdate) { void updateOwnPublicListing(ownUpdate.dataset.atlasPublicUpdateOwn); return; }
   const update = event.target.closest('[data-atlas-public-update]');
   if (update) { void updatePublicCopy(update.dataset.atlasPublicUpdate); return; }
   const copy = event.target.closest('[data-atlas-public-copy]');
@@ -2062,6 +2080,57 @@ async function updatePublicCopy(id) {
   if (next.share?.url) scheduleSharePayloadSync();
   renderPublicPlans();
   toast('Your copy was updated to the latest version.');
+}
+
+async function pushCurrentPublicListingUpdate() {
+  if (isViewer || !current?.share?.publicAt || !current.share.editToken) return;
+  const button = $('atlas-code-update-public');
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Updating…';
+  try {
+    await persist(true);
+    const synced = await syncSharePayloadNow();
+    if (!synced) return;
+    if (!$('atlas-public-backdrop').hidden) await loadPublicPlans();
+    updateShareDialogPublic();
+    $('atlas-code-copy').textContent = 'Your Public Plan was updated with this latest saved version. The listing, likes and creator stay the same.';
+    toast('Public listing updated.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Update public listing';
+  }
+}
+
+async function updateOwnPublicListing(publicId) {
+  if (publicState.ownUpdatingId) return;
+  const item = publicState.items.find((entry) => entry.id === publicId);
+  const original = ownPublicOriginalFor(publicId);
+  if (!item || !original?.share?.url || !original.share.editToken) {
+    toast('The original saved plan for this listing is not available to update.');
+    return;
+  }
+  publicState.ownUpdatingId = publicId;
+  try {
+    if (current?.id !== original.id) {
+      await persist(true);
+      const originalGame = planGameOf(original);
+      if (originalGame !== atlasGame) await switchAtlasGame(originalGame);
+      await selectPlan(original.id);
+    } else {
+      await persist(true);
+    }
+    if (!current?.share?.editToken) {
+      toast('The edit key for this public listing is missing from the saved plan.');
+      return;
+    }
+    if (!(await syncSharePayloadNow())) return;
+    if (!$('atlas-public-backdrop').hidden) await loadPublicPlans();
+    renderPublicPlans();
+    toast('Public listing updated with your latest saved plan.');
+  } finally {
+    publicState.ownUpdatingId = '';
+  }
 }
 
 async function boot() {

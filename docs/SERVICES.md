@@ -151,8 +151,10 @@ escrow, chat, account access, or real-money trading.
 - **Listings are not deleted when someone goes offline.** Default board /
   "Available now" hides stale/AFK sellers; an "All" or seller view can show
   them offline with last seen. This is more useful and less confusing than
-  listings vanishing mid-click. Listings auto-expire (default 48 h, refreshable)
-  and can be paused by the seller.
+  listings vanishing mid-click. Carries last 1 h and crafting/bulk listings last
+  24 h (refreshable); sellers can also pause them. A full carry hides
+  automatically and stays reusable as a Full/standby listing until the poster
+  reposts it (see below).
 - Server computes availability as:
   `fresh heartbeat AND in_game AND accepting AND NOT afk AND listing.status='open'`.
 - Presence is one overwritten row per user; **no history**, no exact location.
@@ -197,8 +199,16 @@ older clients but is not sent or displayed by the current desktop client.
 - **Carries** — `target` (required, ≤ 80: boss/encounter, trial, level range,
   map/waystone, challenge, or "Other" label), `lootRule`
   (`your_loot` / `carry_keeps` / `split`; required for boss/trial, otherwise
-  `not_applicable`), `spots` (0–6 open spots, optional; 0 = full after party
-  joins), `partyMembers`/capacity tracked client-side for auto-sync.
+  `not_applicable`), and a `spots` base allowance of **0–5** (1–5 required when
+  posting; editable to 0–5). The poster's base allowance is stored separately
+  from `details.spots`, which is the derived number of currently open spots.
+  Nyxih records real party membership per accepted/invited buyer character:
+  `open = max(0, baseSpots − partyJoined)`. Only the poster's Client.txt
+  **`has joined the party` / `has left the party`** lines count; area
+  joins/leaves, disconnects, accepts and sent invites never change the count.
+  Repeating a join line is idempotent. Editing the allowance replaces the base
+  and recalculates immediately. `partyJoined` and `baseSpots` are returned on
+  listing objects; member identities are not public.
   - Boss carry: target boss/encounter; loot rule; spots.
   - Trial carry: target trial (PoE 1 lab / PoE 2 Sekhemas or Chaos); loot rule;
     spots.
@@ -317,9 +327,11 @@ automatically in the game.
    title, Nyxih divider, one line
    `@From Buyer: Requested to join "<listing>" for "<price>"`, then two buttons:
    - **Invite** — accepts and queues exactly one `/invite BuyerCharacter`
-     command. The buyer accepts the in-game party invite manually. When the
-     invited buyer joins or leaves the seller's area, Client.txt area
-     join/leave lines adjust the listing's open spots automatically.
+     command. The buyer accepts the in-game party invite manually. Invites and
+     accepts never reserve or change spots. When that buyer *actually joins or
+     leaves the party* — and only then — the poster's Client.txt party lines
+     update the open spots automatically. Area joins/leaves and disconnects are
+     deliberately ignored.
    - **Decline** — marks declined and queues one whisper:
      `/w Buyer Your request for "<listing>" was declined.` (one game action on
      that click; copy fallback if direct send fails).
@@ -338,6 +350,16 @@ automatically in the game.
    way the request becomes `completed` and unlocks the review. Unconfirmed
    requests auto-close after ~24 h. The seller's Done click is a server state
    change, not a game action.
+7. **Full → hidden → Repost.** When a real party join makes the derived open
+   spots reach 0, the listing becomes `status='full'`: it is removed from the
+   board, rejects new requests and no longer expires. When a real party leave
+   makes at least one spot open, it stays `full` but shows the poster **Ready
+   to repost**. **Repost** (`POST /listings/:id/repost`) reopens the same
+   listing with its base allowance, details, reviews and history; it resets
+   the one-hour lifetime and bump order without the normal 30-minute refresh
+   cooldown. A manual Edit spots replaces the base allowance (0–5) and
+   recalculates the displayed/open count. Capacity is never reserved on
+   accept/invite; only tracked party membership consumes a spot.
 
 ### Wire format and safety
 
@@ -408,7 +430,13 @@ window.
   as the listing. The desktop client never sends `region`; the backend may
   still accept it from older clients.
 - `POST /listings` (max 5 active per account), `PATCH /listings/:id`,
-  `DELETE /listings/:id`, `POST /listings/:id/bump`.
+  `DELETE /listings/:id`, `POST /listings/:id/bump`,
+  `POST /listings/:id/repost`, and `POST /listings/party-event`
+  `{character, action: join|leave}`. The last route is called by the poster's
+  Client.txt bridge; it verifies the character matches an accepted/invited
+  request for a join, records membership, derives open spots, and marks the
+  listing full at zero. Leaves match recorded membership even after the request
+  is no longer active.
 - `POST /listings/:id/request` — create a request + code + whisper text;
   validates buyer and seller are in game in the listing's league, seller is
   available, one active request per buyer/listing, 10 s request cooldown and
@@ -487,8 +515,9 @@ the rest of Nyxih keeps working.
     review prompt, report/reviews/help modals) using sample data.
   - **0.103.4:** readable type scale; whisper wording
     `/w Character requests: …` with **Send request**; required title; boss/trial
-    dropdowns from proper name lists; open-spot editing + auto join/leave sync
-    (backend now accepts spots 0–6); bulk item + price icons from the cached
+    dropdowns from proper name lists; open-spot editing + early auto join/leave
+    sync (later superseded by the 0–5 base allowance and party-only tracking);
+    bulk item + price icons from the cached
     trade catalog; passive Client.txt bridge for AFK/return and area
     joins/leaves; price-input caret fix. Details:
     [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md).

@@ -418,18 +418,24 @@ test('Services live smoke contract: review, report, listings lifecycle, party sy
     const resumedBoard = await h.bridge.board({ available: 0, limit: 50 });
     assert.equal(resumedBoard.listings.some((listing) => listing.id === SMOKE_IDS.ownListing), true);
 
-    // Open spots: manual edit works; accepted-buyer area join/leave decrements/increments.
+    // Open spots: manual edit works; only accepted-buyer PARTY join/leave changes them.
     const spots = await h.bridge.setListingSpots(SMOKE_IDS.ownListing, 4);
     assert.equal(spots.ok, true, JSON.stringify(spots));
     assert.equal(spots.listing.details.spots, 4);
     const spotsNow = () => h.transport.snapshot().listings.find((row) => row.id === SMOKE_IDS.ownListing).details.spots;
-    const join = await h.bridge.handleLogEvent(h.transport.areaEvent('join', SMOKE_IDS.incomingRequest, 'Astra'));
+    const areaJoin = await h.bridge.handleLogEvent(h.transport.areaEvent('join', SMOKE_IDS.incomingRequest, 'Astra'));
+    assert.equal(areaJoin.ignored, true);
+    assert.equal(spotsNow(), 4, 'area joins do not change spots');
+    const join = await h.bridge.handleLogEvent(h.transport.partyEvent('join', SMOKE_IDS.incomingRequest, 'Astra'));
     assert.equal(join.ok, true, JSON.stringify(join));
     assert.equal(spotsNow(), 3);
-    const leave = await h.bridge.handleLogEvent(h.transport.areaEvent('leave', SMOKE_IDS.incomingRequest, 'Astra'));
+    const areaLeave = await h.bridge.handleLogEvent(h.transport.areaEvent('leave', SMOKE_IDS.incomingRequest, 'Astra'));
+    assert.equal(areaLeave.ignored, true);
+    assert.equal(spotsNow(), 3, 'area leaves do not change spots');
+    const leave = await h.bridge.handleLogEvent(h.transport.partyEvent('leave', SMOKE_IDS.incomingRequest, 'Astra'));
     assert.equal(leave.ok, true, JSON.stringify(leave));
     assert.equal(spotsNow(), 4);
-    const duplicate = await h.bridge.handleLogEvent(h.transport.areaEvent('leave', SMOKE_IDS.incomingRequest, 'Astra'));
+    const duplicate = await h.bridge.handleLogEvent(h.transport.partyEvent('leave', SMOKE_IDS.incomingRequest, 'Astra'));
     assert.equal(duplicate.ok, true);
     assert.equal(spotsNow(), 4, 'duplicate leave does not inflate spots');
 
@@ -812,7 +818,7 @@ test('Services live smoke contract: audit encodes the live-wired Services checks
   for (const phrase of [
     'Services live bridge, menu, window, IPC, preload and tray wiring are in place',
     'Services live request wording, carry pickers, spot editing, title validation and icon pickers are in place',
-    'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
+    'Services AFK and party-only auto-sync run through the live Client.txt bridge without sending game input',
     'Services token and network stay in the main process; renderers never see the token or call the API',
     'Cloudflare backend moved to the private nyxih-services repo; public repo keeps only the client bridge and public contract',
     'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',

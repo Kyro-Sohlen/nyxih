@@ -200,6 +200,7 @@ contextBridge.exposeInMainWorld('nyxih', {
     ipcRenderer.invoke('nyxih:services:update-listing', String(id || ''), payload || {}),
   servicesDeleteListing: (id) => ipcRenderer.invoke('nyxih:services:delete-listing', String(id || '')),
   servicesBumpListing: (id) => ipcRenderer.invoke('nyxih:services:bump-listing', String(id || '')),
+  servicesRepostListing: (id) => ipcRenderer.invoke('nyxih:services:repost-listing', String(id || '')),
   servicesPauseListing: (id, paused) =>
     ipcRenderer.invoke('nyxih:services:pause-listing', String(id || ''), paused !== false),
   servicesSetListingSpots: (id, spots) =>

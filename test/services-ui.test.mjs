@@ -131,12 +131,17 @@ function listingRaw(overrides = {}) {
     },
     reviews: { positive: 12, negative: 1, total: 13, positivePct: 92, completedRequests: 15 }
   };
-  return {
+  const merged = {
     ...base,
     ...overrides,
     seller: { ...base.seller, ...(overrides.seller || {}) },
     reviews: { ...base.reviews, ...(overrides.reviews || {}) }
   };
+  if (merged.category === 'carries' && overrides.baseSpots === undefined) {
+    merged.baseSpots = Number(overrides.details?.spots ?? base.details.spots);
+  }
+  if (overrides.partyJoined === undefined) merged.partyJoined = 0;
+  return merged;
 }
 
 function myListingRaw(overrides = {}) {
@@ -148,7 +153,12 @@ function myListingRaw(overrides = {}) {
     details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 2 },
     seller: { id: 'usr_me', displayName: 'MeChar', character: 'MeChar', characterClass: 'Stormweaver', level: 92 }
   });
-  return { ...base, ...overrides, seller: { ...base.seller, ...(overrides.seller || {}) } };
+  const merged = { ...base, ...overrides, seller: { ...base.seller, ...(overrides.seller || {}) } };
+  if (merged.category === 'carries' && overrides.baseSpots === undefined) {
+    merged.baseSpots = Number(overrides.details?.spots ?? base.details.spots);
+  }
+  if (overrides.partyJoined === undefined) merged.partyJoined = 0;
+  return merged;
 }
 
 function sellerRequestRaw(overrides = {}) {
@@ -310,7 +320,7 @@ function loadServicesWindow(nyxih = {}) {
       loadGggCharacters, loginGgg, selectPostCharacter, syncIdentityRosterSelection,
       rosterCharacters, rosterLabel, chooseClientLogFile, postCharacterMarkup,
       openRequestModal, sendPreparedRequest, closeModal, setPresence, publishListing,
-      bumpListing, togglePauseListing, openSpotsModal, saveSpots, deleteListing,
+      bumpListing, repostListing, togglePauseListing, openSpotsModal, saveSpots, deleteListing,
       openReviews, fetchReviews, openReport, submitReport, acknowledgeWarning, requestAction, reviewDraftFor,
       submitReview, skipReview, handleClick, handleChange, handleInput, applyPayload,
       loadSkippedReviews, updatePostPreview
@@ -449,6 +459,7 @@ test('Services window and incoming popup are live-wired with no sample data or p
     'servicesCreateListing',
     'servicesDeleteListing',
     'servicesBumpListing',
+    'servicesRepostListing',
     'servicesPauseListing',
     'servicesSetListingSpots',
     'servicesRequests',
@@ -2074,7 +2085,7 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   assert.deepEqual(plain(calls.at(-1)[1].details), { bulkType: 'beasts', quantity: 5, unit: 'Black Mórrigan' });
   assert.equal(calls.at(-1)[1].game, 'poe1');
 
-  // Carries validation: spots must be 1–6; boss/trial require a loot rule; target required.
+  // Carries validation: spots must be 1–5; boss/trial require a loot rule; target required.
   svc.state.tab = 'post';
   Object.assign(svc.state.postDraft, { category: 'carries', subtype: 'boss', title: 'Boss run', description: 'Desc', target: '', spots: '2', lootRule: 'your_loot' });
   await svc.publishListing();
@@ -2082,7 +2093,7 @@ test('Publishing maps the draft to the backend listing payload and shows server 
   svc.state.postDraft.target = 'The Arbiter';
   svc.state.postDraft.spots = '9';
   await svc.publishListing();
-  assert.match(svc.state.postError, /between 1 and 6 open spots/);
+  assert.match(svc.state.postError, /between 1 and 5 open spots/);
   svc.state.postDraft.spots = '2';
   svc.state.postDraft.lootRule = 'nonsense';
   await svc.publishListing();
@@ -2404,6 +2415,7 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
   const calls = [];
   let myListings = [myListingRaw()];
   let bumpResult = { ok: false, error: { code: 'bump_cooldown', message: 'You can refresh a carry listing every 30 minutes.' } };
+  let repostResult = null;
   let pauseResult = null;
   let spotsResult = null;
   let deleteResult = { ok: true };
@@ -2415,6 +2427,10 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
     servicesBumpListing: async (id) => {
       calls.push(['bump', id]);
       return bumpResult;
+    },
+    servicesRepostListing: async (id) => {
+      calls.push(['repost', id]);
+      return repostResult;
     },
     servicesPauseListing: async (id, paused) => {
       calls.push(['pause', id, paused]);
@@ -2443,7 +2459,7 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
   assert.match(html, /data-action="pause-listing"/);
   assert.match(html, /data-action="delete-listing"/);
   assert.match(html, /data-action="bump-listing"[^>]*>Refresh/);
-  assert.match(html, /Carries expire after 1 hour and can be manually refreshed every 30 minutes; bulk exchange and crafting services expire after 24 hours/);
+  assert.match(html, /Carries last 1 hour and can be refreshed every 30 minutes; bulk exchange and crafting services last 24 hours/);
   assert.match(html, />Pause</);
   assert.match(html, /server-enforced/);
 
@@ -2485,20 +2501,20 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
   svc.openSpotsModal('lst_own');
   html = svc.renderSpotsModal();
   assert.match(html, /id="spots-value"/);
-  assert.match(html, /Open-spot sync|Auto-sync/);
+  assert.match(html, /total free-spot allowance/);
   assert.doesNotMatch(html, /Preview join|Preview leave/);
   assert.match(html, /data-action="save-spots"/);
   svc.state.spotsDraft.value = '4';
-  spotsResult = { ok: false, error: { code: 'invalid_request', message: 'details.spots must be an integer from 0 to 6' } };
+  spotsResult = { ok: false, error: { code: 'invalid_request', message: 'details.spots must be an integer from 0 to 5' } };
   await svc.saveSpots();
   assert.deepEqual(plain(calls.at(-1)), ['spots', 'lst_own', 4]);
-  assert.match(svc.state.spotsError, /integer from 0 to 6/);
-  assert.match(svc.renderSpotsModal(), /integer from 0 to 6/);
+  assert.match(svc.state.spotsError, /integer from 0 to 5/);
+  assert.match(svc.renderSpotsModal(), /integer from 0 to 5/);
   spotsResult = { ok: true, listing: myListingRaw({ details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 4 } }) };
   myListings = [myListingRaw({ details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 4 } })];
   await svc.saveSpots();
   assert.equal(svc.state.modal, null);
-  assert.match(svc.state.notice.text, /Open spots updated to 4/);
+  assert.match(svc.state.notice.text, /Free spot allowance updated to 4/);
   assert.equal(svc.state.myListings[0].details.spots, 4);
   svc.flushTimers();
 
@@ -2523,6 +2539,60 @@ test('My listings pause/resume, bump, spots and delete go through IPC with serve
   await svc.deleteListing('lst_own');
   assert.equal(svc.state.notice.kind, 'error');
   assert.match(svc.state.notice.text, /Listing not found/);
+  svc.flushTimers();
+
+  // A full carry is hidden, keeps its base allowance, and only offers Repost
+  // after a real party leave returns an open spot. Repost reuses the listing.
+  myListings = [myListingRaw({
+    status: 'full',
+    baseSpots: 2,
+    partyJoined: 2,
+    expiresAt: nowSec() - 60,
+    details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 0 }
+  })];
+  await svc.loadMyListings({ silent: true });
+  html = svc.renderMyListings();
+  assert.match(html, /Full — hidden/);
+  assert.match(html, /0 open spots/);
+  assert.match(html, /data-action="repost-listing"[^>]*disabled/);
+  assert.match(html, /Repost becomes available when a party member leaves/);
+  assert.doesNotMatch(html, /data-action="bump-listing"/);
+  assert.doesNotMatch(html, /data-action="pause-listing"/);
+
+  myListings = [myListingRaw({
+    status: 'full',
+    baseSpots: 2,
+    partyJoined: 1,
+    expiresAt: nowSec() - 60,
+    details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 1 }
+  })];
+  await svc.loadMyListings({ silent: true });
+  html = svc.renderMyListings();
+  assert.match(html, /Ready to repost/);
+  assert.match(html, /1 open spot/);
+  assert.match(html, /data-action="repost-listing"/);
+  assert.doesNotMatch(html, /data-action="repost-listing"[^>]*disabled/);
+
+  repostResult = { ok: false, error: { code: 'listing_full', message: 'No party spot is open yet. Wait for someone to leave the party.' } };
+  await svc.repostListing('lst_own');
+  assert.deepEqual(plain(calls.at(-1)), ['repost', 'lst_own']);
+  assert.equal(svc.state.notice.kind, 'error');
+  assert.match(svc.state.notice.text, /No party spot is open/);
+  svc.flushTimers();
+
+  myListings = [myListingRaw({
+    status: 'open',
+    baseSpots: 2,
+    partyJoined: 1,
+    details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 1 }
+  })];
+  repostResult = { ok: true, listing: myListings[0] };
+  await svc.repostListing('lst_own');
+  assert.deepEqual(plain(calls.at(-1)), ['repost', 'lst_own']);
+  assert.match(svc.state.notice.text, /Carry reposted/);
+  html = svc.renderMyListings();
+  assert.match(html, /Open/);
+  assert.doesNotMatch(html, /data-action="repost-listing"/);
   svc.flushTimers();
 
   // Expired listings are not bumpable/pausable and say so.
@@ -3108,6 +3178,7 @@ test('Services main, IPC, preload, tray and overlay wiring are present', () => {
     'servicesCreateListing',
     'servicesDeleteListing',
     'servicesBumpListing',
+    'servicesRepostListing',
     'servicesPauseListing',
     'servicesSetListingSpots',
     'servicesRequests',

@@ -508,6 +508,9 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:services:bump-listing', (_event, id) =>
     callServices(ctx.servicesBumpListing, String(id || ''))
   );
+  ipcMain.handle('nyxih:services:repost-listing', (_event, id) =>
+    callServices(ctx.servicesRepostListing, String(id || ''))
+  );
   ipcMain.handle('nyxih:services:pause-listing', (_event, id, paused) =>
     callServices(ctx.servicesPauseListing, String(id || ''), paused !== false)
   );

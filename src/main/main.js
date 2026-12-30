@@ -183,7 +183,7 @@ function smokeAtlasPublicApi(action, arg, value) {
     const source = state.plans.find((plan) => plan.id === state.activePlanId) || state.plans[0];
     const seedLeague = savedTradeLeague(settingsStore.get(), source?.game === 'poe1' ? 'poe1' : 'poe2') || 'Conquerors of Wraeclast';
     for (const [index, name, author, likes] of [[1, 'Community Breach Farm', 'CommunityTester', 7], [2, 'Community Delirium Rush', 'AtlasNerd', 3]]) {
-      const id = `ts_${String(index).padStart(24, '0')}`;
+      const id = `ts_${'e'.repeat(22)}0${index}`;
       const stamp = `2026-12-27T18:3${index}:00.000Z`;
       smokeAtlasPublicPlans.set(id, {
         id, authorName: author, createdAt: stamp, updatedAt: stamp, publishedAt: stamp,
@@ -222,14 +222,51 @@ function smokeAtlasPublicApi(action, arg, value) {
   }
   if (action === 'publish') {
     const options = value && typeof value === 'object' ? value : {};
+    const id = String(arg || '');
+    const state = atlasStore.read(app.getPath('userData'));
+    const active = state.plans.find((plan) => plan.id === state.activePlanId) || state.plans[0];
+    const authorName = options.useGggAccountName ? 'SmokeAccount#1234' : 'SmokeCharacter';
+    const stamp = new Date().toISOString();
+    const existing = smokeAtlasPublicPlans.get(id);
+    if (active) {
+      const plan = JSON.parse(JSON.stringify(active));
+      delete plan.share;
+      if (existing) {
+        existing.authorName = authorName;
+        existing.updatedAt = stamp;
+        existing.plan = plan;
+        existing.league = String(plan.league || '');
+      } else {
+        smokeAtlasPublicPlans.set(id, {
+          id,
+          authorName,
+          createdAt: stamp,
+          updatedAt: stamp,
+          // Keep the fixture's own listing behind the two seeded community
+          // plans for deterministic "new" ordering in the existing smoke flow.
+          publishedAt: '2026-12-27T18:20:00.000Z',
+          likes: 0,
+          rangeLikes: 0,
+          viewerLiked: false,
+          votes: { up: 0, down: 0, score: 0, total: 0 },
+          viewerVote: 0,
+          isOwn: true,
+          league: String(plan.league || ''),
+          plan
+        });
+      }
+    }
     return {
       ok: true,
-      authorName: options.useGggAccountName ? 'SmokeAccount#1234' : 'SmokeCharacter',
+      authorName,
       authorNameMode: options.useGggAccountName ? 'ggg_account' : 'character',
-      publishedAt: new Date().toISOString()
+      publishedAt: existing?.publishedAt || stamp
     };
   }
-  if (action === 'unpublish') return { ok: true };
+  if (action === 'unpublish') {
+    smokeAtlasPublicPlans.delete(String(arg || ''));
+    return { ok: true };
+  }
   if (action === 'report') {
     const input = arg && typeof arg === 'object' ? arg : {};
     const item = smokeAtlasPublicPlans.get(String(input.targetId || ''));
@@ -6427,6 +6464,12 @@ async function start() {
       }
       stored.payload = JSON.parse(JSON.stringify(payload.payload));
       stored.updatedAt = new Date().toISOString();
+      const publicItem = smokeAtlasPublicPlans.get(id);
+      if (publicItem && stored.payload?.plan) {
+        publicItem.plan = JSON.parse(JSON.stringify(stored.payload.plan));
+        publicItem.updatedAt = stored.updatedAt;
+        publicItem.league = String(stored.payload.plan.league || '');
+      }
       return { ok: true, id, url: stored.url, updatedAt: stored.updatedAt };
     }
     try { return await tradeShares.updateShare(payload); } catch (error) { return { ok: false, error: { code: error?.code || 'share_update_failed', message: error?.message || 'Could not update the shared Atlas strategy.' } }; }
@@ -6521,6 +6564,7 @@ async function start() {
     servicesUpdateListing: (id, payload) => servicesBridgeCall('updateListing', id, payload || {}),
     servicesDeleteListing: (id) => servicesBridgeCall('deleteListing', id),
     servicesBumpListing: (id) => servicesBridgeCall('bumpListing', id),
+    servicesRepostListing: (id) => servicesBridgeCall('repostListing', id),
     servicesPauseListing: (id, paused) => servicesBridgeCall('pauseListing', id, paused),
     servicesSetListingSpots: (id, spots) => servicesBridgeCall('setListingSpots', id, spots),
     servicesRequests: () => servicesBridgeCall('requests'),
@@ -12983,7 +13027,7 @@ let priceTrapOk = false;
       atlasPublicUi.documentTitle = await atlasEval('document.title');
       await atlasEval("document.getElementById('atlas-public-open').click(); true");
       atlasPublicUi.opened = await smokeWaitFor(
-        () => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 2"),
+        () => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 3"),
         6000
       );
       if (!atlasPublicUi.opened) throw new Error('Public Plans did not load the public plan list');
@@ -13004,6 +13048,30 @@ let priceTrapOk = false;
       atlasPublicUi.rangeVisible = await atlasEval("Boolean(document.querySelector('.nyxih-select-atlas-public-range')) && !document.querySelector('.nyxih-select-atlas-public-range').hidden");
       atlasPublicUi.rangeOptions = await atlasEval("Array.from(document.getElementById('atlas-public-range').options).map((option) => option.value + ':' + option.textContent).join('|')");
       atlasPublicUi.hasLeagueFilter = await atlasEval("Boolean(document.getElementById('atlas-public-league')) && document.getElementById('atlas-public-league').options.length >= 2");
+      const publicLeagueChoices = await atlasEval("Array.from(document.getElementById('atlas-public-league').options).map((option) => ({ value: option.value, text: option.textContent.trim() }))");
+      const publicLeagueCurrent = await atlasEval("document.getElementById('atlas-public-league').value");
+      const publicLeagueOther = publicLeagueChoices.find((entry) => entry.value && entry.value !== publicLeagueCurrent) || null;
+      atlasPublicUi.leagueFilterOther = publicLeagueOther?.text || '';
+      if (publicLeagueOther) {
+        await atlasEval("document.querySelector('.nyxih-select-atlas-public-league .nyxih-select-button').click(); true");
+        atlasPublicUi.leagueFilterMenu = await smokeWaitFor(
+          () => atlasEval("(() => { const menu = document.querySelector('.nyxih-select-atlas-public-league .nyxih-select-menu'); if (!menu || menu.hidden) return false; const rect = menu.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= window.innerHeight + 1; })()"),
+          2000
+        );
+        atlasPublicUi.leagueFilterChose = await atlasEval(
+          `(() => { const button = [...document.querySelectorAll('.nyxih-select-atlas-public-league .nyxih-select-option')].find((entry) => entry.textContent.trim() === ${JSON.stringify(publicLeagueOther.text)}); if (!button) return false; button.click(); return true; })()`
+        );
+        atlasPublicUi.leagueFilterZero = await smokeWaitFor(
+          () => atlasEval(`document.getElementById('atlas-public-league').value === ${JSON.stringify(publicLeagueOther.value)} && document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 0 && (document.querySelector('#atlas-public-list .atlas-public-empty')?.textContent || '').includes('No public plans in this league')`),
+          3000
+        );
+        await atlasEval("document.querySelector('.nyxih-select-atlas-public-league .nyxih-select-button').click(); true");
+        atlasPublicUi.leagueFilterAllChose = await atlasEval("(() => { const button = [...document.querySelectorAll('.nyxih-select-atlas-public-league .nyxih-select-option')].find((entry) => entry.textContent.trim() === 'All leagues'); if (!button) return false; button.click(); return true; })()");
+        atlasPublicUi.leagueFilterRestored = await smokeWaitFor(
+          () => atlasEval("document.getElementById('atlas-public-league').value === '' && document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 3"),
+          3000
+        );
+      }
       await atlasEval("(() => { const select = document.getElementById('atlas-public-range'); select.value = '7'; select.dispatchEvent(new Event('change', { bubbles: true })); return true; })()");
       atlasPublicUi.rangeSelected = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-public-range').value === '7'"), 2500);
       await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = 'atlasnerd'; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
@@ -13012,7 +13080,7 @@ let priceTrapOk = false;
         4000
       );
       await atlasEval("(() => { const input = document.getElementById('atlas-public-search'); input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); return true; })()");
-      await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 2"), 4000);
+      await smokeWaitFor(() => atlasEval("document.querySelectorAll('#atlas-public-list .atlas-public-item').length === 3"), 4000);
       const atlasPublicTargetId = await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-report]')?.dataset.atlasPublicReport || ''");
       atlasPublicUi.targetId = atlasPublicTargetId;
       atlasPublicUi.likesBefore = await atlasEval("Number(document.querySelector('#atlas-public-detail .atlas-public-liked-total b')?.textContent || '0')");
@@ -13101,13 +13169,77 @@ let priceTrapOk = false;
       atlasPublicUi.leagueSelected = atlasLeagueUi.value;
       const atlasOtherLeague = atlasLeagueUi.options.find((value) => value && value !== atlasLeagueUi.value) || '';
       if (atlasOtherLeague) {
-        await atlasEval(`(() => { const select = document.getElementById('atlas-league-select'); select.value = ${JSON.stringify(atlasOtherLeague)}; select.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+        const atlasOtherLeagueLabel = await atlasEval(
+          `(() => { const select = document.getElementById('atlas-league-select'); return [...select.options].find((option) => option.value === ${JSON.stringify(atlasOtherLeague)})?.textContent.trim() || ''; })()`
+        );
+        await atlasEval("document.querySelector('.nyxih-select-atlas-league-select .nyxih-select-button').click(); true");
+        atlasPublicUi.leagueMenuOpen = await smokeWaitFor(
+          () => atlasEval("(() => { const menu = document.querySelector('.nyxih-select-atlas-league-select .nyxih-select-menu'); if (!menu || menu.hidden) return false; const rect = menu.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= window.innerHeight + 1; })()"),
+          2000
+        );
+        atlasPublicUi.leagueOptionClicked = await atlasEval(
+          `(() => { const button = [...document.querySelectorAll('.nyxih-select-atlas-league-select .nyxih-select-option')].find((entry) => entry.textContent.trim() === ${JSON.stringify(atlasOtherLeagueLabel)}); if (!button) return false; button.click(); return true; })()`
+        );
         atlasPublicUi.leagueSaved = await smokeWaitFor(() => {
           const savedNow = atlasStore.read(app.getPath('userData'));
           return savedNow.plans.find((plan) => plan.id === atlasPublicUi.copyId)?.league === atlasOtherLeague;
         }, 3000);
         atlasPublicUi.leagueValue = atlasOtherLeague;
       } else { atlasPublicUi.leagueSaved = false; }
+
+      // Updating your own Public Plan must push the latest saved original to
+      // the same listing (same id/likes) without removing and republishing.
+      const ownPublicItem = [...smokeAtlasPublicPlans.values()].find((item) => item.isOwn);
+      const ownPublicId = ownPublicItem?.id || '';
+      atlasPublicUi.ownPublicId = ownPublicId;
+      if (ownPublicItem) {
+        const ownOriginal = atlasStore.read(app.getPath('userData')).plans.find((plan) => plan.id === ownPublicItem.plan?.id);
+        const ownOriginalName = ownOriginal?.name || ownPublicItem.plan?.name || '';
+        const ownNamePick = ownOriginalName ? await chooseAtlas(ownOriginalName) : null;
+        atlasPublicUi.ownOriginalSelected = Boolean(ownNamePick?.clicked) && await smokeWaitFor(async () => readActiveAtlas()?.id === ownOriginal?.id, 5000);
+        if (atlasPublicUi.ownOriginalSelected) {
+          const ownUpdatedDescription = 'Smoke own public listing update.';
+          await atlasEval("document.getElementById('atlas-description-open')?.click(); true");
+          const ownDialogOpen = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-description-dialog')?.open === true"), 2000);
+          if (ownDialogOpen) {
+            await atlasEval(`(() => { const field = document.getElementById('atlas-description-editor'); field.value = ${JSON.stringify(ownUpdatedDescription)}; field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+            await atlasEval("document.getElementById('atlas-description-save').click(); true");
+            atlasPublicUi.ownDescriptionSaved = await smokeWaitFor(() => readActiveAtlas()?.description === ownUpdatedDescription, 3000);
+          }
+          const ownBefore = smokeAtlasPublicPlans.get(ownPublicId);
+          const ownLikesBefore = ownBefore?.likes;
+          const ownPublishedBefore = ownBefore?.publishedAt;
+          const ownMapSizeBefore = smokeAtlasPublicPlans.size;
+          await atlasEval("document.getElementById('atlas-public-open').click(); true");
+          atlasPublicUi.ownPublicOpened = await smokeWaitFor(
+            () => atlasEval(`Boolean(document.querySelector('#atlas-public-list .atlas-public-item[data-atlas-public-id="${ownPublicId}"]'))`),
+            5000
+          );
+          if (atlasPublicUi.ownPublicOpened) {
+            await atlasEval(`document.querySelector('#atlas-public-list .atlas-public-item[data-atlas-public-id="${ownPublicId}"] .atlas-public-pick').click(); true`);
+            atlasPublicUi.ownPublicDetail = await smokeWaitFor(
+              () => atlasEval("Boolean(document.querySelector('#atlas-public-detail [data-atlas-public-update-own]')) && (document.querySelector('#atlas-public-detail .atlas-public-like-note')?.textContent || '').includes('This is your public plan.') && !document.querySelector('#atlas-public-detail [data-atlas-public-copy]') && !document.querySelector('#atlas-public-detail [data-atlas-public-update]')"),
+              3000
+            );
+            await capture(atlasWindow, 'atlas-own-public-update');
+            const ownUpdatedAtBeforeClick = smokeAtlasPublicPlans.get(ownPublicId)?.updatedAt;
+            await atlasEval("document.querySelector('#atlas-public-detail [data-atlas-public-update-own]').click(); true");
+            atlasPublicUi.ownUpdated = await smokeWaitFor(() => {
+              const item = smokeAtlasPublicPlans.get(ownPublicId);
+              return Boolean(item) &&
+                item.plan?.description === ownUpdatedDescription &&
+                item.updatedAt !== ownUpdatedAtBeforeClick &&
+                item.likes === ownLikesBefore &&
+                item.publishedAt === ownPublishedBefore &&
+                smokeAtlasPublicPlans.size === ownMapSizeBefore;
+            }, 5000);
+            atlasPublicUi.ownUpdateNotice = await atlasEval("document.querySelector('.atlas-toast')?.textContent || ''");
+            atlasPublicUi.ownDetailAfter = await atlasEval("document.querySelector('#atlas-public-detail .atlas-public-description')?.textContent || ''");
+            await atlasEval("document.getElementById('atlas-public-close').click(); true");
+            atlasPublicUi.ownPublicClosed = await smokeWaitFor(() => atlasEval("document.getElementById('atlas-public-backdrop').hidden"), 2000);
+          }
+        }
+      }
       const atlasRestoreB = await chooseAtlas('Smoke Atlas Farm B Updated');
       atlasPublicUi.restoredPlanB = Boolean(atlasRestoreB?.clicked) && await smokeWaitFor(async () => readActiveAtlas()?.id === planB.id, 5000);
       atlasUiDetails.public = atlasPublicUi;
@@ -13131,6 +13263,11 @@ let priceTrapOk = false;
           atlasPublicUi.rangeOptions.includes('|14:Last 14 days') &&
           atlasPublicUi.rangeOptions.includes('|28:Last 28 days') &&
           atlasPublicUi.hasLeagueFilter &&
+          atlasPublicUi.leagueFilterMenu &&
+          atlasPublicUi.leagueFilterChose &&
+          atlasPublicUi.leagueFilterZero &&
+          atlasPublicUi.leagueFilterAllChose &&
+          atlasPublicUi.leagueFilterRestored &&
           atlasPublicUi.rangeSelected &&
           atlasPublicUi.search &&
           atlasPublicUi.copyBefore &&
@@ -13154,7 +13291,16 @@ let priceTrapOk = false;
           atlasPublicUi.descriptionSaved &&
           atlasPublicUi.descriptionButton === 'Edit description' &&
           Boolean(atlasPublicUi.leagueSelected) &&
+          atlasPublicUi.leagueMenuOpen &&
+          atlasPublicUi.leagueOptionClicked &&
           atlasPublicUi.leagueSaved &&
+          atlasPublicUi.ownOriginalSelected &&
+          atlasPublicUi.ownDescriptionSaved &&
+          atlasPublicUi.ownPublicOpened &&
+          atlasPublicUi.ownPublicDetail &&
+          atlasPublicUi.ownUpdated &&
+          String(atlasPublicUi.ownDetailAfter || '').includes('Smoke own public listing update.') &&
+          atlasPublicUi.ownPublicClosed &&
           atlasPublicUi.restoredPlanB
       );
       console.log('SMOKE_ATLAS_PUBLIC ' + JSON.stringify(atlasPublicUi));
@@ -14459,7 +14605,7 @@ let priceTrapOk = false;
     );
     // Edit spots: 2 -> 4.
     await svcClick(servicesWindow, '[data-action="edit-spots"][data-listing="lst_smoke_own"]');
-    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Edit open spots\"] #spots-value')", { label: 'spots modal' });
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Edit party spots\"] #spots-value')", { label: 'spots modal' });
     await svcSetSelect(servicesWindow, '#spots-value', '4');
     await svcClick(servicesWindow, '[data-action="save-spots"]');
     await svcWaitFor(
@@ -14469,7 +14615,7 @@ let priceTrapOk = false;
     );
     await wait(400);
     const spotsSnap = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own');
-    servicesEditSpotsOk = Boolean(spotsSnap && spotsSnap.details && spotsSnap.details.spots === 4);
+    servicesEditSpotsOk = Boolean(spotsSnap && spotsSnap.details && spotsSnap.details.spots === 4 && spotsSnap.baseSpots === 4);
     // Pause leaves the board; resume brings it back.
     await svcClick(servicesWindow, '[data-action="pause-listing"][data-listing="lst_smoke_own"]');
     await svcWaitForFlag(() => {
@@ -14607,30 +14753,93 @@ let priceTrapOk = false;
     );
     if (!servicesAutoOk) console.log('SMOKE_AUTO ' + JSON.stringify({ afkState, afkBoardOff }, null, 2));
 
-    // Party/area join/leave auto-syncs the accepted buyer's open spots (4 -> 3 -> 4), no game input.
+    // Only real party join/leave changes spots. Area joins and disconnects are
+    // ignored, a full carry hides, and Repost reuses the same listing.
     await svcClick(servicesWindow, '.services-tab[data-tab="my"]');
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-my-row')", { label: 'my tab for party sync' });
     await wait(450);
-    const joinResult = await servicesBridge.handleLogEvent(svcTransportB.areaEvent('join', kaelRequestId, 'Kael'));
+    const ownSmokeId = 'lst_smoke_own';
+    const areaJoinIgnored = await servicesBridge.handleLogEvent(svcTransportB.areaEvent('join', kaelRequestId, 'Kael'));
+    const offlineIgnored = await servicesBridge.handleLogEvent({ type: 'party', action: 'offline', player: 'Kael', at: Date.now() });
+    await wait(350);
+    const spotsAfterNonParty = svcTransportB.snapshot().listings.find((row) => row.id === ownSmokeId).details.spots;
+    const joinResult = await servicesBridge.handleLogEvent(svcTransportB.partyEvent('join', kaelRequestId, 'Kael'));
     await svcWaitFor(
       servicesWindow,
-      `(() => [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('3 open spots')))()`,
+      "(() => [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('3 open spots')))()",
       { label: 'party join spots 3' }
     );
-    const spotsAfterJoin = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own').details.spots;
-    await servicesBridge.handleLogEvent(svcTransportB.areaEvent('leave', kaelRequestId, 'Kael'));
+    const spotsAfterJoin = svcTransportB.snapshot().listings.find((row) => row.id === ownSmokeId).details.spots;
+
+    // Lower the base allowance to 1 while Kael is in the party: one joined
+    // member takes the only spot, so the listing becomes Full and server-hidden.
+    await svcClick(servicesWindow, '[data-action="edit-spots"][data-listing="lst_smoke_own"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Edit party spots\"] #spots-value')", { label: 'party spots modal' });
+    await svcSetSelect(servicesWindow, '#spots-value', '1');
+    await svcClick(servicesWindow, '[data-action="save-spots"]');
     await svcWaitFor(
       servicesWindow,
-      `(() => [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('4 open spots')))()`,
-      { label: 'party leave spots 4' }
+      "!document.querySelector('.svc-modal') && [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('Full — hidden') && row.textContent.includes('0 open spots'))",
+      { label: 'full carry hidden state' }
     );
     await wait(350);
-    const spotsAfterLeave = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own').details.spots;
-    servicesSpotSyncOk = Boolean(
-      joinResult && joinResult.ok && spotsAfterJoin === 3 && spotsAfterLeave === 4 && svcGameB.state.sends.length === sendsBeforeAfk.length
+    const fullSnap = svcTransportB.snapshot().listings.find((row) => row.id === ownSmokeId);
+    const fullMembers = svcTransportB.snapshot().partyMembers.filter((entry) => entry.listingId === ownSmokeId).length;
+    const fullBoard = await servicesBridge.board({ game: fullSnap.game, league: fullSnap.league, available: false, limit: 50 });
+    const fullRow = await svcEval(
+      servicesWindow,
+      `(() => { const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('T16 Waystone carry')); const button = row?.querySelector('[data-action="repost-listing"]'); return { text: row?.textContent || '', repost: Boolean(button), repostDisabled: Boolean(button?.disabled) }; })()`
     );
-    if (!servicesSpotSyncOk) {
-      console.log('SMOKE_SPOT_SYNC ' + JSON.stringify({ joinResult, spotsAfterJoin, spotsAfterLeave }, null, 2));
+
+    // A party leave brings the count back to 1 but leaves it hidden until the
+    // poster clicks Repost. Repost reopens the same listing with base 1.
+    await servicesBridge.handleLogEvent(svcTransportB.partyEvent('leave', kaelRequestId, 'Kael'));
+    await svcWaitFor(
+      servicesWindow,
+      "(() => [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('Ready to repost') && row.textContent.includes('1 open spot')))()",
+      { label: 'carry ready to repost' }
+    );
+    await wait(350);
+    const readyRow = await svcEval(
+      servicesWindow,
+      `(() => { const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('T16 Waystone carry')); const button = row?.querySelector('[data-action="repost-listing"]'); return { text: row?.textContent || '', repost: Boolean(button), repostDisabled: Boolean(button?.disabled) }; })()`
+    );
+    await svcClick(servicesWindow, '[data-action="repost-listing"][data-listing="lst_smoke_own"]');
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().listings.find((entry) => entry.id === ownSmokeId);
+      return row && row.status === 'open';
+    }, 'repost state');
+    await wait(650);
+    const repostSnap = svcTransportB.snapshot().listings.find((row) => row.id === ownSmokeId);
+    const repostMembers = svcTransportB.snapshot().partyMembers.filter((entry) => entry.listingId === ownSmokeId).length;
+    const repostToast = await svcEval(servicesWindow, "document.querySelector('.svc-toast')?.textContent || ''");
+    const fullRepostOk = Boolean(
+      areaJoinIgnored?.ignored === true &&
+        offlineIgnored?.ignored === true &&
+        spotsAfterNonParty === 4 &&
+        joinResult?.ok === true &&
+        spotsAfterJoin === 3 &&
+        fullSnap?.status === 'full' &&
+        fullSnap?.baseSpots === 1 &&
+        fullMembers === 1 &&
+        fullSnap?.details?.spots === 0 &&
+        fullBoard?.ok === true &&
+        !fullBoard.listings.some((row) => row.id === ownSmokeId) &&
+        fullRow.text.includes('Full — hidden') &&
+        fullRow.repost === true &&
+        fullRow.repostDisabled === true &&
+        readyRow.text.includes('Ready to repost') &&
+        readyRow.repost === true &&
+        readyRow.repostDisabled === false &&
+        repostSnap?.status === 'open' &&
+        repostSnap?.baseSpots === 1 &&
+        repostMembers === 0 &&
+        repostSnap?.details?.spots === 1 &&
+        repostToast.includes('Carry reposted')
+    );
+    servicesSpotSyncOk = Boolean(fullRepostOk && svcGameB.state.sends.length === sendsBeforeAfk.length);
+    if (!fullRepostOk) {
+      console.log('SMOKE_SPOT_SYNC ' + JSON.stringify({ areaJoinIgnored, offlineIgnored, spotsAfterNonParty, joinResult, spotsAfterJoin, fullSnap, fullMembers, fullBoard, fullRow, readyRow, repostSnap, repostMembers, repostToast }, null, 2));
     }
 
     // Post form: live preview, required title, boss/trial catalogs, PoE1 bosses, price typing.
@@ -15900,7 +16109,7 @@ let priceTrapOk = false;
     if (!servicesMyListingsOk) throw new Error('Services My listings did not bump/pause/resume or guard delete');
     if (!servicesEditSpotsOk) throw new Error('Services advertiser could not edit open spots');
     if (!servicesAutoOk) throw new Error('Services AFK auto-presence did not update the presence chip and Available-now board');
-    if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots from Client.txt');
+    if (!servicesSpotSyncOk) throw new Error('Services party-only spot sync, auto-hide or Repost failed');
     if (!servicesOfflineOk) throw new Error('Services offline banner / retry recovery did not behave');
     if (!servicesIsolationOk) throw new Error('Services smoke touched real user data or left the memory token');
     if (!servicesNoDemoOk) throw new Error('Services live UI still shows preview/demo/sample markers');

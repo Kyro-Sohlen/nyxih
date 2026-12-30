@@ -118,7 +118,7 @@ body.is-viewer .atlas-annotation { pointer-events: none; }
 .atlas-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .atlas-legend .is-gold { background: var(--brass-bright); }
 .atlas-legend .is-dim { background: var(--faint); opacity: .58; }
-.atlas-league-pick { position: absolute; z-index: 4; left: 18px; bottom: 35px; display: flex; align-items: center; gap: 7px; padding: 3px 5px 3px 11px; border: 1px solid var(--atlas-line-bright); border-radius: 999px; background: var(--atlas-float-strong); color: var(--faint); font-size: 13px; letter-spacing: .07em; text-transform: uppercase; pointer-events: auto; backdrop-filter: blur(7px); }
+.atlas-league-pick { position: absolute; z-index: 4; left: 18px; bottom: 35px; display: flex; align-items: center; gap: 7px; padding: 3px 5px 3px 11px; border: 1px solid var(--atlas-line-bright); border-radius: 999px; background: var(--atlas-float-strong); color: var(--faint); font-size: 13px; letter-spacing: .07em; text-transform: uppercase; pointer-events: auto; }
 .atlas-league-pick[hidden] { display: none; }
 .atlas-league-pick .nyxih-select { width: 174px; }
 .atlas-league-pick .nyxih-select-button { min-height: 25px; padding: 0 7px 0 9px; border-color: var(--atlas-line-bright); border-radius: 999px; background: var(--atlas-field); font-size: 13px; letter-spacing: 0; text-transform: none; }

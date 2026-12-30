@@ -367,6 +367,11 @@ function createSeed(nowMs) {
       updatedAt: now - 900
     })
   ];
+  for (const row of listings) {
+    if (row.category === 'carries' && row.baseSpots == null && row.details?.spots !== undefined) {
+      row.baseSpots = Math.max(0, Math.min(5, Number(row.details.spots) || 0));
+    }
+  }
   const request = (id, data) => ({
     id,
     status: 'pending',
@@ -538,6 +543,7 @@ function createSeed(nowMs) {
     },
     presence: presenceRows,
     listings,
+    partyMembers: [],
     requests,
     reviews,
     reports: [],
@@ -685,6 +691,8 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
       region: row.region || user.region || null,
       details: clone(row.details || {}),
       status: effectiveStatus,
+      baseSpots: row.baseSpots == null ? null : Number(row.baseSpots),
+      partyJoined: (db.partyMembers || []).filter((entry) => entry.listingId === row.id).length,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       bumpedAt: row.bumpedAt,
@@ -702,6 +710,17 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
 
   function listingById(id) {
     return db.listings.find((entry) => entry.id === id) || null;
+  }
+
+  function recalcCarrySpots(row, ts = nowSec()) {
+    if (!row || row.category !== 'carries' || row.baseSpots == null) return;
+    const joined = (db.partyMembers || []).filter((entry) => entry.listingId === row.id).length;
+    row.details = {
+      ...(row.details || {}),
+      spots: Math.max(0, Math.min(5, Number(row.baseSpots) - joined))
+    };
+    if (row.details.spots === 0 && ['open', 'paused'].includes(row.status)) row.status = 'full';
+    row.updatedAt = ts;
   }
 
   function userRequests() {
@@ -1271,7 +1290,11 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
         bumpedAt: ts,
         expiresAt: ts + listingTtlSeconds(category)
       };
-      if (row.details.spots !== undefined) row.details.spots = Math.max(0, Math.min(6, Math.trunc(Number(row.details.spots) || 0)));
+      if (row.details.spots !== undefined) row.details.spots = Math.max(0, Math.min(5, Math.trunc(Number(row.details.spots) || 0)));
+      if (category === 'carries' && body.details && body.details.spots !== undefined) {
+        row.baseSpots = row.details.spots;
+        recalcCarrySpots(row, ts);
+      }
       db.listings.push(row);
       return ok({ ok: true, listing: serializeListing(row, ts) }, 201);
     }
@@ -1282,6 +1305,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
       if (!row) return fail(404, 'not_found', 'Listing not found.');
       if (row.userId !== user.id) return fail(403, 'forbidden', 'Not your listing.');
       if (row.status === 'removed') return fail(409, 'listing_removed', 'This listing was removed.');
+      if (row.status === 'full') return fail(409, 'listing_full', 'This carry is full and hidden. Use Repost when a party spot opens.');
       if (row.status === 'open' && row.expiresAt <= ts) {
         return fail(409, 'listing_expired', 'This listing has expired.');
       }
@@ -1297,6 +1321,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
       if (!row) return fail(404, 'not_found', 'Listing not found.');
       if (row.userId !== user.id) return fail(403, 'forbidden', 'Not your listing.');
       if (row.status === 'removed') return fail(409, 'listing_removed', 'This listing was removed.');
+      if (row.status === 'full') return fail(409, 'listing_full', 'This carry has no open party spot yet.');
       if (row.expiresAt <= ts) return fail(409, 'listing_expired', 'This listing has expired.');
       if (row.status === 'paused') {
         row.status = 'open';
@@ -1315,6 +1340,81 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
       row.expiresAt = ts + listingTtlSeconds(row.category);
       row.updatedAt = ts;
       return ok({ ok: true, listing: serializeListing(row, ts) });
+    }
+    match = /^\/listings\/([^/]+)\/repost$/.exec(path);
+    if (method === 'POST' && match) {
+      const row = listingById(match[1]);
+      if (!row) return fail(404, 'not_found', 'Listing not found.');
+      if (row.userId !== user.id) return fail(403, 'forbidden', 'Not your listing.');
+      if (row.category !== 'carries' || row.baseSpots == null) {
+        return fail(409, 'not_repostable', 'Only carry listings can be reposted.');
+      }
+      if (row.status !== 'full') {
+        return fail(409, 'listing_not_full', 'Only a hidden full carry can be reposted.');
+      }
+      if (Number(row.details?.spots) <= 0) {
+        return fail(409, 'listing_full', 'No party spot is open yet. Wait for someone to leave the party.');
+      }
+      row.status = 'open';
+      row.bumpedAt = ts;
+      row.expiresAt = ts + listingTtlSeconds('carries');
+      row.updatedAt = ts;
+      return ok({ ok: true, listing: serializeListing(row, ts) });
+    }
+    if (method === 'POST' && path === '/listings/party-event') {
+      const action = String(body.action || '');
+      if (!['join', 'leave'].includes(action)) return fail(400, 'invalid_request', 'Party action must be join or leave');
+      const character = String(body.character || '').trim();
+      if (!character) return fail(400, 'invalid_request', 'Character name is required.');
+      const characterKey = character.toLowerCase();
+      let row = null;
+      if (action === 'join') {
+        const requests = db.requests
+          .filter(
+            (entry) =>
+              entry.sellerUserId === user.id &&
+              ['accepted', 'invited'].includes(effectiveStatus(entry, ts)) &&
+              Number(entry.expiresAt) > ts &&
+              String(entry.buyerCharacter || '').toLowerCase() === characterKey
+          )
+          .sort((a, b) => b.createdAt - a.createdAt);
+        for (const request of requests) {
+          const candidate = listingById(request.listingId);
+          if (
+            candidate &&
+            candidate.userId === user.id &&
+            candidate.category === 'carries' &&
+            candidate.baseSpots != null &&
+            ['open', 'full', 'paused'].includes(candidate.status)
+          ) {
+            row = candidate;
+            break;
+          }
+        }
+        if (!row) return ok({ ok: true, changed: false, ignored: true });
+        const exists = db.partyMembers.some(
+          (entry) => entry.listingId === row.id && entry.characterKey === characterKey
+        );
+        if (exists) return ok({ ok: true, changed: false, ignored: true, listing: serializeListing(row, ts) });
+        db.partyMembers.push({ listingId: row.id, characterKey, characterName: character, joinedAt: ts });
+      } else {
+        const index = db.partyMembers.findIndex((entry) => {
+          if (entry.characterKey !== characterKey) return false;
+          const candidate = listingById(entry.listingId);
+          return Boolean(
+            candidate &&
+              candidate.userId === user.id &&
+              candidate.category === 'carries' &&
+              candidate.baseSpots != null &&
+              ['open', 'full', 'paused'].includes(candidate.status)
+          );
+        });
+        if (index < 0) return ok({ ok: true, changed: false, ignored: true });
+        row = listingById(db.partyMembers[index].listingId);
+        db.partyMembers.splice(index, 1);
+      }
+      recalcCarrySpots(row, ts);
+      return ok({ ok: true, changed: true, listing: serializeListing(row, ts) });
     }
     match = /^\/listings\/([^/]+)\/request$/.exec(path);
     if (method === 'POST' && match) {
@@ -1399,6 +1499,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
         row.status = 'removed';
         row.removedAt = ts;
         row.updatedAt = ts;
+        db.partyMembers = db.partyMembers.filter((entry) => entry.listingId !== row.id);
         for (const entry of db.requests) {
           if (entry.listingId === row.id && ['pending', 'seen', 'accepted', 'invited'].includes(effectiveStatus(entry))) {
             entry.status = 'cancelled';
@@ -1413,7 +1514,12 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
         if (key in body) row[key] = body[key];
       }
       if (body.details && typeof body.details === 'object') row.details = clone(body.details);
-      if (row.details.spots !== undefined) row.details.spots = Math.max(0, Math.min(6, Math.trunc(Number(row.details.spots) || 0)));
+      if (row.category === 'carries') {
+        if (body.details && body.details.spots !== undefined) {
+          row.baseSpots = Math.max(0, Math.min(5, Math.trunc(Number(body.details.spots) || 0)));
+        }
+        if (row.baseSpots != null) recalcCarrySpots(row, ts);
+      }
       row.updatedAt = ts;
       return ok({ ok: true, listing: serializeListing(row, ts) });
     }
@@ -1548,6 +1654,12 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     return { type: 'area', action, player: name, at: now() };
   }
 
+  function partyEvent(action = 'join', requestId = SMOKE_IDS.incomingRequest, player) {
+    const row = requestFor(requestId);
+    const name = player || (row ? row.buyerCharacter : 'Astra');
+    return { type: 'party', action, player: name, at: now() };
+  }
+
   function addWarning(userId, message, reportId = null) {
     const id = `wrn_smoke_${db.warnings.length + 1}`;
     db.warnings.push({
@@ -1589,6 +1701,7 @@ function createSmokeTransport({ now = () => Date.now() } = {}) {
     requestIncomingWhisper,
     requestReplyWhisper,
     areaEvent,
+    partyEvent,
     addWarning
   };
   return transport;

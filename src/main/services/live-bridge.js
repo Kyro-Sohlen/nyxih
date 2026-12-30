@@ -37,7 +37,6 @@ const {
   isActiveStatus,
   isPopupStatus,
   listingTitleFor,
-  matchAcceptedBuyer,
   matchIncomingRequest,
   parseIncomingWhisper,
   parseReplyWhisper,
@@ -146,7 +145,8 @@ function resolveIdentityProfile(profile, { fallbackCharacter = '' } = {}) {
 function clampSpots(value) {
   const number = Number(value);
   if (!Number.isFinite(number)) return 0;
-  return Math.max(0, Math.min(6, Math.trunc(number)));
+  // A six-person party includes the poster, so at most five others can join.
+  return Math.max(0, Math.min(5, Math.trunc(number)));
 }
 
 /**
@@ -234,6 +234,8 @@ function safeListing(listingValue) {
     priceCurrency: source.priceCurrency,
     details: source.details && typeof source.details === 'object' ? { ...source.details } : {},
     status: source.status,
+    baseSpots: source.baseSpots == null ? null : Number(source.baseSpots),
+    partyJoined: Number(source.partyJoined) || 0,
     createdAt: source.createdAt,
     updatedAt: source.updatedAt,
     bumpedAt: source.bumpedAt,
@@ -418,7 +420,6 @@ function createLiveBridge(options = {}) {
   let shownIncoming = new Set();
   const preparedRequests = new Map();
   let buyerRequests = [];
-  const partyMembers = new Map();
   let heartbeatTimer = null;
   let incomingTimer = null;
   let heartbeatChain = Promise.resolve();
@@ -1020,7 +1021,6 @@ function createLiveBridge(options = {}) {
     shownIncoming = new Set();
     preparedRequests.clear();
     buyerRequests = [];
-    partyMembers.clear();
     // Keep the auto values locally even if an older Worker response omitted them.
     const linkedUser = user && typeof user === 'object' ? user : {};
     user = {
@@ -1165,7 +1165,6 @@ function createLiveBridge(options = {}) {
     preparedRequests.clear();
     gggAccountInFlight = null;
     buyerRequests = [];
-    partyMembers.clear();
     const hadState = lastEmittedIncomingSig !== 'null';
     lastEmittedIncomingSig = 'null';
     if (emitNullIncoming && hadState) safeCallback(onIncoming, null);
@@ -1694,53 +1693,32 @@ function createLiveBridge(options = {}) {
 
   async function handlePartyEvent(event) {
     if (!linked()) return { ok: false };
-    if (!['join', 'leave', 'offline'].includes(event.action)) return { ok: true };
+    if (!event || event.type !== 'party' || !['join', 'leave'].includes(event.action)) {
+      return { ok: true, ignored: true };
+    }
     const player = cleanCharacterName(event.player || '');
     if (!player) return { ok: true };
-    const key = player.toLowerCase();
-    const isJoin = event.action === 'join';
-    let listingId = '';
-    const knownListing = [...partyMembers.entries()].find(([, members]) => members.has(key));
-    if (knownListing) listingId = knownListing[0];
-    if (!listingId) {
-      if (!incomingLoaded) await refreshIncoming({ showNew: false, reason: 'party' });
-      let request = matchAcceptedBuyer(incomingRequests, player);
-      if (!request) {
-        // The accept may have happened on another device since the last poll.
-        await refreshIncoming({ showNew: false, reason: 'party' });
-        request = matchAcceptedBuyer(incomingRequests, player);
-      }
-      if (request) listingId = request.listingId || '';
+    const res = await callApi('POST', '/listings/party-event', {
+      body: { character: player, action: event.action },
+      timeoutMs: requestTimeoutMs
+    });
+    if (!res.ok) {
+      setBackgroundError(res.error, 'listing');
+      await emitStatus();
+      return failFrom(res);
     }
-    if (!listingId) return { ok: true, ignored: true };
-    if (!ownListings) await ensureOwnListings().catch(() => {});
-    let listing = (ownListings || []).find((entry) => entry.id === listingId) || null;
-    if (!listing) {
-      await ensureOwnListings({ force: true }).catch(() => {});
-      listing = (ownListings || []).find((entry) => entry.id === listingId) || null;
+    const data = res.data || {};
+    const listing = data.listing ? safeListing(data.listing) : null;
+    if (data.changed && listing) {
+      replaceOwnListing(listing);
+      await afterListingChange(event.action === 'join' ? 'party-join' : 'party-leave', listing);
     }
-    if (!listing || listing.category !== 'carries') return { ok: true, ignored: true };
-    const currentSpots = Number(listing.details && listing.details.spots);
-    if (!Number.isFinite(currentSpots)) return { ok: true, ignored: true };
-    const members = partyMembers.get(listingId) || new Set();
-    if (isJoin) {
-      if (members.has(key)) return { ok: true, duplicate: true };
-      const nextSpots = Math.max(0, Math.min(6, currentSpots - 1));
-      const saved = await applyListingSpots(listing, nextSpots, 'party-join');
-      if (saved.ok) {
-        members.add(key);
-        partyMembers.set(listingId, members);
-      }
-      return saved;
-    }
-    if (!members.has(key)) return { ok: true, ignored: true };
-    const nextSpots = Math.max(0, Math.min(6, currentSpots + 1));
-    const saved = await applyListingSpots(listing, nextSpots, 'party-leave');
-    if (saved.ok) {
-      members.delete(key);
-      if (!members.size) partyMembers.delete(listingId);
-    }
-    return saved;
+    return {
+      ok: true,
+      changed: Boolean(data.changed),
+      ignored: Boolean(data.ignored),
+      ...(listing ? { listing } : {})
+    };
   }
 
   async function handleLogEvent(event) {
@@ -1774,9 +1752,10 @@ function createLiveBridge(options = {}) {
       if (parseReplyWhisper(event.message)) return handleReplyWhisper(event);
       return { ok: true };
     }
-    if (event.type === 'party' || event.type === 'area') {
+    if (event.type === 'party') {
       return handlePartyEvent(event);
     }
+    if (event.type === 'area') return { ok: true, ignored: true };
     return { ok: true };
   }
 
@@ -1940,6 +1919,20 @@ function createLiveBridge(options = {}) {
     return { ok: true, listing };
   }
 
+  async function repostListing(idRaw) {
+    if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
+    const id = String(idRaw || '').trim();
+    if (!id) return fail('invalid_id', 'Listing id is missing.');
+    const res = await callApi('POST', `/listings/${encodeURIComponent(id)}/repost`, {
+      timeoutMs: requestTimeoutMs
+    });
+    if (!res.ok) return failFrom(res);
+    const listing = res.data && res.data.listing ? safeListing(res.data.listing) : null;
+    if (listing) replaceOwnListing(listing);
+    await afterListingChange('repost', listing);
+    return { ok: true, listing };
+  }
+
   async function pauseListing(idRaw, paused) {
     if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
     const id = String(idRaw || '').trim();
@@ -1956,34 +1949,14 @@ function createLiveBridge(options = {}) {
     return { ok: true, listing };
   }
 
-  async function applyListingSpots(listing, spots, reason) {
-    if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
-    const body = listingPatchPayload(listing, { spots: clampSpots(spots) });
-    const res = await callApi('PATCH', `/listings/${encodeURIComponent(listing.id)}`, {
-      body,
-      timeoutMs: requestTimeoutMs
-    });
-    if (!res.ok) {
-      setBackgroundError(res.error, 'listing');
-      await emitStatus();
-      return failFrom(res);
-    }
-    const updated =
-      res.data && res.data.listing
-        ? safeListing(res.data.listing)
-        : safeListing({ ...listing, details: { ...(listing.details || {}), spots: clampSpots(spots) } });
-    replaceOwnListing(updated);
-    await afterListingChange(reason || 'spots', updated);
-    return { ok: true, listing: updated };
-  }
-
   async function setListingSpots(idRaw, spotsRaw) {
     if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
     const id = String(idRaw || '').trim();
     if (!id) return fail('invalid_id', 'Listing id is missing.');
     const spots = clampSpots(spotsRaw);
-    // Contract: fetch the listing, merge details.spots and PATCH the full
-    // payload. Refresh rather than trusting a potentially stale session cache.
+    // Contract: details.spots in the PATCH is the new base allowance. The
+    // server recalculates open spots from actual party membership. Refresh
+    // rather than trusting a potentially stale session cache.
     await ensureOwnListings({ force: true });
     let listing = (ownListings || []).find((entry) => entry.id === id) || null;
     if (!listing) return fail('not_found', 'Listing not found in your listings.');
@@ -1996,7 +1969,14 @@ function createLiveBridge(options = {}) {
     const updated =
       res.data && res.data.listing
         ? safeListing(res.data.listing)
-        : safeListing({ ...listing, details: { ...(listing.details || {}), spots } });
+        : safeListing({
+            ...listing,
+            baseSpots: spots,
+            details: {
+              ...(listing.details || {}),
+              spots: Math.max(0, spots - (Number(listing.partyJoined) || 0))
+            }
+          });
     replaceOwnListing(updated);
     await afterListingChange('spots', updated);
     return { ok: true, listing: updated };
@@ -2505,12 +2485,15 @@ function createLiveBridge(options = {}) {
       else if (!String(user.poeAccount || '').trim()) await syncGggAccount();
     }
     const input = query && typeof query === 'object' ? query : {};
-    const sort = ['new', 'top', 'voted'].includes(input.sort) ? input.sort : 'new';
+    const requestedSort = String(input.sort || '');
+    const sort = ['liked', 'top', 'voted'].includes(requestedSort) ? 'liked' : 'new';
+    const range = ['7', '14', '28'].includes(String(input.range)) ? String(input.range) : 'all';
+    const league = String(input.league || '').trim().slice(0, 80);
     const q = String(input.q || '').trim().slice(0, 80);
     const limit = Math.max(1, Math.min(50, Number(input.limit) || 20));
     const offset = Math.max(0, Math.min(100000, Number(input.offset) || 0));
     return callApi('GET', '/public/plans', {
-      query: { sort, q, limit, offset },
+      query: { sort, range, league, q, limit, offset },
       auth: false,
       optionalToken: true
     });
@@ -2564,6 +2547,7 @@ function createLiveBridge(options = {}) {
     updateListing,
     deleteListing,
     bumpListing,
+    repostListing,
     pauseListing,
     setListingSpots,
     // requests

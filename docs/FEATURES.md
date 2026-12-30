@@ -2429,10 +2429,14 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     offline sellers (with last-seen/AFK state) under All.
   - **Live board + listings:** 25 s refresh while the window is visible plus a
     Refresh button; loading/empty/offline-retry states. Post with the fixed
-    category tree and structured fields; up to 5 active listings, 48 h expiry,
-    one bump/hour, pause/resume, edit open spots, delete. Accepted buyers
-    joining/leaving your area adjust open spots automatically (0–6, passive
-    Client.txt input; no game automations).
+    category tree and structured fields; up to 5 active listings, category
+    lifetimes (carries 1 h, crafting/bulk 24 h), refresh cooldowns,
+    pause/resume, edit the 0–5 spot allowance, delete. The poster's allowance
+    is the base: only accepted/invited buyers actually joining or leaving the
+    **party** change open spots from Client.txt (area moves and disconnects are
+    ignored). At zero a carry auto-hides as Full and never expires; after a
+    party leave the same listing becomes Ready to repost. Repost reuses the
+    original listing for a fresh hour without the 30-minute refresh cooldown.
   - **Requests:** buyer **Send request** prepares a server request and sends one
     whisper `/w Character requests: <summary>` (no code in the first whisper).
     The seller's Nyxih matches it from Client.txt (buyer character + summary)

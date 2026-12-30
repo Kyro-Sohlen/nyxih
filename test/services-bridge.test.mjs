@@ -1501,14 +1501,15 @@ test('listings CRUD, bump, pause/resume and set-spots follow the API contract', 
     assert.equal(resumed.listing.status, 'open');
     assert.equal(callsTo(h, 'POST', `/listings/${listingId}/resume`).length, 1);
 
-    // set-spots fetches the cached own listing, merges details and clamps 0..6.
+    // set-spots fetches the cached own listing, merges details and clamps 0..5.
     h.requests.length = 0;
     const spots = await h.bridge.setListingSpots(SMOKE_IDS.ownListing, 9);
     assert.equal(spots.ok, true, JSON.stringify(spots));
-    assert.equal(spots.listing.details.spots, 6);
+    assert.equal(spots.listing.baseSpots, 5);
+    assert.equal(spots.listing.details.spots, 5);
     const patchCall = callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`)[0];
     assert.ok(patchCall);
-    assert.equal(patchCall.body.details.spots, 6);
+    assert.equal(patchCall.body.details.spots, 5);
     assert.equal(patchCall.body.title, 'T16 Waystone carry — 5 runs');
     assert.equal(patchCall.body.priceAmount, 30);
     assert.equal(patchCall.body.priceCurrency, 'chaos');
@@ -1963,16 +1964,26 @@ test('public Farming Plans bridge sends the optional viewer token for browsing a
     fetchImpl: async () => fakeResponse(200, { ok: true, plans: [], total: 0, limit: 20, offset: 0, viewer: { linked: true } })
   });
   try {
-    const listed = await h.bridge.publicPlans({ sort: 'top', q: ' alice ', limit: 999, offset: -4 });
+    const listed = await h.bridge.publicPlans({ sort: 'top', range: '14', league: 'Standard', q: ' alice ', limit: 999, offset: -4 });
     assert.equal(listed.ok, true, JSON.stringify(listed));
     const listRequest = h.requests.at(-1);
     assert.equal(listRequest.method, 'GET');
     assert.equal(listRequest.path, '/public/plans');
-    assert.match(listRequest.search, /sort=top/);
-    assert.match(listRequest.search, /q=alice/);
-    assert.match(listRequest.search, /limit=50/);
-    assert.match(listRequest.search, /offset=0/);
+    const listParams = new URLSearchParams(listRequest.search);
+    assert.equal(listParams.get('sort'), 'liked', 'the new liked sort is forwarded');
+    assert.equal(listParams.get('range'), '14');
+    assert.equal(listParams.get('league'), 'Standard');
+    assert.equal(listParams.get('q'), 'alice');
+    assert.equal(listParams.get('limit'), '50');
+    assert.equal(listParams.get('offset'), '0');
     assert.match(JSON.stringify(listRequest.headers), new RegExp(`Bearer ${h.transport.token}`));
+
+    const filtered = await h.bridge.publicPlans({ sort: 'new', range: '84', league: '  Conquerors of Wraeclast  ' });
+    assert.equal(filtered.ok, true);
+    const filteredParams = new URLSearchParams(h.requests.at(-1).search);
+    assert.equal(filteredParams.get('sort'), 'new');
+    assert.equal(filteredParams.get('range'), 'all', 'unsupported ranges fall back to all');
+    assert.equal(filteredParams.get('league'), 'Conquerors of Wraeclast');
 
     const voted = await h.bridge.votePublicPlan(shareId, 1);
     assert.equal(voted.ok, true, JSON.stringify(voted));
@@ -2324,47 +2335,104 @@ test('buyer reply whisper matches the outgoing request and notifies the desk', a
   }
 });
 
-test('party area join/leave adjusts open spots for an accepted buyer, clamped and duplicate-safe', async () => {
+test('only party join/leave changes the base allowance; full hides and Repost reuses the listing', async () => {
   const h = createHarness();
   try {
     h.bridge.start();
     await h.bridge.whenIdle();
-    // Accept + invite Astra so the buyer is in the accepted/invited state.
+    // Accept + invite Astra so the buyer is accepted/invited. Neither action
+    // changes spots; the team allowance remains the poster's original 2.
     const invited = await h.bridge.handleIncomingAction('invite');
     assert.equal(invited.ok, true);
-    assert.equal(h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing).details.spots, 2);
+    let own = h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing);
+    assert.equal(own.baseSpots, 2);
+    assert.equal(own.partyJoined, 0);
+    assert.equal(own.details.spots, 2);
 
     h.requests.length = 0;
-    const joined = await h.bridge.handleLogEvent({ type: 'area', action: 'join', player: 'Astra' });
+
+    // Area joins, area leaves, disconnects and strangers are not party events.
+    const areaJoin = await h.bridge.handleLogEvent({ type: 'area', action: 'join', player: 'Astra' });
+    assert.equal(areaJoin.ignored, true);
+    const areaLeave = await h.bridge.handleLogEvent({ type: 'area', action: 'leave', player: 'Astra' });
+    assert.equal(areaLeave.ignored, true);
+    const offline = await h.bridge.handleLogEvent({ type: 'party', action: 'offline', player: 'Astra' });
+    assert.equal(offline.ignored, true);
+    assert.equal(callsTo(h, 'POST', '/listings/party-event').length, 0);
+    assert.equal(h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing).details.spots, 2);
+
+    // A party join from a character without an accepted/invited request is
+    // sent for the server to verify and leaves the listing untouched.
+    const stranger = await h.bridge.handleLogEvent({ type: 'party', action: 'join', player: 'Stranger' });
+    assert.equal(stranger.ok, true);
+    assert.equal(stranger.ignored, true);
+    assert.equal(
+      h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing).details.spots,
+      2
+    );
+
+    const joined = await h.bridge.handleLogEvent({ type: 'party', action: 'join', player: 'Astra' });
     assert.equal(joined.ok, true, JSON.stringify(joined));
-    const patchJoin = callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`);
-    assert.equal(patchJoin.length, 1);
-    assert.equal(patchJoin[0].body.details.spots, 1);
-    assert.equal(h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing).details.spots, 1);
+    assert.equal(joined.changed, true);
+    const partyCall = callsTo(h, 'POST', '/listings/party-event').find(
+      (call) => call.body.character === 'Astra'
+    );
+    assert.deepEqual(partyCall.body, { character: 'Astra', action: 'join' });
+    own = h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing);
+    assert.equal(own.details.spots, 1);
+    assert.equal(own.partyJoined, 1);
     assert.ok(h.listingsEvents.some((entry) => entry.reason === 'party-join'));
-    assert.equal(h.game.state.sends.length, 1, 'party sync sends no extra game input');
+    const sendsAfterInvite = h.game.state.sends.length;
 
-    // Duplicate join line does not decrement twice.
-    await h.bridge.handleLogEvent({ type: 'area', action: 'join', player: 'Astra' });
-    assert.equal(callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`).length, 1);
+    // Duplicate party lines are idempotent on the server.
+    await h.bridge.handleLogEvent({ type: 'party', action: 'join', player: 'Astra' });
+    own = h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing);
+    assert.equal(own.details.spots, 1);
+    assert.equal(own.partyJoined, 1);
+    assert.equal(h.game.state.sends.length, sendsAfterInvite, 'party sync sends no game input');
 
-    // Leave returns the spot.
+    // Editing the allowance replaces the base and recalculates against the
+    // actual joined member. Base 1 with Astra joined means fully full.
+    const lowered = await h.bridge.setListingSpots(SMOKE_IDS.ownListing, 1);
+    assert.equal(lowered.ok, true, JSON.stringify(lowered));
+    assert.equal(lowered.listing.baseSpots, 1);
+    assert.equal(lowered.listing.partyJoined, 1);
+    assert.equal(lowered.listing.details.spots, 0);
+    assert.equal(lowered.listing.status, 'full');
+    const patchCall = callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`).at(-1);
+    assert.equal(patchCall.body.details.spots, 1, 'Edit spots sends the new base allowance');
+
+    // Area/offline events do not repair or change a full party even now.
     await h.bridge.handleLogEvent({ type: 'area', action: 'leave', player: 'Astra' });
-    const patches = callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`);
-    assert.equal(patches.length, 2);
-    assert.equal(patches[1].body.details.spots, 2);
-    assert.equal(h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing).details.spots, 2);
+    await h.bridge.handleLogEvent({ type: 'party', action: 'offline', player: 'Astra' });
+    own = h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing);
+    assert.equal(own.details.spots, 0);
+    assert.equal(own.status, 'full');
 
-    // A player with no accepted/invited request is ignored.
-    h.requests.length = 0;
-    await h.bridge.handleLogEvent({ type: 'area', action: 'join', player: 'Stranger' });
-    assert.equal(callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`).length, 0);
+    const early = await h.bridge.repostListing(SMOKE_IDS.ownListing);
+    assert.equal(early.ok, false);
+    assert.equal(early.error.code, 'listing_full');
+    const refusedPause = await h.bridge.pauseListing(SMOKE_IDS.ownListing, true);
+    assert.equal(refusedPause.ok, false);
+    assert.equal(refusedPause.error.code, 'listing_full');
 
-    // Clamp at 0 when spots are already 0.
-    await h.bridge.setListingSpots(SMOKE_IDS.ownListing, 0);
-    await h.bridge.handleLogEvent({ type: 'area', action: 'join', player: 'Astra' });
-    const afterZero = callsTo(h, 'PATCH', `/listings/${SMOKE_IDS.ownListing}`).pop();
-    assert.equal(afterZero.body.details.spots, 0, 'spots clamp at 0');
+    // A real party leave returns one spot from the base calculation, but the
+    // carry stays hidden until the poster explicitly clicks Repost.
+    await h.bridge.handleLogEvent({ type: 'party', action: 'leave', player: 'Astra' });
+    own = h.bridge.getOwnListings().find((entry) => entry.id === SMOKE_IDS.ownListing);
+    assert.equal(own.partyJoined, 0);
+    assert.equal(own.details.spots, 1);
+    assert.equal(own.status, 'full');
+    assert.ok(h.listingsEvents.some((entry) => entry.reason === 'party-leave'));
+
+    const reposted = await h.bridge.repostListing(SMOKE_IDS.ownListing);
+    assert.equal(reposted.ok, true, JSON.stringify(reposted));
+    assert.equal(reposted.listing.id, SMOKE_IDS.ownListing);
+    assert.equal(reposted.listing.status, 'open');
+    assert.equal(reposted.listing.baseSpots, 1);
+    assert.equal(reposted.listing.details.spots, 1);
+    assert.equal(callsTo(h, 'POST', `/listings/${SMOKE_IDS.ownListing}/repost`).length, 2);
+    assert.ok(h.listingsEvents.some((entry) => entry.reason === 'repost'));
   } finally {
     h.cleanup();
   }
@@ -2793,6 +2861,7 @@ test('IPC, preload and main wiring expose the full live Services contract', () =
     'servicesUpdateListing',
     'servicesDeleteListing',
     'servicesBumpListing',
+    'servicesRepostListing',
     'servicesPauseListing',
     'servicesSetListingSpots',
     'servicesRequests',

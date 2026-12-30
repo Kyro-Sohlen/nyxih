@@ -1541,7 +1541,7 @@ check(
   'The identity modal must follow the Companion character selection, load only live GGG account characters, prompt GGG login when the session is missing, expose no duplicate display-name/show-level fields, and let main resolve/validate character and level before the bridge calls the API'
 );
 check(
-  'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
+  'Services AFK and party-only auto-sync run through the live Client.txt bridge without sending game input',
   read('src/main/services/log-bridge.js').includes('AFK mode is now') &&
     read('src/main/services/log-bridge.js').includes('Gained focus') &&
     read('src/main/services/log-bridge.js').includes('has joined the area') &&
@@ -1557,9 +1557,11 @@ check(
     read('src/preload/preload.js').includes('onServicesLog') &&
     read('src/preload/preload.js').includes('servicesMeta:') &&
     read('src/main/services/live-bridge.js').includes('function handlePartyEvent') &&
-    read('src/main/services/live-bridge.js').includes('function applyListingSpots') &&
     read('src/main/services/live-bridge.js').includes('function handleLogEvent') &&
-    read('src/main/services/live-bridge.js').includes('matchAcceptedBuyer') &&
+    read('src/main/services/live-bridge.js').includes("callApi('POST', '/listings/party-event'") &&
+    read('src/main/services/live-bridge.js').includes("if (event.type === 'area') return { ok: true, ignored: true }") &&
+    read('src/main/services/live-bridge.js').includes('function repostListing') &&
+    read('src/main/services/live-bridge.js').includes("afterListingChange('repost', listing)") &&
     read('src/main/services/live-bridge.js').includes('onListingsChanged') &&
     read('src/renderer/js/services-window.js').includes('function handleLogEvent') &&
     read('src/renderer/js/services-window.js').includes('onServicesListingsChanged') &&
@@ -1569,10 +1571,12 @@ check(
     !read('src/renderer/js/services-window.js').includes('data-action="demo-party-join"') &&
     read('test/services-log.test.mjs').includes('area and party join/leave lines become party signals, not chat events') &&
     read('test/services-log.test.mjs').includes('whisper lines become passive whisper events and never presence/party events') &&
-    read('test/services-bridge.test.mjs').includes('party area join/leave adjusts open spots for an accepted buyer') &&
+    read('test/services-bridge.test.mjs').includes('only party join/leave changes the base allowance; full hides and Repost reuses the listing') &&
+    read('test/services-bridge.test.mjs').includes("assert.equal(areaJoin.ignored, true)") &&
+    read('src/main/services/smoke-transport.js').includes('function partyEvent') &&
     read('src/main/main.js').includes('servicesAutoOk') &&
     read('src/main/main.js').includes('servicesSpotSyncOk'),
-  'AFK/return and accepted-buyer area joins/leaves must feed the live bridge (presence + open spots) from Client.txt; the renderer only refreshes, with no demo controls and no game input'
+  'AFK/return and accepted-buyer party joins/leaves must feed the live bridge (presence + open spots) from Client.txt; area joins/leaves and offline events are ignored, the renderer only refreshes, and there are no demo controls or game input'
 );
 check(
   'Services token and network stay in the main process; renderers never see the token or call the API',

@@ -154,11 +154,18 @@ numeric value can be shown for limits; keep the UI plain text.
 - `servicesUpdateListing(id, payload)` → `{ok, listing}` (full backend payload).
 - `servicesDeleteListing(id)` → `{ok}` (removes listing).
 - `servicesBumpListing(id)` → `{ok, listing}`.
+- `servicesRepostListing(id)` → `{ok, listing}` (`POST /listings/:id/repost`).
+  Reopens a hidden **full** carry when at least one real party spot is open:
+  same listing id/history/reviews/base allowance, fresh 1 h lifetime and bump
+  order, no 30-minute refresh cooldown. `listing_full` means nobody has left
+  yet; `listing_not_full` means it is not in the hidden full state.
 - `servicesPauseListing(id, paused)` → `{ok, listing}` (new backend
   `POST /listings/:id/pause|resume`).
 - `servicesSetListingSpots(id, spots)` → `{ok, listing}`. Main fetches the
-  listing, merges `details.spots` (0–6), and PATCHes the full payload; used by
-  party/area auto-sync.
+  listing, merges `details.spots` (the new **base allowance**, 0–5), and PATCHes
+  the full payload. The server recalculates open spots from actual party
+  membership. Listing responses add `baseSpots`, `partyJoined` and the derived
+  `details.spots`.
 - `servicesMeta()` (existing) → boss/trial/currency/bulk catalogs + `log` +
   `leagues:{poe1:[...],poe2:[...]}` + `baseUrl`. Fallback to static lists when
   trade league lookup fails.
@@ -289,10 +296,15 @@ Live incoming matching:
   to `settings.services.profile` (`poeCharacter`/`displayName`, local `level`).
   If in-game data cannot satisfy backend validation, skip that heartbeat and
   surface `lastError` rather than inventing a level.
-- Party/area lines: when an accepted/invited buyer joins/leaves the seller's
-  area, adjust the matching own listing's open spots via
-  `servicesSetListingSpots` (clamp 0–6), and refresh/broadcast own listings.
-  No auto game input.
+- Party-only lines: only a poster's Client.txt `X has joined the party` /
+  `X has left the party` feed the server (`POST /listings/party-event`,
+  `{character, action}`). A join counts only when X matches an accepted/invited
+  request for the poster's carry. The server keeps a real joined-member set
+  and derives `details.spots = max(0, baseSpots − joined)`. Duplicate lines are
+  idempotent. Area joins/leaves, disconnects/offline, accepts and sent invites
+  never change spots. At zero the server marks the listing `full` (hidden from
+  the board, no new requests, never expires); a party leave makes it ready for
+  the poster to Repost manually. No auto game input.
 
 ## Renderer live wiring (Services window)
 
