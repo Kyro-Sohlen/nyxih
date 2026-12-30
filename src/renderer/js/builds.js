@@ -17,6 +17,7 @@ import './search-card.js';
 import { gggListingDetailHtml } from './views/price.js';
 import { pobItemPreviewListing } from './build-item-preview.js';
 import { richTextToHtml } from './rich-text.js';
+import { resolvePassiveTree } from './passive-tree-options.js';
 
 const STORAGE_KEY = 'nyxih.pobBuilds.v1';
 const SELECTED_KEY = 'nyxih.pobBuilds.selected';
@@ -1189,8 +1190,9 @@ function renderTreeDotsView(build) {
     void hydrateTreeData(build);
     return '<div class="pb-tree-loading">Loading passive node map…</div>';
   }
-  const tree = treeDataCache.get(cacheKey);
-  if (!tree) return '<div class="pb-empty-note">The passive node map for this game is unavailable.</div>';
+  const cachedTree = treeDataCache.get(cacheKey);
+  if (!cachedTree) return '<div class="pb-empty-note">The passive node map for this game is unavailable.</div>';
+  const tree = resolvePassiveTree(cachedTree, build, spec);
 
   const bounds = tree.bounds || { minX: -1, minY: -1, maxX: 1, maxY: 1 };
   const spanX = Math.max(1, bounds.maxX - bounds.minX);
@@ -1634,8 +1636,10 @@ function wireTree(build) {
     treeRuntime = null;
     return;
   }
+  const spec = currentTreeSpec(build.data);
+  tree = resolvePassiveTree(tree, build, spec);
   const circles = [...svg.querySelectorAll('.pb-tree-node')];
-  const entryWeaponSetModes = treeWeaponSetModes(currentTreeSpec(build.data));
+  const entryWeaponSetModes = treeWeaponSetModes(spec);
   const entries = tree.nodes.map((node, index) => {
     let similarKey = String(node[5] || '')
       .toLowerCase()
@@ -1656,7 +1660,6 @@ function wireTree(build) {
     if (!groupMap.has(entry.similarKey)) groupMap.set(entry.similarKey, []);
     groupMap.get(entry.similarKey).push(entry);
   }
-  const spec = currentTreeSpec(build.data);
   const weaponSetModes = treeWeaponSetModes(spec);
   treeRuntime = {
     game,
@@ -1807,6 +1810,7 @@ function wireTreeArt(build) {
   const mapX = (x) => 20 + (x - bounds.minX) * scale;
   const mapY = (y) => 20 + (y - bounds.minY) * scale;
   const spec = currentTreeSpec(build.data);
+  tree = resolvePassiveTree(tree, build, spec);
   const allocated = new Set((spec?.nodeIds || []).map(Number));
   const isPoe1 = game === 'poe1';
   const weaponSetModes = treeWeaponSetModes(spec);

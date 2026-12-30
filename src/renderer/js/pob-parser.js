@@ -190,6 +190,27 @@ function parseTreeSpecs(treeRoot, rawItems) {
         .filter((value) => Number.isFinite(value));
       if (ids.length) weaponSetNodeIds[String(set)] = [...new Set(ids)];
     }
+    const variantOverrides = {};
+    const attributeOverrides = {};
+    for (const overrides of children(node, 'Overrides')) {
+      for (const child of children(overrides)) {
+        if (child.tagName === 'VariantOverride') {
+          const nodeId = attr(child, 'nodeId');
+          const effectId = Number(attr(child, 'effectId'));
+          if (nodeId && Number.isFinite(effectId)) variantOverrides[nodeId] = effectId;
+        } else if (child.tagName === 'AttributeOverride') {
+          for (const [attribute, field] of [['Strength', 'strNodes'], ['Dexterity', 'dexNodes'], ['Intelligence', 'intNodes']]) {
+            for (const nodeId of attr(child, field).match(/\d+/g) || []) attributeOverrides[nodeId] = attribute;
+          }
+          for (const other of children(child)) {
+            if (String(other.tagName).toLowerCase() !== 'other') continue;
+            const nodeId = attr(other, 'id');
+            const attribute = attr(other, 'dn');
+            if (nodeId && attribute) attributeOverrides[nodeId] = attribute;
+          }
+        }
+      }
+    }
     return {
       id: String(index + 1),
       title: attr(node, 'title', `Tree ${index + 1}`),
@@ -201,6 +222,8 @@ function parseTreeSpecs(treeRoot, rawItems) {
       weaponSetNodeIds,
       masteryCount: (masteryText.match(/\{\d+,\d+\}/g) || []).length,
       jewels: jewelItems,
+      variantOverrides,
+      attributeOverrides,
       url: text(first(node, 'URL')).trim()
     };
   });

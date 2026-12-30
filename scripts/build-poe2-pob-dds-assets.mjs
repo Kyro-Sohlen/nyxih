@@ -26,6 +26,9 @@ if (!fs.existsSync(treeJsonPath)) {
   process.exit(1);
 }
 const tree = JSON.parse(fs.readFileSync(treeJsonPath, 'utf8'));
+const treeOptionNodes = Object.values(tree.nodes || {}).flatMap((node) =>
+  Array.isArray(node.options) ? node.options : Object.values(node.options || {})
+);
 const ddsCoords = tree.ddsCoords || {};
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'poe2', 'passive-tree-dots.json'), 'utf8'));
 const tempDir = path.join(root, '.smoke', 'pob2dds-build');
@@ -56,8 +59,12 @@ const manifest = {
 /* ---------- node icons: skills_64/128/168/172/176 (one 48px atlas) ---------- */
 const iconMaps = Object.entries(ddsCoords).filter(([file]) => /^skills_(64|128|168|172|176)_/.test(file));
 const icons = {};
-for (const n of data.nodes) {
-  const iconPath = String(n[11] || '');
+const iconPaths = new Set([
+  ...data.nodes.map((node) => String(node[11] || '')),
+  ...Object.values(tree.nodes || {}).map((node) => String(node.icon || '')),
+  ...treeOptionNodes.map((option) => String(option?.icon || ''))
+]);
+for (const iconPath of iconPaths) {
   if (!iconPath || icons[iconPath]) continue;
   for (const [file, map] of iconMaps) {
     const value = map[iconPath];
@@ -98,6 +105,11 @@ for (const n of data.nodes) {
   if (ov) {
     if (ov.alloc) overlayNames.add(ov.alloc);
     if (ov.unalloc) overlayNames.add(ov.unalloc);
+  }
+}
+for (const option of treeOptionNodes) {
+  for (const value of Object.values(option?.nodeOverlay || {})) {
+    if (typeof value === 'string' && value) overlayNames.add(value);
   }
 }
 const overlayMap = new Map();
