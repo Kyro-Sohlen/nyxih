@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 1.0.1333 — Checked attack-weapon properties and repaired Companion first-frame paint (2027-01-02)
+
+**Client-only follow-up; Services 0.6.4 unchanged.**
+
+- **Weapon defaults:** user screenshot of rare Engraved Knife showed core summary rows unchecked (`Phys. DPS (179.2)`, `Atk. Speed (1.6)`, `Crit. Chance (15%)`). In `poe2PropertyFilterRows`, Phys DPS was gated by a category allow-list that omitted `weapon.dagger`, and aps/crit were hard-coded default false. `propertyFilterRows` (PoE1) had the same speed/crit false defaults and expensive category gating for Phys DPS. Both now compute `attackWeapon` and default every existing offensive attack-weapon property on: Total/Phys/Ele DPS, Atk. Speed, Crit. Chance. Caster weapons retain previous selective defaults. PoE2 contributor selection now also ticks the local crit/attack-speed/physical source affixes for checked speed/crit/DPS summaries. Synthetic pure-physical Engraved Knife (Daggers) yields `weapon.pdps.enabled=true`, `weapon.aps.enabled=true`, `weapon.crit.enabled=true` with floors computed; real parsed Obsidian Dagger test confirms its raw physical and crit affixes and all weapon properties tick. Existing weapon-default tests changed from reference off-by-default expectations to the user's requested all-offensive-properties policy.
+- **Companion menu rendering:** no Price Check or UI files changed in 1.0.1332, so the clipped screenshot was not caused by those edits. Live reproduction after install showed the companion window with only a narrow right-hand slice of its 528px content until repainted/restarted; this matches the pre-existing transparent-window stale first-frame problem already handled for the lens and tasks guide. Added `repaintCompanion()` and wired `presentCompanion()` to invalidate the hidden companion surface before show and again at 40/160/420ms after `showInactive`, without `.moveTop()` or `.focus()`. A fresh launch after this change showed the complete companion menu from the first captured frame.
+- **Verification:** public **1023/1023**, including new `test/companion-first-paint.test.mjs` and expanded weapon default assertions. Implementation commit **`5317a195bb419f27d5f0b6588b9548c3f17540f7`** pushed main. Final release and install record pending.
+
 ## Release 1.0.1332 — Price Check Open in Trade/browser actions send the complete current item (2027-01-02)
 
 **Client-only follow-up after the user found the 1.0.1331 preview/footer buttons did not send the real item.** Services **0.6.4** unchanged.

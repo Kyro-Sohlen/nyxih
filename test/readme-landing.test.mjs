@@ -29,7 +29,7 @@ test('README leads with privacy, safety and GitHub provenance', () => {
   assert.match(readme, /%APPDATA%\\Nyxih/);
   assert.match(readme, /Documents\\Nyxih/);
   assert.match(readme, /GitHub artifact attestations/);
-  assert.match(readme, /gh attestation verify \.\\Nyxih-1\.0\.1332-setup\.exe --repo Kyro-Sohlen\/nyxih/);
+  assert.match(readme, /gh attestation verify \.\\Nyxih-1\.0\.1333-setup\.exe --repo Kyro-Sohlen\/nyxih/);
   assert.match(readme, /unsigned/i);
 });
 

@@ -1,12 +1,20 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1332 (2027-01-02)
+**Status:** current as of 1.0.1333 (2027-01-02)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1333 highlights (2027-01-02)
+
+**Released 2027-01-02.** Client-only fixes for attack-weapon default filters and a companion first-frame repaint; Services 0.6.4 remains live.
+
+- **Attack weapon properties now start ticked:** the screenshot’s rare **Engraved Knife** (Daggers, attack weapon) showed `Phys. DPS (179.2)`, `Atk. Speed (1.6)` and `Crit. Chance (15%)` unchecked. PoE2 defaults had copied a heuristic allow-list that omitted daggers for Phys. DPS and unconditionally passed `false` for attack speed and crit; PoE1 had the same speed/crit false gate. All existing offensive weapon property rows now default on for attack weapons in both games: Phys./Ele./Total DPS (whichever exist), attack speed and crit chance. Caster weapons keep their previous selective defaults. For PoE2, enabling DPS/speed/crit summaries also ticks the visible contributing local affixes (physical/attack-speed/crit rolls), like the existing DPS-contributor rule. Verified synthetic **Engraved Knife** ticks `weapon.pdps`, `weapon.aps`, `weapon.crit` with computed floors, and the real parsed Obsidian Dagger integration test ticks its raw physical/crit affixes and all weapon properties.
+- **Companion menu first-frame paint:** no Price Check/UI code had changed in 1.0.1332. After the install/relaunch the companion screenshot showed only the right-hand slice of the Companion in a 528px window (the rest was dark backdrop). Reopening/repainting restored the full window. This is the same transparent-window stale-first-frame class already documented for `repaintLens()` and `showTasks()`. New `repaintCompanion()` calls `webContents.invalidate()` before `presentCompanion()` shows the hidden window and at 40/160/420ms afterward, without moving or focusing it. Live recheck after repaint showed the full 530px window with rail, title, cards, guide and version.
+- **Verification:** public **1023/1023** (new `test/companion-first-paint.test.mjs`; updated attack-weapon defaults in `test/weapon-defaults.test.mjs` and rare magic-dagger defaults in `test/price-ggg-and-updates.test.mjs`). Release record follows in the changelog after publication.
 
 ## 1.0.1332 highlights (2027-01-02)
 

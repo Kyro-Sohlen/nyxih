@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1332",
+  "latestAppVersion": "1.0.1333",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1332 — Price Check Open in Trade and Open in browser now send the complete current item. Per-listing preview actions include the granted skill, every visible modifier and exact unrevealed prefix/suffix counts; footer actions rebuild the query from the visible filters instead of reusing an old search. Any unrevealed item — normal, magic, rare or unique, ordinary or Desecrated — sends Unrevealed: Yes.",
+  "notes": "Nyxih 1.0.1333 — Attack weapons now start with every offensive property checked: Phys/Ele DPS, attack speed and crit chance, including daggers. Unrevealed handling and complete-item Open in Trade/browser actions from 1.0.1332 remain included. The Companion repaints its transparent first frame so it opens fully instead of a clipped menu.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1332-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1332-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1333-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1333-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
