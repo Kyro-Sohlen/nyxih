@@ -1,12 +1,22 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1331 (2027-01-02)
+**Status:** current as of 1.0.1332 (2027-01-02)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1332 highlights (2027-01-02)
+
+**Released 2027-01-02.** Client-only correction to Price Check’s Open in Trade / Open in browser actions; Services 0.6.4 remains live with no backend change.
+
+- **Per-listing preview buttons now send the real, complete listing.** Root cause reproduced with the live The Unborn Lich listing: the old payload only carried `listing.mods` (the compact comparison row `74% increased Desecrated Modifier magnitudes`), so `listingSearchQuery` emitted only `explicit.stat_586037801 {min:74,max:74}`. It omitted the granted skill and all four unrevealed slots. `listingActionPayload` now also carries the enriched `displayMods` array and corrupted state. GGG’s raw granted-skill hash is preserved as `skill.feast_of_flesh`; unrevealed rows retain `veiledSide` prefix/suffix. `listingQueryFilters` uses a new display-row path that trusts the GGG source `statId`, falls back to text resolution only when needed, and converts unrevealed rows to exact count filters.
+- **Live per-listing query after fix:** `The Unborn Lich` + `Ravenous Staff`, `skill.feast_of_flesh {min:20,max:20}`, `explicit.stat_586037801 {min:74,max:74}`, unrevealed prefix `{min:2,max:2}`, unrevealed suffix `{min:2,max:2}`, `misc_filters.veiled=true`, `corrupted=false`. GGG accepted it and returned 31 listings; inspected results had level20 Feast of Flesh, 74% magnitude, two Unrevealed Prefix and two Unrevealed Suffix rows. Both per-listing button handlers are covered by actual event-listener tests proving they send that `displayMods` payload to listing-url and in-app Trade Search actions.
+- **Footer buttons no longer reuse a stale or half-finished query.** Previously Open in browser directly opened `ctx.trade.url` and Open in Trade used `ctx.trade.queryBody`; after edits they could send an older query, and during onParsed preview `priceCheck` was enabled with only `item` so it had no query body. New shared `priceCheckSelectionPayload(ctx,…)` is used by both normal Search and footer actions. `previewCurrentPriceSelection` calls a local preview-only check of the current visible filters (previewOnly now returns the would-be `queryBody`), then Open in Trade imports that fresh body, or Open in browser runs it to obtain the URL and opens it. Buttons are disabled while a check/action is in flight; `runFooterAction` prevents double actions and surfaces errors.
+- **Unrevealed applies to every item, not only uniques.** `poe2UnrevealedModifierGroups` now builds exact prefix/suffix count rows for normal, magic and rare items as well as uniques; those rows start ticked for every rarity. `buildQuery` sends trade-site `misc.veiled=true` (`Unrevealed: Yes`) whenever `item.isVeiled`, in both games and even if the editable count rows are unticked — it is item identity, never silently dropped. Parser accepts `Desecrated Prefix/Suffix`, ordinary `Unrevealed Prefix/Suffix`, `Veiled Prefix/Suffix` and `Prefix/Suffix Modifier` placeholders. Per-listing query conversion also adds Unrevealed + exact counts for any rarity; PoE1 skips PoE2-only pseudo count ids if absent while still sending Unrevealed.
+- **Verification:** public **1021/1021** (new `test/unrevealed-listing-actions.test.mjs`: payload, official stat-index listing query, both bound preview buttons, fresh footer selection helpers and stale-query regression), overlay **130**, validate:data **2 valid / 31 warnings**. Live checks above were made from the shipped source before tagging. Release record follows in the changelog.
 
 ## 1.0.1331 highlights (2027-01-02)
 

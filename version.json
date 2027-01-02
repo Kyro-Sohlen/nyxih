@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1331",
+  "latestAppVersion": "1.0.1332",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1331 — Fixes unrevealed Abyss modifiers in Price Check: exact unrevealed prefix/suffix counts and the official Unrevealed property are searched; numeric Unscalable Value rolls stay visible, editable and pinned; fetched listing previews now show every unrevealed modifier row.",
+  "notes": "Nyxih 1.0.1332 — Price Check Open in Trade and Open in browser now send the complete current item. Per-listing preview actions include the granted skill, every visible modifier and exact unrevealed prefix/suffix counts; footer actions rebuild the query from the visible filters instead of reusing an old search. Any unrevealed item — normal, magic, rare or unique, ordinary or Desecrated — sends Unrevealed: Yes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1331-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1331-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1332-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1332-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
