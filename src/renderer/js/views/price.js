@@ -491,7 +491,7 @@ function gggPropertyClass(name, index) {
 function gggModColor(mod) {
   const label = String(mod.label || mod.type || 'explicit').toLowerCase();
   if (['rune', 'bonded', 'corrupted', 'enchant'].includes(label)) return 'var(--poe-mod-rune)';
-  if (label === 'desecrated') return 'var(--poe-mod-desecrated)';
+  if (label === 'desecrated' || label === 'veiled') return 'var(--poe-mod-desecrated)';
   if (label === 'fractured') return 'var(--poe-mod-fractured)';
   if (label === 'forgemarked') return 'var(--poe-mod-sanctified)';
   return 'var(--poe-mod-explicit)';
@@ -539,8 +539,10 @@ function gggModRowsHtml(mods) {
                 ? 'Fractured modifier'
                 : label === 'desecrated'
                   ? 'Desecrated (Abyss) modifier'
+                  : label === 'veiled'
+                    ? 'Unrevealed Abyss modifier'
                   : 'Item explicit modifier';
-      const abyssClass = label === 'desecrated' ? ' ggg-mod-desecrated' : '';
+      const abyssClass = label === 'desecrated' || label === 'veiled' ? ' ggg-mod-desecrated' : '';
       return `<div class="ggg-mod${groupClass}${abyssClass}" title="${esc(`${origin}${hoverText ? ` · ${hoverText}` : ''}`)}">
         <span class="ggg-mod-tier">
           <span class="ggg-tier-base">${baseTier}</span>

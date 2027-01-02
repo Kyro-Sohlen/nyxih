@@ -160,6 +160,32 @@ function mapSearchMods(rawItem = {}) {
       });
     }
   }
+  // GGG returns unrevealed Abyss/veiled modifiers in their own `veiledMods`
+  // array rather than explicitMods. They are still part of the item preview:
+  // render every placeholder as an unrevealed row instead of dropping it.
+  const veiledLines = Array.isArray(rawItem?.veiledMods) ? rawItem.veiledMods : [];
+  for (const line of veiledLines) {
+    const source = typeof line === 'string' ? { description: line } : line || {};
+    const description = cleanModText(source.description ?? source.text ?? '');
+    const match = /^(Prefix|Suffix)\s+Modifier(?:\s+"([^"]*)")?/i.exec(description);
+    const side = match ? `${match[1][0].toUpperCase()}${match[1].slice(1).toLowerCase()}` : '';
+    const name = match ? cleanModText(match[2] || '') : '';
+    const text = match
+      ? `Unrevealed ${side} Modifier${name ? `: ${name}` : ''}`
+      : description || 'Unrevealed Modifier';
+    rows.push({
+      text,
+      key: text,
+      label: 'veiled',
+      type: 'veiled',
+      domain: 'veiled',
+      statId: '',
+      bonded: false,
+      flags: { ...(source.flags && typeof source.flags === 'object' ? source.flags : {}), veiled: true },
+      affixes: [],
+      delta: null
+    });
+  }
   return rows;
 }
 

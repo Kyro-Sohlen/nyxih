@@ -360,7 +360,11 @@ function buildQuery(
   // excluded by default — the whole market shows first, and the popup offers a
   // one-click filter when the item actually carries the flag.
   if (miscFilters) {
-    if (item.isVeiled && (game !== 'poe2' || item.rarity === 'unique')) {
+    // PoE2 unrevealed modifiers are constrained by the visible, exact prefix
+    // and suffix count rows. Do not add the old generic veiled flag: it is not
+    // the precise "still unrevealed" constraint and would remain active even
+    // when the user unticks those count rows.
+    if (item.isVeiled && game !== 'poe2') {
       misc.veiled = { option: 'true' };
     }
     if (game !== 'poe2' && item.sanctified) misc.sanctified = { option: 'true' };

@@ -153,6 +153,7 @@ const MOD_COLORS = {
   fractured: 'var(--poe-mod-fractured)',
   forgemarked: 'var(--poe-mod-sanctified)',
   desecrated: 'var(--poe-mod-desecrated)',
+  veiled: 'var(--poe-mod-desecrated)',
   sanctified: 'var(--poe-mod-sanctified)',
   searing: 'var(--poe-mod-searing)',
   eater: 'var(--poe-mod-eater)',
@@ -2127,6 +2128,8 @@ function renderResults(result) {
                     ? 'Forgemarked modifier'
                     : label === 'desecrated'
                       ? 'Desecrated (Abyss) modifier'
+                      : label === 'veiled'
+                        ? 'Unrevealed Abyss modifier'
                       : label === 'crafted'
                         ? 'Crafted modifier'
                         : label === 'enchant'
@@ -2156,7 +2159,7 @@ function renderResults(result) {
       const arrow = active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : '';
       const hoverText = modHoverText(mod);
       const titleText = `${origin}${hoverText ? ` · ${hoverText}` : ''} · Click to sort`;
-      const abyssClass = label === 'desecrated' ? ' ggg-mod-desecrated' : '';
+      const abyssClass = label === 'desecrated' || label === 'veiled' ? ' ggg-mod-desecrated' : '';
       return `<button class="ggg-mod is-sortable ${active ? 'is-sorted' : ''} ${newGroup ? 'ggg-mod-new-group' : ''}${abyssClass}" type="button" data-mod-key="${esc(mod.key)}" data-mod-stat-id="${esc(mod.statId || '')}" title="${esc(titleText)}">
         <span class="ggg-mod-tier">
           <span class="ggg-tier-base">${baseTier}</span>

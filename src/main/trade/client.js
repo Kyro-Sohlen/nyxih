@@ -4814,7 +4814,7 @@ function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
   if (!group) return null;
   if (isUnrevealedCountGroup(group)) {
     const override = maxs && maxs[groupKey(group)];
-    return Number.isFinite(override) ? Math.max(0, Math.round(override)) : null;
+    return Number.isFinite(override) ? Math.max(0, Math.round(override)) : Number(group.roll) || null;
   }
   const charmSlot = charmSlotExactRoll(group);
   if (charmSlot !== null) return charmSlot;

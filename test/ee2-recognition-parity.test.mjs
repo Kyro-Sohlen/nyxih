@@ -694,12 +694,12 @@ test('unrevealed Abyss prefix/suffix placeholders become visible editable count 
     category: preview.category,
     exactBase: preview.exactBase
   });
-  assert.deepEqual(body.query.filters?.misc_filters?.filters?.veiled, { option: 'true' });
+  assert.equal(body.query.filters?.misc_filters?.filters?.veiled, undefined, 'PoE2 uses the exact visible prefix/suffix counts, not the generic veiled flag');
   const counts = Object.fromEntries(body.query.stats
     .flatMap((group) => group.filters || [])
     .map((filter) => [filter.id, filter.value]));
-  assert.deepEqual(counts['pseudo.pseudo_number_of_unrevealed_prefix_mods'], { min: 2 });
-  assert.deepEqual(counts['pseudo.pseudo_number_of_unrevealed_suffix_mods'], { min: 3 });
+  assert.deepEqual(counts['pseudo.pseudo_number_of_unrevealed_prefix_mods'], { min: 2, max: 2 });
+  assert.deepEqual(counts['pseudo.pseudo_number_of_unrevealed_suffix_mods'], { min: 3, max: 3 });
   assert.equal(counts['pseudo.pseudo_number_of_unrevealed_mods'], undefined, 'the old hidden total is not duplicated');
   assert.deepEqual(
     defaultVeiledItemLevelMins({ ...preview.item, rarity: 'rare', itemLevel: 78 }, {}, {}),

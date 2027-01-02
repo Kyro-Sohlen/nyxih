@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { render as renderPrice } from '../src/renderer/js/views/price.js';
+import { gggListingDetailHtml, render as renderPrice } from '../src/renderer/js/views/price.js';
 
 const require = createRequire(import.meta.url);
 const { priceCheck } = require('../src/main/trade/client.js');
 const { buildItemIntelligence } = require('../src/main/trade/intelligence.js');
 const { buildQuery } = require('../src/main/trade/query.js');
+const { mapSearchMods } = require('../src/main/trade/search-mods.js');
 
 const CACHE = path.join(process.cwd(), '.smoke', 'cache');
 const preview = (itemText, extra = {}) => priceCheck({
@@ -168,6 +169,10 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
   assert.equal(byId['skill.feast_of_flesh']?.enabled, true);
   assert.equal(byId['skill.feast_of_flesh']?.min, 18);
   assert.equal(byId['explicit.stat_586037801']?.enabled, true);
+  assert.equal(byId['explicit.stat_586037801']?.presence, false, 'a numeric Unscalable Value roll is not presence-only');
+  assert.equal(byId['explicit.stat_586037801']?.uniqueExact, true);
+  assert.equal(byId['explicit.stat_586037801']?.min, 70);
+  assert.deepEqual(byId['explicit.stat_586037801']?.bounds, { roll: 70, min: 60, max: 80 });
   const prefixId = 'pseudo.pseudo_number_of_unrevealed_prefix_mods';
   const suffixId = 'pseudo.pseudo_number_of_unrevealed_suffix_mods';
   assert.equal(byId[prefixId]?.display, '2 Unrevealed Prefix Modifiers');
@@ -176,6 +181,8 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
   assert.equal(byId[suffixId]?.enabled, true);
   assert.equal(byId[prefixId]?.min, 2);
   assert.equal(byId[suffixId]?.min, 2);
+  assert.equal(byId[prefixId]?.max, 2);
+  assert.equal(byId[suffixId]?.max, 2);
   assert.ok(result.filters.every((filter) => filter.enabled));
 
   const query = buildQuery(
@@ -185,10 +192,10 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
     })),
     { game: 'poe2', category: result.category, exactBase: result.exactBase }
   ).query;
-  assert.deepEqual(query.filters.misc_filters.filters.veiled, { option: 'true' });
+  assert.equal(query.filters.misc_filters.filters.veiled, undefined, 'the precise count filters replace the generic veiled flag');
   const counts = Object.fromEntries(query.stats[0].filters.map((filter) => [filter.id, filter.value]));
-  assert.deepEqual(counts[prefixId], { min: 2 });
-  assert.deepEqual(counts[suffixId], { min: 2 });
+  assert.deepEqual(counts[prefixId], { min: 2, max: 2 });
+  assert.deepEqual(counts[suffixId], { min: 2, max: 2 });
   assert.equal(counts['pseudo.pseudo_number_of_unrevealed_mods'], undefined);
 
   const withoutPrefix = await preview(THE_UNBORN_LICH, {
@@ -198,6 +205,13 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
   const fewer = sentIds(withoutPrefix);
   assert.equal(fewer.includes(prefixId), false, 'unticking the unrevealed-prefix row removes that constraint');
   assert.ok(fewer.includes(suffixId), 'the remaining unrevealed-suffix row still applies');
+  assert.equal(
+    buildQuery(withoutPrefix.item, withoutPrefix.filters.filter((filter) => filter.enabled).map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })), {
+      game: 'poe2', category: withoutPrefix.category, exactBase: withoutPrefix.exactBase
+    }).query.filters.misc_filters.filters.veiled,
+    undefined,
+    'no hidden generic veiled constraint keeps applying after the visible rows are changed'
+  );
 
   const edited = await preview(THE_UNBORN_LICH, { mins: { [prefixId]: 1 } });
   assert.equal(edited.filters.find((filter) => filter.id === prefixId).min, 1, 'the count is editable');
@@ -209,4 +223,49 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
   assert.doesNotMatch(html, /not in known unique pool/);
   assert.doesNotMatch(html, /unique pool incomplete/);
   assert.equal(buildItemIntelligence(result.item, { game: 'poe2' }).uniquePool.unknownCount, 1, 'skill and placeholder lines are not counted as unknown unique rolls');
+});
+
+test("fetched listing previews show GGG's unrevealed modifier rows instead of dropping veiledMods", () => {
+  const rawItem = {
+    name: 'The Unborn Lich',
+    typeLine: 'Ravenous Staff',
+    rarity: 'Unique',
+    explicitMods: [{
+      description: '73% increased [Abyssalify|Desecrated Modifier] magnitudes',
+      domain: 'explicit',
+      hash: 'stat.explicit.stat_586037801',
+      mods: [{ magnitudes: [{ min: '60', max: '80' }] }]
+    }],
+    veiledMods: [
+      { description: 'Prefix Modifier ""', image: 'Prefix02', flags: { veiled: true } },
+      { description: 'Prefix Modifier ""', image: 'Prefix02', flags: { veiled: true } },
+      { description: 'Suffix Modifier "of the Veil"', image: 'Suffix06', flags: { veiled: true } },
+      { description: 'Suffix Modifier "of the Veil"', image: 'Suffix06', flags: { veiled: true } }
+    ]
+  };
+  const mods = mapSearchMods(rawItem);
+  const unrevealed = mods.filter((mod) => mod.type === 'veiled');
+  assert.deepEqual(unrevealed.map((mod) => mod.text), [
+    'Unrevealed Prefix Modifier',
+    'Unrevealed Prefix Modifier',
+    'Unrevealed Suffix Modifier: of the Veil',
+    'Unrevealed Suffix Modifier: of the Veil'
+  ]);
+  assert.ok(unrevealed.every((mod) => mod.label === 'veiled' && mod.flags.veiled === true));
+  const html = gggListingDetailHtml({
+    name: 'The Unborn Lich',
+    typeLine: 'Ravenous Staff',
+    rarity: 'unique',
+    itemClass: 'Staves',
+    ilvl: 83,
+    price: { amount: 2, currency: 'exalted' },
+    preview: {},
+    stats: {},
+    displayMods: mods
+  });
+  assert.equal((html.match(/ggg-mod-text/g) || []).length, 5, 'one visible magnitude and four unrevealed rows render');
+  assert.match(html, /73% increased Desecrated Modifier magnitudes/);
+  assert.equal((html.match(/Unrevealed Prefix Modifier/g) || []).length, 2);
+  assert.equal((html.match(/Unrevealed Suffix Modifier: of the Veil/g) || []).length, 2);
+  assert.match(html, /ggg-mod-desecrated/);
 });

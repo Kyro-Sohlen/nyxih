@@ -777,7 +777,11 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       const withoutSuffix = suffixMatch ? trimmed.replace(MOD_SUFFIX, '').trim() : trimmed;
       if (!withoutSuffix) continue;
 
-      // "Enemies ... are Intimidated — Unscalable Value" cannot be filtered.
+      // "Unscalable Value" means the number is not modified by scaling effects,
+      // not that the printed roll is unfilterable. Numberless effects such as
+      // "Raven-Touched — Unscalable Value" stay presence-only, but a real roll
+      // with a printed range like 70(60-80)% keeps its value and bounds just
+      // like any other numeric modifier.
       // Socketed supports also print that suffix but do have a real level filter.
       const hasUnscalableSuffix = /—\s*Unscalable Value\s*$/i.test(withoutSuffix);
       const unscalable =
@@ -790,8 +794,9 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       const cleaned = cleanedBase.replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
 
       const { text, bands } = splitRange(cleaned);
-      const values = unscalable ? [] : extractValues(text);
-      let bounds = unscalable ? null : effectiveStatBounds(bands, values, text);
+      const numericUnscalable = hasUnscalableSuffix && bands.length > 0;
+      const values = unscalable && !numericUnscalable ? [] : extractValues(text);
+      let bounds = unscalable && !numericUnscalable ? null : effectiveStatBounds(bands, values, text);
       if (!bounds && !unscalable && item.rarity === 'unique') {
         // Old unique advanced lines use "(100)" for a fixed parenthesized
         // range value (e.g. "+119(100) to Spirit"). EE2 expands that source
