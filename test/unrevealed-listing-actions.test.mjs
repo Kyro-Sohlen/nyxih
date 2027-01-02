@@ -13,7 +13,7 @@ import {
 
 const require = createRequire(import.meta.url);
 const { mapSearchMods } = require('../src/main/trade/search-mods.js');
-const { listingSearchQuery } = require('../src/main/trade/client.js');
+const { listingSearchQuery, priceCheck } = require('../src/main/trade/client.js');
 
 const CACHE = path.join(process.cwd(), '.smoke', 'cache');
 
@@ -254,4 +254,75 @@ test('footer handlers use the rebuilt selection and do not open the stale result
   assert.doesNotMatch(source, /openExternal\(ctx\.trade\.url\)/);
   assert.doesNotMatch(source, /queryBody:\s*ctx\.trade\.queryBody/);
   assert.match(source, /const actionBusy = checkInFlight \|\| ctx\.tradeStatus === 'loading' \|\| ctx\.footerActionBusy === true/);
+});
+
+function unrevealedItemText(rarity, prefixLine, suffixLine) {
+  const nameLines = rarity === 'Rare'
+    ? ['Doom Loop', 'Sapphire Ring']
+    : rarity === 'Magic'
+      ? ['Sapphire Ring of the Veil']
+      : ['Sapphire Ring'];
+  return [
+    'Item Class: Rings',
+    `Rarity: ${rarity}`,
+    ...nameLines,
+    '--------',
+    'Item Level: 83',
+    '--------',
+    '{ Prefix Modifier "" }',
+    prefixLine,
+    '{ Suffix Modifier "of the Veil" }',
+    suffixLine
+  ].join('\n');
+}
+
+test('normal, magic and rare unrevealed items all tick exact count rows and send Unrevealed:Yes', async () => {
+  const variants = [
+    ['Normal', 'Desecrated Prefix', 'Desecrated Suffix'],
+    ['Magic', 'Unrevealed Prefix', 'Unrevealed Suffix'],
+    ['Rare', 'Veiled Prefix', 'Veiled Suffix']
+  ];
+  for (const [rarity, prefixLine, suffixLine] of variants) {
+    const raw = unrevealedItemText(rarity, prefixLine, suffixLine);
+    const result = await priceCheck({
+      itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2', previewOnly: true, cacheDir: CACHE
+    });
+    assert.equal(result.ok, true, `${rarity}: preview succeeds`);
+    assert.equal(result.item.isVeiled, true, `${rarity}: unrevealed marker is recognized`);
+    assert.deepEqual(result.item.veiledMods, ['prefix', 'suffix']);
+    const counts = result.filters.filter((filter) => filter.id.includes('pseudo_number_of_unrevealed_'));
+    assert.deepEqual(counts.map((filter) => filter.id).sort(), [
+      'pseudo.pseudo_number_of_unrevealed_prefix_mods',
+      'pseudo.pseudo_number_of_unrevealed_suffix_mods'
+    ]);
+    assert.ok(counts.every((filter) => filter.enabled && filter.min === 1 && filter.max === 1));
+    const sent = result.queryBody.query.stats[0].filters;
+    assert.deepEqual(sent.map((filter) => filter.id).sort(), counts.map((filter) => filter.id).sort());
+    assert.deepEqual(result.queryBody.query.filters.misc_filters.filters.veiled, { option: 'true' });
+
+    const unticked = await priceCheck({
+      itemText: raw, league: 'Conquerors of Wraeclast', game: 'poe2', previewOnly: true, cacheDir: CACHE,
+      enabledIds: result.filters.filter((filter) => !filter.id.includes('pseudo_number_of_unrevealed_')).map((filter) => filter.key)
+    });
+    assert.equal(unticked.filters.some((filter) => filter.enabled && filter.id.includes('pseudo_number_of_unrevealed_')), false);
+    assert.deepEqual(
+      unticked.queryBody.query.filters.misc_filters.filters.veiled,
+      { option: 'true' },
+      `${rarity}: intrinsic Unrevealed property stays even when the editable count rows are unticked`
+    );
+  }
+});
+
+test('per-listing preview actions also send Unrevealed:Yes for every rarity, never only uniques', async () => {
+  for (const rarity of ['normal', 'magic', 'rare', 'unique']) {
+    const payload = listingActionPayload({ ...listing, rarity }, {});
+    const prepared = await listingSearchQuery(payload, {
+      league: 'Conquerors of Wraeclast', cacheDir: CACHE, game: 'poe2'
+    });
+    const query = prepared.query;
+    assert.deepEqual(query.filters.misc_filters.filters.veiled, { option: 'true' }, `${rarity}: listing sends Unrevealed`);
+    assert.deepEqual(query.stats[0].filters.find((filter) => filter.id.endsWith('unrevealed_prefix_mods'))?.value, { min: 2, max: 2 });
+    assert.deepEqual(query.stats[0].filters.find((filter) => filter.id.endsWith('unrevealed_suffix_mods'))?.value, { min: 2, max: 2 });
+    if (rarity !== 'unique') assert.equal(query.name, undefined, 'Non-unique listing does not search by rare/magic item name');
+  }
 });

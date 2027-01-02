@@ -716,7 +716,7 @@ test('unrevealed Abyss prefix/suffix placeholders become visible editable count 
     [{ id: 'misc.ilvl', min: 78 }],
     { game: 'poe2', category: preview.category }
   ).query;
-  assert.equal(rareBody.filters.misc_filters.filters.veiled, undefined);
+  assert.deepEqual(rareBody.filters.misc_filters.filters.veiled, { option: 'true' }, 'Unrevealed applies to every rarity, not only uniques');
   assert.deepEqual(rareBody.filters.type_filters.filters.ilvl, { min: 78 });
 });
 

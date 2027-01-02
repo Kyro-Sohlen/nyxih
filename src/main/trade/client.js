@@ -2420,7 +2420,9 @@ async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } =
     return false;
   };
   const filters = listingQueryFilters(listing, stats, { game, preferLocal });
-  const hasUnrevealedFilter = filters.some((filter) =>
+  const hasUnrevealed = (listing.displayMods || []).some((mod) =>
+    ['veiled', 'unrevealed'].includes(String(mod?.type || mod?.label || '').toLowerCase())
+  ) || filters.some((filter) =>
     /^pseudo\.pseudo_number_of_unrevealed_(?:prefix|suffix)_mods$/.test(String(filter.id || ''))
   );
 
@@ -2432,7 +2434,7 @@ async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } =
   if (item.rarity === 'unique' && item.name) query.name = item.name;
   const miscFilters = {};
   if (item.unidentified) miscFilters.identified = { option: 'false' };
-  if (hasUnrevealedFilter) miscFilters.veiled = { option: 'true' };
+  if (hasUnrevealed) miscFilters.veiled = { option: 'true' };
   if (typeof listing.corrupted === 'boolean') miscFilters.corrupted = { option: listing.corrupted ? 'true' : 'false' };
   if (Object.keys(miscFilters).length) query.filters = { misc_filters: { filters: miscFilters } };
   if (!query.type) throw new Error('This listing has no base type to search.');
@@ -2567,7 +2569,7 @@ function listingDisplayQueryFilters(listing, stats, { game = 'poe1', preferLocal
       ...(Object.keys(filterValue).length ? { value: filterValue } : {})
     });
   }
-  if (unrevealedPrefixes > 0) {
+  if (unrevealedPrefixes > 0 && stats.byId?.has('pseudo.pseudo_number_of_unrevealed_prefix_mods')) {
     filters.push({
       id: 'pseudo.pseudo_number_of_unrevealed_prefix_mods',
       disabled: false,
@@ -2575,7 +2577,7 @@ function listingDisplayQueryFilters(listing, stats, { game = 'poe1', preferLocal
       value: { min: unrevealedPrefixes, max: unrevealedPrefixes }
     });
   }
-  if (unrevealedSuffixes > 0) {
+  if (unrevealedSuffixes > 0 && stats.byId?.has('pseudo.pseudo_number_of_unrevealed_suffix_mods')) {
     filters.push({
       id: 'pseudo.pseudo_number_of_unrevealed_suffix_mods',
       disabled: false,
@@ -3859,7 +3861,7 @@ function isUnrevealedCountGroup(group) {
  * are visible and can be changed with every other filter.
  */
 function poe2UnrevealedModifierGroups(item, stats) {
-  if (item?.game !== 'poe2' || item?.rarity !== 'unique' || !item.isVeiled) return [];
+  if (item?.game !== 'poe2' || !item.isVeiled) return [];
   const sides = Array.isArray(item.veiledMods) && item.veiledMods.length
     ? item.veiledMods
     : (item.mods || [])
@@ -8165,6 +8167,17 @@ async function priceCheck({
   );
   if (charmSlotKeys.size) {
     defaultIds = [...new Set([...defaultIds, ...charmSlotKeys])];
+  }
+  // Unrevealed slots are the item's identity for EVERY rarity, not a curated
+  // rare/unusual roll. Tick their exact prefix/suffix count rows by default so
+  // a normal, magic or rare item is never sent as fully revealed.
+  if (enabledIds === undefined && baseMode !== true) {
+    const unrevealedKeys = grouped
+      .filter(isUnrevealedCountGroup)
+      .map(groupKey);
+    if (unrevealedKeys.length) {
+      defaultIds = [...new Set([...defaultIds, ...unrevealedKeys])];
+    }
   }
   // DPS totals are derived. When one is ticked by default, also tick every
   // printed affix that feeds it so the initial query combines the total with

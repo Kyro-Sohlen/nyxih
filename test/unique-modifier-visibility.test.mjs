@@ -225,7 +225,11 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
     { game: 'poe2', category: withoutBoth.category, exactBase: withoutBoth.exactBase }
   ).query;
   assert.equal(withoutBothQuery.stats[0].filters.some((filter) => filter.id.includes('unrevealed')), false);
-  assert.equal(withoutBothQuery.filters.misc_filters.filters.veiled, undefined, 'unticking both visible rows also removes the hidden Unrevealed property');
+  assert.deepEqual(
+    withoutBothQuery.filters.misc_filters.filters.veiled,
+    { option: 'true' },
+    'Unrevealed is part of the item identity and remains even when both count rows are unticked'
+  );
 
   const edited = await preview(THE_UNBORN_LICH, { mins: { [prefixId]: 1 } });
   assert.equal(edited.filters.find((filter) => filter.id === prefixId).min, 1, 'the count is editable');

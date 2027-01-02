@@ -691,9 +691,9 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       // placeholders under a "Veiled" header. They are not stat text and must
       // not be matched as Desecrated modifiers; preserve their count and let
       // the query use the trade site's veiled/unrevealed filter instead.
-      const veiledMarker = /^Desecrated\s+(Prefix|Suffix)$/i.exec(trimmed);
+      const veiledMarker = /^(?:(?:Desecrated|Unrevealed|Veiled)\s+(Prefix|Suffix)(?:\s+Modifier)?|(Prefix|Suffix)\s+Modifier)$/i.exec(trimmed);
       if (veiledMarker) {
-        const side = veiledMarker[1].toLowerCase();
+        const side = String(veiledMarker[1] || veiledMarker[2]).toLowerCase();
         item.mods.push({
           text: trimmed,
           display: trimmed,

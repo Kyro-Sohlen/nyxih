@@ -360,17 +360,11 @@ function buildQuery(
   // excluded by default — the whole market shows first, and the popup offers a
   // one-click filter when the item actually carries the flag.
   if (miscFilters) {
-    const hasUnrevealedCountFilter = statFilters.some((filter) =>
-      /^pseudo\.pseudo_number_of_unrevealed_(?:(?:prefix|suffix)_)?mods$/.test(String(filter.id || ''))
-    );
-    // Keep the trade site's Unrevealed property alongside the exact visible
-    // prefix/suffix count rows for a PoE2 unique. The counts identify the
-    // remaining slots; this property is the site's own "Unrevealed: Yes"
-    // control and stays active while either count row is enabled.
-    if (
-      item.isVeiled &&
-      (game !== 'poe2' || (item.rarity === 'unique' && hasUnrevealedCountFilter))
-    ) {
+    // Every item with unrevealed modifiers sends the trade site's own
+    // "Unrevealed: Yes" property — any rarity and both games. It is part of the
+    // item's identity, not an optional roll: even if a count row is unticked,
+    // this item must never be sent as though its hidden slots were revealed.
+    if (item.isVeiled) {
       misc.veiled = { option: 'true' };
     }
     if (game !== 'poe2' && item.sanctified) misc.sanctified = { option: 'true' };
