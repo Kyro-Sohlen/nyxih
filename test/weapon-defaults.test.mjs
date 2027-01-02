@@ -156,7 +156,7 @@ test('class fallbacks are separate for PoE1 and PoE2', () => {
   assert.equal(weaponKind({ itemClass: 'Fishing Rods' }, 'poe2'), null);
 });
 
-test('attack weapons default to DPS rows plus levels and extra projectiles only', () => {
+test('attack weapons default to all offensive property rows plus levels and extra projectiles only', () => {
   const base = poe2.base('Warmonger Bow');
   const item = { itemClass: base.class_name, baseTags: base.tags };
   const ids = selected(selectWeaponDefaultIds(groups(), item, 'poe2'));
@@ -180,8 +180,27 @@ test('attack weapons default to DPS rows plus levels and extra projectiles only'
     assert.equal(rows[id].enabled, true, id);
   }
   for (const id of ['weapon.aps', 'weapon.crit']) {
-    assert.equal(rows[id].enabled, false, `${id} follows the reference off-by-default gate`);
+    assert.equal(rows[id].enabled, true, `${id} is a core attack-weapon property and starts checked`);
   }
+});
+
+test('a pure physical Engraved Knife ticks Phys. DPS, attack speed and crit chance', () => {
+  const base = poe2.base('Engraved Knife');
+  const rows = Object.fromEntries(
+    propertyFilterRows({
+      game: 'poe2',
+      rarity: 'rare',
+      itemClass: base.class_name,
+      baseTags: base.tags,
+      weapon: { aps: 1.6, crit: 15, physical: [[56, 56]] }
+    }, { game: 'poe2' }).map((row) => [row.id, row])
+  );
+  for (const id of ['weapon.pdps', 'weapon.aps', 'weapon.crit']) {
+    assert.equal(rows[id]?.enabled, true, id);
+    assert.ok(Number.isFinite(rows[id].min), `${id} keeps its computed floor`);
+  }
+  assert.equal(rows['weapon.dps'], undefined, 'a pure physical dagger has no duplicate Total DPS row');
+  assert.equal(rows['weapon.edps'], undefined, 'it also has no elemental DPS row');
 });
 
 test('Price Check rare weapon labels stay concise while property defaults use the 5% floor', () => {
@@ -306,7 +325,7 @@ test('PoE1 uses the same rule with its own attack/caster staves', () => {
     assert.equal(attackRows[id].enabled, true, id);
   }
   for (const id of ['weapon.aps', 'weapon.crit']) {
-    assert.equal(attackRows[id].enabled, false, id);
+    assert.equal(attackRows[id].enabled, true, id);
   }
   const casterRows = Object.fromEntries(
     propertyFilterRows(

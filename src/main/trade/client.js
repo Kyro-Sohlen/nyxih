@@ -890,6 +890,7 @@ function poe2PropertyFilterRows(
   const preset = ee2Poe2Preset(item);
   const category = categoryFor(item.itemClass, item.visceraSlot, 'poe2') || '';
   const weapon = item.weapon || null;
+  const attackWeapon = weaponKind(item, game) === 'attackWeapon';
   const defences = item.defences || {};
   const activeResolutions =
     excludedMods && excludedMods.size
@@ -1155,26 +1156,21 @@ function poe2PropertyFilterRows(
           'weapon.edps',
           'Ele. DPS',
           edps,
-          edps.value / total.value >= 0.15,
+          attackWeapon || edps.value / total.value >= 0.15,
           { step: 0.01 }
         );
       }
       if (physicalAverage > 0) {
-        const physicalImportant = new Set([
-          'weapon.oneaxe', 'weapon.twoaxe', 'weapon.onesword', 'weapon.twosword',
-          'weapon.onemace', 'weapon.twomace', 'weapon.bow', 'weapon.warstaff',
-          'weapon.crossbow', 'weapon.spear', 'weapon.flail', 'weapon.trap'
-        ]).has(category);
         add(
           'weapon.pdps',
           'Phys. DPS',
           pdps,
-          physicalImportant && total.value > 0 && pdps.value / total.value >= 0.67,
+          attackWeapon && total.value > 0,
           { step: 0.01 }
         );
       }
       if (Number.isFinite(Number(weapon.aps)) && Number(weapon.aps) > 0) {
-        add('weapon.aps', 'Atk. Speed', aps, false, { step: 0.01 });
+        add('weapon.aps', 'Atk. Speed', aps, attackWeapon, { step: 0.01 });
       }
       if (Number.isFinite(Number(weapon.crit)) && Number(weapon.crit) > 0) {
         const critRefs = {
@@ -1194,7 +1190,7 @@ function poe2PropertyFilterRows(
           item,
           activeResolutions
         );
-        add('weapon.crit', 'Crit. Chance', crit, false, {
+        add('weapon.crit', 'Crit. Chance', crit, attackWeapon, {
           step: 0.1,
           dp: 2,
           format: (value) => `${value}%`
@@ -1388,6 +1384,11 @@ function propertyFilterRows(
   const weapon = item.weapon || {};
   const weaponDefault = !ocr;
   const weaponFamily = weaponKind(item, game);
+  // Attack weapons are priced by every basic offensive property shown for
+  // them: Total/Ele/Phys DPS (whichever exist), attack speed and crit chance.
+  // Do not leave core weapon stats unticked for daggers/claws or other bases
+  // omitted from the old physical-DPS category allow-list.
+  const attackWeaponDefaults = weaponFamily === 'attackWeapon' && !ocr;
   // Attack weapons default to every basic DPS/speed/crit row. Caster weapons
   // (and quivers, which have no weapon property rows) must not default to the
   // physical/attack rows; their offensive affixes are selected below instead.
@@ -1403,7 +1404,8 @@ function propertyFilterRows(
     ? (weaponFamily === 'attackWeapon' && !ocr) || casterElementalSummary
     : weaponDefault;
   const weaponSplitDefault =
-    weaponSummaryDefault && weaponDps > 0 && Number(weapon.edps || 0) / weaponDps >= 0.15;
+    attackWeaponDefaults ||
+    (weaponSummaryDefault && weaponDps > 0 && Number(weapon.edps || 0) / weaponDps >= 0.15);
   const physicalDpsCategory = String(
     categoryFor(item.itemClass, item.visceraSlot, game) || ''
   );
@@ -1426,11 +1428,12 @@ function propertyFilterRows(
     // the base's warstaff tag is what lifts them into EE2's allow-list.
     (game === 'poe1' && weaponFamily === 'attackWeapon' && physicalDpsCategory === 'weapon.staff');
   const weaponPhysicalDefault =
-    weaponFamily !== 'casterWeapon' &&
-    physicalDpsImportant &&
-    weaponSummaryDefault &&
-    weaponDps > 0 &&
-    Number(weapon.pdps || 0) / weaponDps >= 0.67;
+    attackWeaponDefaults ||
+    (weaponFamily !== 'casterWeapon' &&
+      physicalDpsImportant &&
+      weaponSummaryDefault &&
+      weaponDps > 0 &&
+      Number(weapon.pdps || 0) / weaponDps >= 0.67);
   // Weapon summary values start 7% below the printed roll: whole-number DPS,
   // one-decimal speed/crit. A corrupted unique keeps the printed value.
   const weaponDpsDefaultMin = (value) =>
@@ -1460,13 +1463,13 @@ function propertyFilterRows(
     step: 0.01,
     defaultMin: weaponDpsDefaultMin
   });
-  add('weapon.aps', 'Atk. Speed', weapon.aps, false, {
+  add('weapon.aps', 'Atk. Speed', weapon.aps, attackWeaponDefaults, {
     factor: 1,
     step: 0.01,
     format: (v) => String(v),
     defaultMin: weaponRateDefaultMin
   });
-  add('weapon.crit', 'Crit. Chance', weapon.crit, false, {
+  add('weapon.crit', 'Crit. Chance', weapon.crit, attackWeaponDefaults, {
     factor: 1,
     step: 0.01,
     format: (v) => `${v}%`,
@@ -8184,17 +8187,29 @@ async function priceCheck({
   // its real rolls instead of constraining only the DPS sum.
   if (game === 'poe2' && enabledIds === undefined && baseMode !== true) {
     const enabledProperties = new Set(propertyRows.filter((row) => row.enabled).map((row) => row.id));
+    const contributorRefs = new Set();
     if (['weapon.dps', 'weapon.pdps', 'weapon.edps'].some((id) => enabledProperties.has(id))) {
-      const dpsRefs = new Set([
+      for (const ref of [
         ...EE2_WEAPON_PROPERTY_REFS.physFlat,
         ...EE2_WEAPON_PROPERTY_REFS.physIncr,
         ...EE2_WEAPON_PROPERTY_REFS.attackSpeed,
         ...EE2_WEAPON_PROPERTY_REFS.fireFlat,
         ...EE2_WEAPON_PROPERTY_REFS.coldFlat,
         ...EE2_WEAPON_PROPERTY_REFS.lightningFlat
-      ].map(ee2Poe2PropertyRef));
+      ]) contributorRefs.add(ee2Poe2PropertyRef(ref));
+    }
+    if (enabledProperties.has('weapon.aps')) {
+      for (const ref of EE2_WEAPON_PROPERTY_REFS.attackSpeed) contributorRefs.add(ee2Poe2PropertyRef(ref));
+    }
+    if (enabledProperties.has('weapon.crit')) {
+      for (const ref of [
+        ...EE2_WEAPON_PROPERTY_REFS.critFlat,
+        ...EE2_WEAPON_PROPERTY_REFS.critIncr
+      ]) contributorRefs.add(ee2Poe2PropertyRef(ref));
+    }
+    if (contributorRefs.size) {
       const contributors = grouped
-        .filter((group) => !group.pseudo && (group.mods || []).length && dpsRefs.has(ee2Poe2PropertyRef(group.text)))
+        .filter((group) => !group.pseudo && (group.mods || []).length && contributorRefs.has(ee2Poe2PropertyRef(group.text)))
         .map(groupKey);
       defaultIds = [...new Set([...defaultIds, ...contributors])];
     }

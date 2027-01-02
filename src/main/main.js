@@ -1090,10 +1090,27 @@ function endExternalFocus() {
   // or when the game focus watcher reports the game active again.
 }
 
+/** Hidden transparent windows can present a stale partial first frame on Windows. */
+function repaintCompanion() {
+  if (!companionWindow || companionWindow.isDestroyed()) return;
+  try {
+    companionWindow.webContents.invalidate();
+  } catch {
+    /* paint invalidation is best effort */
+  }
+}
+
 function presentCompanion() {
   if (!companionWindow || companionWindow.isDestroyed()) return;
   if (!companionWindow.isVisible()) {
+    // Repaint the hidden surface before and just after its show transition.
+    // Without this a first open can show only a narrow right-hand slice of the
+    // Companion (the old 528px window painting a stale 355px frame) until
+    // something else happens to repaint it. This is the same transparent-window
+    // first-frame issue already handled by repaintLens()/showTasks().
+    repaintCompanion();
     revealWindow(companionWindow, { focus: false });
+    for (const delay of [40, 160, 420]) setTimeout(repaintCompanion, delay);
   }
   // The window is created screen-saver-top; do not moveTop() again here. That
   // extra native call makes Windows replay the show transition.

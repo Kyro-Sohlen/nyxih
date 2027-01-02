@@ -93,15 +93,16 @@ Ambushing Hits with this Weapon inflict Bleeding
   assert.ok(crit, 'the 15% increased Critical Hit Chance suffix resolves');
   assert.equal(crit.id, 'explicit.stat_2375316951', 'local weapon crit stat, not the global twin');
   assert.equal(crit.min, 13, 'EE2 pseudo preset: floor(15 * 0.9)');
-  assert.equal(crit.enabled, false);
-  // DPS properties are aggregates; the actual increased Physical Damage roll
-  // remains visible as its own row so the player can search that roll too.
+  assert.equal(crit.enabled, true, 'attack-weapon crit summary is checked and its contributing local crit affix is included');
+  // Attack weapons now start with every offensive property ticked. The actual
+  // increased Physical Damage roll remains visible and is included as a
+  // contributor to the checked Phys. DPS summary.
   const rawPhysical = result.filters.find((filter) => filter.id === 'explicit.stat_1509134228');
   assert.ok(rawPhysical, 'the actual physical-damage affix is not consumed by the DPS property');
-  assert.equal(rawPhysical.enabled, false, 'this dagger DPS property is disabled, so its raw roll stays optional');
+  assert.equal(rawPhysical.enabled, true, 'the raw physical affix is checked because it feeds the checked Phys. DPS');
   assert.equal(rawPhysical.min, 65);
   const pdps = result.filters.find((filter) => filter.id === 'weapon.pdps');
-  assert.equal(pdps?.enabled, false, 'EE2 physical-DPS allow-list omits daggers');
+  assert.equal(pdps?.enabled, true, 'attack daggers tick Phys. DPS even though the old category allow-list omitted them');
   assert.equal(pdps?.roll, 71.28, 'physical DPS with EE2 20% quality scaling');
   assert.equal(pdps?.min, 69);
   assert.equal(
@@ -110,7 +111,7 @@ Ambushing Hits with this Weapon inflict Bleeding
     'a pure-physical dagger has no Total DPS row'
   );
   for (const id of ['weapon.aps', 'weapon.crit']) {
-    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, false, id);
+    assert.equal(result.filters.find((filter) => filter.id === id)?.enabled, true, id);
   }
 });
 
