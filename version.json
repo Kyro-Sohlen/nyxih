@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1334",
+  "latestAppVersion": "1.0.1335",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1334 — Automatic startup updates install silently again and relaunch as expected. Nyxih no longer exits into an interactive Setup wizard waiting for Next. Also includes the Price Check click-away focus fix and all 1.0.1333 changes.",
+  "notes": "Nyxih 1.0.1335 — Maintenance release verifying that automatic startup updates install silently and relaunch from 1.0.1334. Includes the 1.0.1334 updater fix; existing older builds need one manual install of 1.0.1334 or newer.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1334-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1334-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1335-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1335-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

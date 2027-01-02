@@ -1,5 +1,11 @@
 # Changelog
 
+## Release 1.0.1335 — Verification release for silent startup auto-update (2027-01-02)
+
+**Maintenance/version-only release after1.0.1334; no behavior changes.**
+
+- Exists so installed fixed1.0.1334 can be tested against a real newer GitHub release.1.0.1334 cannot test auto-update to itself. Started1.0.1334 normally after manual one-time installation; expected to download1.0.1335, pass silent installer flag and relaunch into1.0.1335. Verification record pending in this entry.
+
 ## Release 1.0.1334 — Restore silent automatic startup updates (2027-01-02)
 
 **Client-only fix; Services 0.6.4 unchanged.**

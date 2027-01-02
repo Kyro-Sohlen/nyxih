@@ -1,12 +1,16 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1334 (2027-01-02)
+**Status:** current as of 1.0.1335 (2027-01-02)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1335 highlights (2027-01-02)
+
+**Released 2027-01-02.** Maintenance release solely to verify the restored startup auto-update path from fixed 1.0.1334 to a newer release. No behavior change beyond version metadata. Existing affected builds older than 1.0.1334 still run the old interactive-installer code and need one manual update to 1.0.1334 or newer; future releases then auto-install silently. Live verification record follows in the changelog.
 
 ## 1.0.1334 highlights (2027-01-02)
 
