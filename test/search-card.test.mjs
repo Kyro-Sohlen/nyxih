@@ -482,7 +482,8 @@ test('rarity tinting, centred rune sockets, granted skills, league default and O
   assert.match(priceHtml, /id="btn-open-trade-app"/);
   assert.match(priceHtml, /<symbol id="i-trade"/);
   assert.match(priceWindow, /btn-open-trade-app/);
-  assert.match(priceWindow, /openInTrade\(\{/);
+  assert.match(priceWindow, /openCurrentPriceInTrade\(window\.nyxih, ctx\)/);
+  assert.match(priceWindow, /openCurrentPriceInBrowser\(window\.nyxih, ctx\)/);
   assert.match(priceView, /data-listing-open-trade/);
   assert.match(priceView, /openInTrade\(\{/);
   assert.match(priceView, /data-listing-trade/);

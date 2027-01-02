@@ -102,6 +102,12 @@ function grantedSkillRows(rawItem = {}) {
       label: 'grant',
       type: 'grant',
       domain: String(entry.domain || 'skill').toLowerCase(),
+      // GGG gives granted skills a real skill.* trade stat; keep it so a
+      // listing's Open in Trade/browser query includes the granted skill too.
+      statId: (() => {
+        const id = String(entry.hash || '').replace(/^stat\./, '');
+        return /^skill\.[a-z0-9_.|-]+$/i.test(id) ? id : '';
+      })(),
       affixes: [],
       icon: String(entry.icon || ''),
       skill: value.replace(/^Level\s+\d+\s+/i, ''),
@@ -179,6 +185,7 @@ function mapSearchMods(rawItem = {}) {
       label: 'veiled',
       type: 'veiled',
       domain: 'veiled',
+      veiledSide: side.toLowerCase(),
       statId: '',
       bonded: false,
       flags: { ...(source.flags && typeof source.flags === 'object' ? source.flags : {}), veiled: true },

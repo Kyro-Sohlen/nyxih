@@ -1747,6 +1747,95 @@ function listingOrderTitle(listingOrder) {
 }
 
 /**
+ * The one selection object used by both the Search request and the footer's
+ * Open in Trade/browser actions. Keeping them identical prevents an action
+ * from rebuilding an old/default query instead of the visible item selection.
+ */
+export function priceCheckSelectionPayload(
+  ctx,
+  { requestId, exactSelection = false, previewOnly = false } = {}
+) {
+  return {
+    requestId,
+    previewOnly: previewOnly === true,
+    enabledIds: ctx.enabledIds,
+    widenLevel: ctx.widenLevel || 0,
+    itemText: ctx.lastItemText || undefined,
+    league: ctx.league || undefined,
+    fromOcr: ctx.fromOcr === true,
+    mins: ctx.mins,
+    maxs: ctx.maxs,
+    listingLimit: ctx.listingLimit || 20,
+    exactBase: ctx.exactBase,
+    baseMode: ctx.mode === 'base',
+    fracturedOnly: ctx.fracturedOnly,
+    corruptedOnly: ctx.corruptedOnly,
+    uniqueName: ctx.uniqueName || undefined,
+    exactSelection: exactSelection === true,
+    nonCorruptedOnly: ctx.nonCorruptedOnly === true,
+    gemLevelOverride: Number.isFinite(ctx.gemLevelOverride) ? ctx.gemLevelOverride : undefined,
+    gemQualityOverride: Number.isFinite(ctx.gemQualityOverride) ? ctx.gemQualityOverride : undefined,
+    socketEnabled: ctx.socketEnabled,
+    gemLevelEnabled: ctx.gemLevelEnabled !== false,
+    gemQualityEnabled: ctx.gemQualityEnabled !== false,
+    gemSocketsEnabled: ctx.gemSocketsEnabled !== false,
+    rarities: ctx.rarities
+  };
+}
+
+/**
+ * Rebuild the visible Price Check selection locally (no listing fetch).
+ * Footer actions call this so they never reuse an earlier search's query or
+ * race a half-finished preview that has no real request body.
+ */
+export async function previewCurrentPriceSelection(api, ctx) {
+  if (!ctx.trade?.ok || !ctx.trade.item) throw new Error('Price check an item first.');
+  const requestId = `action-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const current = await api.priceCheck(
+    priceCheckSelectionPayload(ctx, { requestId, exactSelection: true, previewOnly: true })
+  );
+  if (!current?.ok || !current.queryBody) {
+    throw new Error(current?.message || 'Could not build the current search.');
+  }
+  return current;
+}
+
+export function priceTradeActionPayload(current, fallbackLeague = '') {
+  const item = current.item || {};
+  return {
+    kind: 'item',
+    queryBody: current.queryBody,
+    league: current.league || fallbackLeague,
+    label: [item.name, item.baseType || item.typeLine].filter(Boolean).join(' ') || 'Price check',
+    statLabels: Object.fromEntries(
+      (current.filters || [])
+        .filter((filter) => filter && typeof filter.id === 'string' && filter.id)
+        .map((filter) => [filter.id, filter.display || filter.text || filter.id])
+    )
+  };
+}
+
+export async function openCurrentPriceInTrade(api, ctx) {
+  const current = await previewCurrentPriceSelection(api, ctx);
+  const result = await api.openInTrade(priceTradeActionPayload(current, ctx.league));
+  if (!result?.ok) throw new Error(result?.message || 'Could not open in Trade Search.');
+  return result;
+}
+
+export async function openCurrentPriceInBrowser(api, ctx) {
+  const current = await previewCurrentPriceSelection(api, ctx);
+  const search = await api.tradeSearchRunImported({
+    queryBody: current.queryBody,
+    league: current.league || ctx.league
+  });
+  if (!search?.ok || !search.url) {
+    throw new Error(search?.message || 'Could not build the trade search URL.');
+  }
+  await api.openExternal(search.url);
+  return search;
+}
+
+/**
  * The row's own `name`/`rarity` are enough for identified listings. An
  * unidentified unique has no name on the trade result, so the chosen unique
  * from the active Price Check (the row belongs to that search) must travel
@@ -1769,6 +1858,11 @@ export function listingActionPayload(listing, trade) {
     itemClass: listing?.itemClass,
     rarity: listing?.rarity || (chosenUnidentifiedUnique ? 'unique' : undefined),
     mods: listing?.mods,
+    // The rich rows are what the fetched GGG preview shows. They include the
+    // granted skill, source stat ids and unrevealed placeholders that the
+    // compact comparison mods omit; pass them intact to the listing query.
+    ...(Array.isArray(listing?.displayMods) ? { displayMods: listing.displayMods } : {}),
+    ...(typeof listing?.corrupted === 'boolean' ? { corrupted: listing.corrupted } : {}),
     ...(chosenUnidentifiedUnique
       ? { unidentified: true, uniqueNameKnown: true }
       : {})

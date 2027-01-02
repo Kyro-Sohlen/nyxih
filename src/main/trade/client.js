@@ -2420,6 +2420,9 @@ async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } =
     return false;
   };
   const filters = listingQueryFilters(listing, stats, { game, preferLocal });
+  const hasUnrevealedFilter = filters.some((filter) =>
+    /^pseudo\.pseudo_number_of_unrevealed_(?:prefix|suffix)_mods$/.test(String(filter.id || ''))
+  );
 
   const query = {
     status: { option: 'available' },
@@ -2427,9 +2430,11 @@ async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } =
     stats: [{ type: 'and', filters }]
   };
   if (item.rarity === 'unique' && item.name) query.name = item.name;
-  if (item.unidentified) {
-    query.filters = { misc_filters: { filters: { identified: { option: 'false' } } } };
-  }
+  const miscFilters = {};
+  if (item.unidentified) miscFilters.identified = { option: 'false' };
+  if (hasUnrevealedFilter) miscFilters.veiled = { option: 'true' };
+  if (typeof listing.corrupted === 'boolean') miscFilters.corrupted = { option: listing.corrupted ? 'true' : 'false' };
+  if (Object.keys(miscFilters).length) query.filters = { misc_filters: { filters: miscFilters } };
   if (!query.type) throw new Error('This listing has no base type to search.');
   return { query, sort: { price: 'asc' }, item, league, game };
 }
@@ -2482,6 +2487,106 @@ function normalSearchMod(mod, { baseMode = false, game = 'poe1', mapFractured = 
 }
 
 /**
+ * Build the exact trade query for a fetched GGG listing from the same enriched
+ * display rows the preview card shows. Using the source statId keeps local
+ * twins, granted skills and source families exact without re-guessing them
+ * from prose. Unrevealed rows carry no statId: they become exact prefix/suffix
+ * count filters instead of being dropped as unresolved text.
+ */
+function listingDisplayQueryFilters(listing, stats, { game = 'poe1', preferLocal = false } = {}) {
+  const filters = [];
+  const seen = new Set();
+  let unrevealedPrefixes = 0;
+  let unrevealedSuffixes = 0;
+  for (const mod of (listing.displayMods || []).slice(0, 64)) {
+    if (!mod || typeof mod !== 'object') continue;
+    const kind = String(mod.type || mod.label || '').toLowerCase();
+    if (kind === 'veiled' || kind === 'unrevealed') {
+      const side =
+        String(mod.veiledSide || mod.side || '').toLowerCase() ||
+        (/unrevealed\s+prefix/i.test(String(mod.text || '')) ? 'prefix' : '') ||
+        (/unrevealed\s+suffix/i.test(String(mod.text || '')) ? 'suffix' : '');
+      if (side === 'prefix') unrevealedPrefixes += 1;
+      else if (side === 'suffix') unrevealedSuffixes += 1;
+      continue;
+    }
+    const text = String(mod.text || '').trim();
+    if (!text) continue;
+    const sourceId = String(mod.statId || '').trim();
+    const direct = sourceId ? stats.byId?.get(sourceId) : null;
+    let resolved = direct ? { id: direct.id, text: direct.text, type: direct.type } : null;
+    if (!resolved) {
+      const runeFamily = ['rune', 'bonded', 'soulcore', 'augment'].includes(kind);
+      const type =
+        kind === 'grant' || kind === 'skill'
+          ? 'skill'
+          : runeFamily
+            ? 'rune'
+            : ['enchant', 'implicit', 'fractured', 'crafted', 'sanctified', 'forgemarked'].includes(kind) ||
+                (game === 'poe2' && SOURCE_SPECIFIC_SEARCH_TYPES.has(kind))
+              ? kind
+              : 'explicit';
+      const probe = { text, type, values: [] };
+      resolved = resolveMod(
+        probe,
+        stats.index,
+        type,
+        { preferLocal: typeof preferLocal === 'function' ? preferLocal(text, type) : Boolean(preferLocal), game }
+      );
+      if (!resolved) continue;
+    }
+    const rawValue =
+      mod.value === null || mod.value === undefined || mod.value === ''
+        ? NaN
+        : Number(mod.value);
+    const textRolls = tradeStatRolls(text, resolved.text)
+      .map(Number)
+      .filter(Number.isFinite);
+    const numbers = [...text.matchAll(/-?\d+(?:\.\d+)?/g)]
+      .map((match) => Number(match[0]))
+      .filter(Number.isFinite);
+    const value = textRolls.length
+      ? averageValue(textRolls)
+      : Number.isFinite(rawValue)
+        ? rawValue
+        : numbers.length
+          ? averageValue(numbers)
+          : null;
+    const id = resolved.id;
+    const filterValue =
+      String(id).includes('|') || !Number.isFinite(value) || !/#/.test(String(resolved.text || ''))
+        ? {}
+        : { min: value, max: value };
+    const key = `${id}|${JSON.stringify(filterValue)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    filters.push({
+      id,
+      disabled: false,
+      hide: false,
+      ...(Object.keys(filterValue).length ? { value: filterValue } : {})
+    });
+  }
+  if (unrevealedPrefixes > 0) {
+    filters.push({
+      id: 'pseudo.pseudo_number_of_unrevealed_prefix_mods',
+      disabled: false,
+      hide: false,
+      value: { min: unrevealedPrefixes, max: unrevealedPrefixes }
+    });
+  }
+  if (unrevealedSuffixes > 0) {
+    filters.push({
+      id: 'pseudo.pseudo_number_of_unrevealed_suffix_mods',
+      disabled: false,
+      hide: false,
+      value: { min: unrevealedSuffixes, max: unrevealedSuffixes }
+    });
+  }
+  return filters;
+}
+
+/**
  * Build the stat filters for one listing's "Open in trade" query.
  *
  * Equipment rolls must resolve to the "(Local)" trade stat twins (weapon attack
@@ -2490,6 +2595,9 @@ function normalSearchMod(mod, { baseMode = false, game = 'poe1', mapFractured = 
  * require a numeric roll that does not exist, so nothing matches.
  */
 function listingQueryFilters(listing, stats, { game = 'poe1', preferLocal = false } = {}) {
+  if (Array.isArray(listing?.displayMods) && listing.displayMods.length) {
+    return listingDisplayQueryFilters(listing, stats, { game, preferLocal });
+  }
   const filters = [];
   const seen = new Set();
   for (const mod of (listing.mods || []).slice(0, 24)) {
@@ -8539,9 +8647,18 @@ async function priceCheck({
   };
 
   if (previewOnly) {
+    // Footer actions (Open in Trade / Open in browser) must use the same
+    // current selection as the visible controls, not an earlier search result.
+    // Returning the would-be request here lets the Price Check window rebuild
+    // that selection locally before opening anything.
+    const previewQueryBody = buildQuery(item, specs, {
+      category,
+      ...searchOptionsForSpecs(specs)
+    });
     return {
       ok: true,
       previewOnly: true,
+      queryBody: previewQueryBody,
       item,
       league,
       category,

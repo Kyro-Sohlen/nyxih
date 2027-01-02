@@ -183,6 +183,10 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
   assert.equal(byId[suffixId]?.min, 2);
   assert.equal(byId[prefixId]?.max, 2);
   assert.equal(byId[suffixId]?.max, 2);
+  const previewBody = result.queryBody?.query?.stats?.[0]?.filters || [];
+  assert.deepEqual(previewBody.find((filter) => filter.id === prefixId)?.value, { min: 2, max: 2 });
+  assert.deepEqual(previewBody.find((filter) => filter.id === suffixId)?.value, { min: 2, max: 2 });
+  assert.equal(result.queryBody?.query?.filters?.misc_filters?.filters?.veiled?.option, 'true');
   assert.ok(result.filters.every((filter) => filter.enabled));
 
   const query = buildQuery(

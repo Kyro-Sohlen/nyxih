@@ -1009,7 +1009,8 @@ check(
       // swallows the user's Search click.
       client.includes('!exactSelection &&') &&
       read('src/main/ipc.js').includes('payload.exactSelection') &&
-      priceWindow.includes('exactSelection: exactSelection === true') &&
+      priceView.includes('exactSelection: exactSelection === true') &&
+      priceWindow.includes('priceCheckSelectionPayload(ctx, { requestId, exactSelection })') &&
       priceWindow.includes('runCheck({ exactSelection: true })') &&
       priceWindow.includes('!checkInFlight &&') === false &&
       priceWindow.includes('checkInFlight && !force && !exactSelection') &&

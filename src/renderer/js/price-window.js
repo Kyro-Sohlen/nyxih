@@ -3,7 +3,10 @@ import {
   bind,
   currencyValueFor,
   formatCurrencyValue,
-  itemDisplayTitle
+  itemDisplayTitle,
+  priceCheckSelectionPayload,
+  openCurrentPriceInTrade,
+  openCurrentPriceInBrowser
 } from './views/price.js';
 import {
   manualHtml,
@@ -577,6 +580,7 @@ function updateFooter() {
   const openButton = document.getElementById('btn-open-trade');
   const widenButton = document.getElementById('btn-widen');
   const foot = document.querySelector('.popup-foot');
+  const actionBusy = checkInFlight || ctx.tradeStatus === 'loading' || ctx.footerActionBusy === true;
   if (foot) foot.hidden = ctx.manualOpen;
   if (ctx.manualOpen) {
     if (appButton) appButton.hidden = true;
@@ -587,8 +591,11 @@ function updateFooter() {
   if (appButton) appButton.hidden = false;
   if (openButton) openButton.hidden = false;
   const rarityUnion = trade?.rarityUnion === true;
-  if (appButton) appButton.disabled = rarityUnion || !(trade && trade.ok && (trade.queryBody || trade.item));
-  if (openButton) openButton.disabled = rarityUnion || !(trade && trade.ok && trade.url);
+  // Both actions rebuild the query from the visible controls, so they only
+  // require a parsed item. Do not let either look at a half-finished search or
+  // a preview without a real query while the check is still running.
+  if (appButton) appButton.disabled = actionBusy || rarityUnion || !(trade && trade.ok && trade.item);
+  if (openButton) openButton.disabled = actionBusy || rarityUnion || !(trade && trade.ok && trade.item);
   if (widenButton) {
     widenButton.hidden = !(trade && trade.ok && trade.total === 0 && trade.canWiden);
   }
@@ -1343,31 +1350,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     ctx.requestId = requestId;
     const timeoutMs = Array.isArray(ctx.rarities) && ctx.rarities.length === 2 ? 65_000 : 25_000;
     const result = await Promise.race([
-      window.nyxih.priceCheck({
-        requestId,
-        enabledIds: ctx.enabledIds,
-        widenLevel: ctx.widenLevel || 0,
-        itemText: ctx.lastItemText || undefined,
-        league: ctx.league || undefined,
-        fromOcr: ctx.fromOcr === true,
-        mins: ctx.mins,
-        maxs: ctx.maxs,
-        listingLimit: ctx.listingLimit || 20,
-        exactBase: ctx.exactBase,
-        baseMode: ctx.mode === 'base',
-        fracturedOnly: ctx.fracturedOnly,
-        corruptedOnly: ctx.corruptedOnly,
-        uniqueName: ctx.uniqueName || undefined,
-        exactSelection: exactSelection === true,
-        nonCorruptedOnly: ctx.nonCorruptedOnly === true,
-        gemLevelOverride: Number.isFinite(ctx.gemLevelOverride) ? ctx.gemLevelOverride : undefined,
-        gemQualityOverride: Number.isFinite(ctx.gemQualityOverride) ? ctx.gemQualityOverride : undefined,
-        socketEnabled: ctx.socketEnabled,
-        gemLevelEnabled: ctx.gemLevelEnabled !== false,
-        gemQualityEnabled: ctx.gemQualityEnabled !== false,
-        gemSocketsEnabled: ctx.gemSocketsEnabled !== false,
-        rarities: ctx.rarities
-      }),
+      window.nyxih.priceCheck(priceCheckSelectionPayload(ctx, { requestId, exactSelection })),
       new Promise((_resolve, reject) => {
         setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), timeoutMs);
       })
@@ -1823,32 +1806,25 @@ function close() {
 
 document.getElementById('btn-close').addEventListener('click', close);
 
-document.getElementById('btn-open-trade').addEventListener('click', () => {
-  if (ctx.trade && ctx.trade.url) window.nyxih.openExternal(ctx.trade.url);
-});
-document.getElementById('btn-open-trade-app').addEventListener('click', async () => {
-  if (!ctx.trade || !ctx.trade.ok) return;
-  const item = ctx.trade.item || {};
-  const label = [item.name, item.baseType || item.typeLine].filter(Boolean).join(' ') || 'Price check';
-  // Keep the popup's stat labels so imported Trade Search rows read exactly like
-  // the rows the user ticked here (meta names are the fallback).
-  const statLabels = Object.fromEntries(
-    (ctx.trade.filters || [])
-      .filter((filter) => filter && typeof filter.id === 'string' && filter.id)
-      .map((filter) => [filter.id, filter.display || filter.text || filter.id])
-  );
+async function runFooterAction(action) {
+  if (checkInFlight || ctx.tradeStatus === 'loading' || ctx.footerActionBusy) return;
+  ctx.footerActionBusy = true;
+  updateFooter();
   try {
-    const result = await window.nyxih.openInTrade({
-      kind: 'item',
-      queryBody: ctx.trade.queryBody || null,
-      league: ctx.trade.league || ctx.league,
-      label,
-      statLabels
-    });
-    if (!result?.ok) toast(result?.message || 'Could not open in Trade Search.', 'error');
+    await action();
   } catch (error) {
-    toast(error.message || 'Could not open in Trade Search.', 'error');
+    toast(error.message || 'Could not open Trade Search.', 'error');
+  } finally {
+    ctx.footerActionBusy = false;
+    updateFooter();
   }
+}
+
+document.getElementById('btn-open-trade').addEventListener('click', () => {
+  void runFooterAction(() => openCurrentPriceInBrowser(window.nyxih, ctx));
+});
+document.getElementById('btn-open-trade-app').addEventListener('click', () => {
+  void runFooterAction(() => openCurrentPriceInTrade(window.nyxih, ctx));
 });
 
 document.getElementById('btn-widen').addEventListener('click', () => widen());
