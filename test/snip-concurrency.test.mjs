@@ -7,7 +7,7 @@ const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'u
 test('one screen-snip capture runs at a time so a single selection cannot start several price checks', () => {
   assert.match(main, /let snipCheckInFlight = false;/);
   const start = main.indexOf('async function openSnipCheck()');
-  const end = main.indexOf('function closePrice()', start);
+  const end = main.indexOf('function closePrice(', start);
   assert.ok(start > 0 && end > start, 'openSnipCheck body is present');
   const body = main.slice(start, end);
   assert.match(body, /if \(snipCheckInFlight\) \{[\s\S]*?return;[\s\S]*?\}/);

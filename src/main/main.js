@@ -2591,7 +2591,7 @@ async function openSnipCheck() {
   }
 }
 
-function closePrice() {
+function closePrice({ refocusGame = true } = {}) {
   if (!priceWindow || priceWindow.isDestroyed()) return;
   clearGameBlurTimer();
   try {
@@ -2601,7 +2601,11 @@ function closePrice() {
   }
   priceWindow.hide();
   overlay.setPassive();
-  if (gameRunning && !gameFocused && externalFocusHold === 0) {
+  // Only an explicit Close/Esc from the popup should return keyboard focus to
+  // the game. Click-away runs from the global mousedown hook *before* Windows
+  // delivers the click that is meant to activate the other app; refocusing the
+  // game there steals that click's foreground switch.
+  if (refocusGame && gameRunning && !gameFocused && externalFocusHold === 0) {
     void returnFocusToGame();
   }
   syncLensVisibility({ delayHide: 260 });
@@ -6150,7 +6154,7 @@ async function start() {
     // return in the old host code).
     if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) {
       const { hideOnBlur } = settingsStore.get().trade || {};
-      if (hideOnBlur !== false) closePrice();
+      if (hideOnBlur !== false) closePrice({ refocusGame: false });
     }
     if (
       companionWindow &&
