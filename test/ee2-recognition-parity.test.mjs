@@ -694,7 +694,7 @@ test('unrevealed Abyss prefix/suffix placeholders become visible editable count 
     category: preview.category,
     exactBase: preview.exactBase
   });
-  assert.equal(body.query.filters?.misc_filters?.filters?.veiled, undefined, 'PoE2 uses the exact visible prefix/suffix counts, not the generic veiled flag');
+  assert.deepEqual(body.query.filters?.misc_filters?.filters?.veiled, { option: 'true' }, 'PoE2 keeps the official Unrevealed property beside the exact visible counts');
   const counts = Object.fromEntries(body.query.stats
     .flatMap((group) => group.filters || [])
     .map((filter) => [filter.id, filter.value]));

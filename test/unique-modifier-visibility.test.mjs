@@ -192,7 +192,7 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
     })),
     { game: 'poe2', category: result.category, exactBase: result.exactBase }
   ).query;
-  assert.equal(query.filters.misc_filters.filters.veiled, undefined, 'the precise count filters replace the generic veiled flag');
+  assert.deepEqual(query.filters.misc_filters.filters.veiled, { option: 'true' }, 'the trade site Unrevealed property accompanies the exact count rows');
   const counts = Object.fromEntries(query.stats[0].filters.map((filter) => [filter.id, filter.value]));
   assert.deepEqual(counts[prefixId], { min: 2, max: 2 });
   assert.deepEqual(counts[suffixId], { min: 2, max: 2 });
@@ -205,13 +205,23 @@ test('The Unborn Lich surfaces unrevealed Abyss prefix/suffix counts as editable
   const fewer = sentIds(withoutPrefix);
   assert.equal(fewer.includes(prefixId), false, 'unticking the unrevealed-prefix row removes that constraint');
   assert.ok(fewer.includes(suffixId), 'the remaining unrevealed-suffix row still applies');
-  assert.equal(
+  assert.deepEqual(
     buildQuery(withoutPrefix.item, withoutPrefix.filters.filter((filter) => filter.enabled).map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })), {
       game: 'poe2', category: withoutPrefix.category, exactBase: withoutPrefix.exactBase
     }).query.filters.misc_filters.filters.veiled,
-    undefined,
-    'no hidden generic veiled constraint keeps applying after the visible rows are changed'
+    { option: 'true' },
+    'the Unrevealed property remains while the other visible count row is still checked'
   );
+  const withoutBoth = await preview(THE_UNBORN_LICH, {
+    enabledIds: result.filters.filter((filter) => filter.id !== prefixId && filter.id !== suffixId).map((filter) => filter.key)
+  });
+  const withoutBothQuery = buildQuery(
+    withoutBoth.item,
+    withoutBoth.filters.filter((filter) => filter.enabled).map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })),
+    { game: 'poe2', category: withoutBoth.category, exactBase: withoutBoth.exactBase }
+  ).query;
+  assert.equal(withoutBothQuery.stats[0].filters.some((filter) => filter.id.includes('unrevealed')), false);
+  assert.equal(withoutBothQuery.filters.misc_filters.filters.veiled, undefined, 'unticking both visible rows also removes the hidden Unrevealed property');
 
   const edited = await preview(THE_UNBORN_LICH, { mins: { [prefixId]: 1 } });
   assert.equal(edited.filters.find((filter) => filter.id === prefixId).min, 1, 'the count is editable');
