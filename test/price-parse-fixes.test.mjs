@@ -262,7 +262,7 @@ test('a PoE2 fractured suffix resolves to the explicit trade stat and default-ti
   assert.equal(armour.enabled, false, 'a Tier 7 valuable family stays unticked');
 });
 
-test('Doedre\'s Tenure shows fixed unique modifiers as unticked searchable rows and keeps ranged rolls ticked', async () => {
+test('Doedre\'s Tenure shows every unique modifier as a ticked searchable row, including fixed values', async () => {
   const result = await priceCheck({
     itemText: doedresTenure,
     league: 'Conquerors of Wraeclast',
@@ -273,7 +273,7 @@ test('Doedre\'s Tenure shows fixed unique modifiers as unticked searchable rows 
   assert.equal(result.ok, true);
   const castTime = result.filters.find((filter) => /Total Cast Time/.test(filter.text || ''));
   assert.ok(castTime, 'a fixed unique roll is shown as a searchable stat filter');
-  assert.equal(castTime.enabled, false, 'a fixed row is not ticked by default');
+  assert.equal(castTime.enabled, true, 'a fixed row is ticked by default');
   assert.equal(castTime.min, 0.1, 'the actual value stays editable');
   assert.equal(
     result.unmatched.includes('Spells have +0.1 seconds to Total Cast Time'),
@@ -295,8 +295,8 @@ test('Doedre\'s Tenure shows fixed unique modifiers as unticked searchable rows 
   );
   assert.deepEqual(
     ranged.filter((filter) => filter.enabled).map((filter) => filter.id),
-    ['explicit.stat_4052037485', 'explicit.stat_328541901']
+    ['explicit.stat_4052037485', 'explicit.stat_2974417149', 'explicit.stat_328541901', 'explicit.stat_2624631072']
   );
   const spellDamage = ranged.find((filter) => filter.id === 'explicit.stat_2974417149');
-  assert.equal(spellDamage.enabled, false, 'the other fixed unique line is visible but unticked');
+  assert.equal(spellDamage.enabled, true, 'the other fixed unique line is visible and ticked');
 });

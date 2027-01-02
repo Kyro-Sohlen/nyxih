@@ -782,17 +782,21 @@ check(
     const priceRelaxTest = read('test/price-relax.test.mjs');
     return (
       // Rows are identified by key, not stat id: PoE2 hybrid/pure pairs can share
-      // one stat id. Unique defaults use the reference visible-window rule:
-      // <=3 resolved groups tick every row; larger uniques use the T1-2 exact
-      // selection.
+      // one stat id. Every resolved unique row is ticked in both games,
+      // including fixed/implicit/presence and skill rows.
       client.includes('function groupKey(group)') &&
       client.includes("return (group && (group.key || group.id)) || '';") &&
       client.includes('grouped.map(groupKey)') &&
       client.includes('grouped.map((group) => group.id)') === false &&
       client.includes("item.rarity === 'unique'") &&
       client.includes('function selectUniqueDefaultIds') &&
-      client.includes('if (grouped.length <= 3) return withCharmSlotDefaults(grouped.map(groupKey), grouped);') &&
+      client.includes('return withCharmSlotDefaults(grouped.map(groupKey), grouped);') &&
+      client.includes("if (enabledIds === undefined && baseMode !== true && item.rarity === 'unique')") &&
       client.includes('selectUniqueDefaultIds(grouped, item, { isBaseImplicit })') &&
+      client.includes('function poe2UnrevealedModifierGroups(item, stats)') &&
+      client.includes('isUnrevealedCountGroup(group)') &&
+      read('src/renderer/js/views/price.js').includes('Unrevealed Prefix Modifiers') === false &&
+      read('src/renderer/js/views/price.js').includes('not in known unique pool') === false &&
       client.includes('const fixed = () => false;') &&
       client.includes('fixedUnique') === false &&
       // PoE2 explicit stats that GGG sums (pure + hybrid increased Physical
@@ -827,7 +831,8 @@ check(
       // Tests pin the intent: every unique mod ticked (incl. numberless choice
       // pool), fallback keeps presence/stable rolls, hybrid aggregation, widened
       // rows stay visible without a warning paragraph.
-      poe1PricingTest.includes('unique price check hides the ordinary base implicit and ticks only fixedStats-excluded rows') &&
+      poe1PricingTest.includes('unique price check exposes and ticks every modifier row, including ordinary base implicits and fixed stats') &&
+      read('test/unique-modifier-visibility.test.mjs').includes('Raven-Touched') &&
       poe1PricingTest.includes('twice-corrupted unique marks and selects its corruption implicits') &&
       poe1PricingTest.includes('unique fallback keeps presence and stable rolls, dropping random choice-pool rolls') &&
       modQueryTest.includes('PoE2 sums pure and hybrid increased Physical Damage into one explicit stat filter') &&
@@ -837,7 +842,7 @@ check(
       read('docs/FEATURES.md').includes('Hybrid stats + user-requested default ticks (0.108.4; 1.0.1260)')
     );
   })(),
-  'unique filters must use the reference <=3 visible-window default, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
+  'unique filters must tick every modifier row, expose unrevealed prefix/suffix counts, classify variants, aggregate PoE2 pure+hybrid stats by key and preserve presence/stable/exact-level rows when widening'
 );
 check(
   'corruption states are labelled, auto-ticked and queried correctly',

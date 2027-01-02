@@ -647,7 +647,7 @@ test('defaultAllSelected is a false-by-default setting wired to price checks', (
   assert.match(view, /trade:\s*\{\s*defaultAllSelected:\s*defaultAllSelected\.checked\s*\}/);
 });
 
-test('veiled prefix/suffix placeholders are recorded as veiled, not searched as Desecrated stats', async () => {
+test('unrevealed Abyss prefix/suffix placeholders become visible editable count rows and drive the trade query', async () => {
   const raw = [
     'Item Class: Jewels',
     'Rarity: Unique',
@@ -678,7 +678,16 @@ test('veiled prefix/suffix placeholders are recorded as veiled, not searched as 
 
   const preview = await previewPoe2(raw);
   assert.equal(preview.ok, true);
-  assert.deepEqual(preview.filters, []);
+  const prefix = preview.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_unrevealed_prefix_mods');
+  const suffix = preview.filters.find((filter) => filter.id === 'pseudo.pseudo_number_of_unrevealed_suffix_mods');
+  assert.equal(prefix?.display, '2 Unrevealed Prefix Modifiers');
+  assert.equal(suffix?.display, '3 Unrevealed Suffix Modifiers');
+  assert.equal(prefix?.enabled, true);
+  assert.equal(suffix?.enabled, true);
+  assert.equal(prefix?.min, 2);
+  assert.equal(suffix?.min, 3);
+  assert.equal(preview.filters.some((filter) => filter.id.includes('desecrated.stat_')), false);
+  assert.equal(preview.filters.some((filter) => filter.id === 'pseudo.pseudo_number_of_unrevealed_mods'), false, 'no redundant total row when prefix and suffix counts are known');
   assert.deepEqual(preview.unmatched, [], 'placeholder text is not reported as an unmatched modifier');
   const body = buildQuery(preview.item, preview.filters, {
     game: 'poe2',
@@ -686,10 +695,12 @@ test('veiled prefix/suffix placeholders are recorded as veiled, not searched as 
     exactBase: preview.exactBase
   });
   assert.deepEqual(body.query.filters?.misc_filters?.filters?.veiled, { option: 'true' });
-  const unrevealed = body.query.stats
+  const counts = Object.fromEntries(body.query.stats
     .flatMap((group) => group.filters || [])
-    .find((filter) => filter.id === 'pseudo.pseudo_number_of_unrevealed_mods');
-  assert.equal(unrevealed?.value?.min, 5, 'unique veiled items also require the unrevealed-modifier count');
+    .map((filter) => [filter.id, filter.value]));
+  assert.deepEqual(counts['pseudo.pseudo_number_of_unrevealed_prefix_mods'], { min: 2 });
+  assert.deepEqual(counts['pseudo.pseudo_number_of_unrevealed_suffix_mods'], { min: 3 });
+  assert.equal(counts['pseudo.pseudo_number_of_unrevealed_mods'], undefined, 'the old hidden total is not duplicated');
   assert.deepEqual(
     defaultVeiledItemLevelMins({ ...preview.item, rarity: 'rare', itemLevel: 78 }, {}, {}),
     { 'misc.ilvl': 78 },
@@ -1274,7 +1285,7 @@ test("Idol of Uldurn's Amulet increased Spirit uses the non-Sceptre official twi
   assert.deepEqual(preview.unmatched, []);
 });
 
-test("The Biting Gale shows its fixed negative Deflection line unticked, while Vaal-altered -8 and Charge 1 auto-tick as exact high rolls", async () => {
+test("The Biting Gale ticks its fixed negative Deflection line, and Vaal-altered -8 and Charge 1 stay ticked as exact high rolls", async () => {
   const raw = fs.readFileSync(
     path.join(process.cwd(), 'test', 'fixtures', 'items', 'the-biting-gale.txt'),
     'utf8'
@@ -1283,7 +1294,7 @@ test("The Biting Gale shows its fixed negative Deflection line unticked, while V
   assert.equal(preview.ok, true);
   const prevented = preview.filters.find((filter) => filter.id === 'explicit.stat_3552135623');
   assert.ok(prevented, 'the fixed-value unique modifier stays visible and searchable');
-  assert.equal(prevented.enabled, false, 'a fixed modifier is not ticked by default');
+  assert.equal(prevented.enabled, true, 'a fixed modifier is ticked by default on a unique');
   assert.equal(prevented.roll, -10);
   assert.equal(prevented.min, -10);
   assert.deepEqual(preview.unmatched, []);

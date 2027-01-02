@@ -210,7 +210,7 @@ export function render(ctx) {
         <div class="row-between" style="margin-top:10px">
           <div>
             <div>Select all stats by default</div>
-            <div class="muted small">Tick every resolved stat filter when a price check opens, including rare and magic items (Exiled Exchange's defaultAllSelected behaviour).</div>
+            <div class="muted small">Tick every resolved stat filter when a price check opens, including rare and magic items (Exiled Exchange's defaultAllSelected behaviour). Unique items always show and tick every resolved modifier regardless of this option.</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="default-all-selected" ${settings.trade.defaultAllSelected ? 'checked' : ''} />

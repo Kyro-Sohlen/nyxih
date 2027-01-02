@@ -3262,88 +3262,26 @@ function selectRareDefaultIds(
   return withCharmSlotDefaults([...selected], grouped);
 }
 
-/** Unique-window default: the same exact filter rules as rares, but when the
- * item has only a few resolved rows every row is enabled (reference
- * finalFilterTweaks visibility threshold). */
-function selectUniqueDefaultIds(grouped, item = {}, { isBaseImplicit = () => false } = {}) {
-  if (item.game === 'poe1') {
-    // APT hides ordinary unique implicits (unless corrupted or a jewel): the
-    // pinned base already carries them. Keep the same window rule on the
-    // remaining visible rows, then apply its exact-family defaults.
-    const hideImplicit =
-      !item.corrupted && !/jewel/i.test(String(item.itemClass || ''));
-    const visible = hideImplicit
-      ? grouped.filter(
-          (group) =>
-            !((group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
-        )
-      : grouped;
-    if (visible.length <= 3) return withCharmSlotDefaults(visible.map(groupKey), grouped);
-    const selected = new Set(
-      selectRareDefaultIds(visible, item, { isBaseImplicit, includeImplicit: false })
-    );
-    // APT tags every non-fixed unique explicit row Variant and enables it.
-    // Rows named by the unique's fixedStats allow-list keep the ordinary
-    // explicit default (unticked). Only metadata-known uniques take this path.
-    if (item.game === 'poe1') {
-      let fixedStats = null;
-      try {
-        fixedStats = require('../../../data/poe1/apt-unique-fixed-stats.json').uniques[item.name];
-      } catch {
-        /* metadata is optional */
-      }
-      // No fixedStats metadata means APT has no allow-list for this unique;
-      // its prefix/suffix-generated explicit rows all become Variant and tick.
-      if (!Array.isArray(fixedStats)) fixedStats = [];
-      const fixed = new Set(fixedStats.map((text) => normalizeText(text)));
-      for (const group of visible) {
-        const mods = group.mods || [];
-        const explicitOnly =
-          mods.length > 0 &&
-          mods.every(
-            (mod) =>
-              mod.type === 'explicit' &&
-              mod.sourceType !== 'fractured' &&
-              !/^corrupted/i.test(String(mod.label || ''))
-          );
-        if (!explicitOnly || String(group.id || '').includes('|')) continue;
-        const key = groupKey(group);
-        if (fixed.has(normalizeText(group.text || ''))) selected.delete(key);
-        else selected.add(key);
-      }
-    }
-    return withCharmSlotDefaults([...selected], grouped);
-  }
-  if (grouped.length <= 3) return withCharmSlotDefaults(grouped.map(groupKey), grouped);
-  return selectRareDefaultIds(grouped, item, { isBaseImplicit, includeImplicit: true });
+/**
+ * Unique items always start with every resolved row ticked. This includes
+ * fixed implicits, numberless/unscalable effects and all other visible
+ * modifiers; a rare/magic default heuristic must never curate uniques.
+ */
+function selectUniqueDefaultIds(grouped, item = {}, options = {}) {
+  return withCharmSlotDefaults(grouped.map(groupKey), grouped);
 }
 
 /**
- * PoE2 pseudo-preset defaults (identified uniques and rare/magic gear).
- * Mirrors EE2 initUiModFilters for pseudo totals/options/max-level grants;
- * uniques additionally enable every numeric row at its exact value. Nyxih
- * additionally ticks T5–T0 valuable explicit rolls and always ticks exact
- * +skill/+spell levels for non-uniques, per the user's default-search rules.
+ * PoE2 pseudo-preset defaults.
+ * Identified uniques always start with every resolved row ticked: unusual or
+ * numberless unique effects are often the price-defining part, so Nyxih must
+ * not curate them away. Rare/magic items keep the valuable-roll heuristics.
  */
 function selectPoe2PseudoDefaultIds(grouped, item = {}) {
+  if (item.rarity === 'unique') return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   const selected = new Set();
   for (const group of grouped) {
     const id = groupKey(group);
-    if (item.rarity === 'unique') {
-      // Fixed actual modifiers (base implicits, constant uniques) stay listed
-      // but need not be ticked by default. Variable rolls and multi-outcome
-      // modifiers must be ticked to identify the right version of the item.
-      if (uniqueGroupFixedForDefault(group, item)) continue;
-      if (
-        (!group.presence && Number.isFinite(Number(group.roll)) && Number(group.roll) !== 0) ||
-        group.variable ||
-        group.choice ||
-        exactLevelRoll(group) !== null
-      ) {
-        selected.add(id);
-        continue;
-      }
-    }
     if (
       group.rune ||
       (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune')
@@ -3397,44 +3335,33 @@ function selectPoe2PseudoDefaultIds(grouped, item = {}) {
       selected.add(id);
       continue;
     }
-    if (item.rarity !== 'unique' && item.rarity !== 'relic') {
+    if (item.rarity !== 'relic') {
       if (isHybridExplicitGroup(group) || isDefaultValuableExplicit(group, item)) selected.add(id);
     } else if (
       exactLevelRoll(group) !== null ||
       isAlwaysValuableDefaultRoll(group, item) ||
-      (item.rarity === 'unique' && uniqueHighRollExactValue(group, item) !== null)
+      uniqueHighRollExactValue(group, item) !== null
     ) {
       selected.add(id);
     }
   }
-  if ((item.rarity === 'unique' || item.rarity === 'relic') && grouped.length <= 3) {
-    const visible = item.rarity === 'unique'
-      ? grouped.filter((group) => !uniqueGroupFixedForDefault(group, item))
-      : grouped;
-    return withCharmSlotDefaults(visible.map(groupKey), grouped);
-  }
+  if (item.rarity === 'relic' && grouped.length <= 3) return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   return withCharmSlotDefaults([...selected], grouped);
 }
 
 /**
- * PoE2 exact-preset defaults: normal items, unidentified uniques, flasks,
+ * PoE2 exact-preset defaults: normal items, flasks,
  * waystones, tablets, relics and other endgame bases. Follows EE2
  * createExactStatFilters's tier/source enablement plus Nyxih's requested
- * exact-level and all-flask modifier checks.
+ * exact-level and all-flask modifier checks. Any unique starts with every
+ * resolved row ticked regardless of which preset otherwise applies.
  */
 function selectPoe2ExactDefaultIds(grouped, item = {}, { category = '' } = {}) {
+  if (item.rarity === 'unique') return withCharmSlotDefaults(grouped.map(groupKey), grouped);
   const flaskItem =
     /^flask\.(?!charm$)/.test(category) ||
     (/flask/i.test(String(item.itemClass || '')) && !/charm/i.test(String(item.itemClass || '')));
   if (flaskItem) return withCharmSlotDefaults(grouped.map(groupKey), grouped);
-  if (item.unidentified && item.rarity === 'unique') {
-    return withCharmSlotDefaults(
-      grouped
-        .filter((group) => (group.mods || []).length && (group.mods || []).every((mod) => mod.type === 'implicit'))
-        .map(groupKey),
-      grouped
-    );
-  }
   if (category === 'map.waystone') {
     return withCharmSlotDefaults(
       grouped
@@ -3503,8 +3430,8 @@ function ee2Poe2HiddenUniqueGroup(group, item = {}) {
         ? 'explicit'
         : null;
   // Price Check lists the modifiers this item actually prints. A fixed
-  // implicit or a fixed/choice unique explicit stays visible and searchable;
-  // it is simply not ticked by default (see uniqueGroupFixedForDefault).
+  // implicit or a fixed/choice unique explicit stays visible, searchable and
+  // ticked with every other unique modifier.
   // EE2 hides these fixed reference rows, but hiding a real modifier makes a
   // fully recognised item look incomplete.
   if (tag === 'implicit' || tag === 'explicit') return false;
@@ -3810,6 +3737,64 @@ const EE2_SINGLE_SOURCE_PSEUDO = new Set([
   'pseudo.pseudo_total_elemental_resistance',
   'pseudo.pseudo_total_chaos_resistance'
 ]);
+
+function isUnrevealedCountGroup(group) {
+  return /^pseudo\.pseudo_number_of_unrevealed_(?:(?:prefix|suffix)_)?mods$/.test(
+    String(group?.id || '')
+  );
+}
+
+/**
+ * PoE2 Abyss/veiled placeholders ("Desecrated Prefix/Suffix") are real,
+ * unrevealed modifier slots, not unmatched stat text. Expose their count as
+ * editable rows so the trade search's unrevealed-prefix/suffix constraints
+ * are visible and can be changed with every other filter.
+ */
+function poe2UnrevealedModifierGroups(item, stats) {
+  if (item?.game !== 'poe2' || item?.rarity !== 'unique' || !item.isVeiled) return [];
+  const sides = Array.isArray(item.veiledMods) && item.veiledMods.length
+    ? item.veiledMods
+    : (item.mods || [])
+        .filter((mod) => mod?.type === 'veiled')
+        .map((mod) => String(mod.affixType || '').toLowerCase())
+        .filter((side) => side === 'prefix' || side === 'suffix');
+  if (!sides.length) return [];
+  const counts = [
+    ['pseudo.pseudo_number_of_unrevealed_prefix_mods', sides.filter((side) => side === 'prefix').length],
+    ['pseudo.pseudo_number_of_unrevealed_suffix_mods', sides.filter((side) => side === 'suffix').length]
+  ];
+  const groups = [];
+  for (const [id, count] of counts) {
+    if (!count) continue;
+    const target = stats.byId.get(id);
+    if (!target) continue;
+    groups.push({
+      id,
+      key: id,
+      pseudo: true,
+      aggregatedExplicit: false,
+      text: target.text,
+      display: withValue(target.text, count),
+      tier: null,
+      mercenary: null,
+      linkGroup: null,
+      label: 'veiled',
+      rolls: [count],
+      bands: [],
+      ee2SignedRolls: [],
+      ee2SignedBands: [],
+      parts: [],
+      mods: [],
+      roll: count,
+      ee2SignedRoll: count,
+      ee2SignedBounds: null,
+      bounds: null,
+      presence: false,
+      unrevealed: true
+    });
+  }
+  return groups;
+}
 
 function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fixedTexts = null, game = 'poe1' } = {}) {
   const groups = new Map();
@@ -4407,7 +4392,7 @@ function charmSlotExactRoll(group) {
 }
 
 function isExactPinnedGroup(group) {
-  return charmSlotExactRoll(group) !== null || exactLevelRoll(group) !== null;
+  return isUnrevealedCountGroup(group) || charmSlotExactRoll(group) !== null || exactLevelRoll(group) !== null;
 }
 
 function withCharmSlotDefaults(ids, grouped) {
@@ -4612,33 +4597,6 @@ function uniqueExactRollValue(group, item = {}) {
   return Math.round(signed * 1e6) / 1e6;
 }
 
-/**
- * True for a fixed PoE2 unique modifier that is printed on the current item
- * but is the same on every copy. It stays visible/searchable; it just does not
- * need to be ticked by default. Choice/variable unique modifiers stay ticked.
- */
-function uniqueGroupFixedForDefault(group, item = {}) {
-  if (!group || item?.game !== 'poe2' || String(item?.rarity || '').toLowerCase() !== 'unique') return false;
-  if (group.pseudo || group.rune) return false;
-  if (group.variable || group.choice || group.optionOnly) return false;
-  if (/\|\d+$/.test(String(group.id || ''))) return false;
-  // Vaal corruption rerolls numeric unique values even when the normal copy
-  // uses a fixed template value. Those altered numeric rows are variable
-  // outcomes on this item and must stay ticked.
-  if (
-    (item.corrupted || item.twiceCorrupted) &&
-    !group.presence &&
-    ((Number.isFinite(Number(group.roll)) && Number(group.roll) !== 0) || group.bounds)
-  ) {
-    return false;
-  }
-  if (group.alwaysFixed === true) return true;
-  if (group.presence) return true;
-  const uniqueLabeled = (group.mods || []).some((mod) => String(mod.label || mod.type || '').toLowerCase() === 'unique');
-  if (uniqueLabeled && !group.bounds) return true;
-  return false;
-}
-
 /** Ordinary rare gear in either game: every numeric stat uses a 5% roll default. */
 function rareGearUsesFivePercent(item = {}) {
   if (String(item?.rarity || '').toLowerCase() !== 'rare') return false;
@@ -4678,6 +4636,10 @@ function rareFivePercentDefault(group, item = {}) {
 
 function groupMin(group, item, mins, margin, rangeMin) {
   if (!group) return null;
+  if (isUnrevealedCountGroup(group)) {
+    const override = mins && mins[groupKey(group)];
+    return Number.isFinite(override) ? Math.max(0, Math.round(override)) : Number(group.roll) || 0;
+  }
   const charmSlot = charmSlotExactRoll(group);
   if (charmSlot !== null) return charmSlot;
   if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
@@ -4850,6 +4812,10 @@ function groupMin(group, item, mins, margin, rangeMin) {
  */
 function groupMax(group, maxs = {}, item = {}, { rangeMin = false } = {}) {
   if (!group) return null;
+  if (isUnrevealedCountGroup(group)) {
+    const override = maxs && maxs[groupKey(group)];
+    return Number.isFinite(override) ? Math.max(0, Math.round(override)) : null;
+  }
   const charmSlot = charmSlotExactRoll(group);
   if (charmSlot !== null) return charmSlot;
   if (group.text && !/#/.test(String(group.text)) && !(item?.game === 'poe2' && (group.roll || group.bounds))) return null;
@@ -7785,9 +7751,10 @@ async function priceCheck({
         grouped = grouped.filter((group) => {
           const mods = group.mods || [];
           const allSkill = mods.length > 0 && mods.every((mod) => mod.type === 'skill');
-          if (allSkill && Number(group.roll) < 19) return false;
+          if (allSkill && Number(group.roll) < 19 && item.rarity !== 'unique') return false;
           const allEnchant = mods.length > 0 && mods.every((mod) => mod.type === 'enchant');
           if (
+            item.rarity !== 'unique' &&
             allEnchant &&
             /Allocates\b/i.test(String(group.text || '')) &&
             (groupCategory === 'accessory.amulet' || groupCategory === 'accessory.ring') &&
@@ -7809,6 +7776,7 @@ async function priceCheck({
     const emptyModifier = ee2Poe2EmptyModifierGroup(item, grouped, stats);
     if (emptyModifier) grouped.push(emptyModifier);
   }
+  grouped.push(...poe2UnrevealedModifierGroups(item, stats));
   const excludedPropertyMods = new Set();
   if (game === 'poe2' && baseMode !== true && Array.isArray(enabledIds)) {
     const enabled = new Set(enabledIds);
@@ -8109,6 +8077,13 @@ async function priceCheck({
         .map(groupKey);
       defaultIds = [...new Set([...defaultIds, ...contributors])];
     }
+  }
+  // Uniques are priced by whichever unusual, fixed, numberless or scalable
+  // effect matters to this buyer. Never pre-select a subset by rarity policy:
+  // every searchable modifier on the item starts ticked. A caller-provided
+  // selection (the user unticking rows) is still authoritative.
+  if (enabledIds === undefined && baseMode !== true && item.rarity === 'unique') {
+    defaultIds = grouped.map(groupKey);
   }
   const active = grouped.filter((group) => defaultIds.includes(groupKey(group)));
   // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,

@@ -1105,7 +1105,7 @@ test('the updater accepts the controlled return from 1.1.x to the 1.0.x patch li
   assert.match(updaterSrc, /Versioning returns to the 1\.0\.x patch line/);
 });
 
-test('Silvertongue-style unique bow defaults every rolled row enabled at its exact value', async () => {
+test('Silvertongue-style unique bow defaults every visible row enabled, including fixed presence modifiers', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Bows
 Rarity: Unique
@@ -1157,7 +1157,7 @@ Arrows Pierce all Targets after Forking`,
   assert.equal(byId['weapon.crit'].min, 15.55);
   assert.equal(byId['weapon.crit'].enabled, true);
   // Variable unique rolls stay visible and checked at the precise printed
-  // value. Fixed actual modifiers are shown too, but stay unticked by default.
+  // value. Fixed actual modifiers are shown and ticked too.
   const physicalDamageRows = result.filters.filter((filter) => filter.id === 'enchant.stat_1509134228');
   assert.deepEqual(
     physicalDamageRows.map((filter) => ({ display: filter.display, enabled: filter.enabled, min: filter.min })),
@@ -1169,10 +1169,10 @@ Arrows Pierce all Targets after Forking`,
   assert.equal(byId['implicit.stat_55876295']?.enabled, true);
   assert.equal(byId['implicit.stat_55876295'].min, 5.06);
   const arrowsPierce = result.filters.find((filter) => filter.id === 'explicit.stat_2138799639');
-  assert.equal(arrowsPierce?.enabled, false, 'fixed presence modifier is visible but not ticked');
+  assert.equal(arrowsPierce?.enabled, true, 'fixed presence modifier is visible and ticked');
   assert.deepEqual(
     result.filters.filter((filter) => !filter.enabled).map((filter) => filter.display).sort(),
-    ['Arrows Pierce all Targets after Forking']
+    []
   );
 });
 
@@ -1241,8 +1241,8 @@ test('PoE2 unique rune rows start ticked, and unticking removes their contributi
   assert.equal(byId['weapon.dps']?.enabled, true);
   assert.deepEqual(
     result.filters.filter((filter) => !filter.enabled).map((filter) => filter.id).sort(),
-    ['explicit.stat_2578739902'],
-    'the fixed presence line is shown but unticked; numeric rows on this corrupted unique stay enabled'
+    [],
+    'every modifier row, including the fixed presence line, starts enabled on this corrupted unique'
   );
   for (const [id, min] of [
     ['weapon.pdps', 30],

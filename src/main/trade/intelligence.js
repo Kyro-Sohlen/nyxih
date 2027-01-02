@@ -52,11 +52,16 @@ function uniquePoolFacts(item, game) {
   const matchedPoolModifiers = [];
   const unknown = [];
   for (const modifier of item.mods || []) {
-    // Base implicits (and annotated implicit lines) are part of the base item,
-    // not the unique-specific roll pool. They are still shown as searchable
-    // rows by Price Check, but comparing them with the unique pool would
-    // falsely report a guaranteed base modifier as an unknown unique roll.
-    if (modifier?.type === 'implicit') continue;
+    // Base implicits, granted-skill lines and unrevealed modifier placeholders
+    // are not rolls from the unique's displayed modifier pool. Price Check
+    // still shows/searches their rows where possible; they must not inflate
+    // the unknown-modifier count.
+    if (
+      modifier?.type === 'implicit' ||
+      modifier?.type === 'skill' ||
+      modifier?.type === 'veiled' ||
+      modifier?.veiled === true
+    ) continue;
     const normalized = normalizeText(modifier?.text || '');
     const poolModifier = normalized ? accepted.get(normalized) : null;
     if (poolModifier) {

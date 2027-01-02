@@ -34,7 +34,7 @@ Azmeri must prove themselves before the Spirit.
 --------
 Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.`;
 
-test('Rite of Passage shows its actual fixed implicit unticked and its selected Serpent roll ticked exact with no pool warnings', async () => {
+test('Rite of Passage shows its actual fixed implicit and selected Serpent roll both ticked exact with no pool warnings', async () => {
   const parsed = parseItem(RITE_OF_PASSAGE, { game: 'poe2' });
   assert.equal(parsed.ok, true);
   const facts = buildItemIntelligence(parsed.item, { game: 'poe2' });
@@ -58,14 +58,15 @@ test('Rite of Passage shows its actual fixed implicit unticked and its selected 
   assert.deepEqual(
     result.filters.map((filter) => ({ id: filter.id, enabled: filter.enabled, implicit: filter.implicit })),
     [
-      { id: 'implicit.stat_4010341289', enabled: false, implicit: true },
+      { id: 'implicit.stat_4010341289', enabled: true, implicit: true },
       { id: 'explicit.stat_3181677174', enabled: true, implicit: false }
     ],
     'exactly the two actual item modifiers are listed; the other Spirit outcomes are not'
   );
   const fixed = result.filters[0];
   assert.equal(fixed.text, 'Used when you kill a Rare or Unique enemy');
-  assert.equal(fixed.alwaysFixed, true, 'the guarantee is searchable but not ticked by default');
+  assert.equal(fixed.alwaysFixed, true, 'the guarantee is searchable and now ticked with every unique modifier');
+  assert.equal(fixed.enabled, true);
   assert.equal(fixed.presence, true);
   const rolled = result.filters[1];
   assert.match(rolled.text, /^Possessed by Spirit Of The Serpent for # seconds on use$/);

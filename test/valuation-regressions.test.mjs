@@ -228,8 +228,8 @@ test('generic name/base reference is explicit opt-in with no filters and is labe
   assert.ok(win.includes('enabledIds: []'));
   assert.ok(view.includes("Generic reference only — not this item's price."));
   assert.ok(view.includes('data-action="generic-reference"'));
-  assert.ok(view.includes('unique pool incomplete'));
-  assert.ok(view.includes('unmappedCount'));
+  assert.equal(view.includes('unique pool incomplete'), false);
+  assert.equal(view.includes('unmappedCount'), false);
 });
 
 test('market summary uses explicit cached chaos-equivalent conversion only when supplied', () => {

@@ -1114,7 +1114,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   // Keep their backend rows for the query/default logic, but never repeat
   // them as ordinary stat-filter rows in the Price Check list.
   const shownFilters = result.filters
-    .filter((filter) => !String(filter.id || '').startsWith('skill.'))
+    .filter((filter) =>
+      result.item?.rarity === 'unique' || !String(filter.id || '').startsWith('skill.')
+    )
     .map((filter) =>
       baseItemMode && !filter.property ? { ...filter, enabled: Boolean(filter.fractured) } : filter
     );
@@ -1184,12 +1186,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   const topChips = [
     Array.isArray(result.unmatched) && result.unmatched.length
       ? `<span class="chip chip-warn" title="These modifier lines were read but have no recognised trade filter, so they were NOT part of the search. The price may be incomplete — the exact lines are listed under 'Not searched' below.">${result.unmatched.length} modifier${result.unmatched.length === 1 ? '' : 's'} not searched</span>`
-      : '',
-    result.intelligence?.uniquePool?.unknownCount
-      ? `<span class="chip chip-warn" title="${esc(result.intelligence.uniquePool.unknownCount)} modifier line(s) were not found in the stored ${esc(result.intelligence.uniquePool.source)} unique pool. They were still kept in the trade search — this is a knowledge-data warning, not a substitute search.">${esc(result.intelligence.uniquePool.unknownCount)} modifier${result.intelligence.uniquePool.unknownCount === 1 ? '' : 's'} not in known unique pool</span>`
-      : '',
-    result.intelligence?.uniquePool && !result.intelligence.uniquePool.complete
-      ? `<span class="chip chip-warn" title="${esc(result.intelligence.uniquePool.unmappedCount)} of ${esc(result.intelligence.uniquePool.possibleModifierCount)} possible modifier templates in this stored unique pool have no official trade-stat mapping yet. They are knowledge-data gaps, not silently guessed stats.">unique pool incomplete — ${esc(result.intelligence.uniquePool.unmappedCount)} unmapped</span>`
       : '',
     result.rarityUnion
       ? '<span class="chip" title="Two rarity searches were merged for these results. Select one rarity to use the trade-site shortcut.">rarities merged</span>'

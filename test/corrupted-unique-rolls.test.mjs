@@ -92,16 +92,15 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   // The +119(100) Spirit row must be a real numeric row, not a hidden presence.
   assert.equal(byId['explicit.stat_3981240776'].roll, 119);
   assert.equal(byId['explicit.stat_3981240776'].presence, false);
-  // Fixed-value unique modifiers are real printed lines: keep them visible and
-  // searchable, but do not tick them or include them in the default query.
-  assert.equal(byId['explicit.stat_4187571952'].enabled, false);
+  // Fixed-value unique modifiers are real printed lines and start ticked too.
+  assert.equal(byId['explicit.stat_4187571952'].enabled, true);
   assert.equal(byId['explicit.stat_4187571952'].presence, true);
   assert.ok(result.item.mods.some((mod) => mod.text === 'Gain no inherent bonus from Intelligence'));
   const spiritKey = byId['explicit.stat_3981240776'].key;
   const armourKey = byId['explicit.stat_3321629045'].key;
 
   const specs = result.filters
-    .filter((filter) => filter.id !== 'explicit.stat_4187571952' && (filter.enabled || filter.id.startsWith('explicit.')))
+    .filter((filter) => filter.enabled)
     .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max }));
   const body = buildQuery(result.item, specs, {
     game: 'poe2',
@@ -114,10 +113,9 @@ test('corrupted unique preview keeps Vaal rolls outside normal ranges as editabl
   assert.deepEqual(stats['explicit.stat_3321629045'], { min: 110 });
   assert.deepEqual(stats['explicit.stat_3981240776'], { min: 119 });
   assert.deepEqual(stats['explicit.stat_2901986750'], { min: 19 });
-  assert.equal(
+  assert.ok(
     body.query.stats[0].filters.find((filter) => filter.id === 'explicit.stat_4187571952'),
-    undefined,
-    'the fixed numberless unique row is visible but unticked and not sent by default'
+    'the checked fixed numberless unique row is sent as a presence filter by default'
   );
   assert.deepEqual(body.query.filters.equipment_filters, {
     filters: {

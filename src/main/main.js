@@ -1,5 +1,10 @@
 'use strict';
 
+const { guardProcessOutput } = require('./stdio');
+// A closed diagnostic pipe (especially across an update restart) must never
+// surface as a main-process exception dialog.
+guardProcessOutput();
+
 /**
  * Nyxih — campaign companion & price lens for Path of Exile 1 & 2.
  *

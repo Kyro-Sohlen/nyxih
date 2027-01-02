@@ -480,7 +480,7 @@ const dbFile = path.join(process.cwd(), 'data', 'poe1', 'db', 'nyxih-poe1.sqlite
 const canPreview = fs.existsSync(statsFile) && fs.existsSync(dbFile);
 
 test(
-  'unique price check hides the ordinary base implicit and ticks only fixedStats-excluded rows',
+  'unique price check exposes and ticks every modifier row, including ordinary base implicits and fixed stats',
   { skip: canPreview ? false : 'requires the local trade-stat cache and PoE1 matrix DB' },
   async () => {
     const result = await priceCheck({
@@ -493,11 +493,11 @@ test(
     assert.equal(result.ok, true);
     assert.equal(result.item.name, "Zana's Ingenuity");
     assert.equal(result.filters.length, 6);
-    assert.equal(result.filters.filter((filter) => filter.enabled).length, 3);
+    assert.equal(result.filters.filter((filter) => filter.enabled).length, 6);
     assert.equal(
       result.filters.find((filter) => filter.implicit)?.enabled,
-      false,
-      'APT hides the non-corrupted unique base implicit'
+      true,
+      'unique defaults tick the ordinary base implicit too'
     );
     const penetration = result.filters.find((filter) => filter.id === 'explicit.stat_1025863792');
     const burning = result.filters.find((filter) => filter.id === 'explicit.stat_1643688236');
@@ -507,13 +507,13 @@ test(
     assert.equal(burning.enabled, true, 'non-fixed explicit row is enabled by the unique preset');
     assert.equal(
       result.filters.find((filter) => filter.id === 'explicit.stat_2482852589').enabled,
-      false,
-      'fixedStats-listed maximum Energy Shield stays on the explicit default'
+      true,
+      'fixedStats-listed maximum Energy Shield is ticked like every unique modifier'
     );
     assert.equal(
       result.filters.find((filter) => filter.id === 'explicit.stat_2901986750').enabled,
-      false,
-      'fixedStats-listed all-resistances stays on the explicit default'
+      true,
+      'fixedStats-listed all-resistances is ticked like every unique modifier'
     );
     assert.equal(penetration.min, null);
     assert.equal(burning.min, null);

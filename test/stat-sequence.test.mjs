@@ -390,15 +390,15 @@ test(
         [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548'],
         `${name}: the variant conquest row and the fixed Historic row are both visible`
       );
-      assert.equal(combined.enabled, true, 'the variant row is enabled by the small-window rule');
-      assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, false);
+      assert.equal(combined.enabled, true, 'the variant row is enabled with every unique modifier');
+      assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, true);
       assert.deepEqual(preview.unmatched, []);
     }
   }
 );
 
 test(
-  'Heroic Tragedy: all three Kalguur lines resolve through the official index; Historic stays visible and unticked',
+  'Heroic Tragedy: all three Kalguur lines resolve through the official index; Historic stays visible and ticked',
   needsPoe2,
   async () => {
     const variants = [
@@ -422,7 +422,7 @@ test(
         preview.filters.map((filter) => filter.id),
         [`explicit.stat_3418580811|${option}`, 'explicit.stat_3787436548']
       );
-      assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, false);
+      assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, true);
       assert.deepEqual(preview.unmatched, []);
       const body = buildQuery(preview.item, preview.filters, {
         game: 'poe2',
@@ -549,7 +549,7 @@ test(
     assert.ok(preview.filters.filter((filter) => filter.id !== 'explicit.stat_2894895028').every((filter) => filter.enabled));
     const wrapped = preview.filters.find((filter) => filter.id === 'explicit.stat_2894895028');
     assert.ok(wrapped, 'the resolved wrapped stat is visible as a searchable fixed row');
-    assert.equal(wrapped.enabled, false, 'the fixed wrapped stat is not ticked by default');
+    assert.equal(wrapped.enabled, true, 'the fixed wrapped stat is ticked like every unique modifier');
     assert.equal(wrapped.roll, 10);
     assert.equal(
       preview.filters.some((filter) => filter.text === 'Damage over Time bypasses your Energy Shield'),
@@ -763,7 +763,7 @@ test(
       ['explicit.stat_3418580811|25', 'explicit.stat_3787436548'],
       'a partial parser/layout family guess must not block the exact three-line official variant stat'
     );
-    assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, false);
+    assert.equal(preview.filters.find((filter) => filter.id === 'explicit.stat_3787436548').enabled, true);
     assert.equal(preview.filters[0].roll, 23566);
     assert.equal(preview.filters[0].label, 'explicit');
     assert.deepEqual(preview.unmatched, []);
@@ -820,8 +820,8 @@ test(
     const preview = await previewPoe2(raw);
     assert.equal(preview.ok, true);
     assert.deepEqual(preview.unmatched, []);
-    // The joined Parried stat has no roll bounds: it is a fixed actual
-    // modifier, so it is visible and searchable but not ticked by default.
+    // The joined Parried stat has no roll bounds; it is still visible,
+    // searchable and ticked with every other unique modifier.
     assert.deepEqual(
       preview.filters.map((filter) => filter.id),
       [
@@ -838,7 +838,7 @@ test(
       ]
     );
     const parried = preview.filters.find((filter) => filter.id === 'explicit.stat_1811098987');
-    assert.equal(parried?.enabled, false);
+    assert.equal(parried?.enabled, true);
     assert.equal(parried?.presence, true);
     const enabledNonProperties = preview.filters.filter((filter) => !filter.property && filter.enabled);
     assert.deepEqual(
@@ -848,14 +848,15 @@ test(
         'enchant.stat_1509134228',
         'explicit.stat_1940865751',
         'explicit.stat_210067635',
-        'explicit.stat_3261801346'
+        'explicit.stat_3261801346',
+        'explicit.stat_1811098987'
       ],
-      'all five numeric unique rows start enabled on Greentusk'
+      'all five numeric unique rows and the fixed presence row start enabled on Greentusk'
     );
     assert.deepEqual(
       enabledNonProperties.map((filter) => filter.min),
-      [2, 18, 12, 12, 16],
-      'each unique row starts at its exact roll'
+      [2, 18, 12, 12, 16, null],
+      'each numeric unique row starts at its exact roll; the fixed presence row has no numeric threshold'
     );
     assert.deepEqual(
       preview.filters.filter((filter) => filter.property).map((filter) => [filter.id, filter.enabled, filter.min]),
