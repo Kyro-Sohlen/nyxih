@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1330",
+  "latestAppVersion": "1.0.1331",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1330 — Unique items now show and tick every resolved modifier, including Raven-Touched, Fear Incarnate and other fixed or numberless effects. Unrevealed Abyss prefix/suffix modifiers are shown as editable search filters, and a closed update diagnostic pipe can no longer show a main-process error dialog.",
+  "notes": "Nyxih 1.0.1331 — Fixes unrevealed Abyss modifiers in Price Check: exact unrevealed prefix/suffix counts and the official Unrevealed property are searched; numeric Unscalable Value rolls stay visible, editable and pinned; fetched listing previews now show every unrevealed modifier row.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1330-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1330-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1331-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1331-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

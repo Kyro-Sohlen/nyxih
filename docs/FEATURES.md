@@ -1,12 +1,21 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1330 (2027-01-02)
+**Status:** current as of 1.0.1331 (2027-01-02)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1331 highlights (2027-01-02)
+
+**Released 2027-01-02.** Client-only correction to 1.0.1330’s unrevealed-modifier handling; Services 0.6.4 remains live with no backend change.
+
+- **Unrevealed Abyss search now uses exact slots plus the official property:** for The Unborn Lich, Price Check sends `pseudo.pseudo_number_of_unrevealed_prefix_mods {min:2,max:2}` and `pseudo.pseudo_number_of_unrevealed_suffix_mods {min:2,max:2}`, plus `misc_filters.veiled=true` (the trade site’s **Unrevealed: Yes** control). The generic property is only kept while a visible unrevealed-count row is enabled; unticking both visible rows removes it too. Removed the old hidden total-count injection. Live GGG checks: all 20 returned listings had raw `item.veiledMods` with exactly prefix×2 and suffix×2.
+- **Numeric `Unscalable Value` rolls are now real numeric filters:** `70(60-80)% increased Desecrated Modifier magnitudes — Unscalable Value` was incorrectly marked presence-only (`values:[]`, `bounds:null`, `presence:true`), hiding its min/max inputs and letting post-search bounds widen it to a 67–80 band. Parser now keeps values/bounds when an unscalable line carries a printed range; truly numberless effects (Raven-Touched, Fear Incarnate) stay presence-only. The magnitude row shows editable min70, is `uniqueExact:true`, and remains min70 after live search.
+- **Fetched listing previews show unrevealed modifiers:** GGG raw items provide the four hidden slots in `item.veiledMods`, which `mapSearchMods` previously dropped. It now appends `veiled` rows: `Unrevealed Prefix Modifier` ×2 and `Unrevealed Suffix Modifier: of the Veil` ×2, in Abyss colour/tooltip, in Price Check and shared Trade Search cards.
+- **Verification:** public **1014/1014**, overlay **130**, validate:data **2 valid / 31 warnings**, diff clean. Live final query returned 2292 results; response still displayed magnitude min70 / uniqueExact true / presence false, and the first listing’s rendered preview contained the 2 prefix + 2 suffix unrevealed rows. Source smoke **SMOKE_OK, 0 renderer errors**, buildsSmokeOk/priceAgnarRunesOk/atlasChoiceIconOk true after an unrelated Builds hover timing retry. Release record follows in the changelog.
 
 ## 1.0.1330 highlights (2027-01-02)
 
