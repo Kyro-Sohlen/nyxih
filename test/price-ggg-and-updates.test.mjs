@@ -1022,7 +1022,13 @@ test('update check runs automatically on startup behind a small progress window'
   assert.match(updaterSrc, /async function autoUpdateOnStartup/);
   assert.match(updaterSrc, /function createUpdateSplash/);
   assert.match(updaterSrc, /Math\.max\(0, 5000 - elapsed\)/);
-  assert.match(updaterSrc, /updater\.quitAndInstall\(false, true\)/);
+  assert.match(updaterSrc, /updater\.quitAndInstall\(true, true\)/);
+  assert.equal(
+    [...updaterSrc.matchAll(/updater\.quitAndInstall\((true|false), true\)/g)].length,
+    2,
+    'both the Update button and automatic startup install use quitAndInstall'
+  );
+  assert.doesNotMatch(updaterSrc, /updater\.quitAndInstall\(false, true\)/, 'assisted NSIS must never be launched interactively after Nyxih exits');
   assert.match(updaterSrc, /update\.html/);
   assert.match(updaterSrc, /module\.exports = \{[\s\S]*?autoUpdateOnStartup/);
   assert.match(mainSrc, /const \{[\s\S]*?autoUpdateOnStartup[\s\S]*?\} = require\('\.\/updater'\)/);

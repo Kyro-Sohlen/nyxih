@@ -94,9 +94,12 @@ function installUpdate() {
   });
   setImmediate(() => {
     try {
-      // Non-silent on Windows shows the NSIS progress window during the gap
-      // between the old process exiting and the updated app launching.
-      updater.quitAndInstall(false, true);
+      // Must be silent: the NSIS assisted installer (oneClick: false) opens a
+      // "Choose Installation Options" wizard otherwise, after Nyxih has
+      // already exited, and waits forever for a click. That broke both the
+      // Update button and the automatic startup install. Our own progress
+      // window covers the gap; /S lets the installer finish and relaunch us.
+      updater.quitAndInstall(true, true);
     } catch (error) {
       clearUpdateRestartMarker();
       setState({ status: 'error', message: `Install failed: ${error.message}` });
@@ -344,7 +347,7 @@ async function autoUpdateOnStartup() {
           if (finished) return;
           markUpdateRestart(info?.version || '');
           try {
-            updater.quitAndInstall(false, true);
+            updater.quitAndInstall(true, true);
           } catch {
             clearUpdateRestartMarker();
             finish(false);
