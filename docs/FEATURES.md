@@ -1,12 +1,21 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1333 (2027-01-02)
+**Status:** current as of 1.0.1334 (2027-01-02)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1334 highlights (2027-01-02)
+
+**Released 2027-01-02.** Client-only fix for automatic startup updates, plus the previously unreleased Price Check click-away correction; Services 0.6.4 unchanged.
+
+- **Startup auto-update regression confirmed on packaged 1.0.1332:** launched normally at 14:12:08; it checked, downloaded `Nyxih-1.0.1333-setup.exe`, logged `Install: isSilent: false`, `Executing … --updated,--force-run`, exited Nyxih, and left **Nyxih Setup** open on “Choose Installation Options — Next > / Cancel” with 1.0.1332 still installed. Root cause: commit `8c2ab88b` (2026-12-20) changed both `updater.quitAndInstall(true, true)` calls to `false`. With `oneClick:false, allowToChangeInstallationDirectory:true`, false launches the NSIS assisted wizard after the old process is already gone; without a click it never installs or relaunches. This explains users not receiving updates over recent days while manually running the setup works.
+- **Fix:** both `installUpdate()` (Update button) and `autoUpdateOnStartup()` now call `updater.quitAndInstall(true, true)` again, passing the installer’s `/S` silent flag so it upgrades and starts the new build. Our own update/starting splash covers the gap. Tests now assert exactly two install calls, both silent, and forbid `quitAndInstall(false, true)`.
+- **Also included (previously committed to main only):** `closePrice({refocusGame:false})` on outside click, so dismissing Price Check by clicking another window does not pull PoE foreground. This is separate from the user’s unexplained ordinary-app focus bouncing and is not claimed as its fix. Ordinary-app focus interference is unresolved and currently not occurring per user.
+- **Verification before release:** public **1024/1024**; packaged reproduction evidence saved in `.smoke/autoupdate-test-1.out/.err` and installer screenshot. End-to-end auto-update verification from installed1.0.1332 to1.0.1334 pending publication.
 
 ## 1.0.1333 highlights (2027-01-02)
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 1.0.1334 — Restore silent automatic startup updates (2027-01-02)
+
+**Client-only fix; Services 0.6.4 unchanged.**
+
+- **User report:** friend received no automatic update for three days when starting Nyxih; downloading and running setup manually works. **Reproduced on packaged 1.0.1332:** normal launch auto-detected1.0.1333, downloaded the full setup and logged `New version 1.0.1333 has been downloaded`, then `Install on explicit quitAndInstall`, `Install: isSilent: false`, `Executing …Nyxih-1.0.1333-setup.exe with args: --updated,--force-run`, and exited all Nyxih processes. Over30s later installed version was still1.0.1332 with no Nyxih processes; `Nyxih-1.0.1333-setup.exe` PID31240 remained running and its visible window was **“Nyxih Setup — Choose Installation Options — Next > / Cancel.”**
+- **Root cause:** commit `8c2ab88b` (Release1.0.29, 2026-12-20) changed both `updater.quitAndInstall(true,true)` calls to `false`, with a comment assuming non-silent only shows a progress window. The NSIS config is `oneClick:false, allowToChangeInstallationDirectory:true`; non-silent launches the assisted installer and waits for user interaction after Nyxih is already gone. Automatic startup install could therefore never complete unattended; the Update button shares the bug. Restored `quitAndInstall(true,true)` for both `installUpdate()` and `autoUpdateOnStartup()`, with comments explaining `/S` and our splash covering the gap. Regression tests updated to require both calls true and reject false.
+- **Also included on main since1.0.1333 (not separately released):** commit **`e9cd7a0c8d68a49db2af077de35cd9bfb7359ff8`** adds `closePrice({refocusGame:false})` for outside-click dismissal; explicit close still returns focus to game. New `test/click-away-focus.test.mjs`; `snip-concurrency.test.mjs` boundary lookup updated for new signature. This fixes Price Check click-away pulling focus to PoE only and is **not** the explanation for the separate unresolved ordinary-app focus bouncing reported after1.0.1333. Hotkey theory retracted in memory; no hotkey changes made.
+- **Verification:** public **1024/1024** (updater tests plus click-away focus regression), overlay **130**, validate:data **2 valid / 31 warnings**. Update implementation commit **`5358af2323dd4b64291bf7cc1ee93a3a7ab87d6b`** pushed main. Final release, CI and live auto-update verification record pending.
+
 ## Release 1.0.1333 — Checked attack-weapon properties and repaired Companion first-frame paint (2027-01-02)
 
 **Client-only follow-up; Services 0.6.4 unchanged.**

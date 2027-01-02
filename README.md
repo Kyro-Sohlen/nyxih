@@ -26,8 +26,8 @@ Use **Ctrl+Shift+H** to show or hide the Companion. All shortcuts can be changed
 
 ## Install on Windows
 
-1. Download **`Nyxih-1.0.1333-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
-2. A **`Nyxih-1.0.1333-portable.exe`** is on the same release page if you prefer no installation.
+1. Download **`Nyxih-1.0.1334-setup.exe`** from [Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest) and run it.
+2. A **`Nyxih-1.0.1334-portable.exe`** is on the same release page if you prefer no installation.
 3. Installed builds check for updates automatically.
 
 Nyxih is currently **unsigned**, so Windows SmartScreen may show “Windows protected your PC”. Choose **More info → Run anyway** after verifying the download below. Code signing may be added later.
@@ -49,8 +49,8 @@ See [PRIVACY.md](PRIVACY.md) for exactly what is stored and sent, and [SECURITY.
 Releases are built by **GitHub Actions** from the tagged source; current releases also carry GitHub artifact attestations (Sigstore-backed SLSA build provenance). With the [GitHub CLI](https://cli.github.com/) installed, verify a downloaded file:
 
 ```powershell
-gh attestation verify .\Nyxih-1.0.1333-setup.exe --repo Kyro-Sohlen/nyxih
-gh attestation verify .\Nyxih-1.0.1333-portable.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1334-setup.exe --repo Kyro-Sohlen/nyxih
+gh attestation verify .\Nyxih-1.0.1334-portable.exe --repo Kyro-Sohlen/nyxih
 ```
 
 The attestations cover the installer, portable executable, installer blockmap and `latest.yml`. The installer's SHA-512 digest is also recorded in `latest.yml` on the release page.
@@ -68,6 +68,6 @@ Feedback or bugs: [GitHub Issues](https://github.com/Kyro-Sohlen/nyxih/issues) �
 
 Nyxih is free software under [GPL-3.0-only](LICENSE). It is an unofficial fan project and is **not affiliated with, endorsed by, or sponsored by Grinding Gear Games**. Path of Exile, Path of Exile 2 and their associated assets belong to GGG; third-party components and attributions are listed in [NOTICE.md](NOTICE.md). See [docs/1.0.0.md](docs/1.0.0.md) and [Documentation/TOS-NOTES.md](Documentation/TOS-NOTES.md) for notices and safety notes, [PRIVACY.md](PRIVACY.md) for data practices, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## Status: 1.0.1333
+## Status: 1.0.1334
 
-Released 2027-01-02. **Attack weapons now start with every offensive property checked — Phys./Ele. DPS, attack speed and crit chance — including daggers. The Companion also repaints its transparent first frame so it opens fully instead of a clipped menu.** Previous 1.0.1332 fixes remain: Price Check’s Open in Trade/browser actions send the complete item, and every unrevealed item sends Unrevealed regardless of rarity. See the [changelog](Development/CHANGELOG.md) for full release history.
+Released 2027-01-02. **Automatic startup updates now install silently and relaunch as expected instead of opening an interactive Setup wizard.** Previous 1.0.1333 fixes remain: all offensive attack-weapon properties ticked by default and the Companion repaints its first frame fully. 1.0.1332’s complete-item Price Check actions and all-rarity Unrevealed handling remain included. See the [changelog](Development/CHANGELOG.md) for full release history.

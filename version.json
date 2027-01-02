@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "1.0.1333",
+  "latestAppVersion": "1.0.1334",
   "dataVersion": "1.0-guide-nyxih-7",
   "released": "2026-12-30",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 1.0.1333 — Attack weapons now start with every offensive property checked: Phys/Ele DPS, attack speed and crit chance, including daggers. Unrevealed handling and complete-item Open in Trade/browser actions from 1.0.1332 remain included. The Companion repaints its transparent first frame so it opens fully instead of a clipped menu.",
+  "notes": "Nyxih 1.0.1334 — Automatic startup updates install silently again and relaunch as expected. Nyxih no longer exits into an interactive Setup wizard waiting for Next. Also includes the Price Check click-away focus fix and all 1.0.1333 changes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1333-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1333-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1334-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-1.0.1334-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
