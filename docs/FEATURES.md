@@ -1,12 +1,22 @@
 # Nyxih — Features
 
-**Status:** current as of 1.0.1329 (2026-12-30)
+**Status:** current as of 1.0.1330 (2027-01-02)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with **campaign guidance companion**, **manual/on-demand price checker** and a local **Path of Building build viewer / trade bridge**. It is not a build planner or DPS calculator.
 
 **Import source policy (since 1.0.1328, 2026-12-30):** automatic website fetching for Mobalytics and Maxroll is disabled pending written permission, and poe.ninja's builds/profiles endpoints are explicitly closed to third-party use by its API documentation. Their fetchers/converters stay in the codebase behind `BUILD_SOURCE_ACCESS` flags; direct PoB codes/XML, pobb.in (documented public `/raw` API) and SolvedExile share links remain enabled.
 
 ---
+
+## 1.0.1330 highlights (2027-01-02)
+
+**Released 2027-01-02.** Client-only update-crash and Price Check correction; Services 0.6.4 remains live with no backend change.
+
+- **Update EPIPE dialog fixed:** on some Windows update restarts, the old process wrote diagnostic output after its inherited stdout/stderr reader had closed. Node raised an unhandled `EPIPE` stream error, which Electron showed as “A JavaScript error occurred in the main process” even though the update completed. `src/main/stdio.js` now keeps safe error listeners on both output streams from startup. The failure is reproduced by a child process writing to a closed stdout: unguarded exits 1 with unhandled EPIPE; guarded exits 0 with no stderr.
+- **Unique items start with every resolved modifier shown and ticked:** this applies to identified uniques in both games and includes ordinary implicits, fixed-value rolls, numberless presence effects and granted-skill rows. Horror's Flight now shows 8/8 filters ticked and sends both `Gain 1 Fear Incarnate when you Cull a target` and `Raven-Touched`; Grip of Kulemak likewise ticks `Inflict Abyssal Wasting on Hit` with its two numeric rolls. Users can still untick individual rows; the default is no longer a curated subset.
+- **Unrevealed Abyss modifiers are searchable and visible:** The Unborn Lich exposes checked, editable rows **2 Unrevealed Prefix Modifiers** and **2 Unrevealed Suffix Modifiers**, using the official prefix/suffix pseudo-stat IDs. The query also sends `misc_filters.veiled=true`. The old invisible count injection in `buildQuery` was removed so unticking a visible count actually removes that constraint. A Heart-of-the-Well fixture (2 prefix, 3 suffix placeholders) verifies the same behavior.
+- **Misleading unique-pool warnings removed:** Price Check no longer shows `not in known unique pool` or `unique pool incomplete` chips. Unique-pool facts also stop counting granted-skill lines and veiled placeholders as unknown unique rolls.
+- **Verification:** public **1013/1013**, overlay **130**, `validate:data` **2 valid / 31 warnings**, `git diff --check` clean. New regressions cover the exact three supplied items, actual rendered rows, generated queries, manual unticking/editing and the closed-stdout EPIPE reproduction. Source smoke passed `--skip-lens-focus`: **SMOKE_OK, 0 renderer errors**, priceAgnarRunesOk/atlasChoiceIconOk/buildsSmokeOk true, after one retry of an unrelated Sanguar bulk-toast timing flake. Real user state restored hash-exact. Release record follows in the changelog.
 
 ## 1.0.1329 highlights (2026-12-30)
 
